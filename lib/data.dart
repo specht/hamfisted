@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:jovial_svg/jovial_svg.dart';
 
+import 'backup.dart';
 import 'srs.dart';
 
 const GREEN = Color(0xff73a946);
@@ -172,7 +173,7 @@ class GlobalData with ChangeNotifier {
 
   /// Hive-Schlüssel für den Lernstand einer Frage (zum Zurücksetzen).
   static List<String> progressKeys(String qid) =>
-      ["f/$qid", "t/$qid", "r/$qid", "i/$qid", "e/$qid"];
+      [for (final p in PROGRESS_PREFIXES) "$p$qid"];
 
   void starQuestion(String qid) {
     GlobalData.starBox.put(qid, true);

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
+import 'backup_ui.dart';
 import 'data.dart';
 import 'srs.dart';
 import 'quiz.dart';
@@ -1185,6 +1186,10 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               });
             } else if (value == 'about') {
               Navigator.of(context).pushNamed('/about');
+            } else if (value == 'export_progress') {
+              await exportProgress(context);
+            } else if (value == 'import_progress') {
+              if (await importProgress(context)) setState(() {});
             }
           }, itemBuilder: (itemBuilder) {
             return <PopupMenuEntry>[
@@ -1203,6 +1208,22 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   title: Text("Fortschritt löschen"),
                   visualDensity: VisualDensity.compact,
                   leading: Icon(Icons.delete_outline),
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: "export_progress",
+                child: ListTile(
+                  title: Text("Fortschritt sichern"),
+                  visualDensity: VisualDensity.compact,
+                  leading: Icon(Icons.file_download_outlined),
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: "import_progress",
+                child: ListTile(
+                  title: Text("Fortschritt laden"),
+                  visualDensity: VisualDensity.compact,
+                  leading: Icon(Icons.file_upload_outlined),
                 ),
               ),
               if (kDebugMode)
