@@ -49,6 +49,15 @@ android {
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        manifestPlaceholders += [appLabel: "Hamfisted"]
+
+        // Testversion, die neben der Store-Version installiert werden kann:
+        //   HAMFISTED_DEV=1 flutter build apk --release
+        if (System.getenv()["HAMFISTED_DEV"]) {
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+            manifestPlaceholders += [appLabel: "Hamfisted Dev"]
+        }
     }
 
     signingConfigs {
