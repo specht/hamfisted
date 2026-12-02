@@ -1,10 +1,10 @@
-import 'dart:developer' as developer;
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
+import 'srs.dart';
 
 class Exam extends StatefulWidget {
   const Exam({super.key});
@@ -79,10 +79,9 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
       exam = (ModalRoute.of(context)!.settings.arguments ?? '').toString();
       examStartTime = DateTime.now().add(const Duration(seconds: 1));
       examEndTime = examStartTime!.add(Duration(minutes: EXAM_MINUTES[exam]!));
-      developer.log("Choosing exam questions for $exam!");
-      for (List<dynamic> qp in GlobalData.questions!['exam_questions'][exam]) {
-        qp.shuffle();
-        String qid = qp[0];
+      // Die Blöcke in GlobalData nicht verändern (früher: qp.shuffle()).
+      for (String qid in pickExamQuestions(
+          GlobalData.questions!['exam_questions'][exam], Random())) {
         questions.add(qid);
         answersIndexForQuestion[qid] = [0, 1, 2, 3];
         answersIndexForQuestion[qid]!.shuffle();
@@ -116,7 +115,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
             GlobalData.instance.questionAnsweredWrong(qid);
           }
         }
-        examPassed = correctCount >= 19;
+        examPassed = isExamPassed(correctCount);
         requiredTime = DateTime.now().difference(examStartTime!);
       }
       const List<String> stateLabel = ['Korrekt', 'Falsch', 'Nicht'];

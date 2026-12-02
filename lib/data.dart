@@ -1,7 +1,7 @@
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:math';
-import 'dart:ui' as ui;
 
 import 'package:async/async.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +10,8 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:jovial_svg/jovial_svg.dart';
-import 'dart:typed_data';
-import 'package:flutter/material.dart';
+
+import 'srs.dart';
 
 const GREEN = Color(0xff73a946);
 const YELLOW = Color(0xfff2c94c);
@@ -162,40 +162,36 @@ class GlobalData with ChangeNotifier {
     GlobalData.box.put("e/$qid", easiness);
   }
 
-  double getRetentionSpanForQuestion(String qid) {
-    int interval = getIntervalForQuestion(qid);
-    double easiness = getEasinessForQuestion(qid);
-    return max(1.0, interval * easiness);
+  SrsState getSrsState(String qid) => SrsState(
+        repetitions: getRepetitionsForQuestion(qid),
+        interval: getIntervalForQuestion(qid),
+        easiness: getEasinessForQuestion(qid),
+        lastReviewed: getLastReviewedForQuestion(qid),
+      );
+
+  void _setSrsState(String qid, SrsState state) {
+    setRepetitionsForQuestion(qid, state.repetitions);
+    setIntervalForQuestion(qid, state.interval);
+    setEasinessForQuestion(qid, state.easiness);
+    setLastReviewedForQuestion(qid, state.lastReviewed);
   }
 
-  double getRecallProbabilityForQuestion(String qid) {
-    int now = timestamp();
-    int lastReviewed = getLastReviewedForQuestion(qid);
-    double daysSince = (now - lastReviewed) / (1000 * 60 * 60 * 24);
-    double retentionSpan = getRetentionSpanForQuestion(qid);
-    return min(0.99, max(0.05, exp(-daysSince / retentionSpan)));
-  }
+  double getRetentionSpanForQuestion(String qid) =>
+      retentionSpan(getSrsState(qid));
+
+  double getRecallProbabilityForQuestion(String qid) =>
+      recallProbability(getSrsState(qid), timestamp());
 
   void questionAnsweredCorrectly(String qid) {
-    int now = timestamp();
-    int repetitions = getRepetitionsForQuestion(qid) + 1;
-    setRepetitionsForQuestion(qid, repetitions);
-    double easiness = min(max(1.3, getEasinessForQuestion(qid) + 0.1), 3.0);
-    setEasinessForQuestion(qid, easiness);
-    int interval = repetitions == 1
-        ? 1
-        : (repetitions == 2
-            ? 6
-            : (getIntervalForQuestion(qid) * easiness).round());
-    setIntervalForQuestion(qid, interval);
-    setLastReviewedForQuestion(qid, now);
+    _setSrsState(qid, srsAfterCorrect(getSrsState(qid), timestamp()));
   }
 
   void questionAnsweredWrong(String qid) {
-    setRepetitionsForQuestion(qid, 0);
-    double easiness = max(1.3, getEasinessForQuestion(qid) - 0.2);
-    setEasinessForQuestion(qid, easiness);
-    setIntervalForQuestion(qid, 1);
+    final SrsState before = getSrsState(qid);
+    final SrsState after = srsAfterWrong(before);
+    setRepetitionsForQuestion(qid, after.repetitions);
+    setEasinessForQuestion(qid, after.easiness);
+    setIntervalForQuestion(qid, after.interval);
   }
 
   void starQuestion(String qid) {
@@ -213,14 +209,13 @@ class GlobalData with ChangeNotifier {
     Random r = Random(now);
     for (int i = 0; i < 1000; i++) {
       int correct = 0;
-      for (List<dynamic> block in GlobalData.questions!['exam_questions']
-          [exam]) {
-        String qid = block[r.nextInt(block.length)];
+      for (String qid in pickExamQuestions(
+          GlobalData.questions!['exam_questions'][exam], r)) {
         double p = GlobalData.instance.getRecallProbabilityForQuestion(qid);
         if (r.nextDouble() < p) correct += 1;
       }
       tries += 1;
-      if (correct >= 19) successes += 1;
+      if (isExamPassed(correct)) successes += 1;
     }
     return successes / tries;
   }
@@ -230,6 +225,62 @@ int getDueTimestampForQuestion(String qid) {
   int lastReviewed = GlobalData.instance.getLastReviewedForQuestion(qid);
   double retentionSpan = GlobalData.instance.getRetentionSpanForQuestion(qid);
   return lastReviewed + (retentionSpan * 1000 * 60 * 60 * 24).round();
+}
+
+// Vorgerenderte Formelbilder (.si) werden einmal geladen und dann aus dem
+// Speicher gezeichnet. Vorher entstand bei jedem Build (im Quiz: jedem
+// Animations-Frame) ein neues Future, die Bilder flackerten und luden neu.
+const int _TEX_CACHE_SIZE = 400;
+final LinkedHashMap<String, ScalableImage> _texLoaded = LinkedHashMap();
+final Map<String, Future<ScalableImage>> _texLoading = {};
+
+Future<ScalableImage> loadTexImage(String name) {
+  final ScalableImage? done = _texLoaded[name];
+  if (done != null) return Future.value(done);
+  return _texLoading.putIfAbsent(name, () async {
+    try {
+      final si = await ScalableImage.fromSIAsset(
+          rootBundle, "data/2024/tex/$name.si");
+      _texLoaded[name] = si;
+      while (_texLoaded.length > _TEX_CACHE_SIZE) {
+        _texLoaded.remove(_texLoaded.keys.first);
+      }
+      return si;
+    } finally {
+      _texLoading.remove(name);
+    }
+  });
+}
+
+/// Lädt die Formelbilder einer Frage vorab (z. B. während der Animation).
+void prefetchQuestionImages(String qid) {
+  final q = GlobalData.questions?['questions'][qid];
+  if (q == null) return;
+  if (q['challenge_tex'] != null) loadTexImage(q['challenge_tex']);
+  for (final name in (q['answers_tex'] ?? [])) {
+    loadTexImage(name);
+  }
+}
+
+class TexImage extends StatelessWidget {
+  final String name;
+  const TexImage(this.name, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ScalableImage? si = _texLoaded[name];
+    if (si != null) return ScalableImageWidget(si: si);
+    return FutureBuilder<ScalableImage>(
+      future: loadTexImage(name),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) return ScalableImageWidget(si: snapshot.data!);
+        if (snapshot.hasError) {
+          return const Center(child: Icon(Icons.broken_image_outlined));
+        }
+        return const SizedBox.expand();
+      },
+    );
+  }
 }
 
 Widget getQuestionWidget(String qid) {
@@ -260,7 +311,6 @@ Widget getQuestionWidget(String qid) {
     }
 
     if (GlobalData.questions!['questions'][qid]['challenge_tex'] != null) {
-      developer.log(GlobalData.questions!['questions'][qid]['challenge_tex']);
       challengeParts.add(Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
         child: SizedBox(
@@ -272,16 +322,8 @@ Widget getQuestionWidget(String qid) {
                       ['challenge_tex_width'] *
                   GlobalData.questions!['questions'][qid]
                       ['challenge_tex_height']),
-          child: FutureBuilder(
-              future: ScalableImage.fromSIAsset(rootBundle,
-                  "data/2024/tex/${GlobalData.questions!['questions'][qid]['challenge_tex']}.si"),
-              builder: (context, snapshot) {
-                developer.log(
-                    GlobalData.questions!['questions'][qid]['challenge_tex']);
-                return ScalableImageWidget(
-                  si: snapshot.requireData,
-                );
-              }),
+          child: TexImage(
+              GlobalData.questions!['questions'][qid]['challenge_tex']),
         ),
       ));
     }
@@ -360,14 +402,8 @@ Widget getAnswerWidget(String qid, int i) {
                               ['answers_tex_width'][i] *
                           GlobalData.questions!['questions'][qid]
                               ['answers_tex_height'][i],
-                      child: FutureBuilder(
-                          future: ScalableImage.fromSIAsset(rootBundle,
-                              "data/2024/tex/${GlobalData.questions!['questions'][qid]['answers_tex'][i]}.si"),
-                          builder: (context, snapshot) {
-                            return ScalableImageWidget(
-                              si: snapshot.requireData,
-                            );
-                          })),
+                      child: TexImage(GlobalData.questions!['questions'][qid]
+                          ['answers_tex'][i])),
                 );
               })
             : Padding(
@@ -419,13 +455,8 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
     } else {
       for (String qid
           in (GlobalData.questions!['questions_for_hid'][widget.hid] ?? [])) {
-        int slot = 4;
-        double p = GlobalData.instance.getRecallProbabilityForQuestion(qid);
-        if (p > 0.2) slot = 3;
-        if (p > 0.4) slot = 2;
-        if (p > 0.6) slot = 1;
-        if (p > 0.8) slot = 0;
-        countForDuration[slot] += 1;
+        countForDuration[recallSlot(
+            GlobalData.instance.getRecallProbabilityForQuestion(qid))] += 1;
       }
     }
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

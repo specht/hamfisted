@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
 import 'explanation.dart';
+import 'srs.dart';
 
 class Quiz extends StatefulWidget {
   const Quiz({super.key});
@@ -28,6 +29,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase3 = false;
   bool solvedAll = false;
   bool explanationExpanded = false;
+  bool emptyChapter = false;
   Timer? _timer;
   final ScrollController _listController = ScrollController();
   // double overallProgress = 0.0;
@@ -151,8 +153,13 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     explanationExpanded = false;
     // get all questions for this heading
     List<String> candidates = [];
-    for (String x in GlobalData.questions!['questions_for_hid'][hid]) {
+    for (String x in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
       candidates.add(x);
+    }
+    if (candidates.isEmpty) {
+      // Kapitel ohne Fragen: nicht abstürzen, build() zeigt einen Hinweis
+      emptyChapter = true;
+      return;
     }
 
     List<ListWithDecay> candidatesSorted = [
@@ -163,13 +170,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       ListWithDecay(4)
     ];
     for (String qid in candidates) {
-      int slot = 4;
-      double p = GlobalData.instance.getRecallProbabilityForQuestion(qid);
-      if (p > 0.2) slot = 3;
-      if (p > 0.4) slot = 2;
-      if (p > 0.6) slot = 1;
-      if (p > 0.8) slot = 0;
-
+      final int slot = recallSlot(
+          GlobalData.instance.getRecallProbabilityForQuestion(qid));
       candidatesSorted[slot].entries.add(qid);
     }
     candidatesSorted.removeWhere((element) => element.entries.isEmpty);
@@ -189,6 +191,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       answerIndex = [0, 1, 2, 3];
       answerIndex.shuffle();
     });
+    prefetchQuestionImages(qid!);
   }
 
   void scrollToExplanation() {
@@ -300,8 +303,25 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
             (ModalRoute.of(context)!.settings.arguments ?? ROOT_HID).toString();
       }
     }
-    if (qid == null) {
+    if (qid == null && !emptyChapter) {
       pickTask();
+    }
+    if (emptyChapter) {
+      return Scaffold(
+        appBar: AppBar(
+          backgroundColor: PRIMARY,
+          foregroundColor: Colors.white,
+          title: Text(GlobalData.questions!['headings'][hid] ??
+              'Amateurfunkprüfung'),
+        ),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text('In diesem Abschnitt gibt es keine Fragen.',
+                textAlign: TextAlign.center),
+          ),
+        ),
+      );
     }
 
     int solvedQuestionCount = 0;
