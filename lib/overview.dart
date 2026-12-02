@@ -9,6 +9,7 @@ import 'package:introduction_screen/introduction_screen.dart';
 
 import 'backup_ui.dart';
 import 'data.dart';
+import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
 
@@ -238,7 +239,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     for (int i = 0; i < 4; i++) {
       cards.add(
         LayoutBuilder(builder: (context, constraints) {
-          double cwidth = min(constraints.maxWidth, MAX_WIDTH);
+          double cwidth = min(constraints.maxWidth, textColumnWidth);
           return Card(
             elevation: 1,
             shape:
@@ -259,11 +260,11 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                           child: CircleAvatar(
                             backgroundColor:
                                 Color.lerp(PRIMARY, Colors.white, 0.8),
-                            radius: cwidth * 0.045,
+                            radius: answerBadgeRadius,
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: GoogleFonts.alegreyaSans(
-                                  fontSize: cwidth * 0.04,
+                                  fontSize: answerBadgeFontSize,
                                   color: Colors.black87,
                                   fontWeight: FontWeight.normal),
                             ),
@@ -271,7 +272,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                         ),
                       ),
                       Container(
-                        width: cwidth * (1.0 - 0.045) - 70,
+                        width: answerTextWidth(cwidth),
                         child: getAnswerWidget(qid, i),
                       ),
                     ]),
@@ -1175,6 +1176,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           PopupMenuButton(onSelected: (value) async {
             if (value == 'show_aid') {
               Navigator.of(context).pushNamed('/aid');
+            } else if (value == 'display_settings') {
+              showDisplaySettings(context);
             } else if (value == 'clear_progress') {
               showMyDialog(context);
             } else if (value == 'feign_progress') {
@@ -1205,6 +1208,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
+              displaySettingsMenuItem,
               PopupMenuItem<String>(
                 enabled: solvedQuestionCount > 0,
                 value: "clear_progress",

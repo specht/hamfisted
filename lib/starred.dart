@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
+import 'display_settings.dart';
 
 class Starred extends StatefulWidget {
   const Starred({super.key});
@@ -122,7 +123,7 @@ class _StarredState extends State<Starred> {
       for (int i = 0; i < 4; i++) {
         columnChildren.add(
           LayoutBuilder(builder: (context, constraints) {
-            double cwidth = min(constraints.maxWidth, MAX_WIDTH);
+            double cwidth = min(constraints.maxWidth, textColumnWidth);
             return Card(
               elevation: 1,
               shape: RoundedRectangleBorder(
@@ -154,11 +155,11 @@ class _StarredState extends State<Starred> {
                                 backgroundColor: i == 0
                                     ? Color.lerp(GREEN, Colors.white, 0.7)
                                     : Color.lerp(PRIMARY, Colors.white, 0.8),
-                                radius: cwidth * 0.045,
+                                radius: answerBadgeRadius,
                                 child: Text(
                                   String.fromCharCode(65 + i),
                                   style: GoogleFonts.alegreyaSans(
-                                      fontSize: cwidth * 0.04,
+                                      fontSize: answerBadgeFontSize,
                                       color: Colors.black87,
                                       fontWeight: FontWeight.normal),
                                 ),
@@ -167,7 +168,7 @@ class _StarredState extends State<Starred> {
                           ),
                         ),
                         SizedBox(
-                          width: cwidth * (1.0 - 0.045) - 70,
+                          width: answerTextWidth(cwidth),
                           child: getAnswerWidget(qid, i),
                         ),
                       ]),
@@ -220,6 +221,8 @@ class _StarredState extends State<Starred> {
           PopupMenuButton(onSelected: (value) async {
             if (value == "show_aid") {
               Navigator.of(context).pushNamed('/aid');
+            } else if (value == 'display_settings') {
+              showDisplaySettings(context);
             } else if (value == 'clear_all_stars') {
               await showMyDialog(context);
               if (GlobalData.starBox.keys.length == 0) {
@@ -236,6 +239,7 @@ class _StarredState extends State<Starred> {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
+              displaySettingsMenuItem,
               const PopupMenuItem<String>(
                 value: "clear_all_stars",
                 child: ListTile(

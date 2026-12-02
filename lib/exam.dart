@@ -221,9 +221,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                             selectedAnswerForQuestion[qid] == i)
                                           LayoutBuilder(
                                               builder: (context, constraints) {
-                                            double cwidth = min(
-                                                constraints.maxWidth,
-                                                MAX_WIDTH);
+                                            double cwidth = min(constraints.maxWidth, textColumnWidth);
                                             return Card(
                                               elevation: 1,
                                               shape: RoundedRectangleBorder(
@@ -256,20 +254,16 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                             backgroundColor:
                                                                 Colors
                                                                     .transparent,
-                                                            radius:
-                                                                cwidth * 0.045,
+                                                            radius: answerBadgeRadius,
                                                             child: Icon(
                                                                 Icons.close,
                                                                 color: RED,
-                                                                size: cwidth *
-                                                                    0.05),
+                                                                size: answerBadgeRadius * 1.1),
                                                           ),
                                                         ),
                                                       ),
                                                       SizedBox(
-                                                        width: cwidth *
-                                                                (1.0 - 0.045) -
-                                                            70,
+                                                        width: answerTextWidth(cwidth),
                                                         child: getAnswerWidget(
                                                             qid, i),
                                                       ),
@@ -282,8 +276,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                       for (int i = 0; i < 1; i++)
                                         LayoutBuilder(
                                             builder: (context, constraints) {
-                                          double cwidth = min(
-                                              constraints.maxWidth, MAX_WIDTH);
+                                          double cwidth = min(constraints.maxWidth, textColumnWidth);
                                           return Card(
                                             elevation: 1,
                                             shape: RoundedRectangleBorder(
@@ -315,20 +308,16 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                           backgroundColor:
                                                               Colors
                                                                   .transparent,
-                                                          radius:
-                                                              cwidth * 0.045,
+                                                          radius: answerBadgeRadius,
                                                           child: Icon(
                                                               Icons.check,
                                                               color: GREEN,
-                                                              size: cwidth *
-                                                                  0.05),
+                                                              size: answerBadgeRadius * 1.1),
                                                         ),
                                                       ),
                                                     ),
                                                     SizedBox(
-                                                      width: cwidth *
-                                                              (1.0 - 0.045) -
-                                                          70,
+                                                      width: answerTextWidth(cwidth),
                                                       child: getAnswerWidget(
                                                           qid, i),
                                                     ),
@@ -505,7 +494,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
         int i = answersIndexForQuestion[qid]![ti];
         cards.add(
           LayoutBuilder(builder: (context, constraints) {
-            double cwidth = min(constraints.maxWidth, MAX_WIDTH);
+            double cwidth = min(constraints.maxWidth, textColumnWidth);
             return Card(
               elevation: 1,
               shape: RoundedRectangleBorder(
@@ -547,11 +536,11 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                         ? Color.lerp(PRIMARY, Colors.white, 0.7)
                                         : Color.lerp(
                                             PRIMARY, Colors.white, 0.8),
-                                radius: cwidth * 0.045,
+                                radius: answerBadgeRadius,
                                 child: Text(
                                   String.fromCharCode(65 + ti),
                                   style: GoogleFonts.alegreyaSans(
-                                      fontSize: cwidth * 0.04,
+                                      fontSize: answerBadgeFontSize,
                                       color: Colors.black87,
                                       fontWeight:
                                           selectedAnswerForQuestion[qid] == i
@@ -562,7 +551,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                             ),
                           ),
                           Container(
-                            width: cwidth * (1.0 - 0.045) - 70,
+                            width: answerTextWidth(cwidth),
                             child: getAnswerWidget(qid, i),
                           ),
                         ],

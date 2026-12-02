@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -8,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'aid.dart';
 import 'crowd.dart';
 import 'data.dart';
+import 'math_text.dart';
 import 'vote_panel.dart';
 
 const String GITHUB_ISSUES_URL = 'https://github.com/specht/hamfisted/issues/new';
@@ -57,29 +57,13 @@ class MathBuilder extends MarkdownElementBuilder {
     final String tex = element.textContent;
     final bool display = element.attributes['display'] == '1';
     final TextStyle style = parentStyle ?? DefaultTextStyle.of(context).style;
-    final Widget math = Math.tex(
-      tex,
-      mathStyle: display ? MathStyle.display : MathStyle.text,
-      textStyle: style,
-      onErrorFallback: (err) => Text(tex,
-          style: style.copyWith(color: Colors.red, fontFamily: 'monospace')),
-    );
     if (display) {
-      // Lange Formeln horizontal scrollbar statt abgeschnitten
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: math,
-        ),
-      );
+      // Umbruch an Rechenzeichen, zu breite Teile verkleinert: nie seitlich
+      // scrollen
+      return DisplayMath(tex, style: style);
     }
-    // Als WidgetSpan zurückgeben, damit die Formel im Fließtext bleibt
-    return Text.rich(WidgetSpan(
-      alignment: PlaceholderAlignment.baseline,
-      baseline: TextBaseline.alphabetic,
-      child: math,
-    ));
+    // Als Spans zurückgeben, damit die Formel im Fließtext bleibt
+    return Text.rich(TextSpan(children: mathSpans(tex, style)));
   }
 }
 
@@ -101,7 +85,12 @@ class MarkdownWithMath extends StatelessWidget {
             color: PRIMARY, fontWeight: FontWeight.bold),
         h2Padding: const EdgeInsets.only(top: 12),
         blockSpacing: 10,
+        // Listen ohne Punkte: jeder Eintrag beginnt fett mit der Antwort und
+        // steht als eigener Absatz
+        listIndent: 0,
+        listBulletPadding: EdgeInsets.zero,
       ),
+      bulletBuilder: (_) => const SizedBox.shrink(),
     );
   }
 }

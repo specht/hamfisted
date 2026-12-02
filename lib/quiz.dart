@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
+import 'display_settings.dart';
 import 'explanation.dart';
 import 'srs.dart';
 
@@ -200,7 +201,6 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       answerIndex = [0, 1, 2, 3];
       answerIndex.shuffle();
     });
-    prefetchQuestionImages(qid!);
   }
 
   /// Nur scrollen, wenn die Erklärung unten aus dem Bild ist: dann so weit,
@@ -438,7 +438,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                         builder: (context, child) {
                           return LayoutBuilder(builder: (context, constraints) {
                             double cwidth =
-                                min(constraints.maxWidth, MAX_WIDTH);
+                                min(constraints.maxWidth, textColumnWidth);
                             Offset offset = Offset.zero;
                             if (animationPhase1) {
                               if (i != 0) {
@@ -539,32 +539,27 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                                                 answerColor[i],
                                                                 Colors.white,
                                                                 0.7),
-                                                    radius: cwidth * 0.045,
+                                                    radius: answerBadgeRadius,
                                                     child:
                                                         answerColor[i] == GREEN
                                                             ? Icon(
                                                                 Icons.check,
                                                                 color: GREEN,
-                                                                size: cwidth *
-                                                                    0.05,
+                                                                size: answerBadgeRadius * 1.1,
                                                               )
                                                             : answerColor[i] ==
                                                                     RED
                                                                 ? Icon(
                                                                     Icons.clear,
                                                                     color: RED,
-                                                                    size:
-                                                                        cwidth *
-                                                                            0.05,
+                                                                    size: answerBadgeRadius * 1.1,
                                                                   )
                                                                 : Text(
                                                                     String.fromCharCode(
                                                                         65 +
                                                                             ti),
                                                                     style: GoogleFonts.alegreyaSans(
-                                                                        fontSize:
-                                                                            cwidth *
-                                                                                0.04,
+                                                                        fontSize: answerBadgeFontSize,
                                                                         color: answerColor[i] == Colors.transparent
                                                                             ? Colors
                                                                                 .black87
@@ -580,8 +575,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                               ),
                                             ),
                                             Container(
-                                              width:
-                                                  cwidth * (1.0 - 0.045) - 70,
+                                              width: answerTextWidth(cwidth),
                                               child: getAnswerWidget(qid!, i),
                                             ),
                                           ],
@@ -607,7 +601,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         padding: const EdgeInsets.only(top: 8),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: MAX_WIDTH + 200),
+            constraints: BoxConstraints(maxWidth: textColumnWidth),
             child: ExplanationCard(
               key: _explanationKey,
               qid: qid!,
@@ -643,6 +637,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           PopupMenuButton(onSelected: (value) async {
             if (value == "show_aid") {
               Navigator.of(context).pushNamed('/aid');
+            } else if (value == 'display_settings') {
+              showDisplaySettings(context);
             } else if (value == 'clear_progress') {
               showMyDialog(context);
             }
@@ -656,6 +652,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
+              displaySettingsMenuItem,
               // const PopupMenuDivider(),
               // PopupMenuItem<String>(
               //   enabled: solvedQuestionCount > 0,

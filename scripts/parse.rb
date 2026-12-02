@@ -7,7 +7,6 @@ require 'set'
 require 'json'
 require 'yaml'
 
-SKIP_SVG = false
 
 class Parser
     def initialize()
@@ -38,100 +37,11 @@ class Parser
         @questions_for_hid['2024/TA'] = Set.new()
         @questions_for_hid['2024/TE_only'] = Set.new()
         @questions_for_hid['2024/TA_only'] = Set.new()
-        @latex_terms = Set.new()
         @faulty_keys = Set.new()
-        @latex_entries = {}
-        @latex_entry_order = []
-        @latex_suffix_for_sha1 = {}
     end
 
     attr_reader :faulty_keys
 
-    def latex_to_html(s)
-        s = "#{s}"
-        @latex_terms << s
-        s.gsub!('=', '&nbsp;=&nbsp;')
-        s.gsub!('>', '&nbsp;>&nbsp;')
-        s.gsub!('<', '&nbsp;<&nbsp;')
-        s.gsub!('-', '&ndash;')
-        s.gsub!('^\\circ', '°')
-        while s.include?('\\textrm{')
-            i0 = s.index('\\textrm{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + s[(i0 + 8)..(i1 - 1)] + s[(i1 + 1)..-1]
-        end
-        while s.include?('\\mathrm{')
-            i0 = s.index('\\mathrm{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + s[(i0 + 8)..(i1 - 1)] + s[(i1 + 1)..-1]
-        end
-        while s.include?('\\text{')
-            i0 = s.index('\\text{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + s[(i0 + 6)..(i1 - 1)] + s[(i1 + 1)..-1]
-        end
-        while s.include?('^{')
-            i0 = s.index('^{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + '<sup>' + s[(i0 + 2)..(i1 - 1)] + '</sup>' + s[(i1 + 1)..-1]
-        end
-        while s.include?('^')
-            i0 = s.index('^')
-            s = s[0, i0] + '<sup>' + s[(i0 + 1)..(i0 + 1)] + '</sup>' + s[(i0 + 2)..-1]
-        end
-        while s.include?('_{')
-            i0 = s.index('_{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + '<sub>' + s[(i0 + 2)..(i1 - 1)] + '</sub>' + s[(i1 + 1)..-1]
-        end
-        while s.include?('_')
-            i0 = s.index('_')
-            s = s[0, i0] + '<sub>' + s[(i0 + 1)..(i0 + 1)] + '</sub>' + s[(i0 + 2)..-1]
-        end
-        s.gsub!('\\frac{', '\\dfrac{')
-        while s.include?('\\dfrac{')
-            i0 = s.index('\\dfrac{')
-            i1 = s.index('}', i0)
-            upper = s[(i0 + 7)..(i1 - 1)]
-            i2 = i1 + 1
-            i3 = s.index('}', i2)
-            lower = s[(i2 + 1)..(i3 - 1)]
-            s = s[0, i0] + "<span class='frac'><span>#{upper}</span><span>#{lower}</span></span>" + s[(i3 + 1)..-1]
-        end
-        while s.include?('\\sqrt{')
-            i0 = s.index('\\sqrt{')
-            i1 = s.index('}', i0)
-            s = s[0, i0] + '√' + s[(i0 + 6)..(i1 - 1)] + s[(i1 + 1)..-1]
-        end
-
-        s.gsub!('\\cdot', ' &middot; ')
-        s.gsub!('\\Omega', '&Omega;')
-        s.gsub!('\\pi', '&pi;')
-        s.gsub!('\\varphi', '𝜑')
-        s.gsub!('\\phi', 'ϕ')
-        s.gsub!('\\lambda', '&lambda;')
-        s.gsub!('\\delta', '&delta;')
-        s.gsub!('\\eta', '&eta;')
-        s.gsub!('\\approx', '&approx;')
-        s.gsub!('\\infty', '&infin;')
-        s.gsub!('\\ll', '&nbsp;≪&nbsp;')
-        s.gsub!('\\gg', '&nbsp;≫&nbsp;')
-        s.gsub!('\\left(', "<span style='transform: scale(1, 3); margin: 0 0.1em;'>(</span>")
-        s.gsub!('\\right)', "<span style='transform: scale(1, 3); margin: 0 0.1em;'>)</span>")
-        "<span class='eq' style='border: 1px solid green;'>&#8203;#{s}&#8203;</span>"
-    end
-
-    def render_latex(s)
-        s
-        # s.gsub(/\$[^\$]+\$/) do |x|
-        #     x = x[1, x.size - 2]
-        #     # @latex_terms << x
-        #     # latex_to_html(x)
-        #     "<tex>#{x}</tex>"
-        # end
-    end
-
-    attr_reader :latex_terms
 
     def parse_darc()
         # system("wget -O darc.html \"https://www.darc.de/der-club/referate/ajw/darc-online-lehrgang/\"")
@@ -163,189 +73,53 @@ class Parser
         end
     end
 
-    def render_tex(s, key, suffix, width)
-        s.gsub!('<u>', '\\underline{')
-        s.gsub!('</u>', '}')
-        s.gsub!("$\u03bc$", '\\textmu{}')
-        s.gsub!('μ', '\\textmu{}')
+    MATH_RE = /(\$[^$]*\$|\\\[.*?\\\])/m
 
-        s.gsub!('Amateurfunkprüfungsbescheinigung', 'Ama\\-teur\\-funk\\-prü\\-fungs\\-be\\-schei\\-ni\\-gung')
-        s.gsub!('Rauschunterdrückungsverfahren', 'Rausch\\-un\\-ter\\-drü\\-ckungs\\-ver\\-fah\\-ren')
-        s.gsub!('Spiegelfrequenzunterdrückung', 'Spie\\-gel\\-fre\\-quenz\\-un\\-ter\\-drü\\-ckung')
-        s.gsub!('Amateurfunkfrequenzbereiche', 'Ama\\-teur\\-funk\\-fre\\-quenz\\-be\\-rei\\-che')
-        s.gsub!('Immissionsschutzgesetzes', 'Im\\-mis\\-si\\-ons\\-schutz\\-ge\\-set\\-zes')
-        s.gsub!('Antenneneingangsimpedanz', 'An\\-ten\\-nen\\-ein\\-gangs\\-im\\-pe\\-danz')
-        s.gsub!('Gleichstromeingangsleistung', 'Gleich\\-strom\\-ein\\-gangs\\-leis\\-tung')
-        s.gsub!('Spannungsversorgungsleitung', 'Spannungs\\-ver\\-sor\\-gungs\\-lei\\-tung')
-        s.gsub!('Amateurfunksendeantennen', 'Ama\\-teur\\-funk\\-sen\\-de\\-an\\-ten\\-nen')
-        s.gsub!('Antenneneingangsimpedanz', 'An\\-ten\\-nen\\-ein\\-gangs\\-im\\-pe\\-danz')
-        s.gsub!('Widerstandstransformation', 'Wider\\-stands\\-trans\\-for\\-ma\\-ti\\-on')
-        s.gsub!('Leistungsverstärkerstufen', 'Leis\\-tungs\\-ver\\-stär\\-ker\\-stu\\-fen')
-        s.gsub!('Antennenzuführungskabel', 'An\\-ten\\-nen\\-zu\\-füh\\-rungs\\-ka\\-bel')
-        s.gsub!('Antenneneingangsleistung', 'An\\-ten\\-nen\\-ein\\-gangs\\-leis\\-tung')
-        s.gsub!('Frequenzmultiplexverfahren', 'Frequenz\\-multi\\-plex\\-ver\\-fahren')
-        s.gsub!('Oberwellenunterdrückung', 'Ober\\-wel\\-len\\-un\\-ter\\-drü\\-ckung')
-        s.gsub!('Antennenkoaxialkabels', 'An\\-ten\\-nen\\-ko\\-axi\\-al\\-ka\\-bels')
-        s.gsub!('Kohleschichtwiderständen', 'Koh\\-le\\-schicht\\-wider\\-stän\\-den')
-        s.gsub!('Transformationsleitung', 'Trans\\-for\\-ma\\-ti\\-ons\\-lei\\-tung')
-        s.gsub!('Immissionsschutzgesetz', 'Im\\-mis\\-si\\-ons\\-schutz\\-ge\\-setz')
-        s.gsub!('Amateurfunkgenehmigung', 'Ama\\-teur\\-funk\\-ge\\-neh\\-mi\\-gung')
-        s.gsub!('Modulationsverfahren', 'Mo\\-du\\-la\\-ti\\-ons\\-ver\\-fah\\-ren')
-        s.gsub!('Amateurfunksatelliten', 'Ama\\-teur\\-funk\\-sa\\-tel\\-li\\-ten')
-        s.gsub!('Amateurfunkregelungen', 'Ama\\-teur\\-funk\\-re\\-ge\\-lun\\-gen')
-        s.gsub!('Amateurfunkhandbüchern', 'Ama\\-teur\\-funk\\-hand\\-bü\\-chern')
-        s.gsub!('Senderausgangsleistung', 'Sen\\-der\\-aus\\-gangs\\-leis\\-tung')
-        s.gsub!('Amateurfunkfrequenzen', 'Ama\\-teur\\-funk\\-fre\\-quen\\-zen')
-        s.gsub!('Amateurfunkwettbewerb', 'Ama\\-teur\\-funk\\-wett\\-be\\-werb')
-        s.gsub!('Amateurfunkzeugnissen', 'Ama\\-teur\\-funk\\-zeug\\-nis\\-sen')
-        s.gsub!('Amateurfunkverordnung', 'Ama\\-teur\\-funk\\-ver\\-ord\\-nung')
-        s.gsub!('Amateurfunkverbindung', 'Ama\\-teur\\-funk\\-ver\\-bin\\-dung')
-        s.gsub!('Prüfungsbescheinigung', 'Prü\\-fungs\\-be\\-schei\\-ni\\-gung')
-        s.gsub!('Halbleitermaterialien', 'Halb\\-lei\\-ter\\-ma\\-teri\\-alien')
-        s.gsub!('Übertragungsverfahren', 'Über\\-tra\\-gungs\\-ver\\-fah\\-ren')
-        s.gsub!('Amateurfunkempfängers', 'Ama\\-teur\\-funk\\-emp\\-fän\\-gers')
-        s.gsub!('Telefonieverbindung', 'Te\\-le\\-fo\\-nie\\-ver\\-bin\\-dung')
-        s.gsub!('Gleichstromverstärkung', 'Gleich\\-strom\\-ver\\-stär\\-kung')
-        s.gsub!('Amateurfunkzulassung', 'Ama\\-teur\\-funk\\-zu\\-las\\-sung')
-        s.gsub!('Amateurfunkverbandes', 'Ama\\-teur\\-funk\\-ver\\-ban\\-des')
-        s.gsub!('Amateurfunkempfänger', 'Ama\\-teur\\-funk\\-emp\\-fän\\-ger')
-        s.gsub!('Leistungsreduzierung', 'Leis\\-tungs\\-re\\-du\\-zie\\-rung')
-        s.gsub!('Gleichstromversorgung', 'Gleich\\-strom\\-ver\\-sor\\-gung')
-        s.gsub!('Spannungsschwankungen', 'Span\\-nungs\\-schwan\\-kun\\-gen')
-        s.gsub!('Spannungsunterschiede', 'Span\\-nungs\\-un\\-ter\\-schiede')
-        s.gsub!('Amateurfunkgesetzes', 'Ama\\-teur\\-funk\\-ge\\-set\\-zes')
-        s.gsub!('Amateurfunkverbände', 'Ama\\-teur\\-funk\\-ver\\-bän\\-de')
-        s.gsub!('Trägerunterdrückung', 'Trä\\-ger\\-un\\-ter\\-drü\\-ckung')
-        s.gsub!('Spannungsmessgeräte', 'Span\\-nungs\\-mess\\-ge\\-rä\\-te')
-        s.gsub!('Verzögerungsleitung', 'Ver\\-zö\\-ge\\-rungs\\-lei\\-tung')
-        s.gsub!('Leistungsverstärkers', 'Leis\\-tungs\\-ver\\-stär\\-kers')
-        s.gsub!('Modulationsgrades', 'Mo\\-du\\-la\\-ti\\-ons\\-gra\\-des')
-        s.gsub!('Halbleitergrundstoff', 'Halb\\-lei\\-ter\\-grund\\-stoff')
-        s.gsub!('Amateurfunkantenne', 'Ama\\-teur\\-funk\\-an\\-ten\\-ne')
-        s.gsub!('Amateurfunkanlagen', 'Ama\\-teur\\-funk\\-an\\-la\\-gen')
-        s.gsub!('Festspannungsregler', 'Fest\\-span\\-nungs\\-re\\-gler')
-        s.gsub!('Amateurfunkdienstes', 'Ama\\-teur\\-funk\\-dien\\-stes')
-        s.gsub!('Spannungsfestigkeit', 'Span\\-nungs\\-fes\\-tig\\-keit')
-        s.gsub!('Sicherheitsabstände', 'Sicher\\-heits\\-ab\\-stän\\-de')
-        s.gsub!('Wechselstromleitung', 'Wech\\-sel\\-strom\\-lei\\-tung')
-        s.gsub!('Leistungsverstärker', 'Leis\\-tungs\\-ver\\-stär\\-ker')
-        s.gsub!('Halbleiterkristalls', 'Halb\\-lei\\-ter\\-kris\\-talls')
-        s.gsub!('Spannungsverteilung', 'Span\\-nungs\\-ver\\-tei\\-lung')
-        s.gsub!('Übertragungsleitung', 'Über\\-tra\\-gungs\\-lei\\-tung')
-        s.gsub!('Amateurfunkanlage', 'Ama\\-teur\\-funk\\-an\\-la\\-ge')
-        s.gsub!('Leistungsanpassung', 'Leis\\-tungs\\-an\\-pas\\-sung')
-        s.gsub!('Amateurfunkzeugnis', 'Ama\\-teur\\-funk\\-zeug\\-nis')
-        s.gsub!('Amateurfunkbetrieb', 'Ama\\-teur\\-funk\\-be\\-trieb')
-        s.gsub!('Halbleitersubstrat', 'Halb\\-lei\\-ter\\-sub\\-strat')
-        s.gsub!('Temperaturregler', 'Tem\\-pe\\-ra\\-tur\\-re\\-gler')
-        s.gsub!('Anzeigeverfahren', 'An\\-zei\\-ge\\-ver\\-fah\\-ren')
-        s.gsub!('Spannungsversorgung', 'Spannungs\\-ver\\-sor\\-gung')
-        s.gsub!('Antennenimpedanz', 'An\\-ten\\-nen\\-im\\-pe\\-danz')
-        s.gsub!('Empfangsstörungen', 'Emp\\-fangs\\-stö\\-run\\-gen')
-        s.gsub!('Amateurfunkstelle', 'Ama\\-teur\\-funk\\-stel\\-le')
-        s.gsub!('Amateurfunkgesetz', 'Ama\\-teur\\-funk\\-ge\\-setz')
-        s.gsub!('Amateurfunkklasse', 'Ama\\-teur\\-funk\\-klas\\-se')
-        s.gsub!('Anwendungsbereich', 'An\\-wen\\-dungs\\-be\\-reich')
-        s.gsub!('Signalübertragung', 'Si\\-gnal\\-über\\-tra\\-gung')
-        s.gsub!('Antennenanschluss', 'An\\-ten\\-nen\\-an\\-schluss')
-        s.gsub!('wissenschaftliche', 'wis\\-sen\\-schaft\\-li\\-che')
-        s.gsub!('Amateurfunkbänder', 'Ama\\-teur\\-funk\\-bän\\-der')
-        s.gsub!('Verstärkerelement', 'Ver\\-stär\\-ker\\-ele\\-ment')
-        s.gsub!('Antennenstandrohr', 'An\\-ten\\-nen\\-stand\\-rohr')
-        s.gsub!('Rundfunkempfänger', 'Rund\\-funk\\-emp\\-fän\\-ger')
-        s.gsub!('Sicherheitsabstand', 'Sicher\\-heits\\-ab\\-stand')
-        s.gsub!('Antennendiagrammen', 'An\\-ten\\-dia\\-gram\\-men')
-        s.gsub!('Übertragungskanals', 'Über\\-tra\\-gungs\\-kanals')
-        s.gsub!('Antennenanlagen', 'An\\-ten\\-nen\\-an\\-la\\-gen')
-        s.gsub!('Fernsehempfänger', 'Fern\\-seh\\-emp\\-fän\\-ger')
-        s.gsub!('synchronisierten', 'syn\\-chro\\-ni\\-sier\\-ten')
-        s.gsub!('Empfängereingang', 'Emp\\-fän\\-ger\\-ein\\-gang')
-        s.gsub!('Amateurfunkdienst', 'Ama\\-teur\\-funk\\-dienst')
-        s.gsub!('Spannungsverlaufs', 'Span\\-nungs\\-ver\\-laufs')
-        s.gsub!('Rufzeichenliste', 'Ruf\\-zei\\-chen\\-lis\\-te')
-        s.gsub!('Empfangsantenne', 'Emp\\-fangs\\-an\\-ten\\-ne')
-        s.gsub!('Antenneneingang', 'An\\-ten\\-nen\\-ein\\-gang')
-        s.gsub!('Handfunkgerätes', 'Hand\\-funk\\-ge\\-rä\\-tes')
-        s.gsub!('wirtschaftlichen', 'wirt\\-schaft\\-li\\-chen')
-        s.gsub!('Ausgangsleistung', 'Aus\\-gangs\\-leis\\-tung')
-        s.gsub!('Eingangsleistung', 'Ein\\-gangs\\-leis\\-tung')
-        s.gsub!('Drahtdurchmesser', 'Draht\\-durch\\-mes\\-ser')
-        s.gsub!('Steckverbindungs', 'Steck\\-ver\\-bin\\-dungs')
-        s.gsub!('Feldkomponente', 'Feld\\-kom\\-po\\-nen\\-te')
-        s.gsub!('Überlagerungen', 'Über\\-la\\-ge\\-run\\-gen')
-        s.gsub!('Dämpfungsfaktor', 'Dämp\\-fungs\\-fak\\-tor')
-        s.gsub!('Amateurfunkband', 'Ama\\-teur\\-funk\\-band')
-        s.gsub!('Spannungsquelle', 'Span\\-nungs\\-quel\\-le')
-        s.gsub!('Personenschutz', 'Per\\-so\\-nen\\-schutz')
-        s.gsub!('Schleifendipol', 'Schleif\\-en\\-di\\-pol')
-        s.gsub!('Ausgangssignal', 'Aus\\-gangs\\-si\\-gnal')
-        s.gsub!('Eingangssignal', 'Ein\\-gangs\\-si\\-gnal')
-        s.gsub!('Zweiseitenband', 'Zwei\\-sei\\-ten\\-band')
-        s.gsub!('Funkamateure', 'Funk\\-am\\-a\\-teu\\-re')
-        s.gsub!('Wasserfahrzeugs', 'Wasser\\-fahr\\-zeugs')
-        s.gsub!('Transformator', 'Trans\\-for\\-ma\\-tor')
-        s.gsub!('Speiseleitung', 'Spei\\-se\\-lei\\-tung')
-        s.gsub!('Sendeanlage', 'Sen\\-de\\-an\\-la\\-ge')
-        s.gsub!('buchstabigen', 'buch\\-sta\\-bi\\-gen')
-        s.gsub!('Umwegleitung', 'Um\\-weg\\-lei\\-tung')
-        s.gsub!('Verbindungen', 'Ver\\-bin\\-dun\\-gen')
-        s.gsub!('Aufbereitung', 'Auf\\-be\\-rei\\-tung')
-        s.gsub!('Modulation', 'Mo\\-du\\-la\\-ti\\-on')
-        s.gsub!('Doppelsuper', 'Dop\\-pel\\-su\\-per')
-        s.gsub!('Expeditionen', 'Ex\\-pedi\\-tionen')
-        s.gsub!('Nutzfrequenz', 'Nutz\\-fre\\-quenz')
-        s.gsub!('Oszillator', 'Os\\-zil\\-la\\-tor')
-        s.gsub!('Bandgrenzen', 'Band\\-gren\\-zen')
-        s.gsub!('Transceiver', 'Trans\\-cei\\-ver')
-        s.gsub!('Stromdichte', 'Strom\\-dich\\-te')
-        s.gsub!('Übertragung', 'Über\\-tra\\-gung')
-        s.gsub!('Amateurfunk', 'Ama\\-teur\\-funk')
-        s.gsub!('Verstärkers', 'Ver\\-stär\\-kers')
-        s.gsub!('Stationen', 'Sta\\-ti\\-o\\-nen')
-        s.gsub!('zulässige', 'zu\\-läs\\-si\\-ge')
-        s.gsub!('Germanium', 'Ger\\-ma\\-ni\\-um')
-        s.gsub!('gewerblich', 'ge\\-werb\\-lich')
-        s.gsub!('Verordnung', 'Ver\\-ord\\-nung')
-        s.gsub!('Aussendung', 'Aus\\-sen\\-dung')
-        s.gsub!('mindestens', 'min\\-des\\-tens')
-        s.gsub!('Empfehlung', 'Emp\\-feh\\-lung')
-        s.gsub!('Halbleiter', 'Halb\\-lei\\-ter')
-        s.gsub!('Verstärker', 'Ver\\-stär\\-ker')
-        s.gsub!('Bandbreite', 'Band\\-brei\\-te')
-        s.gsub!('Gleichstrom', 'Gleich\\-strom')
-        s.gsub!('Groundplane', 'Ground\\-plane')
-        s.gsub!('Konferenz', 'Kon\\-fe\\-renz')
-        s.gsub!('Mobilfunk', 'Mo\\-bil\\-funk')
-        s.gsub!('Anwendung', 'An\\-wen\\-dung')
-        s.gsub!('Empfänger', 'Emp\\-fän\\-ger')
-        s.gsub!('Schmalband', 'Schmal\\-band')
-        s.gsub!('Sprechfunk', 'Sprech\\-funk')
-        s.gsub!('Regionen', 'Re\\-gio\\-nen')
-        s.gsub!('Spannungs', 'Span\\-nungs')
-        s.gsub!('rufende', 'ru\\-fen\\-de')
-        s.gsub!('Antenne', 'An\\-ten\\-ne')
-        s.gsub!('Anzeige', 'An\\-zei\\-ge')
-        s.gsub!('Bandplan', 'Band\\-plan')
-        s.gsub!('Leistung', 'Leis\\-tung')
-        s.gsub!('bestimmt', 'be\\-stimmt')
-        s.gsub!('Windom', 'Win\\-dom')
-        s.gsub!('Analog', 'Ana\\-log')
-
-        s.gsub!('%', '\\%')
-        s.gsub!('\\mOhm', 'm$\\Omega$')
-        s.gsub!('\\milliOhm', 'm$\\Omega$')
-        s.gsub!('\\kiloOhm', 'k$\\Omega$')
+    # Fragetext für die App: Fließtext mit $...$-Formeln (flutter_math_fork),
+    # <u>...</u> und Zeilenumbrüchen. Anführungszeichen "..." werden zu „...“
+    # (wie csquotes im früheren LaTeX-Satz). Keine weichen Trennstriche:
+    # Flutter bricht dort um, zeichnet aber keinen Strich.
+    def question_text(s)
+        s = s.dup
+        s.gsub!('\\mOhm', 'mΩ')
+        s.gsub!('\\milliOhm', 'mΩ')
+        s.gsub!('\\kiloOhm', 'kΩ')
         s.gsub!('\\glqq', '"')
-        key_with_suffix = "#{key}_#{suffix}"
-        sha1 = Digest::SHA1.hexdigest(s)[0, 12]
-        unless @latex_entries.include?(sha1)
-            # if sha1 == '64b497324e5d'
-                @latex_entries[sha1] = s
-                @latex_entry_order << sha1
-                @latex_suffix_for_sha1[sha1] = suffix
-            # end
+        s.gsub!('\\^i', 'î')
+        s.gsub!("$\u03bc$", 'μ')
+        # Leerzeichen am Rand einer Formel gehören davor bzw. dahinter
+        # (z. B. "Dämpfungsfaktor$ D$", "$11,5 $dBd")
+        s.gsub!(/\$([^$]*)\$/) do
+            inner = $1
+            "#{inner[/\A */]}$#{inner.strip}$#{inner[/ *\z/]}"
         end
-        sha1
+        opening = true
+        parts = s.split(MATH_RE).map do |part|
+            if part.start_with?('$') || part.start_with?('\\[')
+                math_text(part)
+            else
+                part = part.gsub('"') do
+                    q = opening ? '„' : '“'
+                    opening = !opening
+                    q
+                end
+                part = part.gsub(' - ', ' – ').gsub(/ {2,}/, ' ')
+                part
+            end
+        end
+        raise "Anführungszeichen nicht paarig: #{s}" unless opening
+        parts.join.strip
+    end
+
+    def math_text(m)
+        m = m.gsub(/(\d),(\d)/, '\\1{,}\\2')
+        m = m.gsub('μ', '\\mu ')
+        m = m.gsub(/(\d) ?Ohm/, '\\1\\,\\text{Ohm}')
+        # Brüche im Fließtext in voller Größe, sonst auf dem Handy kaum lesbar
+        m = m.gsub('\\frac{', '\\dfrac{') if m.start_with?('$')
+        # "I = ...;  U = ...": zwei Formeln, sichtbar getrennt
+        m = m.gsub(/; +/, ';\\quad ')
+        m
     end
 
     def recurse_json(sections, level = 0, prefix = [])
@@ -373,8 +147,7 @@ class Parser
                     # next unless qid == '2024_VC102'
                     data = {}
                     # STDERR.puts "-" * 30 + qid + "-" * 30
-                    data[:challenge_tex] = render_tex("\\textbf{#{question['number']}}~~~#{question['question']}", question['number'], 'q', 11)
-                    # data[:challenge] = render_latex(question['question'])
+                    data[:question] = question_text(question['question'])
                     if question['picture_question']
                         path = Dir["../bnetza-2024/svgs/#{question['picture_question']}*"].sort.first
                         if path.include?('.svg')
@@ -399,20 +172,7 @@ class Parser
                             data[:answers_svg_height] << svg_dom.attr('height').to_s.to_f
                         end
                     else
-                        data[:answers_tex] = [
-                            render_tex(question['answer_a'], question['number'], 'a', 9.5),
-                            render_tex(question['answer_b'], question['number'], 'a', 9.5),
-                            render_tex(question['answer_c'], question['number'], 'a', 9.5),
-                            render_tex(question['answer_d'], question['number'], 'a', 9.5),
-                        ]
-                        data[:answers_tex_width] = []
-                        data[:answers_tex_height] = []
-                        data[:answers_tex].each do |sha1|
-                            # path = './cache/' + sha1 + '.svg'
-                            # svg_dom = Nokogiri::XML(File.read(path)).css('svg')
-                            # data[:answers_tex_width] << svg_dom.attr('width').to_s.to_f
-                            # data[:answers_tex_height] << svg_dom.attr('height').to_s.to_f
-                        end
+                        data[:answers] = %w(a b c d).map { |letter| question_text(question['answer_' + letter]) }
                     end
                     raise 'nope' if @questions.include?(qid)
                     @questions[qid] = data
@@ -505,116 +265,6 @@ class Parser
             end
         end
 
-        File.open("cache/all.tex", 'w') do |f|
-            f.puts <<~END_OF_STRING
-                \\documentclass{article}
-                \\usepackage[paperwidth=9.5cm,paperheight=17cm,margin=1cm]{geometry}
-                \\usepackage[utf8]{inputenc}
-                \\usepackage[german]{babel}
-                \\usepackage[bitstream-charter]{mathdesign}
-                \\usepackage{textcomp}
-                \\let\\circledS\\undefined
-                \\usepackage{amsmath,amssymb,amsfonts,amsthm}
-                \\usepackage{tikz}
-                \\usepackage{setspace}
-                \\usepackage{csquotes}
-                \\usepackage{tabto}
-                %\\usepackage{linebreaker}
-                \\MakeOuterQuote{"}
-                \\setstretch{1.15}
-                \\pagestyle{empty}
-                \\usepackage{fontspec}
-                \\usepackage{ragged2e}
-                \\setmainfont[
-                BoldFont=AlegreyaSans-Bold.ttf,
-                ItalicFont=AlegreyaSans-Italic.ttf,
-                ]{AlegreyaSans-Regular.ttf}
-                \\usepackage{mathastext}
-
-
-                \\begin{document}
-                \\setlength{\\parindent}{0pt}
-                \\setlength{\\JustifyingParindent}{0pt}
-                \\pretolerance=6000
-                \\tolerance=9500
-                \\hbadness=9500
-                \\hfuzz5pt
-                \\emergencystretch=0em
-                \\justifying
-
-            END_OF_STRING
-            @latex_entry_order.each do |sha1|
-                if @latex_suffix_for_sha1[sha1] != 'q'
-                    f.puts "\\newgeometry{margin=1.5cm}"
-                else
-                    f.puts "\\newgeometry{margin=1cm}"
-                end
-                f.puts <<~END_OF_STRING
-                    \\begin{tikzpicture}
-                    \\draw [line width=0.01pt, opacity=0.01] (0,0) -- (\\textwidth,0);
-                    \\end{tikzpicture}
-                END_OF_STRING
-                f.puts
-                f.puts @latex_entries[sha1]
-                f.puts
-                f.puts <<~END_OF_STRING
-                    \\vspace*{-2mm}
-                    \\begin{tikzpicture}
-                    \\draw [line width=0.01pt, opacity=0.01] (0,0) -- (\\textwidth,0);
-                    \\end{tikzpicture}
-                END_OF_STRING
-            end
-            # f.puts "\\newgeometry{margin=1cm}"
-            # @latex_entry_order.each do |sha1|
-            #     next unless @latex_suffix_for_sha1[sha1] == 'q'
-            #     f.puts
-            #     f.puts @latex_entries[sha1]
-            #     f.puts
-            # end
-            # f.puts "\\newgeometry{margin=1.5cm}"
-            # @latex_entry_order.each do |sha1|
-            #     next unless @latex_suffix_for_sha1[sha1] != 'q'
-            #     f.puts
-            #     f.puts @latex_entries[sha1]
-            #     f.puts
-            # end
-            f.puts <<~END_OF_STRING
-                \\end{document}
-            END_OF_STRING
-        end
-        unless SKIP_SVG
-            system("docker run --rm -v ./cache:/app texlive/texlive lualatex --output-directory=/app -interaction=nonstopmode /app/all.tex")
-            if $?.exitstatus != 0
-                raise 'oops'
-            end
-        end
-
-        cores = 8
-        queues = []
-        cores.times { queues << [] }
-        @latex_entry_order.each.with_index do |sha1, index|
-            queues[index % cores] << [sha1, index]
-            # system("docker run --rm -v ./cache:/app -w /app minidocks/inkscape -o /app/svg/#{sha1}.svg --export-plain-svg --pdf-poppler --export-area-drawing --pdf-page #{index + 1} /app/all.pdf")
-            # system("scour -i \"cache/svg/#{sha1}.svg\" -o \"cache/svg-scour/#{sha1}.svg\" --enable-viewboxing --enable-id-stripping --enable-comment-stripping --shorten-ids --indent=none")
-
-            # 2.9 k instead of 52 k:
-            # docker run --rm -v ./cache:/app -w /app minidocks/inkscape -o /app/test8.svg --export-plain-svg --export-area-drawing --pdf-page 1 /app/all.pdf
-            # scour -i cache/test8.svg -o cache/test9.svg  --enable-viewboxing --enable-id-stripping --enable-comment-stripping --shorten-ids --indent=none
-            #
-        end
-        unless SKIP_SVG
-            queues.each do |queue|
-                fork do
-                    queue.each do |info|
-                        sha1 = info[0]
-                        index = info[1]
-                        system("docker run --rm -v ./cache:/app -w /app minidocks/inkscape -o /app/svg/#{sha1}.svg --export-plain-svg --pdf-poppler --export-area-drawing --pdf-page #{index + 1} /app/all.pdf")
-                        system("scour -i \"cache/svg/#{sha1}.svg\" -o \"cache/svg-scour/#{sha1}.svg\" --enable-viewboxing --enable-id-stripping --enable-comment-stripping --shorten-ids --indent=none")
-                    end
-                end
-            end
-            cores.times { Process.wait }
-        end
 
         @questions_for_hid['2024'] |= @questions_for_hid['2024/TN'] | @questions_for_hid['2024/TE'] | @questions_for_hid['2024/TA']
         @questions_for_hid[''] |= @questions_for_hid['2024']
@@ -643,10 +293,7 @@ class Parser
 end
 
 FileUtils::mkpath('../data')
-FileUtils::mkpath('./cache/svg/')
-FileUtils::mkpath('./cache/svg-scour/')
 
-system("cp -purv ../fonts/*.ttf cache/")
 parser = Parser.new()
 # parser.parse_darc()
 parser.parse_2024()

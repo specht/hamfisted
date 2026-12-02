@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'about.dart';
 import 'aid.dart';
 import 'data.dart';
+import 'display_settings.dart';
 import 'exam.dart';
 import 'exam_overview.dart';
 import 'overview.dart';
@@ -47,6 +48,7 @@ class Hamfisted extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: PRIMARY, brightness: Brightness.light),
         textTheme: GoogleFonts.alegreyaSansTextTheme(textTheme),
       ),
+      builder: (context, child) => DisplaySettingsScope(child: child!),
       home: const Overview(),
       routes: {
         '/overview': (context) => const Overview(),

@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:math';
@@ -7,12 +6,12 @@ import 'package:async/async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 
 import 'backup.dart';
+import 'display_settings.dart';
+import 'question_text.dart';
 import 'srs.dart';
 
 const GREEN = Color(0xff73a946);
@@ -20,18 +19,49 @@ const YELLOW = Color(0xfff2c94c);
 const RED = Color(0xff992413);
 const PRIMARY = Color(0xff1d5479);
 const GREY = Color(0xffe0e0e0);
-// Größte Breite der Fragen- und Antwortbilder (auf Handys die Bildschirmbreite)
-const double MAX_WIDTH = 480;
-
-/// Größte Breite der Inhaltsspalte; auf Tablets bleibt sie mittig.
+/// Größte Breite der Inhaltsspalte (Voreinstellung); auf Tablets bleibt sie
+/// mittig. Einstellbar unter „Darstellung“, siehe [textColumnWidth].
 const double CONTENT_MAX_WIDTH = 640;
+const List<double> COLUMN_WIDTHS = [480, 640, 800, 1000];
+const double QUESTION_FONT_SIZE = 18;
+const double ANSWER_FONT_SIZE = 17;
+
+/// Meldet Änderungen an Textgröße und -breite; die App baut dann neu.
+final ValueNotifier<int> displaySettingsChanged = ValueNotifier(0);
+
+/// Faktor für die Schrift von Fragen und Antworten (Einstellung).
+double get textScale =>
+    (GlobalData.configBox.get('text_scale') as num?)?.toDouble() ?? 1.0;
+
+/// Breite der Inhaltsspalte in logischen Pixeln (Einstellung).
+double get textColumnWidth =>
+    (GlobalData.configBox.get('column_width') as num?)?.toDouble() ??
+    CONTENT_MAX_WIDTH;
+
+Future<void> setDisplaySettings({double? scale, double? columnWidth}) async {
+  if (scale != null) await GlobalData.configBox.put('text_scale', scale);
+  if (columnWidth != null) {
+    await GlobalData.configBox.put('column_width', columnWidth);
+  }
+  displaySettingsChanged.value++;
+}
+
+/// Kreis mit dem Antwortbuchstaben.
+double get answerBadgeRadius => 16 * textScale;
+double get answerBadgeFontSize => 16 * textScale;
+
+/// Breite des Antworttexts neben dem Buchstaben in einer Zeile der Breite
+/// [cwidth].
+double answerTextWidth(double cwidth) =>
+    max(80.0, cwidth - 2 * answerBadgeRadius - 3 - 14 - 12);
 
 /// Innenrand für Listen: seitlich so viel, dass die Inhaltsspalte höchstens
-/// [CONTENT_MAX_WIDTH] breit ist. [safeBottom] für Seiten ohne Menüleiste.
+/// [textColumnWidth] breit ist. [safeBottom] für Seiten ohne Menüleiste.
 EdgeInsets contentPadding(BuildContext context,
     {bool safeBottom = false, double bottom = 0}) {
+  DisplaySettingsScope.watch(context);
   final double side =
-      max(0.0, (MediaQuery.sizeOf(context).width - CONTENT_MAX_WIDTH) / 2);
+      max(0.0, (MediaQuery.sizeOf(context).width - textColumnWidth) / 2);
   return EdgeInsets.fromLTRB(
       side,
       0,
@@ -222,192 +252,102 @@ class GlobalData with ChangeNotifier {
   }
 }
 
-// Vorgerenderte Formelbilder (.si) werden einmal geladen und dann aus dem
-// Speicher gezeichnet. Vorher entstand bei jedem Build (im Quiz: jedem
-// Animations-Frame) ein neues Future, die Bilder flackerten und luden neu.
-const int _TEX_CACHE_SIZE = 400;
-final LinkedHashMap<String, ScalableImage> _texLoaded = LinkedHashMap();
-final Map<String, Future<ScalableImage>> _texLoading = {};
+Map<String, dynamic> _question(String qid) =>
+    GlobalData.questions!['questions'][qid] as Map<String, dynamic>;
 
-Future<ScalableImage> loadTexImage(String name) {
-  final ScalableImage? done = _texLoaded[name];
-  if (done != null) return Future.value(done);
-  return _texLoading.putIfAbsent(name, () async {
-    try {
-      final si = await ScalableImage.fromSIAsset(
-          rootBundle, "data/2024/tex/$name.si");
-      _texLoaded[name] = si;
-      while (_texLoaded.length > _TEX_CACHE_SIZE) {
-        _texLoaded.remove(_texLoaded.keys.first);
-      }
-      return si;
-    } finally {
-      _texLoading.remove(name);
-    }
-  });
+/// Fragennummer wie im Katalog (ohne Jahrgang und Klassen-Suffix).
+String displayQid(String qid) {
+  String s = qid;
+  if (s.endsWith('E') || s.endsWith('A')) s = s.substring(0, s.length - 1);
+  return s.replaceFirst('2024_', '');
 }
 
-/// Lädt die Formelbilder einer Frage vorab (z. B. während der Animation).
-void prefetchQuestionImages(String qid) {
-  final q = GlobalData.questions?['questions'][qid];
-  if (q == null) return;
-  if (q['challenge_tex'] != null) loadTexImage(q['challenge_tex']);
-  for (final name in (q['answers_tex'] ?? [])) {
-    loadTexImage(name);
-  }
+TextStyle questionTextStyle(BuildContext context) {
+  DisplaySettingsScope.watch(context);
+  return Theme.of(context).textTheme.bodyLarge!.copyWith(
+        fontSize: QUESTION_FONT_SIZE * textScale,
+        height: 1.3,
+        color: Colors.black.withValues(alpha: 0.87));
 }
 
-class TexImage extends StatelessWidget {
-  final String name;
-  const TexImage(this.name, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final ScalableImage? si = _texLoaded[name];
-    if (si != null) return ScalableImageWidget(si: si);
-    return FutureBuilder<ScalableImage>(
-      future: loadTexImage(name),
-      builder: (context, snapshot) {
-        if (snapshot.hasData) return ScalableImageWidget(si: snapshot.data!);
-        if (snapshot.hasError) {
-          return const Center(child: Icon(Icons.broken_image_outlined));
-        }
-        return const SizedBox.expand();
-      },
-    );
-  }
-}
+TextStyle answerTextStyle(BuildContext context) =>
+    questionTextStyle(context).copyWith(fontSize: ANSWER_FONT_SIZE * textScale);
 
 Widget getQuestionWidget(String qid) {
-  String qidDisplay = qid;
-  if (qidDisplay.endsWith('E') || qidDisplay.endsWith('A')) {
-    qidDisplay = qidDisplay.substring(0, qidDisplay.length - 1);
-  }
-  qidDisplay = qidDisplay.replaceFirst('2024_', '');
-
+  final Map<String, dynamic> q = _question(qid);
   return LayoutBuilder(builder: (context, constraints) {
-    double cwidth = min(constraints.maxWidth, MAX_WIDTH);
-    List<Widget> challengeParts = [];
+    final double cwidth = min(constraints.maxWidth, textColumnWidth);
+    final TextStyle style = questionTextStyle(context);
+    final List<Widget> parts = [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: QuestionText(
+          q['question'] as String? ?? '',
+          style: style,
+          lead: TextSpan(
+              text: '${displayQid(qid)}   ',
+              style: const TextStyle(fontWeight: FontWeight.bold)),
+        ),
+      ),
+    ];
 
-    if (GlobalData.questions!['questions'][qid]['challenge'] != null) {
-      challengeParts.add(Container(
-        constraints: BoxConstraints(maxWidth: cwidth),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Html(
-            data:
-                "<b>$qidDisplay</b>&nbsp;&nbsp;&nbsp;&nbsp;${GlobalData.questions!['questions'][qid]['challenge']}",
-            style: {
-              'body': Style(margin: Margins.zero, fontSize: FontSize(16))
-            },
-          ),
+    if (q['challenge_svg'] != null) {
+      final double aspect =
+          q['challenge_svg_width'] / q['challenge_svg_height'];
+      final double width =
+          cwidth * min(q['challenge_svg_width'] as num, 250) / 250;
+      parts.add(Padding(
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+        child: SvgPicture.asset(
+          "data/2024/${q['challenge_svg']}",
+          width: width,
+          height: width / aspect,
         ),
       ));
     }
 
-    if (GlobalData.questions!['questions'][qid]['challenge_tex'] != null) {
-      challengeParts.add(Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
-        child: SizedBox(
-          width: cwidth,
-          height: max(
-              60,
-              cwidth /
-                  GlobalData.questions!['questions'][qid]
-                      ['challenge_tex_width'] *
-                  GlobalData.questions!['questions'][qid]
-                      ['challenge_tex_height']),
-          child: TexImage(
-              GlobalData.questions!['questions'][qid]['challenge_tex']),
-        ),
+    if (q['challenge_png'] != null) {
+      parts.add(Padding(
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+        child: Image(image: AssetImage("data/2024/${q['challenge_png']}")),
       ));
     }
 
-    if (GlobalData.questions!['questions'][qid]['challenge_svg'] != null) {
-      var aspect = GlobalData.questions!['questions'][qid]
-              ['challenge_svg_width'] /
-          GlobalData.questions!['questions'][qid]['challenge_svg_height'];
-      var width = (cwidth) *
-          min(GlobalData.questions!['questions'][qid]['challenge_svg_width'],
-              250) /
-          250;
-      var height = width / aspect;
-      challengeParts.add(Container(
-        constraints: BoxConstraints(maxWidth: cwidth),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SvgPicture.asset(
-            "data/2024/${GlobalData.questions!['questions'][qid]['challenge_svg']}",
-            width: width,
-            height: height,
-          ),
+    return Center(
+      child: SizedBox(
+        width: cwidth,
+        child: Card(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 2,
+          surfaceTintColor: Colors.transparent,
+          child: Column(children: parts),
         ),
-      ));
-    }
-
-    if (GlobalData.questions!['questions'][qid]['challenge_png'] != null) {
-      challengeParts.add(Container(
-        constraints: BoxConstraints(maxWidth: cwidth),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Image(
-            image: AssetImage(
-              "data/2024/${GlobalData.questions!['questions'][qid]['challenge_png']}",
-            ),
-          ),
-        ),
-      ));
-    }
-
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      elevation: 2,
-      surfaceTintColor: Colors.transparent,
-      child: Column(children: challengeParts),
+      ),
     );
   });
 }
 
 Widget getAnswerWidget(String qid, int i) {
-  return LayoutBuilder(builder: (context, constraints) {
-    double cwidth = min(constraints.maxWidth, MAX_WIDTH);
-    return (GlobalData.questions!['questions'][qid]['answers_tex'] == null &&
-            GlobalData.questions!['questions'][qid]['answers_svg'] == null)
-        ? Padding(
-            padding: const EdgeInsets.symmetric(vertical: 13.0),
-            child: Html(
-              data: GlobalData.questions!['questions'][qid]['answers'][i]
-                  .toString()
-                  .replaceAll('*', ' ⋅ '),
-              style: {
-                'body': Style(
-                  margin: Margins.zero,
-                ),
-              },
-            ),
-          )
-        : (GlobalData.questions!['questions'][qid]['answers_svg'] == null
-            ? LayoutBuilder(builder: (context, constraints) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 6, bottom: 6),
-                  child: SizedBox(
-                      width: constraints.maxWidth,
-                      height: constraints.maxWidth /
-                          GlobalData.questions!['questions'][qid]
-                              ['answers_tex_width'][i] *
-                          GlobalData.questions!['questions'][qid]
-                              ['answers_tex_height'][i],
-                      child: TexImage(GlobalData.questions!['questions'][qid]
-                          ['answers_tex'][i])),
-                );
-              })
-            : Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: SvgPicture.asset(
-                  "data/2024/${GlobalData.questions!['questions'][qid]['answers_svg'][i]}",
-                  width: cwidth * 0.86,
-                ),
-              ));
+  final Map<String, dynamic> q = _question(qid);
+  if (q['answers_svg'] != null) {
+    return LayoutBuilder(builder: (context, constraints) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: SvgPicture.asset(
+          "data/2024/${q['answers_svg'][i]}",
+          width: constraints.maxWidth * 0.95,
+        ),
+      );
+    });
+  }
+  return Builder(builder: (context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+      child: QuestionText(
+        (q['answers'] as List)[i] as String,
+        style: answerTextStyle(context),
+      ),
+    );
   });
 }
 
