@@ -318,8 +318,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         appBar: AppBar(
           backgroundColor: PRIMARY,
           foregroundColor: Colors.white,
-          title: Text(GlobalData.questions!['headings'][hid] ??
-              'Amateurfunkprüfung'),
+          title: Text(
+              GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung'),
         ),
         body: const Center(
           child: Padding(
@@ -649,8 +649,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         ],
       ),
       body: Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 4),
+        padding: EdgeInsets.zero,
         child: Stack(
           children: [
             Container(
@@ -658,7 +657,6 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 controller: _listController,
                 children: cards,
               ),
-              
             ),
             if (solvedAll)
               Align(
@@ -792,6 +790,9 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
   Widget build(BuildContext context) {
     bool questionIsStarred = GlobalData.starBox.get(widget.qid) ?? false;
     return Container(
+      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
       decoration: const BoxDecoration(
         boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
         color: Colors.white,

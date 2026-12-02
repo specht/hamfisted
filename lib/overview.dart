@@ -1259,8 +1259,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
             (GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung')),
       ),
       body: Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 4),
+        padding: EdgeInsets.zero,
         child: ListView(
           children: cards,
         ),
@@ -1286,6 +1285,9 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
     }
 
     return Container(
+      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
       decoration: const BoxDecoration(
         boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
         color: Colors.white,

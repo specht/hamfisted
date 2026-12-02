@@ -137,10 +137,10 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
             dividerColor: Colors.transparent, // Remove the divider color
           ),
           child: Padding(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).padding.bottom + 4),
+            padding: EdgeInsets.zero,
             child: ListView(
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewPadding.bottom + 4),
               children: [
                 const Padding(
                   padding: EdgeInsets.all(8.0),
@@ -655,8 +655,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
           // ],
         ),
         body: Padding(
-          padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).padding.bottom + 4),
+          padding: EdgeInsets.zero,
           child: Scrollbar(
             child: ListView(
               children: cards,
@@ -681,6 +680,9 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
       decoration: const BoxDecoration(
         boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
         color: Colors.white,
