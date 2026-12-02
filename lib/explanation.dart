@@ -276,9 +276,12 @@ class ExplanationCard extends StatelessWidget {
   final bool expanded;
   final ValueChanged<bool> onExpansionChanged;
 
-  /// Abstimmen erst, wenn die Frage beantwortet ist.
+  /// Ob die Frage schon richtig beantwortet ist. Abstimmen geht immer (die
+  /// Erklärung verrät die Antwort ohnehin); mitgeschickt wird es als Hinweis
+  /// für die Auswertung.
   final bool answered;
   final CrowdClient? voteClient;
+  final ContactStore? contactStore;
 
   const ExplanationCard({
     super.key,
@@ -287,6 +290,7 @@ class ExplanationCard extends StatelessWidget {
     required this.onExpansionChanged,
     this.answered = false,
     this.voteClient,
+    this.contactStore,
   });
 
   @override
@@ -343,44 +347,15 @@ class ExplanationCard extends StatelessWidget {
               child: Text(explanationOrigin(e),
                   style: TextStyle(fontSize: 13, color: Colors.grey[700])),
             ),
-            if (answered && e['hash'] is String)
+            if (e['hash'] is String)
               VotePanel(
                   key: ValueKey('vote_$qid'),
                   qid: qid,
                   hash: e['hash'],
-                  client: voteClient)
-            else ...[
-              if (e['hash'] is String)
-                Container(
-                  margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  decoration: BoxDecoration(
-                    color: Color.lerp(PRIMARY, Colors.white, 0.93),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Gemeinsam prüfen; oben bündig mit der ersten Zeile
-                        Padding(
-                          padding: const EdgeInsets.only(top: 1),
-                          child: Icon(Icons.groups_outlined,
-                              size: 20, color: Colors.grey[700]),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                              'Die Erklärungen hat eine KI entworfen, wir prüfen '
-                              'sie gemeinsam mit allen, die die App nutzen. Hilf '
-                              'mit: Sobald du die Frage richtig beantwortet hast, '
-                              'kannst du hier sagen, ob diese Erklärung stimmt.',
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.grey[800],
-                                  height: LINE_HEIGHT)),
-                        ),
-                      ]),
-                ),
+                  answered: answered,
+                  client: voteClient,
+                  contactStore: contactStore)
+            else
               Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
@@ -392,7 +367,6 @@ class ExplanationCard extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
           ],
         ],
       ),

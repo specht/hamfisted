@@ -60,10 +60,14 @@ class VotePanel extends StatefulWidget {
   final CrowdClient? client;
   final ContactStore? contactStore;
 
+  /// Frage schon richtig beantwortet (geht mit der Stimme an den Server).
+  final bool answered;
+
   const VotePanel(
       {super.key,
       required this.qid,
       required this.hash,
+      this.answered = false,
       this.client,
       this.contactStore});
 
@@ -123,13 +127,29 @@ class _VotePanelState extends State<VotePanel> {
     }
   }
 
-  Future<void> _voteWrong() async {
-    final String? reason = await showDialog<String>(
-      context: context,
-      builder: (context) => _ReasonDialog(initial: _state?.myReason ?? ''),
-    );
-    if (reason == null) return;
-    _run(() => _client.vote(widget.qid, widget.hash, Vote.falsch, reason));
+  // Begründung direkt im Kasten statt in einem Dialog: beim Schreiben kann
+  // man zur Erklärung hochscrollen.
+  bool _writingReason = false;
+  final TextEditingController _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  void _startWrong() {
+    setState(() {
+      _reason.text = _state?.myReason ?? '';
+      _writingReason = true;
+    });
+  }
+
+  Future<void> _sendWrong() async {
+    final String reason = _reason.text.trim();
+    await _run(() => _client.vote(widget.qid, widget.hash, Vote.falsch, reason,
+        answered: widget.answered));
+    if (mounted && _error == null) setState(() => _writingReason = false);
   }
 
   @override
@@ -138,7 +158,8 @@ class _VotePanelState extends State<VotePanel> {
         TextStyle(fontSize: 13, color: Colors.grey[700], height: LINE_HEIGHT);
     final VoteState? s = _state;
     final bool canVote = s != null && s.hash == widget.hash && !_busy;
-    final bool showButtons = canVote && (s.mine == null || _changing);
+    final bool showButtons =
+        canVote && (s.mine == null || _changing) && !_writingReason;
     final Contact contact = _contacts.contact;
 
     return Container(
@@ -176,18 +197,53 @@ class _VotePanelState extends State<VotePanel> {
               children: [
                 OutlinedButton.icon(
                   onPressed: () => _run(() => _client.vote(
-                      widget.qid, widget.hash, Vote.ok, '')),
+                      widget.qid, widget.hash, Vote.ok, '',
+                      answered: widget.answered)),
                   icon: const Icon(Icons.check, color: GREEN),
                   label: const Text('Ja, stimmt'),
                 ),
                 OutlinedButton.icon(
-                  onPressed: _voteWrong,
+                  onPressed: _startWrong,
                   icon: const Icon(Icons.close, color: RED),
                   label: const Text('Nein, Fehler gefunden'),
                 ),
               ],
             ),
-          if (s != null && s.mine != null && !_changing) ...[
+          if (_writingReason) ...[
+            Text('Was ist falsch?',
+                style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 6),
+            TextField(
+              controller: _reason,
+              autofocus: true,
+              minLines: 3,
+              maxLines: 8,
+              maxLength: REASON_MAX,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                filled: true,
+                fillColor: Colors.white,
+                counterText: '',
+              ),
+            ),
+            Wrap(alignment: WrapAlignment.end, children: [
+              TextButton(
+                onPressed: _busy
+                    ? null
+                    : () => setState(() => _writingReason = false),
+                child: const Text('Abbrechen'),
+              ),
+              FilledButton(
+                onPressed: !_busy && _reason.text.trim().length >= REASON_MIN
+                    ? _sendWrong
+                    : null,
+                child: const Text('Senden'),
+              ),
+            ]),
+          ],
+          if (s != null && s.mine != null && !_changing && !_writingReason) ...[
             Text.rich(TextSpan(children: [
               const TextSpan(text: 'Deine Stimme: '),
               TextSpan(
@@ -253,58 +309,6 @@ class _VotePanelState extends State<VotePanel> {
           ],
         ],
       ),
-    );
-  }
-}
-
-class _ReasonDialog extends StatefulWidget {
-  final String initial;
-  const _ReasonDialog({required this.initial});
-
-  @override
-  State<_ReasonDialog> createState() => _ReasonDialogState();
-}
-
-class _ReasonDialogState extends State<_ReasonDialog> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bool ok = _controller.text.trim().length >= REASON_MIN;
-    return AlertDialog(
-      title: const Text('Was ist falsch?'),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        minLines: 3,
-        maxLines: 6,
-        maxLength: REASON_MAX,
-        onChanged: (_) => setState(() {}),
-        decoration: const InputDecoration(
-          hintText: 'z. B. „Im zweiten Schritt muss durch 2 geteilt werden, '
-              'nicht mal 2.“',
-          border: OutlineInputBorder(),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Abbrechen'),
-        ),
-        FilledButton(
-          onPressed: ok
-              ? () => Navigator.of(context).pop(_controller.text.trim())
-              : null,
-          child: const Text('Senden'),
-        ),
-      ],
     );
   }
 }

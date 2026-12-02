@@ -40,8 +40,8 @@ class ApiTest < Minitest::Test
         d
     end
 
-    def vote(vote, reason = nil, hash = @hash)
-        put "/api/explanation/#{QID}/vote", { vote: vote, reason: reason, hash: hash }.to_json,
+    def vote(vote, reason = nil, hash = @hash, answered: false)
+        put "/api/explanation/#{QID}/vote", { vote: vote, reason: reason, hash: hash, answered: answered }.to_json,
             { 'CONTENT_TYPE' => 'application/json' }
     end
 
@@ -180,7 +180,7 @@ class ApiTest < Minitest::Test
 
     def test_admin
         new_device
-        vote('falsch', 'Begründung mit genug Zeichen')
+        vote('falsch', 'Begründung mit genug Zeichen', answered: true)
         put_contact({ name: 'Anna', email: 'anna@example.org', credit: true })
         get '/api/admin/votes'
         assert_equal 401, last_response.status
@@ -193,6 +193,7 @@ class ApiTest < Minitest::Test
         assert rows[0]['current']
         assert_equal 8, rows[0]['device'].size
         # Kontakt nur, weil freiwillig angegeben
+        assert_equal true, rows[0]['answered']
         assert_equal 'anna@example.org', rows[0]['email']
         assert_equal true, rows[0]['credit']
     end

@@ -163,12 +163,18 @@ class CrowdClient {
       await _withDevice(
           (h) => client.get(_uri('/api/explanation/$qid'), headers: h)));
 
-  Future<VoteState> vote(String qid, String hash, Vote vote, String reason) async =>
+  /// [answered]: Frage war beim Abstimmen schon richtig beantwortet.
+  Future<VoteState> vote(String qid, String hash, Vote vote, String reason,
+          {bool answered = false}) async =>
       VoteState.fromJson(await _withDevice((h) => client.put(
             _uri('/api/explanation/$qid/vote'),
             headers: h,
-            body: jsonEncode(
-                {'hash': hash, 'vote': vote.name, 'reason': reason.trim()}),
+            body: jsonEncode({
+              'hash': hash,
+              'vote': vote.name,
+              'reason': reason.trim(),
+              'answered': answered,
+            }),
           )));
 
   Future<VoteState> withdraw(String qid) async => VoteState.fromJson(

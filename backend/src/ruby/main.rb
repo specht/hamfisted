@@ -228,6 +228,8 @@ class Main < Sinatra::Base
         data = request_data
         vote = data['vote']
         reason = data['reason'].to_s.strip
+        # Hinweis für die Auswertung: Frage war schon richtig beantwortet
+        answered = data['answered'] == true
         halt_json 400, 'ungueltige_stimme' unless VOTES.include?(vote)
         halt_json 409, 'erklaerung_geaendert' unless data['hash'] == current
         if vote == 'falsch' && reason.size < REASON_MIN
@@ -235,12 +237,12 @@ class Main < Sinatra::Base
         end
         halt_json 400, 'begruendung_zu_lang' if reason.size > REASON_MAX
         ts = Time.now.to_i
-        neo4j_query_expect_one(<<~END_OF_QUERY, { :device => device, :qid => qid, :vote => vote, :reason => reason, :hash => current, :ts => ts })
+        neo4j_query_expect_one(<<~END_OF_QUERY, { :device => device, :qid => qid, :vote => vote, :reason => reason, :hash => current, :answered => answered, :ts => ts })
             MATCH (d:Device {id: $device})
             MERGE (q:Question {qid: $qid})
             MERGE (d)-[v:VOTED]->(q)
             ON CREATE SET v.ts_created = $ts
-            SET v.vote = $vote, v.reason = $reason, v.hash = $hash, v.ts_updated = $ts
+            SET v.vote = $vote, v.reason = $reason, v.hash = $hash, v.answered = $answered, v.ts_updated = $ts
             RETURN v.vote AS vote
         END_OF_QUERY
         json({ :hash => current, :counts => counts(qid, current), :mine => { :vote => vote, :reason => reason } })
@@ -302,6 +304,7 @@ class Main < Sinatra::Base
         rows = neo4j_query(<<~END_OF_QUERY)
             MATCH (d:Device)-[v:VOTED]->(q:Question)
             RETURN q.qid AS qid, v.hash AS hash, v.vote AS vote, v.reason AS reason,
+                   v.answered AS answered,
                    v.ts_updated AS ts, d.id AS device, d.ts_created AS device_created,
                    d.ip_hash AS device_ip_hash, d.contact_name AS name,
                    d.contact_email AS email, d.credit AS credit

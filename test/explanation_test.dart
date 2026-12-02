@@ -4,6 +4,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/tex.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:Hamfisted/crowd.dart';
+import 'package:Hamfisted/vote_panel.dart';
 import 'package:Hamfisted/data.dart';
 import 'package:Hamfisted/explanation.dart';
 
@@ -59,6 +63,11 @@ void main() {
         ExplanationState.draft);
   });
 
+  final offline = CrowdClient(
+      MockClient((_) async => throw http.ClientException('offline')),
+      _MemoryDeviceStore(),
+      base: 'http://test');
+
   testWidgets('jede Erklärung lässt sich aufgeklappt rendern', (tester) async {
     GlobalData.explanations = explanations;
     for (final qid in explanations.keys) {
@@ -69,12 +78,17 @@ void main() {
               qid: qid,
               expanded: true,
               onExpansionChanged: (_) {},
+              voteClient: offline,
+              contactStore: _MemoryContactStore(),
             ),
           ),
         ),
       ));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: qid);
-      expect(find.text('Erklärung falsch?'), findsOneWidget, reason: qid);
+      // Abstimmen auch ohne vorherige Antwort (die Erklärung verrät sie)
+      expect(find.byType(VotePanel), findsOneWidget, reason: qid);
+      expect(find.text('Fehler anders melden'), findsOneWidget, reason: qid);
     }
   });
 
@@ -104,4 +118,31 @@ void main() {
     expect(find.text('Erklärung anzeigen'), findsOneWidget);
     expect(find.text('Erklärung falsch?'), findsNothing);
   });
+}
+
+class _MemoryContactStore implements ContactStore {
+  @override
+  Contact contact = const Contact();
+
+  @override
+  Future<void> save(Contact c) async => contact = c;
+}
+
+class _MemoryDeviceStore implements DeviceStore {
+  @override
+  String? deviceId;
+  @override
+  String? deviceToken;
+
+  @override
+  Future<void> save(String id, String token) async {
+    deviceId = id;
+    deviceToken = token;
+  }
+
+  @override
+  Future<void> clear() async {
+    deviceId = null;
+    deviceToken = null;
+  }
 }

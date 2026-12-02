@@ -42,6 +42,7 @@ class FakeServer {
   final Set<String> validDevices = {};
   final List<String> log = [];
   Map<String, dynamic>? contact;
+  final Map<String, bool> answered = {};
 
   Map<String, dynamic> stateFor(String device) {
     final mine = votes[device];
@@ -90,6 +91,7 @@ class FakeServer {
             return json({'error': 'begruendung_fehlt'}, 400);
           }
           votes[device] = {'vote': body['vote'], 'reason': body['reason']};
+          answered[device] = body['answered'] == true;
         } else if (request.method == 'DELETE') {
           votes.remove(device);
         }
@@ -135,6 +137,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Nein, Fehler gefunden'));
     await tester.pumpAndSettle();
+    // Begründung im Kasten, kein Dialog: die Erklärung bleibt scrollbar
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Was ist falsch?'), findsOneWidget);
     // Senden erst mit ausreichender Begründung
     final send = find.widgetWithText(FilledButton, 'Senden');
     expect(tester.widget<FilledButton>(send).onPressed, isNull);
@@ -149,6 +154,8 @@ void main() {
 
     expect(server.votes['device-0'],
         {'vote': 'falsch', 'reason': 'Der Strom ist 2 A, nicht 0,5 A.'});
+    // ohne vorherige Antwort abgestimmt: wird so vermerkt
+    expect(server.answered['device-0'], isFalse);
     expect(find.text('Deine Stimme: fehlerhaft – „Der Strom ist 2 A, nicht 0,5 A.“', findRichText: true), findsOneWidget);
 
     await tester.tap(find.text('Zurücknehmen'));
