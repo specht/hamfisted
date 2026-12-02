@@ -59,7 +59,8 @@
   "md": "**Richtige Antwort: 18 dB**\n\nNach der IARU-Empfehlung entspricht eine S-Stufe 6 dB, also einer Verdopplung der Empfängereingangsspannung.\n\n## Lösungsweg\n\nVon S4 bis S7 sind es $7 - 4 = 3$ S-Stufen:\n\n$$3 \\cdot 6\\ \\text{dB} = 18\\ \\text{dB}$$\n\nDas entspricht dem Spannungsfaktor $2^3 = 8$, denn $20 \\cdot \\lg(8) \\approx 18\\ \\text{dB}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **9 dB**: Hier wurde mit 3 dB pro S-Stufe gerechnet. 3 dB sind eine Verdopplung der *Leistung*. Eine S-Stufe ist aber eine Verdopplung der *Spannung* und damit 6 dB.\n- **15 dB**: Hier wurde mit 5 dB pro S-Stufe gerechnet. Diesen Wert gibt es nicht, die Empfehlung legt 6 dB fest.\n- **3 dB**: Das ist nur die Anzahl der S-Stufen, nicht ihr Wert in dB.\n",
   "quellen": [
    {
-    "text": "IARU Region 1, Technische Empfehlung R.1 (1981): eine S-Stufe entspricht 6 dB"
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation R.1 (S-Meter Readings, Brighton 1981)",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=104"
    }
   ],
   "rechnung_geprueft": true,
@@ -348,7 +349,7 @@
  },
  "2024_AE308": {
   "geprueft_von": [],
-  "md": "**Richtige Antwort: 10,4 kHz**\n\nNach Carson ist die FM-Bandbreite ungefähr das Doppelte der Summe aus Frequenzhub und höchster Modulationsfrequenz. In dieser Bandbreite liegen etwa 99 % der Signalleistung.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max}) = 2 \\cdot (2{,}5\\ \\text{kHz} + 2{,}7\\ \\text{kHz}) = 2 \\cdot 5{,}2\\ \\text{kHz} = 10{,}4\\ \\text{kHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **2,5 kHz**: Das ist nur der Frequenzhub.\n- **12,5 kHz**: Das ist das übliche Kanalraster im 2-m- und 70-cm-Band, kein Rechenergebnis.\n- **5,5 kHz**: Dieser Wert passt zu keinem Rechenschritt. Schon die Klammer allein ergibt 5,2 kHz, und die Formel verlangt noch den Faktor 2.\n",
+  "md": "**Richtige Antwort: 10,4 kHz**\n\nNach Carson ist die FM-Bandbreite ungefähr das Doppelte der Summe aus Frequenzhub und höchster Modulationsfrequenz. In dieser Bandbreite liegen etwa 99 % der Signalleistung.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max}) = 2 \\cdot (2{,}5\\ \\text{kHz} + 2{,}7\\ \\text{kHz}) = 2 \\cdot 5{,}2\\ \\text{kHz} = 10{,}4\\ \\text{kHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **2,5 kHz**: Das ist nur der Frequenzhub.\n- **12,5 kHz**: Das ist das Kanalraster der FM-Kanäle im 2-m- und 70-cm-Band (IARU-Kanalbezeichnung), kein Rechenergebnis.\n- **5,5 kHz**: Dieser Wert passt zu keinem Rechenschritt. Schon die Klammer allein ergibt 5,2 kHz, und die Formel verlangt noch den Faktor 2.\n",
   "quellen": [
    {
     "hilfsmittel_bild": 18,
@@ -356,6 +357,10 @@
     "w": 0.5,
     "x": 0.52,
     "y": 0.73
+   },
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 65: Kanalbezeichnung, FM-Kanäle im 12,5-kHz-Raster",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=65"
    }
   ],
   "rechnung_geprueft": true,

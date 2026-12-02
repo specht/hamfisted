@@ -15,7 +15,7 @@ jobs:
       - name: Tests des Prüfskripts
         run: python3 -m unittest discover -s scripts -v
       - name: Erklärungen prüfen und exportieren
-        run: python3 scripts/check_explanations.py --export
+        run: python3 scripts/check_explanations.py --export --links
       - name: data/explanations.json ist aktuell
         run: git diff --exit-code data/explanations.json
 

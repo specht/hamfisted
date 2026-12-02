@@ -384,10 +384,34 @@ def pruefe_datei(path, katalog, abschnitte=None):
     return eintrag, hinweise
 
 
+def pruefe_links(export):
+    """Ruft jede verlinkte Quelle einmal ab. Liefert die Anzahl der Fehler."""
+    import urllib.request
+    urls = sorted({q['url'].split('#')[0] for e in export.values()
+                   for q in e['quellen'] if 'url' in q})
+    fehler = 0
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, method='HEAD',
+                                         headers={'User-Agent': 'hamfisted-check'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                ok = r.status < 400
+        except Exception as e:
+            ok = False
+            print(f'  FEHLER Link {url}: {e}')
+        if ok:
+            print(f'  ok    Link {url}')
+        else:
+            fehler += 1
+    return fehler
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('fragen', nargs='*', help='nur diese Fragen prüfen (z. B. AB205)')
+    ap.add_argument('--links', action='store_true',
+                    help='zusätzlich prüfen, ob alle verlinkten Quellen erreichbar sind')
     ap.add_argument('--export', action='store_true',
                     help=f'gültige Erklärungen nach {EXPORT_PATH.relative_to(ROOT)} schreiben')
     args = ap.parse_args(argv)
@@ -417,6 +441,9 @@ def main(argv=None):
         except Exception as e:  # Fehler im Prüfblock selbst
             fehler += 1
             print(f'  FEHLER {path.stem}: {type(e).__name__}: {e}')
+
+    if args.links:
+        fehler += pruefe_links(export)
 
     # Abdeckung
     gesamt = {}

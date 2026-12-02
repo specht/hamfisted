@@ -70,6 +70,11 @@ Seite ist die **gedruckte** Seitenzahl der BNetzA-Hilfsmittel. Der Abschnitt mus
 Fehler. Damit kann keine Quelle auf eine falsche Seite zeigen. Neue Abschnitte dort mit
 Position (Anteil von Seitenbreite/-höhe der Überschrift) ergänzen.
 
+Jede Sachaussage im Text, die nicht nachgerechnet wird (Definitionen, Normen,
+Bandpläne, Vorschriften), braucht eine Quelle, die genau diese Aussage enthält.
+Links bitte direkt auf die Seite (`…pdf#page=104`). `--links` prüft, ob alle Links
+erreichbar sind.
+
 ### Text (Markdown)
 
 - Formeln in LaTeX: inline `$…$`, abgesetzt `$$…$$` in eigener Zeile.
