@@ -50,7 +50,7 @@ class Hamfisted extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.light,
         colorScheme: ColorScheme.fromSeed(seedColor: PRIMARY, brightness: Brightness.light),
-        textTheme: GoogleFonts.alegreyaSansTextTheme(textTheme),
+        textTheme: _withLineHeight(GoogleFonts.alegreyaSansTextTheme(textTheme)),
       ),
       builder: (context, child) => DisplaySettingsScope(child: child!),
       home: const Overview(),
@@ -66,3 +66,10 @@ class Hamfisted extends StatelessWidget {
     );
   }
 }
+
+/// Fließtext überall mit demselben Zeilenabstand ([LINE_HEIGHT]).
+TextTheme _withLineHeight(TextTheme t) => t.copyWith(
+      bodyLarge: t.bodyLarge?.copyWith(height: LINE_HEIGHT),
+      bodyMedium: t.bodyMedium?.copyWith(height: LINE_HEIGHT),
+      bodySmall: t.bodySmall?.copyWith(height: LINE_HEIGHT),
+    );

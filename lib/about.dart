@@ -46,6 +46,7 @@ class _AboutState extends State<About> {
             "<p><b>Quelltext:</b> <a href='https://github.com/specht/hamfisted'>https://github.com/specht/hamfisted</a></p>"
             "<p><b>Kontakt:</b> <a href='mailto:specht@gymnasiumsteglitz.de'>specht@gymnasiumsteglitz.de</a></p>"
             "<p>Falls du deine Prüfung mit Hilfe der App bestanden hast, würde ich mich über eine Nachricht oder eine Bewertung im ${Platform.isAndroid ? 'Play Store' : 'App Store'} freuen!</p>",
+        style: {'body': Style(lineHeight: const LineHeight(LINE_HEIGHT))},
         onLinkTap: (url, attributes, element) {
           launchUrl(Uri.parse(url!));
         },

@@ -95,7 +95,7 @@ class _VotePanelState extends State<VotePanel> {
   @override
   Widget build(BuildContext context) {
     final TextStyle small =
-        TextStyle(fontSize: 13, color: Colors.grey[700], height: 1.3);
+        TextStyle(fontSize: 13, color: Colors.grey[700], height: LINE_HEIGHT);
     final VoteState? s = _state;
     final bool canVote = s != null && s.hash == widget.hash && !_busy;
     final bool showButtons = canVote && (s.mine == null || _changing);

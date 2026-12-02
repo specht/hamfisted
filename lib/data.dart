@@ -23,6 +23,8 @@ const GREY = Color(0xffe0e0e0);
 /// mittig. Einstellbar unter „Darstellung“, siehe [textColumnWidth].
 const double CONTENT_MAX_WIDTH = 640;
 const List<double> COLUMN_WIDTHS = [480, 640, 800, 1000];
+/// Zeilenabstand für allen Text der App (Vielfaches der Schriftgröße).
+const double LINE_HEIGHT = 1.3;
 const double QUESTION_FONT_SIZE = 18;
 const double ANSWER_FONT_SIZE = 17;
 
@@ -259,7 +261,7 @@ TextStyle questionTextStyle(BuildContext context) {
   DisplaySettingsScope.watch(context);
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
         fontSize: QUESTION_FONT_SIZE * textScale,
-        height: 1.3,
+        height: LINE_HEIGHT,
         color: Colors.black.withValues(alpha: 0.87));
 }
 

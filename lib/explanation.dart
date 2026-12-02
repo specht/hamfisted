@@ -80,7 +80,7 @@ class MarkdownWithMath extends StatelessWidget {
       inlineSyntaxes: [MathSyntax()],
       builders: {'math': MathBuilder()},
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-        p: theme.textTheme.bodyMedium?.copyWith(fontSize: 15, height: 1.4),
+        p: theme.textTheme.bodyMedium?.copyWith(fontSize: 15, height: LINE_HEIGHT),
         h2: theme.textTheme.titleMedium?.copyWith(
             color: PRIMARY, fontWeight: FontWeight.bold),
         h2Padding: const EdgeInsets.only(top: 12),
@@ -126,7 +126,7 @@ class ExplanationStatusChip extends StatelessWidget {
         const SizedBox(width: 4),
         Flexible(
           child: Text(label,
-              style: TextStyle(fontSize: 12, color: color, height: 1.2)),
+              style: TextStyle(fontSize: 12, color: color, height: LINE_HEIGHT)),
         ),
       ],
     );

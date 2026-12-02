@@ -701,7 +701,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                         const Text(
                           "Prüfung\nabbrechen",
                           textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
+                          style: TextStyle(height: LINE_HEIGHT),
                         ),
                       ],
                     ),
@@ -734,7 +734,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                         Text(
                           "${widget.exam.selectedAnswerForQuestion.length} von 25 Fragen beantwortet",
                           textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
+                          style: TextStyle(height: LINE_HEIGHT),
                         ),
                       ],
                     ),
@@ -791,7 +791,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                         Text(
                           "Prüfungsbogen abgeben",
                           textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
+                          style: TextStyle(height: LINE_HEIGHT),
                         ),
                       ],
                     ),

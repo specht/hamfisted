@@ -791,7 +791,7 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(height: 1.2),
+                  style: const TextStyle(height: LINE_HEIGHT),
                 ),
               ],
             ),

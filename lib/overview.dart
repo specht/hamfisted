@@ -1328,7 +1328,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                         ),
                         Text(
                           "Alle ${(GlobalData.questions!['questions_for_hid'][hid] ?? []).length} Fragen\nüben",
-                          style: TextStyle(height: 1.2),
+                          style: TextStyle(height: LINE_HEIGHT),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -1370,7 +1370,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                                 ? "Keine gemerkten\nFragen"
                                 : "Gemerkte\nFragen (${GlobalData.starBox.length})",
                             textAlign: TextAlign.center,
-                            style: TextStyle(height: 1.2),
+                            style: TextStyle(height: LINE_HEIGHT),
                           ),
                         ],
                       ),
@@ -1400,7 +1400,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                         Text(
                           "Prüfungs-\nsimulation",
                           textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
+                          style: TextStyle(height: LINE_HEIGHT),
                         ),
                       ],
                     ),
