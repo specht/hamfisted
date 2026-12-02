@@ -305,14 +305,18 @@ Widget getQuestionWidget(String qid) {
     final double cwidth = min(constraints.maxWidth, textColumnWidth);
     final TextStyle style = questionTextStyle(context);
     final List<Widget> parts = [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        child: QuestionText(
-          q['question'] as String? ?? '',
-          style: style,
-          lead: TextSpan(
-              text: '${displayQid(qid)}   ',
-              style: const TextStyle(fontWeight: FontWeight.bold)),
+      // volle Breite, sonst zentriert die Column kurze Fragen
+      SizedBox(
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: QuestionText(
+            q['question'] as String? ?? '',
+            style: style,
+            lead: TextSpan(
+                text: '${displayQid(qid)}   ',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+          ),
         ),
       ),
     ];

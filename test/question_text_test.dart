@@ -257,6 +257,23 @@ void main() {
     expect(Math.tex(uprightUnitPrefixes(r'\mu\text{F}')).parseError, isNull);
   });
 
+  testWidgets('kurze Fragen stehen links, nicht zentriert', (tester) async {
+    final Map<String, dynamic> catalog =
+        jsonDecode(File('data/questions.json').readAsStringSync());
+    // Testschrift ist breit: wirklich kurzer Text, damit er nicht umbricht
+    catalog['questions']['2024_NE101'] = {'question': 'Kurz?'};
+    GlobalData.questions = catalog;
+    addTearDown(() => GlobalData.questions = null);
+    await tester.binding.setSurfaceSize(const Size(412, 915));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: ListView(children: [getQuestionWidget('2024_NE101')]))));
+    final Rect card = tester.getRect(find.byType(Card));
+    final Rect text = tester.getRect(find.byType(RichText).first);
+    expect(text.left - card.left, lessThanOrEqualTo(24));
+  });
+
   test('Kapitelkürzel wie in den Fragennummern', () {
     GlobalData.questions =
         jsonDecode(File('data/questions.json').readAsStringSync());
