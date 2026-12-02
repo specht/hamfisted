@@ -223,9 +223,14 @@ class SourceList extends StatelessWidget {
     IconData icon = Icons.notes;
     if (q['hilfsmittel_bild'] != null) {
       icon = Icons.menu_book_outlined;
+      final List? box = q['box'] as List?;
       final target = AidTarget(q['hilfsmittel_bild'],
           (q['x'] as num).toDouble(), (q['y'] as num).toDouble(),
-          width: (q['w'] as num? ?? 0.5).toDouble());
+          width: (q['w'] as num? ?? 0.5).toDouble(),
+          marks: [
+            if (box != null)
+              Rect.fromLTWH(_d(box[0]), _d(box[1]), _d(box[2]), _d(box[3]))
+          ]);
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
     } else if (q['url'] != null) {
       icon = Icons.open_in_new;
@@ -369,3 +374,5 @@ class ExplanationCard extends StatelessWidget {
     );
   }
 }
+
+double _d(Object? v) => (v as num).toDouble();

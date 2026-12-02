@@ -19,13 +19,58 @@ class AidTarget {
   /// Sichtbare Breite als Anteil der Seitenbreite (bestimmt den Zoom).
   final double width;
 
-  /// Hervorzuhebender Bereich (Anteile der Seite). Ohne Angabe wird eine
-  /// Überschriftenzeile ab (x, y) markiert.
-  final Rect? box;
-  const AidTarget(this.image, this.x, this.y, {this.width = 0.5, this.box});
+  /// Gedruckter Text, der markiert wird (Anteile der Seite): die Überschrift
+  /// eines Abschnitts oder die gefundenen Wörter. Leer: Zeile ab (x, y).
+  final List<Rect> marks;
+  const AidTarget(this.image, this.x, this.y,
+      {this.width = 0.5, this.marks = const []});
 
-  Rect get highlightBox =>
-      box ?? Rect.fromLTWH(x - 0.02, y - 0.01, width - 0.06, 0.035);
+  List<Rect> get highlightRects => marks.isNotEmpty
+      ? marks
+      : [Rect.fromLTWH(x, y, width - 0.1, 0.012)];
+}
+
+/// Markiert Text wie mit einem Textmarker: Farbe multipliziert mit dem
+/// Papier, damit die Schrift schwarz bleibt; wird von links nach rechts
+/// gezogen ([progress] 0..1) und blendet über [opacity] aus.
+class HighlighterPainter extends CustomPainter {
+  final List<Rect> rects;
+  final double progress;
+  final double opacity;
+
+  HighlighterPainter(this.rects, {this.progress = 1, this.opacity = 1});
+
+  static const Color color = Color(0xFFFFE14D);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (opacity <= 0 || progress <= 0) return;
+    final paint = Paint()
+      ..color = color.withValues(alpha: opacity)
+      ..blendMode = BlendMode.multiply;
+    for (final r in rects) {
+      // Box der Schrift etwas größer: Ober- und Unterlängen, Luft links/rechts
+      final double h = r.height * size.height;
+      final double padY = (h * 0.35).clamp(1.0, 6.0);
+      final double padX = padY * 0.8;
+      final Rect full = Rect.fromLTRB(
+        r.left * size.width - padX,
+        r.top * size.height - padY,
+        r.right * size.width + padX,
+        r.bottom * size.height + padY,
+      );
+      final Rect drawn = Rect.fromLTWH(
+          full.left, full.top, full.width * progress, full.height);
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(drawn, Radius.circular(padY)), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(HighlighterPainter old) =>
+      old.rects != rects ||
+      old.progress != progress ||
+      old.opacity != opacity;
 }
 
 class Bookmark {
@@ -64,7 +109,11 @@ class _AidState extends State<Aid>
   double currentTransformY = 0.0;
   bool _initialTargetHandled = false;
   AidTarget? _highlight;
-  bool _highlightVisible = false;
+  // 0..1 Marker ziehen, 1..2 halten, 2..3 ausblenden
+  late final AnimationController _highlightController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 5000),
+  )..addListener(() => setState(() {}));
 
   @override
   void initState() {
@@ -175,13 +224,8 @@ class _AidState extends State<Aid>
     controller.forward().then((_) {
       controller.dispose();
       if (!mounted) return;
-      setState(() {
-        _highlight = target;
-        _highlightVisible = true;
-      });
-      Future.delayed(const Duration(milliseconds: 1800), () {
-        if (mounted) setState(() => _highlightVisible = false);
-      });
+      _highlight = target;
+      _highlightController.forward(from: 0);
     });
   }
 
@@ -194,6 +238,21 @@ class _AidState extends State<Aid>
     final pageWidth = MediaQuery.of(context).size.width - 16.0;
     final height = pageWidth / aspectRatio;
     return height + verticalPadding;
+  }
+
+  // Zeitplan der Markierung über 5 s: 0,4 s ziehen, halten, ab 4 s ausblenden
+  double get _highlightProgress =>
+      Curves.easeOut.transform((_highlightController.value / 0.08).clamp(0.0, 1.0));
+  double get _highlightOpacity => 1 -
+      Curves.easeIn.transform(
+          ((_highlightController.value - 0.8) / 0.2).clamp(0.0, 1.0));
+
+  @override
+  void dispose() {
+    _highlightController.dispose();
+    _transformationController.dispose();
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Widget _buildPage(int index, double width, double dpr) {
@@ -227,30 +286,15 @@ class _AidState extends State<Aid>
       ),
       if (highlight != null)
         Positioned.fill(
-          child: LayoutBuilder(builder: (context, c) {
-            final Rect box = highlight.highlightBox;
-            return Stack(children: [
-              Positioned(
-                left: box.left * c.maxWidth,
-                top: box.top * c.maxHeight,
-                width: box.width * c.maxWidth,
-                height: box.height * c.maxHeight,
-                child: IgnorePointer(
-                  child: AnimatedOpacity(
-                    opacity: _highlightVisible ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 600),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: YELLOW.withValues(alpha: 0.35),
-                        border: Border.all(color: YELLOW, width: 2),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ),
-                ),
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: HighlighterPainter(
+                highlight.highlightRects,
+                progress: _highlightProgress,
+                opacity: _highlightOpacity,
               ),
-            ]);
-          }),
+            ),
+          ),
         ),
     ]);
   }

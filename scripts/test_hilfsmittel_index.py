@@ -18,7 +18,8 @@ class TestIndex(unittest.TestCase):
         """Nach Änderungen an hilfsmittel_abschnitte.json:
         python3 scripts/hilfsmittel_index.py --abschnitte"""
         self.assertEqual(self.index['abschnitte'],
-                         hi.abschnitte_fuer_index(hi.lade_abschnitte()))
+                         hi.abschnitte_fuer_index(hi.lade_abschnitte(),
+                                             self.index['zeilen']))
 
     def test_zeilen_plausibel(self):
         zeilen = self.index['zeilen']

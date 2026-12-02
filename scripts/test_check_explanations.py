@@ -105,6 +105,10 @@ class TestQuellen(unittest.TestCase):
         q = ce.parse_quelle('Hilfsmittel S. 13: kapazitiver Blindwiderstand', self.abschnitte)
         self.assertEqual(q['hilfsmittel_bild'], 15)
         self.assertEqual(q['text'], 'Hilfsmittel S. 13: Kapazitiver Blindwiderstand')
+        # Box der gedruckten Überschrift aus data/hilfsmittel_index.json
+        x, y, w, h = q['box']
+        self.assertAlmostEqual(y, q['y'], delta=0.025)
+        self.assertTrue(0 < w < 0.4 and 0 < h < 0.05)
 
     def test_falsche_seite(self):
         with self.assertRaisesRegex(ce.Fehler, 'gibt es auf S. 12 nicht'):

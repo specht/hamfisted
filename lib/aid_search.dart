@@ -16,6 +16,14 @@ class AidSearchHit {
   /// Überschrift aus der geprüften Abschnittstabelle (statt OCR-Zeile).
   final bool section;
 
+  /// Abschnitt: Lage der gedruckten Überschrift. OCR-Zeile: Lage jedes
+  /// Worts von [text] als [x, Breite].
+  final Rect? box;
+  final List<List<double>> words;
+
+  /// Zu markierender Text (nach [AidSearchIndex.search]: die Suchwörter).
+  final List<Rect> marks;
+
   const AidSearchHit({
     required this.image,
     required this.text,
@@ -24,30 +32,79 @@ class AidSearchHit {
     required this.w,
     required this.h,
     this.section = false,
+    this.box,
+    this.words = const [],
+    this.marks = const [],
   });
 
   factory AidSearchHit.fromJson(Map<String, dynamic> j, {bool section = false}) {
+    final List? box = j['box'] as List?;
     return AidSearchHit(
       image: j['bild'] as int,
       text: j['text'] as String,
       x: (j['x'] as num).toDouble(),
       y: (j['y'] as num).toDouble(),
-      // Abschnitte haben keine Box, nur eine Anzeigebreite
+      // Abschnitte haben keine Zeilenbox, nur eine Anzeigebreite
       w: ((j['w'] ?? 0.5) as num).toDouble(),
-      h: ((j['h'] ?? 0.03) as num).toDouble(),
+      h: ((j['h'] ?? 0.012) as num).toDouble(),
       section: section,
+      box: box == null
+          ? null
+          : Rect.fromLTWH((box[0] as num).toDouble(), (box[1] as num).toDouble(),
+              (box[2] as num).toDouble(), (box[3] as num).toDouble()),
+      words: [
+        for (final p in (j['ws'] ?? const []) as List)
+          [for (final v in p as List) (v as num).toDouble()]
+      ],
     );
   }
 
   /// Seitenzahl, wie sie im Dokument gedruckt ist (Deckblatt und Hinweis haben keine).
   int? get printedPage => image > 2 ? image - 2 : null;
 
+  /// Bereiche zum Markieren: bei Abschnitten die Überschrift, bei OCR-Zeilen
+  /// die Wörter, die einen der [query]-Begriffe enthalten (benachbarte zu
+  /// einem Strich zusammengefasst), sonst die ganze Zeile.
+  List<Rect> marksFor(List<String> query) {
+    if (section) return box != null ? [box!] : const [];
+    final List<String> tokens = text.split(' ');
+    final List<Rect> rects = [];
+    if (tokens.length == words.length) {
+      for (int i = 0; i < tokens.length; i++) {
+        final String t = _foldAe(normalizeForSearch(tokens[i]));
+        if (t.isEmpty || !query.any((q) => t.contains(q) || (t.length >= 3 && q.contains(t)))) {
+          continue;
+        }
+        final Rect r = Rect.fromLTWH(words[i][0], y, words[i][1], h);
+        if (rects.isNotEmpty && r.left - rects.last.right < 0.02) {
+          rects.last = rects.last.expandToInclude(r);
+        } else {
+          rects.add(r);
+        }
+      }
+    }
+    return rects.isNotEmpty ? rects : [Rect.fromLTWH(x, y, w, h)];
+  }
+
+  AidSearchHit withMarks(List<String> query) => AidSearchHit(
+        image: image,
+        text: text,
+        x: x,
+        y: y,
+        w: w,
+        h: h,
+        section: section,
+        box: box,
+        words: words,
+        marks: marksFor(query),
+      );
+
   AidTarget get target => section
-      ? AidTarget(image, x, y, width: w)
+      ? AidTarget(image, x, y, width: w, marks: marks.isNotEmpty ? marks : marksFor(const []))
       : AidTarget(image, x, y,
           // nicht weiter hineinzoomen als bei Abschnitten
           width: w < 0.5 ? 0.5 : w,
-          box: Rect.fromLTWH(x - 0.01, y - 0.006, w + 0.02, h + 0.012));
+          marks: marks.isNotEmpty ? marks : [Rect.fromLTWH(x, y, w, h)]);
 }
 
 /// Kleinbuchstaben, Umlaute aufgelöst, nur Buchstaben und Ziffern.
@@ -121,7 +178,7 @@ class AidSearchIndex {
     }
 
     for (int i = 0; i < sections.length; i++) {
-      if (matches(_sectionKeys[i])) add(sections[i]);
+      if (matches(_sectionKeys[i])) add(sections[i].withMarks(words));
     }
     final List<int> starts = [], others = [];
     for (int i = 0; i < lines.length; i++) {
@@ -129,7 +186,7 @@ class AidSearchIndex {
       (_foldAe(_lineKeys[i]).startsWith(words.first) ? starts : others).add(i);
     }
     for (final i in [...starts, ...others]) {
-      add(lines[i]);
+      add(lines[i].withMarks(words));
     }
     return result.take(limit).toList();
   }

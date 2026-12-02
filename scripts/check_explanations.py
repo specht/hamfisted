@@ -15,6 +15,7 @@ Keine Abhängigkeiten außer der Python-Standardbibliothek.
 """
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -27,6 +28,8 @@ CATALOG_PATH = ROOT / 'bnetza-2024' / 'fragenkatalog3b.json'
 EXPLANATIONS_DIR = ROOT / 'explanations' / '2024'
 EXPORT_PATH = ROOT / 'data' / 'explanations.json'
 ABSCHNITTE_PATH = ROOT / 'explanations' / 'hilfsmittel_abschnitte.json'
+# Von scripts/hilfsmittel_index.py: Lage der gedruckten Überschriften
+HILFSMITTEL_INDEX_PATH = ROOT / 'data' / 'hilfsmittel_index.json'
 # Bilddatei assets/hilfsmittel-<n>-*.jpg zu gedruckter Seite s: n = s + 2
 HILFSMITTEL_BILD_OFFSET = 2
 
@@ -163,6 +166,17 @@ HILFSMITTEL_RE = re.compile(r'^Hilfsmittel S\. (\d+): (.+)$')
 URL_RE = re.compile(r'^(.*?)\s*<(https://[^>\s]+)>$')
 
 
+@functools.lru_cache(maxsize=1)
+def lade_ueberschriften():
+    """(Bild, Abschnitt) -> Box [x, y, w, h] der gedruckten Überschrift."""
+    if not HILFSMITTEL_INDEX_PATH.exists():
+        return {}
+    with open(HILFSMITTEL_INDEX_PATH, encoding='utf-8') as f:
+        index = json.load(f)
+    return {(a['bild'], a['text']): a['box']
+            for a in index['abschnitte'] if 'box' in a}
+
+
 def parse_quelle(text, abschnitte):
     """Zerlegt eine Quellenangabe in ein Objekt für die App.
 
@@ -184,9 +198,13 @@ def parse_quelle(text, abschnitte):
         pos = abschnitte[seite][treffer[0]]
         x, y = pos[0], pos[1]
         w = pos[2] if len(pos) > 2 else 0.5
-        return {'text': f'Hilfsmittel S. {seite}: {treffer[0]}',
-                'hilfsmittel_bild': int(seite) + HILFSMITTEL_BILD_OFFSET,
-                'x': x, 'y': y, 'w': w}
+        bild = int(seite) + HILFSMITTEL_BILD_OFFSET
+        quelle = {'text': f'Hilfsmittel S. {seite}: {treffer[0]}',
+                  'hilfsmittel_bild': bild, 'x': x, 'y': y, 'w': w}
+        box = lade_ueberschriften().get((bild, treffer[0]))
+        if box:
+            quelle['box'] = box
+        return quelle
     if re.search(r'Hilfsmittel', text) and 'BNetzA' in text:
         raise Fehler(f'Quelle {text!r}: Hilfsmittel bitte als '
                      f'"Hilfsmittel S. <Seite>: <Abschnitt>" angeben')

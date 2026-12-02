@@ -75,8 +75,10 @@ def ocr_zeilen(bild):
             continue
         key = (r['block_num'], r['par_num'], r['line_num'])
         x, y, w, h = (int(r[k]) for k in ('left', 'top', 'width', 'height'))
-        z = zeilen.setdefault(key, {'woerter': [], 'x0': x, 'y0': y, 'x1': x + w, 'y1': y + h})
+        z = zeilen.setdefault(key, {'woerter': [], 'ws': [], 'x0': x, 'y0': y,
+                                    'x1': x + w, 'y1': y + h})
         z['woerter'].append(wort)
+        z['ws'].append([round(x / breite, 4), round(w / breite, 4)])
         z['x0'], z['y0'] = min(z['x0'], x), min(z['y0'], y)
         z['x1'], z['y1'] = max(z['x1'], x + w), max(z['y1'], y + h)
     ergebnis = []
@@ -92,6 +94,9 @@ def ocr_zeilen(bild):
             'y': round(z['y0'] / hoehe, 4),
             'w': round((z['x1'] - z['x0']) / breite, 4),
             'h': round((z['y1'] - z['y0']) / hoehe, 4),
+            # Position und Breite jedes Wortes (in derselben Reihenfolge wie
+            # im Text), damit sich genau die gesuchten Wörter markieren lassen
+            'ws': z['ws'],
         })
     ergebnis.sort(key=lambda e: (e['y'], e['x']))
     return ergebnis
@@ -103,27 +108,91 @@ def norm(s):
     return re.sub(r'[^a-z0-9]', '', s)
 
 
-def pruefe_abschnitte(zeilen_pro_bild):
-    """Vergleicht die Abschnittspositionen mit den erkannten Überschriften."""
-    seiten = lade_abschnitte()
-    probleme = 0
-    for seite, abschnitte in seiten.items():
-        bild = int(seite) + OFFSET
-        zeilen = zeilen_pro_bild.get(bild, [])
-        for titel, pos in abschnitte.items():
-            t = norm(korrigiere(titel))
-            kandidaten = [z for z in zeilen if t[:12] and t[:12] in norm(z['text'])]
-            if not kandidaten:
-                print(f'  ?     S. {seite} {titel!r}: Überschrift per OCR nicht gefunden')
-                continue
-            best = min(kandidaten, key=lambda z: abs(z['y'] - pos[1]) + abs(z['x'] - pos[0]))
-            dy = best['y'] - pos[1]
-            if abs(dy) > TOLERANZ_Y:
-                probleme += 1
-                print(f'  FEHLER S. {seite} {titel!r}: y={pos[1]} in der Tabelle, '
-                      f'OCR findet die Überschrift bei y={best["y"]:.3f}, x={best["x"]:.3f}')
+def _woerter(zeile):
+    return list(zip(zeile['text'].split(' '), zeile['ws']))
+
+
+def finde_box(titel, pos, zeilen, dx_max=0.08):
+    """Box [x, y, w, h] der Überschrift [titel] nahe [pos] aus den Wortpositionen
+    der OCR-Zeilen einer Seite, oder None. Mehrzeilige Überschriften werden in
+    der Zeile direkt darunter (gleiche Spalte) fortgesetzt; ein von der
+    Texterkennung verschlucktes Wort darf fehlen."""
+    tokens = [norm(korrigiere(t)) for t in titel.split()]
+    tokens = [t for t in tokens if t]
+    ziel = ''.join(tokens)
+    grenzen = {}
+    n = 0
+    for t in tokens:
+        grenzen[n] = t
+        n += len(t)
+
+    def weiter(li, wi):
+        acc, boxen, ausgelassen = '', [], 0
+        z = zeilen[li]
+        while True:
+            woerter = _woerter(z)
+            for wort, (x, w) in woerter[wi:]:
+                nw = norm(korrigiere(wort))
+                if not nw:
+                    continue
+                if ziel[len(acc):].startswith(nw):
+                    acc += nw
+                elif not acc:
+                    return None
+                elif ausgelassen == 0 and len(acc) in grenzen and \
+                        ziel[len(acc) + len(grenzen[len(acc)]):].startswith(nw):
+                    acc += grenzen[len(acc)] + nw
+                    ausgelassen = 1
+                else:
+                    break
+                boxen.append((x, z['y'], x + w, z['y'] + z['h']))
+                if acc == ziel:
+                    return boxen
             else:
-                print(f'  ok    S. {seite} {titel!r} (Abweichung {dy:+.3f})')
+                # Zeile zu Ende: Fortsetzung in der Zeile darunter, gleiche Spalte
+                darunter = [k for k in zeilen
+                            if abs(k['x'] - z['x']) < 0.03 and 0 < k['y'] - z['y'] < 0.05]
+                if darunter:
+                    z = min(darunter, key=lambda k: k['y'])
+                    wi = 0
+                    continue
+            # zuletzt fehlt nur ein Wort, das die Texterkennung verschluckt hat
+            if acc and ausgelassen == 0 and len(acc) in grenzen and \
+                    acc + grenzen[len(acc)] == ziel:
+                return boxen
+            return None
+
+    beste, abstand = None, None
+    for li, z in enumerate(zeilen):
+        for wi, (wort, (x, w)) in enumerate(_woerter(z)):
+            dx, dy = abs(x - pos[0]), abs(z['y'] - pos[1])
+            if dx > dx_max or dy > 0.05:
+                continue
+            boxen = weiter(li, wi)
+            if boxen and (abstand is None or dx + dy < abstand):
+                beste, abstand = boxen, dx + dy
+    if not beste:
+        return None
+    x0 = min(b[0] for b in beste)
+    y0 = min(b[1] for b in beste)
+    x1 = max(b[2] for b in beste)
+    y1 = max(b[3] for b in beste)
+    return [round(x0, 4), round(y0, 4), round(x1 - x0, 4), round(y1 - y0, 4)]
+
+
+def pruefe_abschnitte(index):
+    """Jeder Abschnitt muss per Texterkennung an seiner Position gefunden werden."""
+    probleme = 0
+    for e in index['abschnitte']:
+        seite = e['bild'] - OFFSET
+        if 'box' not in e:
+            print(f'  ?     S. {seite} {e["text"]!r}: Überschrift nicht gefunden')
+            continue
+        dy = e['box'][1] - e['y']
+        if abs(dy) > TOLERANZ_Y:
+            probleme += 1
+            print(f'  FEHLER S. {seite} {e["text"]!r}: y={e["y"]} in der Tabelle, '
+                  f'Überschrift bei y={e["box"][1]:.3f}')
     return probleme
 
 
@@ -132,26 +201,46 @@ def lade_abschnitte():
         return json.load(f)['seiten']
 
 
-def abschnitte_fuer_index(seiten):
+def lade_anker():
+    with open(ABSCHNITTE_PATH, encoding='utf-8') as f:
+        return json.load(f).get('anker', {})
+
+
+def abschnitte_fuer_index(seiten, zeilen=()):
+    """Abschnitte aus der Tabelle; mit [zeilen] (OCR) auch die genaue Box
+    der Überschrift zum Hervorheben."""
+    pro_bild = {}
+    for z in zeilen:
+        pro_bild.setdefault(z['bild'], []).append(z)
+    anker = lade_anker()
     eintraege = []
     for seite, abschnitte in seiten.items():
         for titel, pos in abschnitte.items():
-            eintrag = {'bild': int(seite) + OFFSET, 'text': titel, 'x': pos[0], 'y': pos[1]}
+            bild = int(seite) + OFFSET
+            gedruckt = anker.get(seite, {}).get(titel, titel)
+            eintrag = {'bild': bild, 'text': titel, 'x': pos[0], 'y': pos[1]}
             if len(pos) > 2:
                 eintrag['w'] = pos[2]
+            # Ersatztexte (z. B. Tabellenköpfe) stehen oft nicht bündig links
+            box = finde_box(gedruckt, pos, pro_bild.get(bild, []),
+                            dx_max=0.08 if gedruckt == titel else 0.15)
+            if box:
+                eintrag['box'] = box
             eintraege.append(eintrag)
     eintraege.sort(key=lambda e: (e['bild'], e['y'], e['x']))
     return eintraege
 
 
-def schreibe_index(zeilen):
+def schreibe_index(zeilen, schreiben=True):
     index = {
         '_info': 'Erzeugt von scripts/hilfsmittel_index.py. bild: Bilddatei '
                  'assets/hilfsmittel-<bild>-*.jpg (gedruckte Seite + 2); x, y, w, h: '
                  'Anteile von Seitenbreite und -höhe.',
-        'abschnitte': abschnitte_fuer_index(lade_abschnitte()),
+        'abschnitte': abschnitte_fuer_index(lade_abschnitte(), zeilen),
         'zeilen': zeilen,
     }
+    if not schreiben:
+        return index
     # Ein Eintrag pro Zeile, damit Änderungen im Diff lesbar bleiben
     def dumps(o):
         return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
@@ -162,6 +251,7 @@ def schreibe_index(zeilen):
         f.write('{' + ',\n'.join(teile) + '}\n')
     print(f'{len(index["abschnitte"])} Abschnitte und {len(zeilen)} Zeilen '
           f'nach {INDEX_PATH.relative_to(ROOT)} geschrieben')
+    return index
 
 
 def main(argv=None):
@@ -172,21 +262,18 @@ def main(argv=None):
                     help='nur die Abschnitte im vorhandenen Index erneuern')
     args = ap.parse_args(argv)
 
-    if args.abschnitte:
+    if args.abschnitte or args.pruefen:
+        # ohne neue Texterkennung, mit den Zeilen aus dem vorhandenen Index
         with open(INDEX_PATH, encoding='utf-8') as f:
-            schreibe_index(json.load(f)['zeilen'])
-        return 0
-
-    zeilen_pro_bild = {}
-    for bild in BILDER:
-        zeilen_pro_bild[bild] = ocr_zeilen(bild)
-        print(f'Bild {bild}: {len(zeilen_pro_bild[bild])} Zeilen', file=sys.stderr)
-
-    probleme = pruefe_abschnitte(zeilen_pro_bild)
-
-    if not args.pruefen:
-        schreibe_index([z for bild in BILDER for z in zeilen_pro_bild[bild]])
-    return 1 if probleme else 0
+            zeilen = json.load(f)['zeilen']
+    else:
+        zeilen = []
+        for bild in BILDER:
+            neu = ocr_zeilen(bild)
+            print(f'Bild {bild}: {len(neu)} Zeilen', file=sys.stderr)
+            zeilen += neu
+    index = schreibe_index(zeilen, schreiben=not args.pruefen)
+    return 1 if pruefe_abschnitte(index) else 0
 
 
 if __name__ == '__main__':

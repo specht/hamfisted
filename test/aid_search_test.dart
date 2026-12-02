@@ -54,18 +54,46 @@ void main() {
     expect(index.search('xyzzyquux'), isEmpty);
   });
 
-  test('Sprungziel: OCR-Treffer mit Box auf der Seite, Abschnitt ohne', () {
+  test('Sprungziel: Markierung liegt auf der Seite, Zoom wie bei Abschnitten', () {
     for (final h in index.search('MHz')) {
-      final box = h.target.highlightBox;
-      expect(box.left, greaterThanOrEqualTo(-0.02));
-      expect(box.right, lessThanOrEqualTo(1.02));
-      expect(box.top, greaterThanOrEqualTo(-0.02));
-      expect(box.bottom, lessThanOrEqualTo(1.02));
+      expect(h.target.marks, isNotEmpty);
+      for (final box in h.target.highlightRects) {
+        expect(box.left, greaterThanOrEqualTo(0));
+        expect(box.right, lessThanOrEqualTo(1));
+        expect(box.top, greaterThanOrEqualTo(0));
+        expect(box.bottom, lessThanOrEqualTo(1));
+        // ein Wort oder eine Zeile (Tabellenzellen auch zweizeilig)
+        expect(box.height, lessThan(0.08));
+      }
       expect(h.target.width, inInclusiveRange(0.5, 1.0));
     }
     final s = index.search('Spiegelfrequenz').first;
     expect(s.section, isTrue);
-    expect(s.target.box, isNull);
     expect(s.target.width, 0.8);
+  });
+
+  test('Abschnitt: markiert wird die gedruckte Überschrift', () {
+    final s = index.search('ohmsches gesetz').first;
+    expect(s.section, isTrue);
+    expect(s.target.marks, hasLength(1));
+    final r = s.target.marks.single;
+    expect(r.left, closeTo(0.12, 0.01));
+    expect(r.top, closeTo(0.518, 0.01));
+    expect(r.width, inInclusiveRange(0.08, 0.15));
+  });
+
+  test('alle Abschnitte haben eine Überschriften-Box nahe ihrer Position', () {
+    for (final s in index.sections) {
+      expect(s.box, isNotNull, reason: s.text);
+      expect((s.box!.top - s.y).abs(), lessThan(0.03), reason: s.text);
+    }
+  });
+
+  test('OCR-Zeile: nur die gesuchten Wörter werden markiert', () {
+    final h = index.search('Spiegelfrequenz')
+        .firstWhere((h) => !h.section && h.words.length > 2);
+    final marks = h.target.marks;
+    expect(marks, hasLength(1));
+    expect(marks.single.width, lessThan(h.w));
   });
 }

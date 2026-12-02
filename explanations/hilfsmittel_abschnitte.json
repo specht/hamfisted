@@ -1,5 +1,11 @@
 {
   "_info": "Abschnitte der BNetzA-Hilfsmittel (Stand 12.06.2024), wie sie in Quellenangaben zitiert werden dürfen. Schlüssel: gedruckte Seitenzahl. x/y: linke obere Ecke der Überschrift als Anteil von Seitenbreite/-höhe, optional w: angezeigte Breite als Anteil der Seitenbreite (Standard 0,5, für Abschnitte über die ganze Seitenbreite größer). Die Bilddatei assets/hilfsmittel-<n>-*.jpg hat n = Seite + 2.",
+  "anker": {
+    "_info": "Abschnitte, deren Titel so nicht auf der Seite steht: gedruckter Text, an dem die Markierung ausgerichtet wird.",
+    "11": {"Zehnerpotenzen": "Zehnerpotenz", "Farbcode von Widerständen": "Farbe Wert Multiplikator"},
+    "15": {"Pegeltabelle": "Leistungsverhältnis Spannungsverhältnis"},
+    "16": {"AM-Bandbreite": "Bandbreite"}
+  },
   "seiten": {
     "11": {
       "Formelsammlung": [0.12, 0.08],
