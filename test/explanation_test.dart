@@ -78,6 +78,20 @@ void main() {
     }
   });
 
+  test('Quellen sind strukturiert und Sprungziele gültig', () {
+    explanations.forEach((qid, e) {
+      for (final q in e['quellen']) {
+        expect(q, isA<Map>(), reason: qid);
+        expect(q['text'], isNotEmpty, reason: qid);
+        if (q['hilfsmittel_bild'] != null) {
+          final int bild = q['hilfsmittel_bild'];
+          expect(File('assets/hilfsmittel-$bild-300.jpg').existsSync(), isTrue,
+              reason: '$qid: $q');
+        }
+      }
+    });
+  });
+
   testWidgets('zugeklappt ist nur die Kopfzeile sichtbar', (tester) async {
     GlobalData.explanations = explanations;
     final qid = explanations.keys.first;

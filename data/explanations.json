@@ -3,7 +3,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 16 dB**\n\nEin Leistungsverhältnis rechnet man mit $10 \\cdot \\lg$ in Dezibel um. Dabei ist $\\lg$ der Zehnerlogarithmus.\n\n## Lösungsweg\n\n$$g = 10 \\cdot \\lg\\left(\\frac{P_2}{P_1}\\right)\\ \\text{dB} = 10 \\cdot \\lg(40)\\ \\text{dB} \\approx 10 \\cdot 1{,}602\\ \\text{dB} \\approx 16\\ \\text{dB}$$\n\n**Kopfrechnen:** $40 = 10 \\cdot 2 \\cdot 2$, also $10\\ \\text{dB} + 3\\ \\text{dB} + 3\\ \\text{dB} = 16\\ \\text{dB}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **32 dB**: Hier wurde mit $20 \\cdot \\lg$ gerechnet. Der Faktor 20 gilt nur für Spannungs- oder Stromverhältnisse, nicht für Leistungen.\n- **36,8 dB**: Der natürliche Logarithmus $\\ln$ statt $\\lg$: $10 \\cdot \\ln(40) \\approx 36{,}9$. Auf dem Taschenrechner ist das die Taste „ln“ statt „log“.\n- **73,8 dB**: Beide Fehler zusammen: $20 \\cdot \\ln(40) \\approx 73{,}8$.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 15: Verstärkung/Gewinn"
+   {
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -13,7 +26,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 40 dBm**\n\nZuerst die Eingangsleistung in dBm umrechnen, dann die Verstärkung in dB einfach dazuzählen.\n\n## Lösungsweg\n\n**Schritt 1:** 1 W als Pegel bezogen auf 1 mW:\n\n$$p_\\text{ein} = 10 \\cdot \\lg\\left(\\frac{1\\ \\text{W}}{1\\ \\text{mW}}\\right)\\ \\text{dBm} = 10 \\cdot \\lg(1000)\\ \\text{dBm} = 30\\ \\text{dBm}$$\n\n**Schritt 2:** Pegel und Verstärkung in dB werden addiert:\n\n$$p_\\text{aus} = 30\\ \\text{dBm} + 10\\ \\text{dB} = 40\\ \\text{dBm}$$\n\n**Probe:** 10 dB sind Faktor 10, also 10 W am Ausgang. $10 \\cdot \\lg(10\\,000) = 40$.\n\n## Warum die anderen Antworten falsch sind\n\n- **30 dBm**: Das ist nur die Eingangsleistung von 1 W. Die Verstärkung wurde vergessen.\n- **10 dBm**: Das ist nur die Verstärkung. Ein Gewinn in dB ist kein Pegel, ohne die Eingangsleistung fehlt der Bezug.\n- **20 dBm**: Entspricht 100 mW, also weniger als die Eingangsleistung von 1 W. Ein Verstärker mit +10 dB kann das nicht liefern.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 15: Leistungspegel in dBm"
+   {
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -23,7 +42,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 23,5 dB**\n\nEin Spannungsverhältnis rechnet man mit $20 \\cdot \\lg$ in Dezibel um, weil die Leistung mit dem Quadrat der Spannung wächst $(P = U^2/R)$.\n\n## Lösungsweg\n\n$$g = 20 \\cdot \\lg\\left(\\frac{U_2}{U_1}\\right)\\ \\text{dB} = 20 \\cdot \\lg(15)\\ \\text{dB} \\approx 20 \\cdot 1{,}176\\ \\text{dB} \\approx 23{,}5\\ \\text{dB}$$\n\n**Plausibilität:** Ein Spannungsverhältnis von 10 sind 20 dB, eines von 20 sind 26 dB. 15 liegt dazwischen.\n\n## Warum die anderen Antworten falsch sind\n\n- **11,7 dB**: Hier wurde mit $10 \\cdot \\lg$ gerechnet, wie für ein Leistungsverhältnis. Bei Spannungen fehlt dann das Quadrat.\n- **54 dB**: Natürlicher Logarithmus statt Zehnerlogarithmus: $20 \\cdot \\ln(15) \\approx 54{,}2$.\n- **15 dB**: Das Verhältnis wurde einfach als dB-Wert übernommen, ohne Logarithmus.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 15: Verstärkung/Gewinn"
+   {
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -33,7 +58,9 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 18 dB**\n\nNach der IARU-Empfehlung entspricht eine S-Stufe 6 dB, also einer Verdopplung der Empfängereingangsspannung.\n\n## Lösungsweg\n\nVon S4 bis S7 sind es $7 - 4 = 3$ S-Stufen:\n\n$$3 \\cdot 6\\ \\text{dB} = 18\\ \\text{dB}$$\n\nDas entspricht dem Spannungsfaktor $2^3 = 8$, denn $20 \\cdot \\lg(8) \\approx 18\\ \\text{dB}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **9 dB**: Hier wurde mit 3 dB pro S-Stufe gerechnet. 3 dB sind eine Verdopplung der *Leistung*. Eine S-Stufe ist aber eine Verdopplung der *Spannung* und damit 6 dB.\n- **15 dB**: Hier wurde mit 5 dB pro S-Stufe gerechnet. Diesen Wert gibt es nicht, die Empfehlung legt 6 dB fest.\n- **3 dB**: Das ist nur die Anzahl der S-Stufen, nicht ihr Wert in dB.\n",
   "quellen": [
-   "IARU Region 1, Technische Empfehlung R.1 (1981): eine S-Stufe entspricht 6 dB"
+   {
+    "text": "IARU Region 1, Technische Empfehlung R.1 (1981): eine S-Stufe entspricht 6 dB"
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -43,7 +70,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 435 Hz**\n\nppm heißt „parts per million“, also Millionstel: $1\\ \\text{ppm} = 10^{-6}$.\n\n## Lösungsweg\n\n$$\\Delta f = 435\\ \\text{MHz} \\cdot 10^{-6} = 435 \\cdot 10^{6}\\ \\text{Hz} \\cdot 10^{-6} = 435\\ \\text{Hz}$$\n\n**Merkregel:** 1 ppm von $x$ MHz sind $x$ Hz.\n\n## Warum die anderen Antworten falsch sind\n\n- **43,5 Hz**: Hier wurde mit $10^{-7}$ gerechnet, eine Zehnerpotenz zu viel.\n- **4,35 kHz**: Das wären 10 ppm $(10^{-5})$.\n- **4,35 MHz**: Das wäre 1 % $(10^{-2})$, also 10 000 ppm.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 11: Zehnerpotenzen"
+   {
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -53,8 +86,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 1,02 Ω**\n\nDer Widerstand eines Drahtes wächst mit der Länge und sinkt mit dem Querschnitt. Der Querschnitt ist eine Kreisfläche und muss aus dem Durchmesser berechnet werden.\n\n## Lösungsweg\n\n**Schritt 1:** Querschnitt aus dem Durchmesser $d = 0{,}2$ mm:\n\n$$A_\\text{Dr} = \\frac{d^2 \\cdot \\pi}{4} = \\frac{(0{,}2\\ \\text{mm})^2 \\cdot \\pi}{4} \\approx 0{,}0314\\ \\text{mm}^2$$\n\n**Schritt 2:** Widerstand mit $\\rho_\\text{Cu} = 0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m}$:\n\n$$R = \\frac{\\rho \\cdot l}{A_\\text{Dr}} = \\frac{0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m} \\cdot 1{,}8\\ \\text{m}}{0{,}0314\\ \\text{mm}^2} \\approx 1{,}03\\ \\Omega$$\n\nDas liegt am nächsten an 1,02 Ω. Der Katalogwert ergibt sich genau mit dem etwas genaueren Wert $\\rho_\\text{Cu} = 0{,}0178\\ \\Omega\\,\\text{mm}^2/\\text{m}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,26 Ω**: Der Durchmesser wurde als Radius eingesetzt ($A = \\pi \\cdot d^2$ statt $\\pi \\cdot d^2/4$). Der Querschnitt wird dadurch viermal zu groß.\n- **0,16 Ω**: Der Durchmesser wurde direkt als Fläche verwendet $(0{,}018 \\cdot 1{,}8 / 0{,}2)$.\n- **56,0 Ω**: So viel hätte erst ein etwa 98 m langer Draht dieser Dicke $(l = R \\cdot A / \\rho)$.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 11: Widerstand von Drähten",
-   "BNetzA Hilfsmittel, S. 21: spezifischer Widerstand Kupfer 0,018 Ω·mm²/m"
+   {
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Widerstand von Drähten",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.66
+   },
+   {
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Spezifischer Widerstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -64,7 +109,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 0,05 Ω**\n\nUnter Last fällt ein Teil der Leerlaufspannung am Innenwiderstand ab. Aus diesem Spannungsverlust und dem fließenden Strom ergibt sich $R_\\text{i}$.\n\n## Lösungsweg\n\n**Schritt 1:** Strom durch den Lastwiderstand (Ohmsches Gesetz mit der Klemmenspannung):\n\n$$I = \\frac{U_\\text{Kl}}{R_\\text{L}} = \\frac{4{,}8\\ \\text{V}}{1{,}2\\ \\Omega} = 4\\ \\text{A}$$\n\n**Schritt 2:** Spannung, die am Innenwiderstand verloren geht:\n\n$$\\Delta U = U_0 - U_\\text{Kl} = 5{,}0\\ \\text{V} - 4{,}8\\ \\text{V} = 0{,}2\\ \\text{V}$$\n\n**Schritt 3:** Innenwiderstand:\n\n$$R_\\text{i} = \\frac{\\Delta U}{I} = \\frac{0{,}2\\ \\text{V}}{4\\ \\text{A}} = 0{,}05\\ \\Omega$$\n\n**Probe:** $I = \\dfrac{5{,}0\\ \\text{V}}{1{,}2\\ \\Omega + 0{,}05\\ \\Omega} = 4\\ \\text{A}$, also $U_\\text{Kl} = 4\\ \\text{A} \\cdot 1{,}2\\ \\Omega = 4{,}8\\ \\text{V}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,17 Ω**: Hier wurde $\\Delta U$ durch den Lastwiderstand geteilt statt durch den Strom $(0{,}2\\ \\text{V} / 1{,}2\\ \\Omega \\approx 0{,}17)$. Volt durch Ohm ergibt aber einen Strom (in A), keinen Widerstand.\n- **0,25 Ω**: Probe: Mit $R_\\text{i} = 0{,}25\\ \\Omega$ wäre $U_\\text{Kl} = 5{,}0\\ \\text{V} \\cdot \\frac{1{,}2}{1{,}45} \\approx 4{,}14\\ \\text{V}$, nicht 4,8 V.\n- **8,2 Ω**: Probe: Mit $R_\\text{i} = 8{,}2\\ \\Omega$ würde die Klemmenspannung auf $5{,}0\\ \\text{V} \\cdot \\frac{1{,}2}{9{,}4} \\approx 0{,}64\\ \\text{V}$ zusammenbrechen.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 11: Ohmsches Gesetz, Innenwiderstand"
+   {
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Ohmsches Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.52
+   },
+   {
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Innenwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -74,7 +132,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 80,0 %**\n\nDer Wirkungsgrad ist das Verhältnis von abgegebener zu aufgenommener Leistung. Er kann nie über 100 % liegen.\n\n## Lösungsweg\n\n**Schritt 1:** Aufgenommene Leistung (Eingang):\n\n$$P_\\text{zu} = 5\\ \\text{V} \\cdot 3\\ \\text{A} = 15\\ \\text{W}$$\n\n**Schritt 2:** Abgegebene Leistung (Ausgang):\n\n$$P_\\text{ab} = 12\\ \\text{V} \\cdot 1\\ \\text{A} = 12\\ \\text{W}$$\n\n**Schritt 3:** Wirkungsgrad:\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}} \\cdot 100\\ \\% = \\frac{12\\ \\text{W}}{15\\ \\text{W}} \\cdot 100\\ \\% = 80\\ \\%$$\n\nDie übrigen 3 W werden im Wandler zu Wärme.\n\n## Warum die anderen Antworten falsch sind\n\n- **125 %**: Hier wurde $P_\\text{zu} / P_\\text{ab}$ gerechnet, also der Bruch umgedreht. Ein Wirkungsgrad über 100 % ist physikalisch unmöglich.\n- **28,6 %**: Probe: Dann kämen bei 15 W Eingangsleistung nur etwa 4,3 W heraus, der Wandler gibt aber 12 W ab.\n- **13,9 %**: Dieser Wert entsteht, wenn man die Größen falsch kombiniert, z. B. $5\\ \\text{V} / (12\\ \\text{V} \\cdot 3\\ \\text{A})$. Das ist kein Verhältnis zweier Leistungen.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 12: Leistung, Wirkungsgrad"
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -84,7 +155,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 2,5 W**\n\nDie Wärmeleistung an einem Widerstand wird mit dem **Effektivwert** berechnet. Gegeben ist aber die Amplitude, also der Spitzenwert.\n\n## Lösungsweg\n\n**Schritt 1:** Effektivwert aus der Amplitude $(\\hat{I} = I_\\text{eff} \\cdot \\sqrt{2})$:\n\n$$I_\\text{eff} = \\frac{\\hat{I}}{\\sqrt{2}} = \\frac{0{,}5\\ \\text{A}}{\\sqrt{2}} \\approx 0{,}354\\ \\text{A}$$\n\n**Schritt 2:** Leistung:\n\n$$P = I_\\text{eff}^2 \\cdot R = (0{,}354\\ \\text{A})^2 \\cdot 20\\ \\Omega = 0{,}125\\ \\text{A}^2 \\cdot 20\\ \\Omega = 2{,}5\\ \\text{W}$$\n\n**Kurzform:**\n\n$$P = \\frac{\\hat{I}^2 \\cdot R}{2}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **5,0 W**: Hier wurde mit dem Spitzenwert statt dem Effektivwert gerechnet $(0{,}5^2 \\cdot 20)$. Das ist die *Spitzen*leistung, nicht die mittlere Wärmeleistung.\n- **3,5 W**: Hier wurde die Spitzenleistung durch $\\sqrt{2}$ geteilt statt durch 2. Der Faktor $\\sqrt{2}$ gilt für Strom und Spannung. Die Leistung hängt vom Quadrat ab, deshalb wird durch $(\\sqrt{2})^2 = 2$ geteilt.\n- **10 W**: $0{,}5\\ \\text{A} \\cdot 20\\ \\Omega = 10$ ist die Spitzenspannung in Volt, keine Leistung.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 12: Effektiv- und Spitzenwerte, Leistung"
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Effektiv- und Spitzenwerte",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.61
+   },
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -94,7 +178,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 1,01 kWh**\n\nEnergie ist Leistung mal Zeit. Zuerst die Leistung aus Spannung und Strom bestimmen, dann mit der Betriebsdauer multiplizieren.\n\n## Lösungsweg\n\n**Schritt 1:** Leistung:\n\n$$P = U \\cdot I = 230\\ \\text{V} \\cdot 0{,}63\\ \\text{A} = 144{,}9\\ \\text{W}$$\n\n**Schritt 2:** Energie in 7 Stunden:\n\n$$W = P \\cdot t = 144{,}9\\ \\text{W} \\cdot 7\\ \\text{h} = 1014{,}3\\ \\text{Wh} \\approx 1{,}01\\ \\text{kWh}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0,14 kWh**: Das ist die Energie für nur *eine* Stunde. Die Betriebsdauer von 7 Stunden wurde vergessen.\n- **20,7 kWh**: Hier wurde die Leistung durch 7 geteilt statt mit 7 multipliziert $(144{,}9 / 7 \\approx 20{,}7)$. Watt pro Stunde ist aber keine Energieeinheit.\n- **2,56 kWh**: Hier wurde durch den Strom geteilt statt mit ihm multipliziert $(230 \\cdot 7 / 0{,}63 \\approx 2556)$.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 12: Leistung, Arbeit/Energie"
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Arbeit/Energie",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.41
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -104,8 +201,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: ca. 15,9 Ω**\n\nDer Blindwiderstand eines Kondensators sinkt mit steigender Frequenz und steigender Kapazität.\n\n## Lösungsweg\n\n$$X_\\text{C} = \\frac{1}{\\omega \\cdot C} = \\frac{1}{2 \\pi \\cdot f \\cdot C}$$\n\nWerte in Grundeinheiten: $f = 100\\ \\text{MHz} = 10^8\\ \\text{Hz}$, $C = 100\\ \\text{pF} = 10^{-10}\\ \\text{F}$.\n\n$$X_\\text{C} = \\frac{1}{2 \\pi \\cdot 10^{8}\\ \\text{Hz} \\cdot 10^{-10}\\ \\text{F}} = \\frac{1}{2\\pi \\cdot 10^{-2}}\\ \\Omega = \\frac{100}{2\\pi}\\ \\Omega \\approx 15{,}9\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **159 Ω**: Um den Faktor 10 daneben, das ist ein Fehler bei den Zehnerpotenzen. Genau 159 Ω hätte ein Kondensator mit 10 pF.\n- **31,8 Ω**: Hier fehlt im Nenner der Faktor 2 ($1/(\\pi f C)$ statt $1/(2 \\pi f C)$).\n- **3,2 Ω**: Um den Faktor 5 zu klein. Dahinter steckt kein naheliegender Rechenfehler.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 12: Kreisfrequenz",
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Kapazitiver Blindwiderstand"
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -115,8 +224,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: ca. 6,37 µF**\n\nAus Spannung und Strom ergibt sich der Blindwiderstand. Aus diesem und der Frequenz ergibt sich die Kapazität. Beide Messwerte sind Effektivwerte.\n\n## Lösungsweg\n\n**Schritt 1:** Blindwiderstand (Ohmsches Gesetz):\n\n$$X_\\text{C} = \\frac{U}{I} = \\frac{16\\ \\text{V}}{0{,}032\\ \\text{A}} = 500\\ \\Omega$$\n\n**Schritt 2:** $X_\\text{C} = \\dfrac{1}{2\\pi f C}$ nach $C$ umstellen:\n\n$$C = \\frac{1}{2\\pi \\cdot f \\cdot X_\\text{C}} = \\frac{1}{2\\pi \\cdot 50\\ \\text{Hz} \\cdot 500\\ \\Omega} \\approx 6{,}37 \\cdot 10^{-6}\\ \\text{F} = 6{,}37\\ \\mu\\text{F}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **4,5 µF**: Hier wurde die Spannung in den Spitzenwert umgerechnet $(16\\ \\text{V} \\cdot \\sqrt{2})$, der Strom aber nicht. Spannung und Strom müssen dieselbe Art von Wert sein. Das Ergebnis ist um $\\sqrt{2}$ zu klein.\n- **0,637 µF**: Um den Faktor 10 daneben, ein Fehler bei den Zehnerpotenzen (z. B. 32 mA als 3,2 mA).\n- **0,45 µF**: Beide Fehler zusammen, $\\sqrt{2}$ und Faktor 10.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 11: Ohmsches Gesetz",
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Kapazitiver Blindwiderstand"
+   {
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Ohmsches Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.52
+   },
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -126,7 +247,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 112,5 mH**\n\nDer $A_\\text{L}$-Wert gibt die Induktivität pro Windung zum Quadrat an. Die Induktivität wächst also mit dem **Quadrat** der Windungszahl.\n\n## Lösungsweg\n\n$$L = N^2 \\cdot A_\\text{L} = 300^2 \\cdot 1250\\ \\text{nH} = 90\\,000 \\cdot 1250\\ \\text{nH} = 112\\,500\\,000\\ \\text{nH}$$\n\nUmrechnen: $112\\,500\\,000\\ \\text{nH} = 112\\,500\\ \\mu\\text{H} = 112{,}5\\ \\text{mH}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **112,5 µH**: Beim Umrechnen um einen Vorsatz verrutscht: Nano → Mikro sind drei Stellen, nicht sechs.\n- **11,25 mH** und **1,125 mH**: Um den Faktor 10 bzw. 100 zu klein. Hier sind beim Umrechnen Nullen verloren gegangen.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Induktivität von Ringkernspulen"
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivität von Ringkernspulen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.19
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -136,7 +263,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 89**\n\n$L = N^2 \\cdot A_\\text{L}$ wird nach der Windungszahl umgestellt. Dabei die Einheiten angleichen: beide Größen in nH oder beide in H.\n\n## Lösungsweg\n\n$$N = \\sqrt{\\frac{L}{A_\\text{L}}} = \\sqrt{\\frac{2\\ \\text{mH}}{250\\ \\text{nH}}} = \\sqrt{\\frac{2\\,000\\,000\\ \\text{nH}}{250\\ \\text{nH}}} = \\sqrt{8000} \\approx 89{,}4$$\n\nGerundet: etwa 89 Windungen.\n\n## Warum die anderen Antworten falsch sind\n\n- **3**: Hier wurden 2 mH wie 2 µH behandelt: $\\sqrt{2000/250} \\approx 2{,}8$. Ein Vorsatz zu wenig.\n- **2828**: Ein Vorsatz zu viel, z. B. 2 mH als 2 H: $\\sqrt{8\\,000\\,000} \\approx 2828$.\n- **53**: Probe: $53^2 \\cdot 250\\ \\text{nH} \\approx 0{,}70\\ \\text{mH}$, also deutlich weniger als 2 mH.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Induktivität von Ringkernspulen"
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivität von Ringkernspulen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.19
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -146,7 +279,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 13,0 pF**\n\nBei der Reihenschaltung von Kondensatoren addieren sich die **Kehrwerte**. Die Gesamtkapazität ist deshalb immer kleiner als die kleinste Einzelkapazität (hier 22 pF).\n\n## Lösungsweg\n\nAlle Werte in pF: $C_1 = 0{,}10\\ \\text{nF} = 100\\ \\text{pF}$, $C_2 = 47\\ \\text{pF}$, $C_3 = 22\\ \\text{pF}$.\n\n$$\\frac{1}{C_\\text{G}} = \\frac{1}{100\\ \\text{pF}} + \\frac{1}{47\\ \\text{pF}} + \\frac{1}{22\\ \\text{pF}} \\approx (0{,}0100 + 0{,}0213 + 0{,}0455)\\ \\frac{1}{\\text{pF}} = 0{,}0767\\ \\frac{1}{\\text{pF}}$$\n\n$$C_\\text{G} = \\frac{1}{0{,}0767}\\ \\text{pF} \\approx 13{,}0\\ \\text{pF}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **169 pF**: Die Kapazitäten wurden einfach addiert $(100 + 47 + 22)$. So rechnet man bei der *Parallel*schaltung.\n- **16,9 pF**: Die Summe mit einem zusätzlichen Fehler um den Faktor 10, ebenfalls Parallelschaltung.\n- **0,13 nF**: Das sind 130 pF, also ein Fehler um den Faktor 10 beim Umrechnen. Außerdem ist der Wert größer als 22 pF, was bei einer Reihenschaltung nicht sein kann.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Kondensatoren in Reihenschaltung"
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kondensatoren in Reihenschaltung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.66
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -156,8 +295,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: |Z| = 188 Ω**\n\nWirkwiderstand und Blindwiderstand stehen in einer Reihenschaltung senkrecht aufeinander, weil Strom und Spannung am Kondensator um 90° phasenverschoben sind. Sie werden deshalb **geometrisch** addiert (Satz des Pythagoras), nicht einfach.\n\n## Lösungsweg\n\n**Schritt 1:** Blindwiderstand des Kondensators:\n\n$$X_\\text{C} = \\frac{1}{2\\pi \\cdot f \\cdot C} = \\frac{1}{2\\pi \\cdot 10^{6}\\ \\text{Hz} \\cdot 10^{-9}\\ \\text{F}} \\approx 159\\ \\Omega$$\n\n**Schritt 2:** Betrag des Scheinwiderstands:\n\n$$|Z| = \\sqrt{R^2 + X_\\text{C}^2} = \\sqrt{(100\\ \\Omega)^2 + (159\\ \\Omega)^2} \\approx 188\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **259 Ω**: Hier wurden $R$ und $X_\\text{C}$ einfach addiert $(100 + 159)$. Das ist falsch, weil beide um 90° phasenverschoben sind.\n- **159 Ω**: Das ist nur der Blindwiderstand $X_\\text{C}$, der Widerstand $R$ fehlt.\n- **636 Ω**: Das wäre der Scheinwiderstand mit einer *Spule* von 100 µH statt des Kondensators $(X_\\text{L} = 2\\pi f L \\approx 628\\ \\Omega)$.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 12: Kreisfrequenz, Scheinwiderstand",
-   "BNetzA Hilfsmittel, Formelsammlung S. 13: Kapazitiver Blindwiderstand"
+   {
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Scheinwiderstand",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.67
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -167,7 +318,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 15,9 kHz**\n\nBeim Reihenschwingkreis hängt die Bandbreite nur vom Verlustwiderstand und von der Induktivität ab: $B = \\dfrac{R_\\text{s}}{2\\pi \\cdot L}$.\n\n## Lösungsweg\n\n$$B = \\frac{R_\\text{s}}{2\\pi \\cdot L} = \\frac{10\\ \\Omega}{2\\pi \\cdot 100 \\cdot 10^{-6}\\ \\text{H}} \\approx 15\\,915\\ \\text{Hz} \\approx 15{,}9\\ \\text{kHz}$$\n\n**Gegenprobe über die Güte:**\n\n$$f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}} = \\frac{1}{2\\pi\\sqrt{10^{-4}\\ \\text{H} \\cdot 10^{-8}\\ \\text{F}}} \\approx 159\\ \\text{kHz}, \\qquad X_\\text{L} = 2\\pi f_0 L = 100\\ \\Omega$$\n\n$$Q = \\frac{X_\\text{L}}{R_\\text{s}} = \\frac{100\\ \\Omega}{10\\ \\Omega} = 10, \\qquad B = \\frac{f_0}{Q} = \\frac{159\\ \\text{kHz}}{10} \\approx 15{,}9\\ \\text{kHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **159 kHz**: Das ist die Resonanzfrequenz $f_0$, nicht die Bandbreite.\n- **1,59 kHz**: Um den Faktor 10 zu klein, ein Fehler bei den Zehnerpotenzen.\n- **159 Hz**: Um den Faktor 100 zu klein, ein Fehler bei den Zehnerpotenzen.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 14: Schwingkreis (Reihenschwingkreis)"
+   {
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Schwingkreis",
+    "w": 0.85,
+    "x": 0.12,
+    "y": 0.25
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -177,7 +334,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 11,8 dB**\n\nDie Leistungsverstärkung ist das Verhältnis von Ausgangs- zu Eingangsleistung, in dB mit $10 \\cdot \\lg$.\n\n## Lösungsweg\n\n**Schritt 1:** Leistungsverhältnis:\n\n$$\\frac{P_2}{P_1} = \\frac{38\\ \\text{W}}{2{,}5\\ \\text{W}} = 15{,}2$$\n\n**Schritt 2:** In dB:\n\n$$g = 10 \\cdot \\lg(15{,}2)\\ \\text{dB} \\approx 11{,}8\\ \\text{dB}$$\n\n**Plausibilität:** Faktor 10 sind 10 dB, Faktor 20 sind 13 dB. 15,2 liegt dazwischen.\n\n## Warum die anderen Antworten falsch sind\n\n- **23,6 dB**: Hier wurde mit $20 \\cdot \\lg$ gerechnet. Der Faktor 20 gilt für Spannungsverhältnisse, nicht für Leistungen.\n- **15,2 dB**: Das ist das Leistungsverhältnis selbst, ohne Umrechnung in dB.\n- **17,7 dB**: Probe: 17,7 dB entsprächen einem Faktor von etwa 59, also rund 147 W am Ausgang statt 38 W.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 15: Verstärkung/Gewinn"
+   {
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -187,7 +350,13 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 10,4 kHz**\n\nNach Carson ist die FM-Bandbreite ungefähr das Doppelte der Summe aus Frequenzhub und höchster Modulationsfrequenz. In dieser Bandbreite liegen etwa 99 % der Signalleistung.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max}) = 2 \\cdot (2{,}5\\ \\text{kHz} + 2{,}7\\ \\text{kHz}) = 2 \\cdot 5{,}2\\ \\text{kHz} = 10{,}4\\ \\text{kHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **2,5 kHz**: Das ist nur der Frequenzhub.\n- **12,5 kHz**: Das ist das übliche Kanalraster im 2-m- und 70-cm-Band, kein Rechenergebnis.\n- **5,5 kHz**: Dieser Wert passt zu keinem Rechenschritt. Schon die Klammer allein ergibt 5,2 kHz, und die Formel verlangt noch den Faktor 2.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 16: Frequenzmodulation, Carson-Bandbreite"
+   {
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
@@ -197,7 +366,20 @@
   "geprueft_von": [],
   "md": "**Richtige Antwort: 49,7 MHz**\n\nDie Spiegelfrequenz liegt spiegelbildlich zur Empfangsfrequenz auf der anderen Seite des Oszillators, im Abstand der Zwischenfrequenz. Auch sie ergibt nach dem Mischen die ZF.\n\n## Lösungsweg\n\n**Schritt 1:** Zwischenfrequenz (Oszillator liegt über der Empfangsfrequenz):\n\n$$f_\\text{ZF} = f_\\text{OSZ} - f_\\text{E} = 39\\ \\text{MHz} - 28{,}3\\ \\text{MHz} = 10{,}7\\ \\text{MHz}$$\n\n**Schritt 2:** Spiegelfrequenz:\n\n$$f_\\text{S} = 2 \\cdot f_\\text{OSZ} - f_\\text{E} = f_\\text{OSZ} + f_\\text{ZF} = 39\\ \\text{MHz} + 10{,}7\\ \\text{MHz} = 49{,}7\\ \\text{MHz}$$\n\n**Probe:** $49{,}7\\ \\text{MHz} - 39\\ \\text{MHz} = 10{,}7\\ \\text{MHz}$. Auch dieses Signal landet auf der ZF.\n\n## Warum die anderen Antworten falsch sind\n\n- **17,6 MHz**: Hier wurde die ZF auf der falschen Seite abgezogen $(28{,}3 - 10{,}7)$. Ein Signal bei 17,6 MHz ergibt mit 39 MHz eine Differenz von 21,4 MHz, also nicht die ZF.\n- **67,3 MHz**: Das ist die Summe $f_\\text{OSZ} + f_\\text{E}$, also ein Mischprodukt am *Ausgang* des Mischers. Ein Eingangssignal auf 67,3 MHz ergäbe mit 39 MHz die Differenz 28,3 MHz und nicht die ZF von 10,7 MHz.\n- **39 MHz**: Das ist die Oszillatorfrequenz selbst.\n",
   "quellen": [
-   "BNetzA Hilfsmittel, Formelsammlung S. 14: ZF und Spiegelfrequenzen"
+   {
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Zwischenfrequenz",
+    "w": 0.8,
+    "x": 0.12,
+    "y": 0.59
+   },
+   {
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Spiegelfrequenz",
+    "w": 0.8,
+    "x": 0.12,
+    "y": 0.69
+   }
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",

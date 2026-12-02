@@ -5,6 +5,7 @@ import 'package:markdown/markdown.dart' as md;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'aid.dart';
 import 'data.dart';
 
 const String GITHUB_ISSUES_URL = 'https://github.com/specht/hamfisted/issues/new';
@@ -195,6 +196,65 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
   );
 }
 
+/// Quellenangaben; Hilfsmittel-Abschnitte und Links lassen sich antippen.
+class SourceList extends StatelessWidget {
+  final List quellen;
+  const SourceList(this.quellen, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle style = TextStyle(fontSize: 13, color: Colors.grey[700]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Quellen', style: style.copyWith(fontWeight: FontWeight.bold)),
+        for (final q in quellen) _source(context, q, style),
+      ],
+    );
+  }
+
+  Widget _source(BuildContext context, dynamic q, TextStyle style) {
+    // Ältere Exporte: reine Strings
+    if (q is String) q = {'text': q};
+    final String text = q['text'] ?? '';
+    VoidCallback? onTap;
+    IconData icon = Icons.notes;
+    if (q['hilfsmittel_bild'] != null) {
+      icon = Icons.menu_book_outlined;
+      final target = AidTarget(q['hilfsmittel_bild'],
+          (q['x'] as num).toDouble(), (q['y'] as num).toDouble(),
+          width: (q['w'] as num? ?? 0.5).toDouble());
+      onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
+    } else if (q['url'] != null) {
+      icon = Icons.open_in_new;
+      onTap = () => launchUrl(Uri.parse(q['url']),
+          mode: LaunchMode.externalApplication);
+    }
+    final Widget row = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: onTap != null ? PRIMARY : Colors.grey),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              text,
+              style: onTap == null
+                  ? style
+                  : style.copyWith(
+                      color: PRIMARY,
+                      decoration: TextDecoration.underline,
+                      decorationColor: PRIMARY.withValues(alpha: 0.4)),
+            ),
+          ),
+        ],
+      ),
+    );
+    return onTap == null ? row : InkWell(onTap: onTap, child: row);
+  }
+}
+
 /// Aufklappbare Karte mit der Erklärung zu einer Frage.
 class ExplanationCard extends StatelessWidget {
   final String qid;
@@ -255,10 +315,7 @@ class ExplanationCard extends StatelessWidget {
             if (quellen.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(
-                  'Quellen: ${quellen.join('; ')}',
-                  style: TextStyle(fontSize: 12, color: Colors.grey[700]),
-                ),
+                child: SourceList(quellen),
               ),
             Align(
               alignment: Alignment.centerRight,

@@ -20,7 +20,7 @@ typ: rechnung            # rechnung | verstaendnis | vorschrift
 status: entwurf          # entwurf | geprueft
 geprueft_von: []         # Namen, wer den Text fachlich geprüft hat
 quellen:
-  - "BNetzA Hilfsmittel, Formelsammlung S. 11 (Innenwiderstand)"
+  - "Hilfsmittel S. 11: Innenwiderstand"
 ---
 **Richtige Antwort: 0,05 Ω**
 
@@ -52,8 +52,23 @@ falsch = {"c": ...}      # optional
 | `typ`          | ja      | `rechnung` (maschinell nachgerechnet), `verstaendnis`, `vorschrift` |
 | `status`       | ja      | `entwurf` oder `geprueft` (Prüfung durch Menschen, siehe unten) |
 | `geprueft_von` | ja      | Liste der Prüfer; leer bei `entwurf`, mindestens ein Name bei `geprueft` |
-| `quellen`      | ja      | mindestens eine Quelle; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
+| `quellen`      | ja      | mindestens eine Quelle, Format siehe unten; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
 | `toleranz`     | nein    | relative Toleranz für den Zahlenvergleich (Standard 0,02), nur mit Begründung im Text |
+
+### Quellen
+
+Eine Quelle pro Eintrag. In der App lassen sich Quellen antippen:
+
+| Form | Beispiel | In der App |
+|---|---|---|
+| `Hilfsmittel S. <Seite>: <Abschnitt>` | `Hilfsmittel S. 13: Kapazitiver Blindwiderstand` | springt in den Hilfsmitteln an genau diese Stelle |
+| `<Text> <https://…>` | `§ 16 AFuV <https://www.gesetze-im-internet.de/afuv_2005/__16.html>` | öffnet den Link |
+| freier Text | `IARU Region 1, Technische Empfehlung R.1` | nur Text |
+
+Seite ist die **gedruckte** Seitenzahl der BNetzA-Hilfsmittel. Der Abschnitt muss in
+`explanations/hilfsmittel_abschnitte.json` stehen, sonst meldet das Prüfskript einen
+Fehler. Damit kann keine Quelle auf eine falsche Seite zeigen. Neue Abschnitte dort mit
+Position (Anteil von Seitenbreite/-höhe der Überschrift) ergänzen.
 
 ### Text (Markdown)
 

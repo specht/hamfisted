@@ -24,7 +24,7 @@ typ: rechnung
 status: entwurf
 geprueft_von: []
 quellen:
-  - "Quelle"
+  - "Hilfsmittel S. 11: Innenwiderstand"
 ---
 **Richtige Antwort: 0,05 Ω**
 
@@ -95,6 +95,44 @@ class TestOptionen(unittest.TestCase):
         self.assertAlmostEqual(ce.rundungstoleranz('89'), 0.5)
         # Vorsatz wird mit umgerechnet
         self.assertAlmostEqual(ce.option_werte('15,9 kHz', 'Hz')[0][1], 50)
+
+
+class TestQuellen(unittest.TestCase):
+    def setUp(self):
+        self.abschnitte = ce.lade_abschnitte()
+
+    def test_hilfsmittel_abschnitt(self):
+        q = ce.parse_quelle('Hilfsmittel S. 13: kapazitiver Blindwiderstand', self.abschnitte)
+        self.assertEqual(q['hilfsmittel_bild'], 15)
+        self.assertEqual(q['text'], 'Hilfsmittel S. 13: Kapazitiver Blindwiderstand')
+
+    def test_falsche_seite(self):
+        with self.assertRaisesRegex(ce.Fehler, 'gibt es auf S. 12 nicht'):
+            ce.parse_quelle('Hilfsmittel S. 12: Kapazitiver Blindwiderstand', self.abschnitte)
+
+    def test_altes_format_abgelehnt(self):
+        with self.assertRaises(ce.Fehler):
+            ce.parse_quelle('BNetzA Hilfsmittel, Formelsammlung S. 13: Kapazitiver Blindwiderstand',
+                            self.abschnitte)
+
+    def test_url(self):
+        q = ce.parse_quelle('§ 16 AFuV <https://www.gesetze-im-internet.de/afuv_2005/__16.html>',
+                            self.abschnitte)
+        self.assertEqual(q, {'text': '§ 16 AFuV',
+                             'url': 'https://www.gesetze-im-internet.de/afuv_2005/__16.html'})
+
+    def test_text(self):
+        self.assertEqual(ce.parse_quelle('IARU R.1', self.abschnitte), {'text': 'IARU R.1'})
+
+    def test_abschnitte_plausibel(self):
+        for seite, abschnitte in self.abschnitte.items():
+            for titel, pos in abschnitte.items():
+                x, y = pos[0], pos[1]
+                self.assertTrue(0 <= x < 1 and 0 <= y < 1, f'{seite} {titel}')
+                if len(pos) > 2:
+                    self.assertTrue(0.3 <= pos[2] <= 1, f'{seite} {titel}')
+                bild = ce.ROOT / 'assets' / f'hilfsmittel-{int(seite) + 2}-300.jpg'
+                self.assertTrue(bild.exists(), bild)
 
 
 class TestRechnung(unittest.TestCase):

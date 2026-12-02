@@ -1,0 +1,100 @@
+{
+  "_info": "Abschnitte der BNetzA-Hilfsmittel (Stand 12.06.2024), wie sie in Quellenangaben zitiert werden dürfen. Schlüssel: gedruckte Seitenzahl. x/y: linke obere Ecke der Überschrift als Anteil von Seitenbreite/-höhe, optional w: angezeigte Breite als Anteil der Seitenbreite (Standard 0,5, für Abschnitte über die ganze Seitenbreite größer). Die Bilddatei assets/hilfsmittel-<n>-*.jpg hat n = Seite + 2.",
+  "seiten": {
+    "11": {
+      "Formelsammlung": [0.12, 0.08],
+      "Zehnerpotenzen": [0.12, 0.18],
+      "Zweierpotenzen": [0.70, 0.18],
+      "Widerstände": [0.12, 0.48],
+      "Ohmsches Gesetz": [0.12, 0.52],
+      "Innenwiderstand": [0.12, 0.60],
+      "Widerstand von Drähten": [0.12, 0.66],
+      "Farbcode von Widerständen": [0.52, 0.51]
+    },
+    "12": {
+      "Widerstände in Reihenschaltung": [0.12, 0.09],
+      "Widerstände in Parallelschaltung": [0.52, 0.09],
+      "Spannungsteiler": [0.12, 0.21],
+      "Stromteiler": [0.52, 0.22],
+      "Vorzugsreihen": [0.12, 0.29, 0.85],
+      "Leistung": [0.12, 0.41],
+      "Arbeit/Energie": [0.52, 0.41],
+      "Wirkungsgrad": [0.52, 0.47],
+      "Effektiv- und Spitzenwerte": [0.12, 0.61],
+      "Periodendauer": [0.12, 0.70],
+      "Kreisfrequenz": [0.52, 0.61],
+      "Scheinwiderstand": [0.52, 0.67]
+    },
+    "13": {
+      "Induktiver Blindwiderstand": [0.12, 0.12],
+      "Induktivitäten in Reihenschaltung": [0.12, 0.18],
+      "Induktivitäten in Parallelschaltung": [0.12, 0.24],
+      "Induktivität der Ringspule": [0.12, 0.31],
+      "Induktivität einer langen Zylinderspule": [0.52, 0.12],
+      "Induktivität von Ringkernspulen": [0.52, 0.19],
+      "Magnetische Feldstärke in einer Ringspule": [0.52, 0.26],
+      "Magnetische Flussdichte": [0.52, 0.33],
+      "Übersetzungsverhältnis": [0.12, 0.46],
+      "Belastbarkeit von Wicklungen": [0.52, 0.46],
+      "Kapazitiver Blindwiderstand": [0.12, 0.60],
+      "Kondensatoren in Reihenschaltung": [0.12, 0.66],
+      "Kondensatoren in Parallelschaltung": [0.12, 0.72],
+      "Elektrische Feldstärke im homogenen Feld": [0.52, 0.60],
+      "Kapazität eines Kondensators": [0.52, 0.65]
+    },
+    "14": {
+      "RC-Tiefpass / RC-Hochpass": [0.12, 0.12],
+      "RL-Tiefpass / RL-Hochpass": [0.52, 0.12],
+      "Schwingkreis": [0.12, 0.25, 0.85],
+      "Transistor": [0.12, 0.38, 0.85],
+      "Zwischenfrequenz": [0.12, 0.59, 0.8],
+      "Spiegelfrequenz": [0.12, 0.69, 0.8]
+    },
+    "15": {
+      "Leistungs- und Spannungspegel": [0.12, 0.12],
+      "Verstärkung/Gewinn": [0.12, 0.25],
+      "Dämpfung/Verluste": [0.12, 0.31],
+      "Pegeltabelle": [0.52, 0.12],
+      "ERP": [0.12, 0.47],
+      "EIRP": [0.52, 0.47],
+      "Feldstärke im Fernfeld einer Antenne": [0.12, 0.56],
+      "Gewinn von Antennen": [0.12, 0.66],
+      "Parabolspiegelantenne": [0.52, 0.65]
+    },
+    "16": {
+      "Thermisches Rauschen": [0.12, 0.12],
+      "Rauschzahl": [0.52, 0.12],
+      "Signal-Rausch-Verhältnis (SNR)": [0.12, 0.27],
+      "Shannon-Hartley-Gesetz": [0.12, 0.36],
+      "Modulationsgrad": [0.12, 0.51],
+      "AM-Bandbreite": [0.12, 0.61],
+      "Modulationsindex": [0.12, 0.73],
+      "Carson-Bandbreite": [0.52, 0.73]
+    },
+    "17": {
+      "Wellenlänge und Frequenz": [0.12, 0.09],
+      "Verkürzungsfaktor von HF-Leitungen": [0.52, 0.12],
+      "Stehwellenverhältnis": [0.12, 0.33],
+      "Reflexionsfaktor": [0.12, 0.47],
+      "Rücklaufende Leistung": [0.52, 0.33],
+      "Wellenwiderstand von HF-Leitungen": [0.12, 0.61],
+      "Koaxiale Leitungen": [0.12, 0.68],
+      "Symmetrische Zweidrahtleitungen": [0.52, 0.61],
+      "Viertelwellentransformator": [0.52, 0.70]
+    },
+    "18": {
+      "Höchste brauchbare Frequenz": [0.12, 0.12],
+      "Empfindlichkeit von Messsystemen": [0.12, 0.22],
+      "Relativer maximaler Fehler": [0.12, 0.33],
+      "Abtasttheorem": [0.12, 0.43],
+      "Datenübertragungs-/Symbolrate": [0.12, 0.57]
+    },
+    "19": {
+      "Formelzeichen, Konstanten und Tabellen": [0.12, 0.09]
+    },
+    "21": {
+      "Spezifischer Widerstand": [0.12, 0.09],
+      "Relative Dielektrizitätszahl": [0.12, 0.27]
+    }
+  }
+}

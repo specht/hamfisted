@@ -8,6 +8,18 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'data.dart';
 
+/// Ziel für einen Sprung in die Hilfsmittel, z. B. aus einer Quellenangabe.
+/// [image] ist die Nummer der Bilddatei (gedruckte Seite + 2), [x] und [y]
+/// die Position des Abschnitts als Anteil von Seitenbreite und -höhe.
+class AidTarget {
+  final int image;
+  final double x;
+  final double y;
+  /// Sichtbare Breite als Anteil der Seitenbreite (bestimmt den Zoom).
+  final double width;
+  const AidTarget(this.image, this.x, this.y, {this.width = 0.5});
+}
+
 class Bookmark {
   final int page;
   final String title;
@@ -42,7 +54,9 @@ class _AidState extends State<Aid>
   double containerHeight = 100.0;
   double currentScale = 1.0;
   double currentTransformY = 0.0;
-  final Map<String, MemoryImage> _previewCache = {};
+  bool _initialTargetHandled = false;
+  AidTarget? _highlight;
+  bool _highlightVisible = false;
 
   @override
   void initState() {
@@ -117,6 +131,52 @@ class _AidState extends State<Aid>
     controller.forward();
   }
 
+  /// Zoomt auf einen Abschnitt und hebt ihn kurz hervor.
+  void _goToTarget(AidTarget target) {
+    final double pageWidth = containerWidth - 16.0;
+    final double scale =
+        (containerWidth / ((target.width + 0.06) * pageWidth)).clamp(1.0, 5.0);
+    final double pageImageHeight = pageWidth / (210 / 297);
+    final double totalHeight = 24 * _pageHeight + 8;
+    // Punkt im Inhalt, der oben links im Bild landen soll
+    final double cx = 8 + target.x * pageWidth - 0.04 * pageWidth;
+    final double cy = 8 +
+        (target.image - 1) * _pageHeight +
+        target.y * pageImageHeight -
+        0.03 * pageImageHeight;
+    double tx = -cx * scale;
+    double ty = -cy * scale;
+    tx = tx.clamp(containerWidth - containerWidth * scale, 0.0);
+    ty = ty.clamp(containerHeight - totalHeight * scale, 0.0);
+
+    final Matrix4 targetTransform = Matrix4.identity()
+      ..scale(scale)
+      ..translate(tx / scale, ty / scale);
+
+    final controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    final animation = Matrix4Tween(
+      begin: _transformationController.value,
+      end: targetTransform,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
+    animation.addListener(() {
+      _transformationController.value = animation.value;
+    });
+    controller.forward().then((_) {
+      controller.dispose();
+      if (!mounted) return;
+      setState(() {
+        _highlight = target;
+        _highlightVisible = true;
+      });
+      Future.delayed(const Duration(milliseconds: 1800), () {
+        if (mounted) setState(() => _highlightVisible = false);
+      });
+    });
+  }
+
   @override
   bool get wantKeepAlive => true;
 
@@ -131,6 +191,10 @@ class _AidState extends State<Aid>
   Widget _buildPage(int index, double width, double dpr) {
     double previewOpacity = 1.0 - (currentScale - 1.5).clamp(0.0, 1.0);
     double svgOpacity = (currentScale - 1.2).clamp(0.0, 1.0);
+    final AidTarget? highlight =
+        (_highlight != null && _highlight!.image == index + 1)
+            ? _highlight
+            : null;
 
     return Stack(children: [
       Opacity(
@@ -153,6 +217,32 @@ class _AidState extends State<Aid>
         //           : Container();
         //     }),
       ),
+      if (highlight != null)
+        Positioned.fill(
+          child: LayoutBuilder(builder: (context, c) {
+            return Stack(children: [
+              Positioned(
+                left: (highlight.x - 0.02) * c.maxWidth,
+                top: (highlight.y - 0.01) * c.maxHeight,
+                width: (highlight.width - 0.06) * c.maxWidth,
+                height: 0.035 * c.maxHeight,
+                child: IgnorePointer(
+                  child: AnimatedOpacity(
+                    opacity: _highlightVisible ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 600),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: YELLOW.withValues(alpha: 0.35),
+                        border: Border.all(color: YELLOW, width: 2),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ]);
+          }),
+        ),
     ]);
   }
 
@@ -205,6 +295,14 @@ class _AidState extends State<Aid>
         builder: (context, constraints) {
           containerWidth = constraints.maxWidth;
           containerHeight = constraints.maxHeight;
+          if (!_initialTargetHandled) {
+            _initialTargetHandled = true;
+            final Object? args = ModalRoute.of(context)?.settings.arguments;
+            if (args is AidTarget) {
+              WidgetsBinding.instance
+                  .addPostFrameCallback((_) => _goToTarget(args));
+            }
+          }
           double upperLimit =
               (containerHeight * (-0.1) - currentTransformY) / currentScale;
           double lowerLimit = (containerHeight -

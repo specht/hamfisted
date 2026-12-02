@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / 'bnetza-2024' / 'fragenkatalog3b.json'
 EXPLANATIONS_DIR = ROOT / 'explanations' / '2024'
 EXPORT_PATH = ROOT / 'data' / 'explanations.json'
+ABSCHNITTE_PATH = ROOT / 'explanations' / 'hilfsmittel_abschnitte.json'
+# Bilddatei assets/hilfsmittel-<n>-*.jpg zu gedruckter Seite s: n = s + 2
+HILFSMITTEL_BILD_OFFSET = 2
 
 TYPEN = {'rechnung', 'verstaendnis', 'vorschrift'}
 STATUS = {'entwurf', 'geprueft'}
@@ -140,6 +143,52 @@ def lade_erklaerung(path):
     code = bloecke[0] if bloecke else None
     anzeige = PRUEFBLOCK_RE.sub('', body).strip() + '\n'
     return meta, anzeige, code
+
+
+# ---------------------------------------------------------------------------
+# Quellenangaben
+# ---------------------------------------------------------------------------
+
+def lade_abschnitte(path=ABSCHNITTE_PATH):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)['seiten']
+
+
+HILFSMITTEL_RE = re.compile(r'^Hilfsmittel S\. (\d+): (.+)$')
+URL_RE = re.compile(r'^(.*?)\s*<(https://[^>\s]+)>$')
+
+
+def parse_quelle(text, abschnitte):
+    """Zerlegt eine Quellenangabe in ein Objekt für die App.
+
+    - `Hilfsmittel S. 13: Kapazitiver Blindwiderstand` muss einen Abschnitt aus
+      explanations/hilfsmittel_abschnitte.json nennen und wird zu einem Sprung
+      an genau diese Stelle der Hilfsmittel.
+    - `Beliebiger Text <https://...>` wird zu einem Link.
+    - Alles andere bleibt reiner Text.
+    """
+    m = HILFSMITTEL_RE.match(text)
+    if m:
+        seite, titel = m.group(1), m.group(2).strip()
+        if seite not in abschnitte:
+            raise Fehler(f'Quelle {text!r}: Seite {seite} hat keine bekannten Abschnitte')
+        treffer = [t for t in abschnitte[seite] if t.lower() == titel.lower()]
+        if not treffer:
+            raise Fehler(f'Quelle {text!r}: Abschnitt {titel!r} gibt es auf S. {seite} nicht. '
+                         f'Bekannt: {", ".join(abschnitte[seite])}')
+        pos = abschnitte[seite][treffer[0]]
+        x, y = pos[0], pos[1]
+        w = pos[2] if len(pos) > 2 else 0.5
+        return {'text': f'Hilfsmittel S. {seite}: {treffer[0]}',
+                'hilfsmittel_bild': int(seite) + HILFSMITTEL_BILD_OFFSET,
+                'x': x, 'y': y, 'w': w}
+    if re.search(r'Hilfsmittel', text) and 'BNetzA' in text:
+        raise Fehler(f'Quelle {text!r}: Hilfsmittel bitte als '
+                     f'"Hilfsmittel S. <Seite>: <Abschnitt>" angeben')
+    m = URL_RE.match(text)
+    if m:
+        return {'text': m.group(1), 'url': m.group(2)}
+    return {'text': text}
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +319,7 @@ def pruefe_rechnung(frage, code, rtol):
     return hinweise, sorted(falsch.keys())
 
 
-def pruefe_datei(path, katalog):
+def pruefe_datei(path, katalog, abschnitte=None):
     """Prüft eine Erklärungsdatei. Liefert (eintrag_fuer_export, hinweise).
     Wirft Fehler bei Verstößen."""
     meta, anzeige, code = lade_erklaerung(path)
@@ -299,6 +348,9 @@ def pruefe_datei(path, katalog):
         raise Fehler('quellen fehlt oder ist leer')
     if typ == 'vorschrift' and not any('§' in q for q in quellen):
         raise Fehler('Vorschriften-Erklärung braucht eine Quelle mit §-Angabe')
+    if abschnitte is None:
+        abschnitte = lade_abschnitte()
+    quellen_export = [parse_quelle(q, abschnitte) for q in quellen]
 
     if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
         raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
@@ -325,7 +377,7 @@ def pruefe_datei(path, katalog):
         'typ': typ,
         'status': status,
         'geprueft_von': pruefer,
-        'quellen': quellen,
+        'quellen': quellen_export,
         'rechnung_geprueft': rechnung_geprueft,
         'md': anzeige,
     }
@@ -341,6 +393,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     katalog = lade_katalog()
+    abschnitte = lade_abschnitte()
     dateien = sorted(EXPLANATIONS_DIR.glob('*.md'))
     if args.fragen:
         dateien = [d for d in dateien if d.stem in args.fragen]
@@ -349,7 +402,7 @@ def main(argv=None):
     export = {}
     for path in dateien:
         try:
-            eintrag, hinweise = pruefe_datei(path, katalog)
+            eintrag, hinweise = pruefe_datei(path, katalog, abschnitte)
             export[f'2024_{path.stem}'] = eintrag
             zusatz = []
             if eintrag['rechnung_geprueft']:
