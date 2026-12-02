@@ -19,7 +19,24 @@ const YELLOW = Color(0xfff2c94c);
 const RED = Color(0xff992413);
 const PRIMARY = Color(0xff1d5479);
 const GREY = Color(0xffe0e0e0);
-const double MAX_WIDTH = 400;
+// Größte Breite der Fragen- und Antwortbilder (auf Handys die Bildschirmbreite)
+const double MAX_WIDTH = 480;
+
+/// Größte Breite der Inhaltsspalte; auf Tablets bleibt sie mittig.
+const double CONTENT_MAX_WIDTH = 640;
+
+/// Innenrand für Listen: seitlich so viel, dass die Inhaltsspalte höchstens
+/// [CONTENT_MAX_WIDTH] breit ist. [safeBottom] für Seiten ohne Menüleiste.
+EdgeInsets contentPadding(BuildContext context,
+    {bool safeBottom = false, double bottom = 0}) {
+  final double side =
+      max(0.0, (MediaQuery.sizeOf(context).width - CONTENT_MAX_WIDTH) / 2);
+  return EdgeInsets.fromLTRB(
+      side,
+      0,
+      side,
+      bottom + (safeBottom ? MediaQuery.of(context).viewPadding.bottom : 0));
+}
 
 const String ROOT_HID = '2024';
 const ICON_SIZE = 28.0;

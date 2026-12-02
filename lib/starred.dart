@@ -250,6 +250,7 @@ class _StarredState extends State<Starred> {
         title: const Text("Gemerkte Fragen"),
       ),
       body: ListView(
+        padding: contentPadding(context, safeBottom: true),
         children: cards,
       ),
     );

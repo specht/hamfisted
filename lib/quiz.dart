@@ -654,6 +654,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           children: [
             Container(
               child: ListView(
+                padding: contentPadding(context),
                 controller: _listController,
                 children: cards,
               ),

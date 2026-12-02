@@ -1261,6 +1261,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
       body: Padding(
         padding: EdgeInsets.zero,
         child: ListView(
+          padding: contentPadding(context),
           children: cards,
         ),
       ),

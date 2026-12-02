@@ -50,6 +50,7 @@ class _ExamOverviewState extends State<ExamOverview> {
         title: const Text("Prüfungssimulation"),
       ),
       body: ListView(
+        padding: contentPadding(context, safeBottom: true),
         children: [
           for (String exam in ['N', 'E', 'A', 'B', 'V'])
             Card(

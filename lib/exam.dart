@@ -139,8 +139,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
           child: Padding(
             padding: EdgeInsets.zero,
             child: ListView(
-              padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewPadding.bottom + 4),
+              padding: contentPadding(context, safeBottom: true, bottom: 4),
               children: [
                 const Padding(
                   padding: EdgeInsets.all(8.0),
@@ -658,6 +657,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
           padding: EdgeInsets.zero,
           child: Scrollbar(
             child: ListView(
+              padding: contentPadding(context),
               children: cards,
             ),
           ),
