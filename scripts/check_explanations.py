@@ -15,6 +15,7 @@ Keine Abhängigkeiten außer der Python-Standardbibliothek.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -64,6 +65,10 @@ class Fehler(Exception):
 # ---------------------------------------------------------------------------
 # Katalog
 # ---------------------------------------------------------------------------
+
+def text_hash(md):
+    return hashlib.sha256(md.encode('utf-8')).hexdigest()[:16]
+
 
 def lade_katalog(path=CATALOG_PATH):
     with open(path, encoding='utf-8') as f:
@@ -380,6 +385,9 @@ def pruefe_datei(path, katalog, abschnitte=None):
         'quellen': quellen_export,
         'rechnung_geprueft': rechnung_geprueft,
         'md': anzeige,
+        # Kennung der Fassung; das Backend berechnet sie genauso und zählt
+        # Stimmen nur für die aktuelle Fassung.
+        'hash': text_hash(anzeige),
     }
     return eintrag, hinweise
 

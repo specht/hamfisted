@@ -141,6 +141,12 @@ class TestRechnung(unittest.TestCase):
         self.assertTrue(eintrag['rechnung_geprueft'])
         self.assertNotIn('python pruefung', eintrag['md'])
 
+    def test_hash_der_fassung(self):
+        import hashlib
+        eintrag, _ = pruefe(DATEI.replace('ERGEBNIS', '0.05'))
+        self.assertEqual(eintrag['hash'],
+                         hashlib.sha256(eintrag['md'].encode('utf-8')).hexdigest()[:16])
+
     def test_trifft_falsche_option(self):
         with self.assertRaisesRegex(ce.Fehler, 'trifft die richtige Antwort'):
             pruefe(DATEI.replace('ERGEBNIS', '0.25'))

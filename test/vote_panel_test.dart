@@ -1,0 +1,172 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:Hamfisted/crowd.dart';
+import 'package:Hamfisted/vote_panel.dart';
+
+class MemoryStore implements DeviceStore {
+  @override
+  String? deviceId;
+  @override
+  String? deviceToken;
+
+  @override
+  Future<void> save(String id, String token) async {
+    deviceId = id;
+    deviceToken = token;
+  }
+
+  @override
+  Future<void> clear() async {
+    deviceId = null;
+    deviceToken = null;
+  }
+}
+
+/// Nachgebautes Backend mit denselben Regeln wie backend/src/ruby/main.rb.
+class FakeServer {
+  String hash = 'abc';
+  final Map<String, Map<String, String>> votes = {}; // device -> {vote, reason}
+  int devices = 0;
+  final Set<String> validDevices = {};
+  final List<String> log = [];
+
+  Map<String, dynamic> stateFor(String device) {
+    final mine = votes[device];
+    return {
+      'hash': hash,
+      'counts': {
+        'ok': votes.values.where((v) => v['vote'] == 'ok').length,
+        'falsch': votes.values.where((v) => v['vote'] == 'falsch').length,
+      },
+      'mine': mine,
+    };
+  }
+
+  http.Response json(Object o, [int status = 200]) =>
+      http.Response.bytes(utf8.encode(jsonEncode(o)), status,
+          headers: {'content-type': 'application/json'});
+
+  MockClient get client => MockClient((request) async {
+        log.add('${request.method} ${request.url.path}');
+        if (request.url.path == '/api/device') {
+          final id = 'device-${devices++}';
+          validDevices.add(id);
+          return json({'device_id': id, 'token': 'token-$id'});
+        }
+        final device = request.headers['X-Device-Id'] ?? '';
+        if (!validDevices.contains(device) ||
+            request.headers['X-Device-Token'] != 'token-$device') {
+          return json({'error': 'geraet_unbekannt'}, 401);
+        }
+        if (request.method == 'PUT') {
+          final body = jsonDecode(request.body);
+          if (body['hash'] != hash) {
+            return json({'error': 'erklaerung_geaendert'}, 409);
+          }
+          if (body['vote'] == 'falsch' &&
+              (body['reason'] as String).length < REASON_MIN) {
+            return json({'error': 'begruendung_fehlt'}, 400);
+          }
+          votes[device] = {'vote': body['vote'], 'reason': body['reason']};
+        } else if (request.method == 'DELETE') {
+          votes.remove(device);
+        }
+        return json(stateFor(device));
+      });
+}
+
+void main() {
+  Future<void> pump(WidgetTester tester, CrowdClient client,
+      {String hash = 'abc'}) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: VotePanel(qid: '2024_AB101', hash: hash, client: client),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('abstimmen, Ergebnis sehen, ändern mit Begründung',
+      (tester) async {
+    final server = FakeServer();
+    final store = MemoryStore();
+    final client = CrowdClient(server.client, store, base: 'http://test');
+    await pump(tester, client);
+
+    // Gerät wurde angemeldet, Zählung erst nach eigener Stimme sichtbar
+    expect(store.deviceId, 'device-0');
+    expect(find.textContaining('Bisher'), findsNothing);
+
+    await tester.tap(find.text('Ja, stimmt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Deine Stimme: stimmt', findRichText: true), findsOneWidget);
+    expect(find.text('Bisher: 1 × stimmt, 0 × fehlerhaft'), findsOneWidget);
+
+    await tester.tap(find.text('Ändern'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nein, Fehler gefunden'));
+    await tester.pumpAndSettle();
+    // Senden erst mit ausreichender Begründung
+    final send = find.widgetWithText(FilledButton, 'Senden');
+    expect(tester.widget<FilledButton>(send).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'kurz');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(send).onPressed, isNull);
+    await tester.enterText(
+        find.byType(TextField), 'Der Strom ist 2 A, nicht 0,5 A.');
+    await tester.pump();
+    await tester.tap(send);
+    await tester.pumpAndSettle();
+
+    expect(server.votes['device-0'],
+        {'vote': 'falsch', 'reason': 'Der Strom ist 2 A, nicht 0,5 A.'});
+    expect(find.text('Deine Stimme: fehlerhaft – „Der Strom ist 2 A, nicht 0,5 A.“', findRichText: true), findsOneWidget);
+    expect(find.text('Bisher: 0 × stimmt, 1 × fehlerhaft'), findsOneWidget);
+
+    await tester.tap(find.text('Zurücknehmen'));
+    await tester.pumpAndSettle();
+    expect(server.votes, isEmpty);
+    expect(find.text('Ja, stimmt'), findsOneWidget);
+  });
+
+  testWidgets('andere Fassung auf dem Server: keine Abstimmung',
+      (tester) async {
+    final server = FakeServer()..hash = 'neu';
+    final client =
+        CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    await pump(tester, client, hash: 'alt');
+    expect(find.text('Ja, stimmt'), findsNothing);
+    expect(find.textContaining('überarbeitet'), findsOneWidget);
+    expect(find.text('Fehler anders melden'), findsOneWidget);
+  });
+
+  testWidgets('Gerät dem Server unbekannt: wird neu angemeldet',
+      (tester) async {
+    final server = FakeServer();
+    final store = MemoryStore()
+      ..deviceId = 'alt'
+      ..deviceToken = 'token-alt';
+    final client = CrowdClient(server.client, store, base: 'http://test');
+    await pump(tester, client);
+    expect(store.deviceId, 'device-0');
+    expect(find.text('Ja, stimmt'), findsOneWidget);
+  });
+
+  testWidgets('Server nicht erreichbar: Hinweis und anderer Meldeweg',
+      (tester) async {
+    final client = CrowdClient(
+        MockClient((_) async => throw http.ClientException('offline')),
+        MemoryStore(),
+        base: 'http://test');
+    await pump(tester, client);
+    expect(find.textContaining('nicht möglich'), findsOneWidget);
+    expect(find.text('Erneut versuchen'), findsOneWidget);
+    expect(find.text('Fehler anders melden'), findsOneWidget);
+  });
+}

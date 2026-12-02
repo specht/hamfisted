@@ -588,6 +588,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
             constraints: const BoxConstraints(maxWidth: MAX_WIDTH + 200),
             child: ExplanationCard(
               qid: qid!,
+              answered: foundCorrect,
               expanded: explanationExpanded,
               onExpansionChanged: (value) {
                 setState(() => explanationExpanded = value);

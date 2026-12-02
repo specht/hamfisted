@@ -6,7 +6,9 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'aid.dart';
+import 'crowd.dart';
 import 'data.dart';
+import 'vote_panel.dart';
 
 const String GITHUB_ISSUES_URL = 'https://github.com/specht/hamfisted/issues/new';
 const String FEEDBACK_MAIL = 'specht@gymnasiumsteglitz.de';
@@ -256,16 +258,36 @@ class SourceList extends StatelessWidget {
 }
 
 /// Aufklappbare Karte mit der Erklärung zu einer Frage.
+/// Woher die Erklärung stammt und wie weit sie geprüft ist.
+String explanationOrigin(Map<String, dynamic> e) {
+  switch (explanationState(e)) {
+    case ExplanationState.checked:
+      return 'Von einer KI entworfen und von Menschen geprüft.';
+    case ExplanationState.calculationChecked:
+      return 'Von einer KI entworfen. Die Rechnung ist automatisch '
+          'nachgerechnet, der Text ist noch nicht von Menschen geprüft.';
+    case ExplanationState.draft:
+      return 'Von einer KI entworfen und noch nicht von Menschen geprüft. '
+          'Bitte kritisch lesen.';
+  }
+}
+
 class ExplanationCard extends StatelessWidget {
   final String qid;
   final bool expanded;
   final ValueChanged<bool> onExpansionChanged;
+
+  /// Abstimmen erst, wenn die Frage beantwortet ist.
+  final bool answered;
+  final CrowdClient? voteClient;
 
   const ExplanationCard({
     super.key,
     required this.qid,
     required this.expanded,
     required this.onExpansionChanged,
+    this.answered = false,
+    this.voteClient,
   });
 
   @override
@@ -317,17 +339,29 @@ class ExplanationCard extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: SourceList(quellen),
               ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: TextButton.icon(
-                  onPressed: () => reportExplanationError(context, qid),
-                  icon: const Icon(Icons.flag_outlined, size: 18),
-                  label: const Text('Erklärung falsch?'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: Text(explanationOrigin(e),
+                  style: TextStyle(fontSize: 13, color: Colors.grey[700])),
+            ),
+            if (answered && e['hash'] is String)
+              VotePanel(
+                  key: ValueKey('vote_$qid'),
+                  qid: qid,
+                  hash: e['hash'],
+                  client: voteClient)
+            else
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: TextButton.icon(
+                    onPressed: () => reportExplanationError(context, qid),
+                    icon: const Icon(Icons.flag_outlined, size: 18),
+                    label: const Text('Erklärung falsch?'),
+                  ),
                 ),
               ),
-            ),
           ],
         ],
       ),
