@@ -259,7 +259,7 @@ TextStyle questionTextStyle(BuildContext context) {
   DisplaySettingsScope.watch(context);
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
         fontSize: QUESTION_FONT_SIZE * textScale,
-        height: 1.35,
+        height: 1.3,
         color: Colors.black.withValues(alpha: 0.87));
 }
 
