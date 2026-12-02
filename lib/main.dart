@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,9 @@ void main() async {
   // Schriften liegen in assets/google_fonts: offline nutzbar und ohne
   // Verbindung zu Google-Servern.
   GoogleFonts.config.allowRuntimeFetching = false;
+  // Buchstaben und Ziffern in Formeln in der Schrift des Texts
+  MathTextFont.family = 'AlegreyaSans';
+  MathTextFont.features = const [FontFeature.liningFigures()];
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Alegreya Sans'],
         await rootBundle.loadString('assets/google_fonts/OFL.txt'));

@@ -130,6 +130,11 @@ void main() {
           expect(Math.tex(piece).parseError, isNull,
               reason: '$qid: $f → $piece');
         }
+        final String? aligned = alignedTex(f);
+        if (aligned != null) {
+          expect(Math.tex(aligned).parseError, isNull,
+              reason: '$qid: $aligned');
+        }
       }
     }
   });
@@ -140,6 +145,28 @@ void main() {
     expect(splitAtRelations(r'\left( a = b \right) > c'),
         [r'\left( a = b \right) >', ' c']);
     expect(splitAtRelations(r'U_{\textrm{eff}}'), [r'U_{\textrm{eff}}']);
+  });
+
+  test('Umformungskette: Relationszeichen untereinander', () {
+    expect(alignedTex(r'C = \dfrac{1}{2} \approx 6{,}37 = x'),
+        r'\begin{aligned}C &= \dfrac{1}{2} \\ &\approx 6{,}37 \\ &= x\end{aligned}');
+    expect(alignedTex(r'X = \dfrac{a=b}{c}'), isNull);
+  });
+
+  testWidgets('abgesetzte Formel: eine Zeile oder Kette', (tester) async {
+    const tex = r'C = \dfrac{1}{2\pi \cdot 50\ \text{Hz} \cdot 500\ \Omega} '
+        r'\approx 6{,}37 \cdot 10^{-6}\ \text{F} = 6{,}37\ \mu\text{F}';
+    final heights = <double>[];
+    for (final width in [1000.0, 250.0]) {
+      await pumpAt(tester, width,
+          const DisplayMath(tex, style: TextStyle(fontSize: 16)));
+      expect(tester.takeException(), isNull);
+      final Size size = tester.getSize(find.byType(OneLineOrElse));
+      expect(size.width, lessThanOrEqualTo(width));
+      heights.add(size.height);
+    }
+    // schmal: drei Zeilen statt einer
+    expect(heights[1], greaterThan(heights[0] * 1.5));
   });
 
   testWidgets('zu breite Formel wird verkleinert, Grundlinie bleibt',

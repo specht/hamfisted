@@ -1189,10 +1189,6 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               });
             } else if (value == 'about') {
               Navigator.of(context).pushNamed('/about');
-            } else if (value == 'dev_only_explained') {
-              await GlobalData.configBox
-                  .put('dev_only_explained', !devOnlyExplained);
-              setState(() {});
             } else if (value == 'export_progress') {
               await exportProgress(context);
             } else if (value == 'import_progress') {
@@ -1234,13 +1230,6 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   leading: Icon(Icons.file_upload_outlined),
                 ),
               ),
-              if (DEV_BUILD)
-                CheckedPopupMenuItem<String>(
-                  value: "dev_only_explained",
-                  checked: devOnlyExplained,
-                  child: Text(
-                      "Nur Fragen mit Erklärung (${GlobalData.explanations.length})"),
-                ),
               if (kDebugMode)
                 const PopupMenuItem<String>(
                   value: "feign_progress",

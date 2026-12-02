@@ -161,11 +161,6 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     for (String x in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
       candidates.add(x);
     }
-    if (devOnlyExplained) {
-      final explained =
-          candidates.where((q) => GlobalData.explanations.containsKey(q));
-      if (explained.isNotEmpty) candidates = explained.toList();
-    }
     if (candidates.isEmpty) {
       // Kapitel ohne Fragen: nicht abstürzen, build() zeigt einen Hinweis
       emptyChapter = true;

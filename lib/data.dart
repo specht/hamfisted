@@ -71,13 +71,6 @@ EdgeInsets contentPadding(BuildContext context,
 
 const String ROOT_HID = '2024';
 
-/// Testversion (HAMFISTED_DEV=1 … --dart-define=HAMFISTED_DEV=true) oder
-/// Debug-Build: zusätzliche Schalter im Menü.
-const bool DEV_BUILD = bool.fromEnvironment('HAMFISTED_DEV') || kDebugMode;
-
-/// Nur Testversion: im Übungsmodus nur Fragen mit Erklärung.
-bool get devOnlyExplained =>
-    DEV_BUILD && GlobalData.configBox.get('dev_only_explained') == true;
 const ICON_SIZE = 28.0;
 
 List<Color> PROGRESS_COLORS = [
@@ -266,7 +259,7 @@ TextStyle questionTextStyle(BuildContext context) {
   DisplaySettingsScope.watch(context);
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
         fontSize: QUESTION_FONT_SIZE * textScale,
-        height: 1.3,
+        height: 1.35,
         color: Colors.black.withValues(alpha: 0.87));
 }
 

@@ -11,6 +11,8 @@ import 'package:flutter_math_fork/flutter_math.dart';
 /// allein zu breit ist, wird verkleinert (statt seitlich zu scrollen).
 List<InlineSpan> mathSpans(String tex, TextStyle style,
     {bool display = false}) {
+  // Brüche im Fließtext in voller Größe, sonst auf dem Handy kaum lesbar
+  if (!display) tex = tex.replaceAll(r'\frac{', r'\dfrac{');
   final Math math = Math.tex(
     tex,
     mathStyle: display ? MathStyle.display : MathStyle.text,
@@ -50,14 +52,13 @@ const Set<String> _relations = {
   'sim', 'simeq', 'to', 'rightarrow', 'Rightarrow', 'propto',
 };
 
-/// Zerlegt [tex] hinter jedem Relationszeichen auf oberster Ebene (nicht in
-/// Klammern {…} oder \left…\right). Jedes Stück ist für sich gültiges TeX und
-/// behält den Abstand vor dem Zeichen; flutter_math_forks texBreak trennt
-/// auch an · und +, die am Stückende ihre Abstände verlieren.
-List<String> splitAtRelations(String tex) {
-  final List<String> pieces = [];
-  int depth = 0, leftDepth = 0, start = 0, i = 0;
+/// Lage der Relationszeichen auf oberster Ebene (nicht in Klammern {…} oder
+/// \left…\right) als (Anfang, Ende).
+List<(int, int)> _relationSpans(String tex) {
+  final List<(int, int)> spans = [];
+  int depth = 0, leftDepth = 0, i = 0;
   while (i < tex.length) {
+    final int start = i;
     final String c = tex[i];
     bool relation = false;
     if (c == r'\') {
@@ -66,7 +67,8 @@ List<String> splitAtRelations(String tex) {
         j++;
       }
       if (j == i + 1) j = i + 2; // \{, \, usw.
-      final String name = tex.substring(i + 1, j.clamp(0, tex.length));
+      if (j > tex.length) j = tex.length;
+      final String name = tex.substring(i + 1, j);
       if (name == 'left') leftDepth++;
       if (name == 'right') leftDepth--;
       relation = _relations.contains(name);
@@ -77,31 +79,150 @@ List<String> splitAtRelations(String tex) {
       relation = c == '=' || c == '<' || c == '>';
       i++;
     }
-    if (relation && depth == 0 && leftDepth == 0) {
-      pieces.add(tex.substring(start, i));
-      start = i;
-    }
+    if (relation && depth == 0 && leftDepth == 0) spans.add((start, i));
+  }
+  return spans;
+}
+
+/// Zerlegt [tex] hinter jedem Relationszeichen auf oberster Ebene. Jedes
+/// Stück ist für sich gültiges TeX und behält den Abstand vor dem Zeichen;
+/// flutter_math_forks texBreak trennt auch an · und +, die am Stückende ihre
+/// Abstände verlieren.
+List<String> splitAtRelations(String tex) {
+  final List<String> pieces = [];
+  int start = 0;
+  for (final (_, end) in _relationSpans(tex)) {
+    pieces.add(tex.substring(start, end));
+    start = end;
   }
   if (tex.substring(start).trim().isNotEmpty) pieces.add(tex.substring(start));
   return pieces.isEmpty ? [tex] : pieces;
 }
 
-/// Formel als eigener, zentrierter Absatz.
+/// Dieselbe Formel als Umformungskette: jedes weitere Relationszeichen in
+/// einer neuen Zeile, alle untereinander ausgerichtet. Null bei weniger als
+/// zwei Relationszeichen.
+String? alignedTex(String tex) {
+  final List<(int, int)> rel = _relationSpans(tex);
+  if (rel.length < 2) return null;
+  final StringBuffer b = StringBuffer(r'\begin{aligned}');
+  b.write(tex.substring(0, rel.first.$1).trim());
+  for (int i = 0; i < rel.length; i++) {
+    final int end = i + 1 < rel.length ? rel[i + 1].$1 : tex.length;
+    b.write(i > 0 ? r' \\ &' : ' &');
+    b.write(tex.substring(rel[i].$1, end).trim());
+  }
+  b.write(r'\end{aligned}');
+  return b.toString();
+}
+
+/// Formel als eigener, zentrierter Absatz: in einer Zeile, wenn sie passt,
+/// sonst als Umformungskette mit untereinanderstehenden Gleichheitszeichen;
+/// was dann noch zu breit ist, wird verkleinert.
 class DisplayMath extends StatelessWidget {
   final String tex;
   final TextStyle style;
   const DisplayMath(this.tex, {super.key, required this.style});
 
+  Widget _math(String t) => Math.tex(
+        t,
+        mathStyle: MathStyle.display,
+        textStyle: style,
+        onErrorFallback: (err) => Text(t,
+            style: style.copyWith(color: Colors.red, fontFamily: 'monospace')),
+      );
+
   @override
   Widget build(BuildContext context) {
+    final String? aligned = alignedTex(tex);
+    final Widget oneLine = ScaleDownToWidth(child: _math(tex));
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Text.rich(
-        TextSpan(children: mathSpans(tex, style, display: true)),
-        textAlign: TextAlign.center,
+      child: Center(
+        child: aligned == null || Math.tex(aligned).parseError != null
+            ? oneLine
+            : OneLineOrElse(
+                oneLine: _math(tex),
+                otherwise: ScaleDownToWidth(child: _math(aligned)),
+              ),
       ),
     );
   }
+}
+
+/// Zeigt [oneLine], wenn es in natürlicher Breite passt, sonst [otherwise].
+class OneLineOrElse extends MultiChildRenderObjectWidget {
+  OneLineOrElse({super.key, required Widget oneLine, required Widget otherwise})
+      : super(children: [oneLine, otherwise]);
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderOneLineOrElse();
+}
+
+class _OneLineParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderOneLineOrElse extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _OneLineParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _OneLineParentData> {
+  bool _useFirst = true;
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _OneLineParentData) {
+      child.parentData = _OneLineParentData();
+    }
+  }
+
+  RenderBox get _first => firstChild!;
+  RenderBox get _second => lastChild!;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final Size natural = _first.getDryLayout(const BoxConstraints());
+    if (natural.width <= constraints.maxWidth) {
+      return constraints.constrain(natural);
+    }
+    return _second.getDryLayout(constraints.loosen());
+  }
+
+  @override
+  void performLayout() {
+    _first.layout(const BoxConstraints(), parentUsesSize: true);
+    _useFirst = _first.size.width <= constraints.maxWidth;
+    if (_useFirst) {
+      size = constraints.constrain(_first.size);
+    } else {
+      _second.layout(constraints.loosen(), parentUsesSize: true);
+      size = constraints.constrain(_second.size);
+    }
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      _second.getMinIntrinsicWidth(height);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      _first.getMaxIntrinsicWidth(height);
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
+      (_useFirst ? _first : _second).getDistanceToActualBaseline(baseline);
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      context.paintChild(_useFirst ? _first : _second, offset);
+
+  // Nur das gezeigte Kind ist gelayoutet
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) =>
+      visitor(_useFirst ? _first : _second);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      false;
 }
 
 /// Zeigt [child] in natürlicher Größe oder, wenn es breiter als erlaubt ist,
