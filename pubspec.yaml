@@ -43,6 +43,7 @@ flutter:
     - data/2024/tex/
     - assets/
     - assets/jovial/
+    - assets/google_fonts/
     - fonts/
   fonts:
     - family: AlegreyaSans

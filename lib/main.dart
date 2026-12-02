@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -13,6 +15,13 @@ import 'starred.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Schriften liegen in assets/google_fonts: offline nutzbar und ohne
+  // Verbindung zu Google-Servern.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['Alegreya Sans'],
+        await rootBundle.loadString('assets/google_fonts/OFL.txt'));
+  });
   await GlobalData.instance.launchGlobalData;
   runApp(
     ChangeNotifierProvider.value(
