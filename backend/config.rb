@@ -1,0 +1,174 @@
+#!/usr/bin/env ruby
+# Erzeugt docker-compose.yaml und docker/nginx/default.conf aus env.rb und
+# reicht alle Argumente an docker compose weiter, z. B.:
+#   ./config.rb build
+#   ./config.rb up -d
+#   ./config.rb logs -f ruby
+# HAMFISTED_ENV=env.test.rb ./config.rb … nutzt eine andere Umgebung
+# (Teststack, siehe test.sh).
+
+require 'fileutils'
+require 'json'
+require 'securerandom'
+require 'yaml'
+
+Dir.chdir(File.dirname(File.expand_path(__FILE__)))
+require File.expand_path(ENV['HAMFISTED_ENV'] || './env.rb')
+
+COMPOSE_FILE_PATH = defined?(COMPOSE_FILE) ? COMPOSE_FILE : 'docker-compose.yaml'
+NGINX_CONFIG_PATH = defined?(NGINX_CONFIG_FILE) ? NGINX_CONFIG_FILE : 'docker/nginx/default.conf'
+NEO4J_DATA_PATH = File.join(DATA_PATH, 'neo4j')
+NEO4J_LOGS_PATH = File.join(LOGS_PATH, 'neo4j')
+SECRETS_PATH = File.join(DATA_PATH, 'secrets')
+
+FileUtils.mkpath(NEO4J_DATA_PATH)
+FileUtils.mkpath(NEO4J_LOGS_PATH)
+FileUtils.mkpath(SECRETS_PATH)
+FileUtils.mkpath(File.join(LOGS_PATH, 'nginx'))
+
+# Geheimnisse einmalig erzeugen: HMAC-Schlüssel für Geräte-Tokens und
+# IP-Hashes, Token für den Abruf aller Stimmen
+secrets_file = File.join(SECRETS_PATH, 'secrets.json')
+unless File.exist?(secrets_file)
+    File.write(secrets_file, JSON.pretty_generate({
+        'hmac_key' => SecureRandom.hex(32),
+        'admin_token' => SecureRandom.hex(24),
+    }))
+    File.chmod(0o600, secrets_file)
+end
+
+docker_compose = { :services => {} }
+
+docker_compose[:services][:nginx] = {
+    :build => './docker/nginx',
+    :volumes => [
+        "#{WEB_BUILD_PATH}:/usr/share/nginx/html:ro",
+        "#{File.join(LOGS_PATH, 'nginx')}:/var/log/nginx",
+    ],
+    :depends_on => [:ruby],
+}
+unless DEVELOPMENT
+    docker_compose[:services][:nginx][:environment] = [
+        "VIRTUAL_HOST=#{WEBSITE_HOST}",
+        "LETSENCRYPT_HOST=#{WEBSITE_HOST}",
+        "LETSENCRYPT_EMAIL=#{LETSENCRYPT_EMAIL}",
+    ]
+    docker_compose[:services][:nginx][:expose] = ['80']
+end
+
+# Die echte Client-Adresse kommt nur von Docker-internen Proxys (nginx-proxy)
+# im X-Forwarded-For an; davon nimmt nginx den letzten Eintrag.
+nginx_config = <<~eos
+    log_format custom '$remote_addr - [$time_local] "$request" $status '
+                      '$body_bytes_sent "$http_user_agent" "$request_time"';
+
+    set_real_ip_from 172.16.0.0/12;
+    real_ip_header X-Forwarded-For;
+    real_ip_recursive off;
+
+    # Schutz gegen Massenabfragen: pro IP-Adresse
+    limit_req_zone $binary_remote_addr zone=api:10m rate=30r/m;
+    limit_req_zone $binary_remote_addr zone=device:10m rate=1r/m;
+    limit_req_status 429;
+
+    server {
+        listen 80;
+        server_name localhost;
+        server_tokens off;
+        client_max_body_size 16k;
+        charset utf-8;
+
+        access_log /var/log/nginx/access.log custom;
+
+        gzip on;
+        gzip_vary on;
+        gzip_proxied any;
+        gzip_comp_level 6;
+        gzip_min_length 1000;
+        gzip_types text/plain text/css application/json application/javascript
+                   text/javascript application/wasm image/svg+xml;
+
+        location = /api/device {
+            limit_req zone=device burst=5 nodelay;
+            include /etc/nginx/ruby_proxy.conf;
+        }
+
+        location /api/ {
+            limit_req zone=api burst=30 nodelay;
+            include /etc/nginx/ruby_proxy.conf;
+        }
+
+        # Flutter-Web-App
+        location / {
+            root /usr/share/nginx/html;
+            try_files $uri $uri/ /index.html;
+            location ~* \\.(js|wasm|json|png|jpg|ttf|otf|si|svg)$ {
+                add_header Cache-Control "public, max-age=3600";
+            }
+            location = /index.html {
+                add_header Cache-Control "no-cache";
+            }
+            location = /flutter_service_worker.js {
+                add_header Cache-Control "no-cache";
+            }
+        }
+    }
+eos
+File.write(NGINX_CONFIG_PATH, nginx_config)
+File.write(File.join(File.dirname(NGINX_CONFIG_PATH), 'ruby_proxy.conf'), <<~eos)
+    proxy_pass http://ruby:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_http_version 1.1;
+eos
+if NGINX_CONFIG_PATH != 'docker/nginx/default.conf'
+    docker_compose[:services][:nginx][:volumes] << "./#{NGINX_CONFIG_PATH}:/etc/nginx/conf.d/default.conf:ro"
+end
+
+env = ["HAMFISTED_SECRETS=/secrets/secrets.json",
+       "HAMFISTED_EXPLANATIONS=/explanations/explanations.json"]
+env << 'DEVELOPMENT=1' if DEVELOPMENT
+rackup = 'rackup config.ru --server puma --env production --host 0.0.0.0 --port 3000'
+docker_compose[:services][:ruby] = {
+    :build => './docker/ruby',
+    :volumes => [
+        './src/ruby:/app:ro',
+        "#{SECRETS_PATH}:/secrets:ro",
+        "#{File.dirname(File.expand_path(EXPLANATIONS_PATH))}:/explanations:ro",
+    ],
+    :environment => env,
+    :working_dir => '/app',
+    :user => "#{UID}",
+    :entrypoint => DEVELOPMENT ? "rerun -b --dir /app -s SIGTERM -- #{rackup}" : rackup,
+    :depends_on => [:neo4j],
+}
+
+docker_compose[:services][:neo4j] = {
+    :build => './docker/neo4j',
+    :volumes => ["#{NEO4J_DATA_PATH}:/data", "#{NEO4J_LOGS_PATH}:/logs"],
+    :environment => ['NEO4J_AUTH=none'],
+    :user => "#{UID}",
+    :stop_grace_period => '120s',
+}
+
+if DEVELOPMENT
+    docker_compose[:services][:nginx][:ports] = ["#{DEV_NGINX_ADDRESS}:#{DEV_NGINX_PORT}:80"]
+else
+    docker_compose[:services].each_value { |s| s[:restart] = :always }
+end
+
+docker_compose[:services].each_pair do |name, service|
+    service[:networks] = { DOCKER_NETWORK_NAME => { :aliases => [name] } }
+end
+docker_compose[:networks] = {
+    DOCKER_NETWORK_NAME => (DOCKER_NETWORK_EXTERNAL ? { :external => true } : {}),
+}
+
+File.write(COMPOSE_FILE_PATH, JSON.parse(docker_compose.to_json).to_yaml)
+
+`docker compose version 2> /dev/null`
+DOCKER_COMPOSE = ($? == 0) ? 'docker compose' : 'docker-compose'
+exit if ARGV.empty?
+compose_file_arg = COMPOSE_FILE_PATH == 'docker-compose.yaml' ? '' : " -f #{COMPOSE_FILE_PATH}"
+system("#{DOCKER_COMPOSE}#{compose_file_arg} --project-name #{PROJECT_NAME} #{ARGV.map { |x| '"' + x + '"' }.join(' ')}")
+exit($?.exitstatus || 1)
