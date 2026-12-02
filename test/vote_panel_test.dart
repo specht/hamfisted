@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:Hamfisted/crowd.dart';
+import 'package:Hamfisted/my_votes.dart';
 import 'package:Hamfisted/vote_panel.dart';
 
 class MemoryStore implements DeviceStore {
@@ -32,6 +33,12 @@ class MemoryContactStore implements ContactStore {
 
   @override
   Future<void> save(Contact c) async => contact = c;
+
+  @override
+  bool hasVoted = false;
+
+  @override
+  Future<void> rememberVoted() async => hasVoted = true;
 }
 
 /// Nachgebautes Backend mit denselben Regeln wie backend/src/ruby/main.rb.
@@ -43,6 +50,9 @@ class FakeServer {
   final List<String> log = [];
   Map<String, dynamic>? contact;
   final Map<String, bool> answered = {};
+
+  /// Erklärung seit der Stimme überarbeitet (für „Deine Stimmen“).
+  bool stale = false;
 
   Map<String, dynamic> stateFor(String device) {
     final mine = votes[device];
@@ -71,6 +81,15 @@ class FakeServer {
         if (!validDevices.contains(device) ||
             request.headers['X-Device-Token'] != 'token-$device') {
           return json({'error': 'geraet_unbekannt'}, 401);
+        }
+        if (request.url.path == '/api/device/votes') {
+          final mine = votes[device];
+          return json({
+            'votes': [
+              if (mine != null)
+                {...mine, 'qid': '2024_AB101', 'ts': 1, 'current': !stale},
+            ],
+          });
         }
         if (request.url.path == '/api/device/contact') {
           final body = jsonDecode(request.body) as Map<String, dynamic>;
@@ -129,7 +148,8 @@ void main() {
 
     await tester.tap(find.text('Ja, stimmt'));
     await tester.pumpAndSettle();
-    expect(find.text('Deine Stimme: stimmt', findRichText: true), findsOneWidget);
+    expect(
+        find.text('Deine Stimme: stimmt', findRichText: true), findsOneWidget);
     // Zwischenstände werden nicht gezeigt
     expect(find.textContaining('Bisher'), findsNothing);
 
@@ -156,7 +176,11 @@ void main() {
         {'vote': 'falsch', 'reason': 'Der Strom ist 2 A, nicht 0,5 A.'});
     // ohne vorherige Antwort abgestimmt: wird so vermerkt
     expect(server.answered['device-0'], isFalse);
-    expect(find.text('Deine Stimme: fehlerhaft – „Der Strom ist 2 A, nicht 0,5 A.“', findRichText: true), findsOneWidget);
+    expect(
+        find.text(
+            'Deine Stimme: fehlerhaft – „Der Strom ist 2 A, nicht 0,5 A.“',
+            findRichText: true),
+        findsOneWidget);
 
     await tester.tap(find.text('Zurücknehmen'));
     await tester.pumpAndSettle();
@@ -168,32 +192,39 @@ void main() {
       (tester) async {
     final server = FakeServer();
     final contacts = MemoryContactStore();
-    final client = CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    final client =
+        CrowdClient(server.client, MemoryStore(), base: 'http://test');
     await pump(tester, client, contacts: contacts);
 
     // vor der Stimme kein Angebot
     expect(find.textContaining('freiwillig'), findsNothing);
     await tester.tap(find.text('Ja, stimmt'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'));
+    await tester
+        .tap(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'));
     await tester.pumpAndSettle();
 
     final save = find.widgetWithText(FilledButton, 'Speichern');
     expect(tester.widget<FilledButton>(save).onPressed, isNull);
     // Nennung nur mit Namen möglich
-    expect(tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).onChanged,
+    expect(
+        tester
+            .widget<CheckboxListTile>(find.byType(CheckboxListTile))
+            .onChanged,
         isNull);
 
     await tester.enterText(
         find.widgetWithText(TextField, 'E-Mail-Adresse'), 'anna@');
     await tester.pump();
-    expect(find.text('Bitte eine gültige E-Mail-Adresse angeben'), findsOneWidget);
+    expect(
+        find.text('Bitte eine gültige E-Mail-Adresse angeben'), findsOneWidget);
     expect(tester.widget<FilledButton>(save).onPressed, isNull);
 
     await tester.enterText(
         find.widgetWithText(TextField, 'E-Mail-Adresse'), 'anna@example.org');
     await tester.enterText(
-        find.widgetWithText(TextField, 'Name und/oder Rufzeichen'), 'Anna DO1XYZ');
+        find.widgetWithText(TextField, 'Name und/oder Rufzeichen'),
+        'Anna DO1XYZ');
     await tester.pump();
     await tester.tap(find.byType(CheckboxListTile));
     await tester.pump();
@@ -213,7 +244,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(server.contact, {'name': '', 'email': '', 'credit': false});
     expect(contacts.contact.isEmpty, isTrue);
-    expect(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'), findsOneWidget);
+    expect(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'),
+        findsOneWidget);
+  });
+
+  testWidgets('Übersicht „Deine Stimmen“ nach dem Abstimmen', (tester) async {
+    final server = FakeServer();
+    final client =
+        CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    final contacts = MemoryContactStore();
+    await pump(tester, client, contacts: contacts);
+    expect(contacts.hasVoted, isFalse);
+    expect(find.text('Alle deine Stimmen'), findsNothing);
+
+    await tester.tap(find.text('Nein, Fehler gefunden'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Die Einheit stimmt nicht.');
+    await tester.pump();
+    await tester.tap(find.text('Senden'));
+    await tester.pumpAndSettle();
+    // App merkt sich, dass es Stimmen gibt (Menüeintrag)
+    expect(contacts.hasVoted, isTrue);
+
+    await tester.tap(find.text('Alle deine Stimmen'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MyVotesPage), findsOneWidget);
+    expect(
+        find.text('Du hast gesagt: fehlerhaft – „Die Einheit stimmt nicht.“'),
+        findsOneWidget);
+    expect(find.textContaining('Überarbeitet'), findsNothing);
+  });
+
+  testWidgets('Deine Stimmen: überarbeitete Erklärungen zuerst',
+      (tester) async {
+    final server = FakeServer()..stale = true;
+    final client =
+        CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    await pump(tester, client);
+    await tester.tap(find.text('Ja, stimmt'));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(MaterialApp(home: MyVotesPage(client: client)));
+    await tester.pumpAndSettle();
+    expect(
+        find.text('Überarbeitet – bitte noch einmal prüfen'), findsOneWidget);
+    expect(find.text('Du hast gesagt: stimmt'), findsOneWidget);
   });
 
   testWidgets('andere Fassung auf dem Server: keine Abstimmung',

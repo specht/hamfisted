@@ -47,6 +47,35 @@ class VoteState {
   }
 }
 
+/// Eine eigene Stimme, für die Übersicht „Deine Stimmen“.
+class MyVote {
+  final String qid;
+  final Vote vote;
+  final String reason;
+
+  /// Zeitpunkt der letzten Änderung (Unix-Sekunden).
+  final int ts;
+
+  /// false: Die Erklärung wurde seitdem überarbeitet, die Stimme zählt für
+  /// die neue Fassung nicht.
+  final bool current;
+
+  const MyVote(
+      {required this.qid,
+      required this.vote,
+      this.reason = '',
+      this.ts = 0,
+      this.current = true});
+
+  factory MyVote.fromJson(Map<String, dynamic> j) => MyVote(
+        qid: j['qid'] as String,
+        vote: Vote.values.byName(j['vote'] as String),
+        reason: (j['reason'] ?? '') as String,
+        ts: (j['ts'] ?? 0) as int,
+        current: j['current'] != false,
+      );
+}
+
 /// Freiwillige Kontaktangaben eines Geräts (für Rückfragen und, mit
 /// Einverständnis, eine Nennung in der App).
 class Contact {
@@ -145,22 +174,23 @@ class CrowdClient {
   /// Führt [request] aus; ist das Gerät dem Server unbekannt (z. B. nach
   /// einem Zurücksetzen der Datenbank), wird es einmal neu angemeldet.
   Future<Map<String, dynamic>> _withDevice(
-      Future<http.Response> Function(Map<String, String> headers) request) async {
+      Future<http.Response> Function(Map<String, String> headers)
+          request) async {
     try {
-      final r = await request(await _headers())
-          .timeout(const Duration(seconds: 10));
+      final r =
+          await request(await _headers()).timeout(const Duration(seconds: 10));
       return await _decode(r);
     } on CrowdException catch (e) {
       if (e.code != 'geraet_unbekannt') rethrow;
       await store.clear();
-      final r = await request(await _headers())
-          .timeout(const Duration(seconds: 10));
+      final r =
+          await request(await _headers()).timeout(const Duration(seconds: 10));
       return await _decode(r);
     }
   }
 
-  Future<VoteState> state(String qid) async => VoteState.fromJson(
-      await _withDevice(
+  Future<VoteState> state(String qid) async =>
+      VoteState.fromJson(await _withDevice(
           (h) => client.get(_uri('/api/explanation/$qid'), headers: h)));
 
   /// [answered]: Frage war beim Abstimmen schon richtig beantwortet.
@@ -177,11 +207,21 @@ class CrowdClient {
             }),
           )));
 
-  Future<VoteState> withdraw(String qid) async => VoteState.fromJson(
-      await _withDevice((h) =>
+  Future<VoteState> withdraw(String qid) async =>
+      VoteState.fromJson(await _withDevice((h) =>
           client.delete(_uri('/api/explanation/$qid/vote'), headers: h)));
 
   /// Speichert Name und E-Mail für dieses Gerät; leere Angaben löschen sie.
+  /// Alle Stimmen dieses Geräts, neueste zuerst.
+  Future<List<MyVote>> myVotes() async {
+    final Map<String, dynamic> j = await _withDevice(
+        (h) => client.get(_uri('/api/device/votes'), headers: h));
+    return [
+      for (final v in (j['votes'] ?? const []) as List)
+        MyVote.fromJson(v as Map<String, dynamic>)
+    ];
+  }
+
   Future<Contact> saveContact(Contact contact) async =>
       Contact.fromJson(await _withDevice((h) => client.put(
             _uri('/api/device/contact'),

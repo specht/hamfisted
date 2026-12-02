@@ -53,9 +53,7 @@ void main() {
   });
 
   test('Status wird richtig abgeleitet', () {
-    expect(
-        explanationState(
-            {'status': 'geprueft', 'rechnung_geprueft': false}),
+    expect(explanationState({'status': 'geprueft', 'rechnung_geprueft': false}),
         ExplanationState.checked);
     expect(explanationState({'status': 'entwurf', 'rechnung_geprueft': true}),
         ExplanationState.calculationChecked);
@@ -126,6 +124,12 @@ class _MemoryContactStore implements ContactStore {
 
   @override
   Future<void> save(Contact c) async => contact = c;
+
+  @override
+  bool hasVoted = false;
+
+  @override
+  Future<void> rememberVoted() async => hasVoted = true;
 }
 
 class _MemoryDeviceStore implements DeviceStore {

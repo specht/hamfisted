@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'crowd.dart';
 import 'data.dart';
 import 'explanation.dart';
+import 'my_votes.dart';
 
 class HiveDeviceStore implements DeviceStore {
   @override
@@ -30,6 +31,11 @@ class HiveDeviceStore implements DeviceStore {
 abstract class ContactStore {
   Contact get contact;
   Future<void> save(Contact c);
+
+  /// Ob von diesem Gerät schon eine Stimme bekannt ist (dann gibt es im
+  /// Menü die Übersicht „Deine Stimmen“).
+  bool get hasVoted;
+  Future<void> rememberVoted();
 }
 
 class HiveContactStore implements ContactStore {
@@ -45,6 +51,14 @@ class HiveContactStore implements ContactStore {
     await GlobalData.configBox.put('contact_name', c.name);
     await GlobalData.configBox.put('contact_email', c.email);
     await GlobalData.configBox.put('contact_credit', c.credit);
+  }
+
+  @override
+  bool get hasVoted => GlobalData.configBox.get('crowd_voted') == true;
+
+  @override
+  Future<void> rememberVoted() async {
+    if (!hasVoted) await GlobalData.configBox.put('crowd_voted', true);
   }
 }
 
@@ -63,11 +77,16 @@ class VotePanel extends StatefulWidget {
   /// Frage schon richtig beantwortet (geht mit der Stimme an den Server).
   final bool answered;
 
+  /// Verweis auf die Übersicht aller eigenen Stimmen zeigen (nicht in der
+  /// Übersicht selbst).
+  final bool linkToAllVotes;
+
   const VotePanel(
       {super.key,
       required this.qid,
       required this.hash,
       this.answered = false,
+      this.linkToAllVotes = true,
       this.client,
       this.contactStore});
 
@@ -108,6 +127,7 @@ class _VotePanelState extends State<VotePanel> {
     });
     try {
       final VoteState s = await action();
+      if (s.mine != null) await _contacts.rememberVoted();
       if (!mounted) return;
       setState(() {
         _state = s;
@@ -261,6 +281,14 @@ class _VotePanelState extends State<VotePanel> {
                     : () => _run(() => _client.withdraw(widget.qid)),
                 child: const Text('Zurücknehmen'),
               ),
+              if (widget.linkToAllVotes)
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => MyVotesPage(
+                          client: widget.client,
+                          contactStore: widget.contactStore))),
+                  child: const Text('Alle deine Stimmen'),
+                ),
             ]),
           ],
           if (s != null && s.mine != null && !_changing) ...[

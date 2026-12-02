@@ -9,6 +9,8 @@ import 'package:introduction_screen/introduction_screen.dart';
 
 import 'backup_ui.dart';
 import 'data.dart';
+import 'my_votes.dart';
+import 'vote_panel.dart' show HiveContactStore;
 import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
@@ -1189,6 +1191,9 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               });
             } else if (value == 'about') {
               Navigator.of(context).pushNamed('/about');
+            } else if (value == 'my_votes') {
+              Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const MyVotesPage()));
             } else if (value == 'export_progress') {
               await exportProgress(context);
             } else if (value == 'import_progress') {
@@ -1205,6 +1210,16 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 ),
               ),
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
+              // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
+              if (HiveContactStore().hasVoted)
+                const PopupMenuItem<String>(
+                  value: "my_votes",
+                  child: ListTile(
+                    title: Text("Deine Stimmen"),
+                    visualDensity: VisualDensity.compact,
+                    leading: Icon(Icons.how_to_vote_outlined),
+                  ),
+                ),
               PopupMenuItem<String>(
                 enabled: solvedQuestionCount > 0,
                 value: "clear_progress",

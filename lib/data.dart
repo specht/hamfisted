@@ -35,7 +35,7 @@ final ValueNotifier<int> displaySettingsChanged = ValueNotifier(0);
 
 /// Breite der Inhaltsspalte in logischen Pixeln (Einstellung).
 double get textColumnWidth =>
-    (GlobalData.configBox.get('column_width') as num?)?.toDouble() ??
+    (GlobalData.configBox?.get('column_width') as num?)?.toDouble() ??
     CONTENT_MAX_WIDTH;
 
 Future<void> setColumnWidth(double columnWidth) async {

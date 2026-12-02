@@ -283,12 +283,16 @@ class ExplanationCard extends StatelessWidget {
   final CrowdClient? voteClient;
   final ContactStore? contactStore;
 
+  /// Siehe [VotePanel.linkToAllVotes].
+  final bool linkToAllVotes;
+
   const ExplanationCard({
     super.key,
     required this.qid,
     required this.expanded,
     required this.onExpansionChanged,
     this.answered = false,
+    this.linkToAllVotes = true,
     this.voteClient,
     this.contactStore,
   });
@@ -353,6 +357,7 @@ class ExplanationCard extends StatelessWidget {
                   qid: qid,
                   hash: e['hash'],
                   answered: answered,
+                  linkToAllVotes: linkToAllVotes,
                   client: voteClient,
                   contactStore: contactStore)
             else

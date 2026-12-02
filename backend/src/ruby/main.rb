@@ -259,6 +259,24 @@ class Main < Sinatra::Base
         json({ :hash => current, :counts => counts(qid, current), :mine => nil })
     end
 
+    # Alle Stimmen dieses Geräts, neueste zuerst, damit man sie in der App
+    # noch einmal durchsehen und ändern kann. current: false, wenn die
+    # Erklärung seitdem überarbeitet wurde (die Stimme zählt dann nicht mehr).
+    get '/api/device/votes' do
+        device = require_device!
+        rows = neo4j_query(<<~END_OF_QUERY, { :device => device })
+            MATCH (:Device {id: $device})-[v:VOTED]->(q:Question)
+            RETURN q.qid AS qid, v.vote AS vote, v.reason AS reason, v.hash AS hash, v.ts_updated AS ts
+            ORDER BY v.ts_updated DESC
+        END_OF_QUERY
+        votes = rows.map do |r|
+            current = settings.explanations.hashes[r['qid']]
+            next nil if current.nil?
+            { :qid => r['qid'], :vote => r['vote'], :reason => r['reason'] || '', :ts => r['ts'], :current => r['hash'] == current }
+        end.compact
+        json({ :votes => votes })
+    end
+
     # Freiwillige Kontaktangaben des Geräts: Name, E-Mail, Nennung erlaubt
     get '/api/device/contact' do
         device = require_device!

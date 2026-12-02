@@ -45,6 +45,34 @@ class ApiTest < Minitest::Test
             { 'CONTENT_TYPE' => 'application/json' }
     end
 
+    def test_eigene_stimmen
+        new_device
+        get '/api/device/votes'
+        assert_equal 200, last_response.status
+        assert_equal [], body['votes']
+        vote('falsch', 'Die Rechnung im zweiten Schritt stimmt nicht.')
+        get '/api/device/votes'
+        v = body['votes']
+        assert_equal 1, v.size
+        assert_equal QID, v[0]['qid']
+        assert_equal 'falsch', v[0]['vote']
+        assert_equal 'Die Rechnung im zweiten Schritt stimmt nicht.', v[0]['reason']
+        assert_equal true, v[0]['current']
+        # Erklärung inzwischen überarbeitet
+        neo4j_query("MATCH ()-[v:VOTED]->() SET v.hash = 'alt'")
+        get '/api/device/votes'
+        assert_equal false, body['votes'][0]['current']
+        # Andere Geräte sehen sie nicht
+        new_device('198.51.100.2')
+        get '/api/device/votes'
+        assert_equal [], body['votes']
+    end
+
+    def test_eigene_stimmen_braucht_geraet
+        get '/api/device/votes'
+        assert_equal 401, last_response.status
+    end
+
     def test_ping
         get '/api/ping'
         assert_equal 200, last_response.status
