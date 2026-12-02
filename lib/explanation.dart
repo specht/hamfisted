@@ -10,7 +10,8 @@ import 'data.dart';
 import 'math_text.dart';
 import 'vote_panel.dart';
 
-const String GITHUB_ISSUES_URL = 'https://github.com/specht/hamfisted/issues/new';
+const String GITHUB_ISSUES_URL =
+    'https://github.com/specht/hamfisted/issues/new';
 const String FEEDBACK_MAIL = 'specht@gymnasiumsteglitz.de';
 
 /// Erklärung zu einer Frage aus data/explanations.json, oder null.
@@ -43,7 +44,8 @@ class MathSyntax extends md.InlineSyntax {
   @override
   bool onMatch(md.InlineParser parser, Match match) {
     final bool display = match[1] != null;
-    final md.Element el = md.Element.text('math', display ? match[1]! : match[2]!);
+    final md.Element el =
+        md.Element.text('math', display ? match[1]! : match[2]!);
     el.attributes['display'] = display ? '1' : '0';
     parser.addNode(el);
     return true;
@@ -80,9 +82,10 @@ class MarkdownWithMath extends StatelessWidget {
       inlineSyntaxes: [MathSyntax()],
       builders: {'math': MathBuilder()},
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-        p: theme.textTheme.bodyMedium?.copyWith(fontSize: 15, height: LINE_HEIGHT),
-        h2: theme.textTheme.titleMedium?.copyWith(
-            color: PRIMARY, fontWeight: FontWeight.bold),
+        p: theme.textTheme.bodyMedium
+            ?.copyWith(fontSize: 15, height: LINE_HEIGHT),
+        h2: theme.textTheme.titleMedium
+            ?.copyWith(color: PRIMARY, fontWeight: FontWeight.bold),
         h2Padding: const EdgeInsets.only(top: 12),
         blockSpacing: 10,
         // Listen ohne Punkte: jeder Eintrag beginnt fett mit der Antwort und
@@ -126,7 +129,8 @@ class ExplanationStatusChip extends StatelessWidget {
         const SizedBox(width: 4),
         Flexible(
           child: Text(label,
-              style: TextStyle(fontSize: 12, color: color, height: LINE_HEIGHT)),
+              style:
+                  TextStyle(fontSize: 12, color: color, height: LINE_HEIGHT)),
         ),
       ],
     );
@@ -223,8 +227,8 @@ class SourceList extends StatelessWidget {
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
     } else if (q['url'] != null) {
       icon = Icons.open_in_new;
-      onTap = () => launchUrl(Uri.parse(q['url']),
-          mode: LaunchMode.externalApplication);
+      onTap = () =>
+          launchUrl(Uri.parse(q['url']), mode: LaunchMode.externalApplication);
     }
     final Widget row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -354,22 +358,28 @@ class ExplanationCard extends StatelessWidget {
                     color: Color.lerp(PRIMARY, Colors.white, 0.93),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Row(children: [
-                    Icon(Icons.how_to_vote_outlined,
-                        size: 20, color: Colors.grey[700]),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                          'Die Erklärungen hat eine KI entworfen, wir prüfen '
-                          'sie gemeinsam mit allen, die die App nutzen. Hilf '
-                          'mit: Sobald du die Frage richtig beantwortet hast, '
-                          'kannst du hier sagen, ob diese Erklärung stimmt.',
-                          style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey[800],
-                              height: LINE_HEIGHT)),
-                    ),
-                  ]),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Gemeinsam prüfen; oben bündig mit der ersten Zeile
+                        Padding(
+                          padding: const EdgeInsets.only(top: 1),
+                          child: Icon(Icons.groups_outlined,
+                              size: 20, color: Colors.grey[700]),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                              'Die Erklärungen hat eine KI entworfen, wir prüfen '
+                              'sie gemeinsam mit allen, die die App nutzen. Hilf '
+                              'mit: Sobald du die Frage richtig beantwortet hast, '
+                              'kannst du hier sagen, ob diese Erklärung stimmt.',
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.grey[800],
+                                  height: LINE_HEIGHT)),
+                        ),
+                      ]),
                 ),
               Align(
                 alignment: Alignment.centerRight,
