@@ -19,6 +19,17 @@ class Quiz extends StatefulWidget {
   State<Quiz> createState() => _QuizState();
 }
 
+/// Eine schon gestellte Frage, so wie sie verlassen wurde: zum Zurückblättern.
+class _PastQuestion {
+  final String qid;
+  final List<int> answerIndex;
+  final List<Color> answerColor;
+  final bool foundCorrect;
+  bool explanationExpanded;
+  _PastQuestion(this.qid, this.answerIndex, this.answerColor, this.foundCorrect,
+      this.explanationExpanded);
+}
+
 class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   String? hid;
   String? qid;
@@ -34,6 +45,12 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool explanationExpanded = false;
   // zuletzt gezeigte Fragen, damit eine Frage nicht sofort wiederkommt
   final List<String> recentQuestions = [];
+  // schon gestellte Fragen, neueste zuerst; Seite 0 ist die aktuelle Frage,
+  // nach rechts wischen blättert zurück
+  final List<_PastQuestion> history = [];
+  static const int maxHistory = 30;
+  final PageController _pageController = PageController();
+  int _page = 0;
   final GlobalKey _explanationKey = GlobalKey();
   // Erklärung vor dem Antworten geöffnet: zählt nicht als gewusst
   bool peeked = false;
@@ -132,6 +149,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     _animationController2.dispose();
     _animationController3.dispose();
     _listController.dispose();
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -152,6 +170,13 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   }
 
   void pickTask() {
+    if (qid != null && answerIndex.isNotEmpty) {
+      history.insert(
+          0,
+          _PastQuestion(qid!, List.of(answerIndex), List.of(answerColor),
+              foundCorrect, explanationExpanded));
+      if (history.length > maxHistory) history.removeLast();
+    }
     guessedWrong = false;
     foundCorrect = false;
     unsure = false;
@@ -319,6 +344,104 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     }
   }
 
+  /// Eine Antwort als Karte; [color] ist transparent, GREEN oder RED.
+  Widget _answerCard(
+      {required BoxConstraints constraints,
+      required String qid,
+      required int ti,
+      required int i,
+      required Color color,
+      VoidCallback? onTap,
+      GestureTapDownCallback? onTapDown,
+      VoidCallback? onTapCancel}) {
+    final double cwidth = min(constraints.maxWidth, textColumnWidth);
+    return Card(
+      elevation: 1,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      surfaceTintColor: Colors.transparent,
+      child: InkWell(
+        onTapCancel: onTapCancel,
+        onTapDown: onTapDown,
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: color == Colors.transparent
+                  ? Colors.transparent
+                  : Color.lerp(color, Colors.white, 0.5)!,
+              width: 1.5,
+            ),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Center(
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                  horizontal: max(0, (constraints.maxWidth - cwidth) / 2 - 15)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(7.0),
+                    child: Center(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Color.lerp(
+                                color, Colors.white, 0.5)!, // Border color
+                            width: 1.5, // Border width
+                          ),
+                        ),
+                        child: CircleAvatar(
+                          backgroundColor:
+                              // Colors.transparent,
+                              color == Colors.transparent
+                                  ? Color.lerp(PRIMARY, Colors.white, 0.9)
+                                  : Color.lerp(color, Colors.white, 0.7),
+                          radius: answerBadgeRadius(context),
+                          child: color == GREEN
+                              ? Icon(
+                                  Icons.check,
+                                  color: GREEN,
+                                  size: answerBadgeRadius(context) * 1.1,
+                                )
+                              : color == RED
+                                  ? Icon(
+                                      Icons.clear,
+                                      color: RED,
+                                      size: answerBadgeRadius(context) * 1.1,
+                                    )
+                                  : Text(
+                                      String.fromCharCode(65 + ti),
+                                      style: GoogleFonts.alegreyaSans(
+                                          fontSize:
+                                              answerBadgeFontSize(context),
+                                          color: color == Colors.transparent
+                                              ? Colors.black87
+                                              : Colors.white,
+                                          fontWeight:
+                                              color == Colors.transparent
+                                                  ? FontWeight.normal
+                                                  : FontWeight.bold),
+                                    ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: answerTextWidth(context, cwidth),
+                    child: getAnswerWidget(qid, i),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (hid == null) {
@@ -424,175 +547,55 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       int i = answerIndex[ti];
       cards.add(
         AnimatedBuilder(
-            animation: _animationController3,
+            animation: Listenable.merge([
+              _animationController,
+              _animationController2,
+              _animationController3
+            ]),
             builder: (context, child) {
-              return AnimatedBuilder(
-                  animation: _animationController2,
-                  builder: (context, child) {
-                    return AnimatedBuilder(
-                        animation: _animationController,
-                        builder: (context, child) {
-                          return LayoutBuilder(builder: (context, constraints) {
-                            double cwidth =
-                                min(constraints.maxWidth, textColumnWidth);
-                            Offset offset = Offset.zero;
-                            if (animationPhase1) {
-                              if (i != 0) {
-                                offset =
-                                    Offset(-1 * _animationController.value, 0);
-                              }
-                            }
-                            if (animationPhase2) {
-                              if (i != 0 && !animationPhase1) {
-                                offset = const Offset(-1, 0);
-                              } else {
-                                offset =
-                                    Offset(-_animationController2.value, 0);
-                              }
-                            }
-                            if (animationPhase3) {
-                              offset =
-                                  Offset(1.0 - _animationController3.value, 0);
-                            }
-                            return Transform.translate(
-                              offset: offset * constraints.maxWidth,
-                              child: Card(
-                                elevation: 1,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8)),
-                                surfaceTintColor: Colors.transparent,
-                                child: InkWell(
-                                  onTapCancel: () => _timer?.cancel(),
-                                  onTapDown: (_) => {
-                                    _timer = Timer(
-                                        const Duration(milliseconds: 1500), () {
-                                      setState(() {
-                                        unsure = true;
-                                        tapAnswer(i);
-                                      });
-                                    })
-                                  },
-                                  onTap: () {
-                                    _timer?.cancel();
-                                    setState(() {
-                                      tapAnswer(i);
-                                    });
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color:
-                                            answerColor[i] == Colors.transparent
-                                                ? Colors.transparent
-                                                : Color.lerp(answerColor[i],
-                                                    Colors.white, 0.5)!,
-                                        width: 1.5,
-                                      ),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Center(
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: max(
-                                                0,
-                                                (constraints.maxWidth -
-                                                            cwidth) /
-                                                        2 -
-                                                    15)),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.all(7.0),
-                                              child: Center(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(
-                                                      color: Color.lerp(
-                                                          answerColor[i],
-                                                          Colors.white,
-                                                          0.5)!, // Border color
-                                                      width:
-                                                          1.5, // Border width
-                                                    ),
-                                                  ),
-                                                  child: CircleAvatar(
-                                                    backgroundColor:
-                                                        // Colors.transparent,
-                                                        answerColor[i] ==
-                                                                Colors
-                                                                    .transparent
-                                                            ? Color.lerp(
-                                                                PRIMARY,
-                                                                Colors.white,
-                                                                0.9)
-                                                            : Color.lerp(
-                                                                answerColor[i],
-                                                                Colors.white,
-                                                                0.7),
-                                                    radius: answerBadgeRadius(
-                                                        context),
-                                                    child:
-                                                        answerColor[i] == GREEN
-                                                            ? Icon(
-                                                                Icons.check,
-                                                                color: GREEN,
-                                                                size: answerBadgeRadius(
-                                                                        context) *
-                                                                    1.1,
-                                                              )
-                                                            : answerColor[i] ==
-                                                                    RED
-                                                                ? Icon(
-                                                                    Icons.clear,
-                                                                    color: RED,
-                                                                    size: answerBadgeRadius(
-                                                                            context) *
-                                                                        1.1,
-                                                                  )
-                                                                : Text(
-                                                                    String.fromCharCode(
-                                                                        65 +
-                                                                            ti),
-                                                                    style: GoogleFonts.alegreyaSans(
-                                                                        fontSize:
-                                                                            answerBadgeFontSize(
-                                                                                context),
-                                                                        color: answerColor[i] == Colors.transparent
-                                                                            ? Colors
-                                                                                .black87
-                                                                            : Colors
-                                                                                .white,
-                                                                        fontWeight: answerColor[i] ==
-                                                                                Colors.transparent
-                                                                            ? FontWeight.normal
-                                                                            : FontWeight.bold),
-                                                                  ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: answerTextWidth(
-                                                  context, cwidth),
-                                              child: getAnswerWidget(qid!, i),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          });
+              return LayoutBuilder(builder: (context, constraints) {
+                Offset offset = Offset.zero;
+                if (animationPhase1) {
+                  if (i != 0) {
+                    offset = Offset(-1 * _animationController.value, 0);
+                  }
+                }
+                if (animationPhase2) {
+                  if (i != 0 && !animationPhase1) {
+                    offset = const Offset(-1, 0);
+                  } else {
+                    offset = Offset(-_animationController2.value, 0);
+                  }
+                }
+                if (animationPhase3) {
+                  offset = Offset(1.0 - _animationController3.value, 0);
+                }
+                return Transform.translate(
+                  offset: offset * constraints.maxWidth,
+                  child: _answerCard(
+                    constraints: constraints,
+                    qid: qid!,
+                    ti: ti,
+                    i: i,
+                    color: answerColor[i],
+                    onTapCancel: () => _timer?.cancel(),
+                    onTapDown: (_) {
+                      _timer = Timer(const Duration(milliseconds: 1500), () {
+                        setState(() {
+                          unsure = true;
+                          tapAnswer(i);
                         });
-                  });
+                      });
+                    },
+                    onTap: () {
+                      _timer?.cancel();
+                      setState(() {
+                        tapAnswer(i);
+                      });
+                    },
+                  ),
+                );
+              });
             }),
       );
     }
@@ -678,14 +681,24 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         padding: EdgeInsets.zero,
         child: Stack(
           children: [
-            Container(
-              child: ListView(
-                padding: contentPadding(context),
-                controller: _listController,
-                children: cards,
-              ),
+            PageView.builder(
+              controller: _pageController,
+              // ältere Fragen liegen links: nach rechts wischen = zurück
+              reverse: true,
+              physics: animating
+                  ? const NeverScrollableScrollPhysics()
+                  : const PageScrollPhysics(),
+              itemCount: history.length + 1,
+              onPageChanged: (page) => setState(() => _page = page),
+              itemBuilder: (context, page) => page == 0
+                  ? ListView(
+                      padding: contentPadding(context),
+                      controller: _listController,
+                      children: cards,
+                    )
+                  : _pastPage(context, page),
             ),
-            if (solvedAll)
+            if (solvedAll && _page == 0)
               Align(
                 alignment: Alignment.bottomRight,
                 child: Padding(
@@ -721,38 +734,131 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           ],
         ),
       ),
-      bottomNavigationBar: QuizBottomMenu(
-        qid: qid!,
-        feelingUnsureWidget: unsureSwitch,
-        onFeelingUnsure: () {
-          unsureSwitch.onChanged!(true);
-          unsure = true;
-        },
-        onHelp: explanationFor(qid!) == null
-            ? null
-            : () {
-                // Wer die Erklärung vor dem Antworten öffnet, bekommt die
-                // Frage nicht als gewusst angerechnet.
-                setState(() {
-                  unsure = true;
-                  if (!foundCorrect && !guessedWrong) peeked = true;
-                  explanationExpanded = true;
-                });
-                scrollToExplanation();
+      bottomNavigationBar: _page > 0 && _page <= history.length
+          ? _pastBottomMenu(history[_page - 1])
+          : QuizBottomMenu(
+              qid: qid!,
+              feelingUnsureWidget: unsureSwitch,
+              onFeelingUnsure: () {
+                unsureSwitch.onChanged!(true);
+                unsure = true;
               },
+              onHelp: explanationFor(qid!) == null
+                  ? null
+                  : () {
+                      // Wer die Erklärung vor dem Antworten öffnet, bekommt die
+                      // Frage nicht als gewusst angerechnet.
+                      setState(() {
+                        unsure = true;
+                        if (!foundCorrect && !guessedWrong) peeked = true;
+                        explanationExpanded = true;
+                      });
+                      scrollToExplanation();
+                    },
+              onStar: () {
+                setState(() {
+                  bool questionIsStarred = GlobalData.starBox.get(qid) ?? false;
+                  if (questionIsStarred)
+                    GlobalData.instance.unstarQuestion(qid!);
+                  else
+                    GlobalData.instance.starQuestion(qid!);
+                });
+              },
+              onSkip: () {
+                launchAnimation(quick: true);
+              },
+            ),
+    );
+  }
+
+  void _toCurrentQuestion() => _pageController.animateToPage(0,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOutCubic);
+
+  QuizBottomMenu _pastBottomMenu(_PastQuestion past) => QuizBottomMenu(
+        qid: past.qid,
+        feelingUnsureWidget: const Switch(value: false, onChanged: null),
+        onHelp: explanationFor(past.qid) == null
+            ? null
+            : () => setState(() => past.explanationExpanded = true),
         onStar: () {
           setState(() {
-            bool questionIsStarred = GlobalData.starBox.get(qid) ?? false;
-            if (questionIsStarred)
-              GlobalData.instance.unstarQuestion(qid!);
-            else
-              GlobalData.instance.starQuestion(qid!);
+            if (GlobalData.starBox.get(past.qid) ?? false) {
+              GlobalData.instance.unstarQuestion(past.qid);
+            } else {
+              GlobalData.instance.starQuestion(past.qid);
+            }
           });
         },
-        onSkip: () {
-          launchAnimation(quick: true);
-        },
+      );
+
+  /// Eine schon gestellte Frage zum Nachlesen: Antworten wie verlassen, die
+  /// richtige immer markiert, nichts antippbar und nichts zählt.
+  Widget _pastPage(BuildContext context, int page) {
+    final _PastQuestion past = history[page - 1];
+    final TextTheme theme = Theme.of(context).textTheme;
+    final List<Widget> children = [
+      Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: textColumnWidth),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 0, 0, 0),
+            child: Row(children: [
+              const Icon(Icons.history, size: 20, color: Colors.black54),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  (page == 1 ? 'Vorherige Frage' : 'Vor $page Fragen') +
+                      (past.foundCorrect ? '' : ' · übersprungen'),
+                  style: theme.bodyMedium?.copyWith(color: Colors.black54),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: _toCurrentQuestion,
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.chevron_right),
+                label: const Text('Zur aktuellen'),
+              ),
+            ]),
+          ),
+        ),
       ),
+      getQuestionWidget(past.qid),
+      const Divider(),
+    ];
+    for (int ti = 0; ti < 4; ti++) {
+      final int i = past.answerIndex[ti];
+      children.add(LayoutBuilder(
+        builder: (context, constraints) => _answerCard(
+          constraints: constraints,
+          qid: past.qid,
+          ti: ti,
+          i: i,
+          color: i == 0 ? GREEN : past.answerColor[i],
+        ),
+      ));
+    }
+    if (explanationFor(past.qid) != null) {
+      children.add(Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: textColumnWidth),
+            child: ExplanationCard(
+              qid: past.qid,
+              answered: past.foundCorrect,
+              expanded: past.explanationExpanded,
+              onExpansionChanged: (value) =>
+                  setState(() => past.explanationExpanded = value),
+            ),
+          ),
+        ),
+      ));
+    }
+    return ListView(
+      key: PageStorageKey(past),
+      padding: contentPadding(context),
+      children: children,
     );
   }
 }
@@ -826,9 +932,13 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
           // Platz für die Gestenleiste bzw. Navigationstasten des Systems
           padding: EdgeInsets.only(
               bottom: MediaQuery.of(context).viewPadding.bottom),
-          decoration: const BoxDecoration(
-            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-            color: Colors.white,
+          // gleiche Farbe wie das Menü, sonst bleibt unter der
+          // Gestenleiste ein weißer Streifen
+          decoration: BoxDecoration(
+            boxShadow: const [
+              BoxShadow(color: Color(0x80000000), blurRadius: 5)
+            ],
+            color: Theme.of(context).canvasColor,
           ),
           child: Material(
             child: LayoutBuilder(builder: (context, constraints) {

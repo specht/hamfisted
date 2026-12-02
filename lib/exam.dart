@@ -690,9 +690,13 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
           // Platz für die Gestenleiste bzw. Navigationstasten des Systems
           padding: EdgeInsets.only(
               bottom: MediaQuery.of(context).viewPadding.bottom),
-          decoration: const BoxDecoration(
-            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-            color: Colors.white,
+          // gleiche Farbe wie das Menü, sonst bleibt unter der
+          // Gestenleiste ein weißer Streifen
+          decoration: BoxDecoration(
+            boxShadow: const [
+              BoxShadow(color: Color(0x80000000), blurRadius: 5)
+            ],
+            color: Theme.of(context).canvasColor,
           ),
           child: Material(
             child: LayoutBuilder(builder: (context, constraints) {

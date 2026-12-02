@@ -1014,7 +1014,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Möchtest du eine Frage gerade nicht beantworten, tippe auf »Frage überspringen«.",
+                        "Möchtest du eine Frage gerade nicht beantworten, tippe auf »Frage überspringen«. Wische nach rechts, um dir frühere Fragen noch einmal anzusehen.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1272,9 +1272,13 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
           // Platz für die Gestenleiste bzw. Navigationstasten des Systems
           padding: EdgeInsets.only(
               bottom: MediaQuery.of(context).viewPadding.bottom),
-          decoration: const BoxDecoration(
-            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-            color: Colors.white,
+          // gleiche Farbe wie das Menü, sonst bleibt unter der
+          // Gestenleiste ein weißer Streifen
+          decoration: BoxDecoration(
+            boxShadow: const [
+              BoxShadow(color: Color(0x80000000), blurRadius: 5)
+            ],
+            color: Theme.of(context).canvasColor,
           ),
           child: Material(
             child: LayoutBuilder(builder: (context, constraints) {
