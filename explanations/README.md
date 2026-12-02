@@ -58,6 +58,8 @@ falsch = {"c": ...}      # optional
 ### Text (Markdown)
 
 - Formeln in LaTeX: inline `$…$`, abgesetzt `$$…$$` in eigener Zeile.
+- Klammern um eine Inline-Formel mit in die Formel nehmen: `$(100 + 159)$` statt `($100 + 159$)`,
+  sonst kann die Klammer in der App allein am Zeilenende stehen.
 - In der App werden die Antworten gemischt, daher **nie auf Buchstaben A–D verweisen**,
   sondern auf den Wert („0,25 Ω“).
 - Pflichtabschnitte: `## Warum die anderen Antworten falsch sind`, bei `typ: rechnung`
