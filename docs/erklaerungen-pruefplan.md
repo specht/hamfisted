@@ -1,0 +1,105 @@
+# Prüfplan: von KI-Entwürfen zu geprüften Erklärungen
+
+Ziel: Jede Erklärung ist von uns geprüft (`status: geprueft`). Die Abstimmung
+in der App ist ein Werkzeug, um Fehler früh zu finden und die Prüfreihenfolge
+festzulegen, kein Ersatz für unsere Prüfung. Sobald eine Erklärung geprüft
+ist, verschwindet dort die Abstimmung. Ist alles geprüft, braucht es die
+Crowd nicht mehr; es bleibt nur „Fehler melden“.
+
+## Stufen einer Erklärung
+
+| Stufe | Wer | Woran erkennbar |
+|---|---|---|
+| Entwurf | KI | Datei in `explanations/2024/`, Prüfskript grün: Quellen zeigen auf echte Stellen, Rechnungen sind nachgerechnet (`typ: rechnung`) |
+| gemeldet | Crowd | mindestens eine Stimme „fehlerhaft“ zur aktuellen Fassung, noch nicht bearbeitet |
+| Crowd ok | Crowd | mindestens 5× „stimmt“ von Leuten, die die Frage vorher selbst richtig beantwortet hatten, keine offene Meldung |
+| geprüft | wir | `status: geprueft`, `geprueft_von` mit Namen; nur ihr setzt das, nie Claude |
+
+Stimmen gelten immer für eine Fassung (Hash des Textes). Wird eine Erklärung
+geändert, zählen alte Stimmen nicht mehr. Wer abgestimmt hatte, sieht sie in
+der App unter „Deine Stimmen“ als „überarbeitet – bitte noch einmal prüfen“.
+
+Den Stand zeigt `scripts/fortschritt.py`:
+
+    python3 scripts/fortschritt.py --stimmen https://hamfisted.nhcham.org --kapitel
+    python3 scripts/fortschritt.py --stimmen https://hamfisted.nhcham.org --meldungen
+
+(Token in `HAMFISTED_ADMIN_TOKEN`; für den Dev-Server reicht `--stimmen dev`.)
+
+## Umgang mit Meldungen
+
+Einmal pro Woche (oder wenn Meldungen eingehen) die offenen Meldungen
+durchgehen. Für jede gibt es drei Ausgänge:
+
+1. **Berechtigt:** Erklärung korrigieren, Prüfskript laufen lassen,
+   exportieren, Commit „Meldung zu AC108: …“. Mit dem nächsten Release ist
+   die neue Fassung draußen; die Meldung erledigt sich, weil sie zur alten
+   Fassung gehört.
+2. **Unberechtigt:** Oft zeigt auch eine falsche Meldung, dass der Text
+   missverständlich ist; dann trotzdem umformulieren (wie 1.). Ist der Text
+   klar, die Meldung als abgelehnt markieren, damit sie nicht dauerhaft als
+   „gemeldet“ zählt.
+3. **Unklar:** Hat die Person Kontakt angegeben, nachfragen; sonst fachlich
+   klären (Hilfsmittel, Gesetzestext, Fachbuch), bevor etwas geändert wird.
+
+Claude kann Meldungen vorsortieren: zu jeder eine Einschätzung und, wo
+berechtigt, einen Korrekturvorschlag mit nachgerechneter Probe. Die
+Entscheidung trefft ihr.
+
+## Reihenfolge der Prüfung
+
+1. **Gemeldete** Erklärungen zuerst.
+2. **Crowd ok:** schnell zu prüfen. Rechnung und Quellen sind schon
+   abgesichert, viele haben den Text gelesen; es bleibt Gegenlesen gegen die
+   Quellen.
+3. **Rest kapitelweise**, in der bisherigen Reihenfolge (A-Rechenfragen →
+   E → N → Betrieb/Vorschriften). Ein Kapitel am Stück zu prüfen ist
+   schneller, weil sich Quellen und Begriffe wiederholen.
+
+Grober Aufwand: Bei 1750 Fragen und 3–5 Minuten Gegenlesen pro Erklärung sind
+das 90–150 Stunden, also für zwei Personen bei 2 Stunden pro Woche etwa ein
+halbes bis ein Jahr. Die Nachschlagefragen (siehe unten) gehen deutlich
+schneller.
+
+## Brauchen alle Fragen eine Erklärung?
+
+Kaum eine braucht gar keine: Wer falsch geantwortet hat, will wenigstens
+wissen, wo es steht. Aber etwa 115 Fragen sind reines Nachschlagen in einer
+Tabelle:
+
+| Kürzel | Thema | Fragen |
+|---|---|---|
+| BA1 | Buchstabieralphabet | 10 |
+| BB1, BB2 | Betriebliche Abkürzungen, Q-Gruppen | 16 |
+| BC1, BC2 | Frequenzbereiche, IARU-Bandpläne | 28 |
+| BD3 | Landeskenner | 18 |
+| VD7 | Frequenzbereiche und Frequenznutzungsparameter (AFuV Anlage 1) | 43 |
+
+Für diese Fragen schlage ich eine kurze Form vor (`typ: nachschlagen`):
+richtige Antwort, genaue Fundstelle mit Sprung in die Hilfsmittel bzw. zum
+Gesetzestext und, wo es hilft, eine Merkhilfe. Ohne „Lösungsweg“ und ohne
+„Warum die anderen falsch sind“. Zu prüfen ist dann nur, ob die Fundstelle
+die Antwort enthält; das geht schnell und in großen Stücken.
+
+Ähnlich kurz können viele Bildfragen sein (Schaltzeichen, Antennenformen,
+Anzeigen): rund 265 Fragen haben ein Bild und kurze Antworten. Dort reicht
+meist ein Satz, woran man das Richtige erkennt.
+
+## Was dafür noch gebaut werden muss
+
+1. **App:** Bei geprüften Erklärungen keine Abstimmung mehr, nur der Hinweis
+   „von Menschen geprüft“ und „Fehler melden“.
+2. **Backend:** Meldungen als abgelehnt oder umgesetzt markieren können
+   (Admin-Aufruf); `fortschritt.py` berücksichtigt das.
+3. **Prüfskript:** `typ: nachschlagen` mit der kurzen Form.
+4. **Fortschritt im Blick:** `fortschritt.py` regelmäßig laufen lassen, zum
+   Beispiel vor jedem Release, und die Zahlen in die Release-Notizen
+   übernehmen.
+
+## Wann ist die Crowd entbehrlich?
+
+Kapitelweise: Ist ein Kapitel vollständig geprüft, gibt es dort keine
+Abstimmung mehr. Wenn alle Kapitel geprüft sind und eine Weile keine
+berechtigten Meldungen mehr eingehen, kann die Abstimmung ganz aus der App
+und das Backend auf „Fehler melden“ schrumpfen. Wer mitgeholfen hat und
+genannt werden möchte, bekommt einen Platz auf einer Dankesseite.
