@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:jovial_svg/jovial_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'aid_search.dart';
 import 'data.dart';
 
 /// Ziel für einen Sprung in die Hilfsmittel, z. B. aus einer Quellenangabe.
@@ -17,7 +18,14 @@ class AidTarget {
   final double y;
   /// Sichtbare Breite als Anteil der Seitenbreite (bestimmt den Zoom).
   final double width;
-  const AidTarget(this.image, this.x, this.y, {this.width = 0.5});
+
+  /// Hervorzuhebender Bereich (Anteile der Seite). Ohne Angabe wird eine
+  /// Überschriftenzeile ab (x, y) markiert.
+  final Rect? box;
+  const AidTarget(this.image, this.x, this.y, {this.width = 0.5, this.box});
+
+  Rect get highlightBox =>
+      box ?? Rect.fromLTWH(x - 0.02, y - 0.01, width - 0.06, 0.035);
 }
 
 class Bookmark {
@@ -220,12 +228,13 @@ class _AidState extends State<Aid>
       if (highlight != null)
         Positioned.fill(
           child: LayoutBuilder(builder: (context, c) {
+            final Rect box = highlight.highlightBox;
             return Stack(children: [
               Positioned(
-                left: (highlight.x - 0.02) * c.maxWidth,
-                top: (highlight.y - 0.01) * c.maxHeight,
-                width: (highlight.width - 0.06) * c.maxWidth,
-                height: 0.035 * c.maxHeight,
+                left: box.left * c.maxWidth,
+                top: box.top * c.maxHeight,
+                width: box.width * c.maxWidth,
+                height: box.height * c.maxHeight,
                 child: IgnorePointer(
                   child: AnimatedOpacity(
                     opacity: _highlightVisible ? 1.0 : 0.0,
@@ -257,6 +266,17 @@ class _AidState extends State<Aid>
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            tooltip: 'Suchen',
+            icon: const Icon(Icons.search),
+            onPressed: () async {
+              final AidSearchHit? hit = await showSearch<AidSearchHit?>(
+                context: context,
+                delegate: AidSearchDelegate(),
+              );
+              if (hit != null && mounted) _goToTarget(hit.target);
+            },
+          ),
           PopupMenuButton<String>(
             onSelected: (value) {
               if (value.startsWith("bookmark_")) {

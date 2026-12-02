@@ -68,7 +68,11 @@ Eine Quelle pro Eintrag. In der App lassen sich Quellen antippen:
 Seite ist die **gedruckte** Seitenzahl der BNetzA-Hilfsmittel. Der Abschnitt muss in
 `explanations/hilfsmittel_abschnitte.json` stehen, sonst meldet das Prüfskript einen
 Fehler. Damit kann keine Quelle auf eine falsche Seite zeigen. Neue Abschnitte dort mit
-Position (Anteil von Seitenbreite/-höhe der Überschrift) ergänzen.
+Position (Anteil von Seitenbreite/-höhe der Überschrift) ergänzen und danach
+`python3 scripts/hilfsmittel_index.py --abschnitte` ausführen: Die Abschnitte stehen
+auch im Suchindex der App (`data/hilfsmittel_index.json`). Ob die Positionen zu den
+Überschriften passen, prüft `python3 scripts/hilfsmittel_index.py --pruefen` per
+Texterkennung (braucht tesseract mit deutschen Sprachdaten).
 
 Jede Sachaussage im Text, die nicht nachgerechnet wird (Definitionen, Normen,
 Bandpläne, Vorschriften), braucht eine Quelle, die genau diese Aussage enthält.
