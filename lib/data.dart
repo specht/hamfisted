@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'dart:math';
 
 import 'package:async/async.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -39,6 +40,14 @@ EdgeInsets contentPadding(BuildContext context,
 }
 
 const String ROOT_HID = '2024';
+
+/// Testversion (HAMFISTED_DEV=1 … --dart-define=HAMFISTED_DEV=true) oder
+/// Debug-Build: zusätzliche Schalter im Menü.
+const bool DEV_BUILD = bool.fromEnvironment('HAMFISTED_DEV') || kDebugMode;
+
+/// Nur Testversion: im Übungsmodus nur Fragen mit Erklärung.
+bool get devOnlyExplained =>
+    DEV_BUILD && GlobalData.configBox.get('dev_only_explained') == true;
 const ICON_SIZE = 28.0;
 
 List<Color> PROGRESS_COLORS = [

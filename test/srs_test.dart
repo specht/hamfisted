@@ -173,8 +173,30 @@ void main() {
     });
 
     test('gerade gezeigte Frage nicht sofort wieder', () {
-      expect(pickNextQuestion(['neu', 'sicher', 'lernen'], card, scheduler, t0, Random(1), exclude: 'lernen'), 'neu');
-      expect(pickNextQuestion(['neu'], card, scheduler, t0, Random(1), exclude: 'neu'), 'neu');
+      expect(pickNextQuestion(['neu', 'sicher', 'lernen'], card, scheduler, t0, Random(1), recent: ['lernen']), 'neu');
+      expect(pickNextQuestion(['neu'], card, scheduler, t0, Random(1), recent: ['neu']), 'neu');
+    });
+
+    test('falsch beantwortete Frage erst nach 5 anderen wieder', () {
+      final m = <String, SrsCard>{
+        'falsch': scheduler.review(const SrsCard(), Rating.again, t0),
+        for (int i = 0; i < 10; i++) 'q$i': const SrsCard(),
+      };
+      final later = t0 + minutes(5); // Lernschritt längst fällig
+      final all = m.keys.toList();
+      final shown = <String>['falsch'];
+      for (int i = 0; i < 5; i++) {
+        final q = pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(i), recent: shown);
+        expect(q, isNot('falsch'));
+        shown.add(q);
+      }
+      expect(pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(9), recent: shown), 'falsch');
+    });
+
+    test('kleines Kapitel: Abstand so groß wie möglich', () {
+      final m = {'a': const SrsCard(), 'b': const SrsCard(), 'c': const SrsCard()};
+      expect(pickNextQuestion(['a', 'b', 'c'], (q) => m[q]!, scheduler, t0, Random(1), recent: ['a', 'b']), 'c');
+      expect(pickNextQuestion(['a', 'b', 'c'], (q) => m[q]!, scheduler, t0, Random(1), recent: ['c', 'a', 'b']), 'c');
     });
 
     test('noch nicht fälliger Lernschritt wartet', () {

@@ -341,25 +341,35 @@ int recallSlot(double p) {
   return 4;
 }
 
+/// Wie viele andere Fragen mindestens dazwischen liegen, bevor eine Frage
+/// wiederkommt (sonst erinnert man sich nur an die eben gesehene Antwort).
+const int MIN_QUESTIONS_BETWEEN = 5;
+
 /// Nächste Frage im Übungsmodus:
 /// 1. fällige Lernschritte (zuletzt falsch beantwortet, ein paar Minuten her),
 ///    die am längsten fällige zuerst;
 /// 2. sonst zufällig aus der Stufe mit der geringsten Erinnerung
 ///    (neue Fragen zählen als nicht gewusst).
-/// [exclude] (die gerade gezeigte Frage) kommt nur dran, wenn es keine
-/// andere gibt.
+/// [recent]: zuletzt gezeigte Fragen, neueste zuletzt. Die letzten
+/// [MIN_QUESTIONS_BETWEEN] kommen nicht dran, solange es andere gibt; in
+/// kleinen Kapiteln wird der Abstand so weit nötig verkürzt.
 String pickNextQuestion(
   List<String> candidates,
   SrsCard Function(String qid) cardFor,
   FsrsScheduler scheduler,
   int now,
   Random random, {
-  String? exclude,
+  List<String> recent = const [],
 }) {
   assert(candidates.isNotEmpty);
   List<String> pool = candidates;
-  if (exclude != null && candidates.length > 1) {
-    pool = candidates.where((q) => q != exclude).toList();
+  final int keepAway = min(MIN_QUESTIONS_BETWEEN, candidates.length - 1);
+  if (keepAway > 0 && recent.isNotEmpty) {
+    final Set<String> blocked =
+        recent.reversed.take(keepAway).toSet();
+    final List<String> rest =
+        candidates.where((q) => !blocked.contains(q)).toList();
+    if (rest.isNotEmpty) pool = rest;
   }
   final List<String> learningDue = [
     for (final q in pool)

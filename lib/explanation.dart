@@ -262,12 +262,13 @@ class SourceList extends StatelessWidget {
 String explanationOrigin(Map<String, dynamic> e) {
   switch (explanationState(e)) {
     case ExplanationState.checked:
-      return 'Von einer KI entworfen und von Menschen geprüft.';
+      return 'Erklärung von einer KI entworfen und von Menschen geprüft.';
     case ExplanationState.calculationChecked:
-      return 'Von einer KI entworfen. Die Rechnung ist automatisch '
+      return 'Erklärung von einer KI entworfen. Die Rechnung ist automatisch '
           'nachgerechnet, der Text ist noch nicht von Menschen geprüft.';
     case ExplanationState.draft:
-      return 'Von einer KI entworfen und noch nicht von Menschen geprüft. '
+      return 'Erklärung von einer KI entworfen und noch nicht von Menschen '
+          'geprüft. '
           'Bitte kritisch lesen.';
   }
 }

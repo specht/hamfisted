@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
@@ -29,6 +30,9 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase3 = false;
   bool solvedAll = false;
   bool explanationExpanded = false;
+  // zuletzt gezeigte Fragen, damit eine Frage nicht sofort wiederkommt
+  final List<String> recentQuestions = [];
+  final GlobalKey _explanationKey = GlobalKey();
   // Erklärung vor dem Antworten geöffnet: zählt nicht als gewusst
   bool peeked = false;
   bool emptyChapter = false;
@@ -156,6 +160,11 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     for (String x in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
       candidates.add(x);
     }
+    if (devOnlyExplained) {
+      final explained =
+          candidates.where((q) => GlobalData.explanations.containsKey(q));
+      if (explained.isNotEmpty) candidates = explained.toList();
+    }
     if (candidates.isEmpty) {
       // Kapitel ohne Fragen: nicht abstürzen, build() zeigt einen Hinweis
       emptyChapter = true;
@@ -174,8 +183,10 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       GlobalData.scheduler,
       now,
       Random(),
-      exclude: qid,
+      recent: recentQuestions,
     );
+    recentQuestions.add(next);
+    if (recentQuestions.length > 20) recentQuestions.removeAt(0);
     setState(() {
       qid = next;
       // if (kDebugMode) qid = "2024_AA112";
@@ -192,12 +203,23 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     prefetchQuestionImages(qid!);
   }
 
+  /// Nur scrollen, wenn die Erklärung unten aus dem Bild ist: dann so weit,
+  /// dass ihr Anfang sichtbar wird.
   void scrollToExplanation() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_listController.hasClients) return;
+      final BuildContext? ctx = _explanationKey.currentContext;
+      if (ctx == null || !_listController.hasClients) return;
+      final RenderObject? box = ctx.findRenderObject();
+      if (box == null) return;
+      final viewport = RenderAbstractViewport.of(box);
+      final double top = viewport.getOffsetToReveal(box, 0.0).offset;
+      final ScrollPosition pos = _listController.position;
+      final double visibleTop = top - pos.pixels;
+      if (visibleTop < pos.viewportDimension - 160) return;
       _listController.animateTo(
-        _listController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 400),
+        (top - pos.viewportDimension * 0.5)
+            .clamp(pos.minScrollExtent, pos.maxScrollExtent),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOutCubic,
       );
     });
@@ -587,12 +609,12 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: MAX_WIDTH + 200),
             child: ExplanationCard(
+              key: _explanationKey,
               qid: qid!,
               answered: foundCorrect,
               expanded: explanationExpanded,
               onExpansionChanged: (value) {
                 setState(() => explanationExpanded = value);
-                if (value) scrollToExplanation();
               },
             ),
           ),
