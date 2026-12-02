@@ -4,5 +4,5 @@ Kopie von https://pub.dev/packages/flutter_math_fork (Apache-2.0, siehe
 LICENSE), nur `lib/` und Metadaten. Einzige Änderung:
 `lib/src/render/symbols/text_font.dart` und deren Verwendung in
 `make_symbol.dart`: Ist `MathTextFont.family` gesetzt, werden Buchstaben und
-Ziffern in Formeln in dieser Schrift gesetzt (wie mathastext im früheren
+Ziffern (dazu das Mikrozeichen µ, U+00B5) in Formeln in dieser Schrift gesetzt (wie mathastext im früheren
 LaTeX-Satz der Fragen).

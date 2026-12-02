@@ -249,4 +249,11 @@ void main() {
     expect(keepNumbersWithUnitsOutsideMath(r'5 V an $R = 5\ \Omega$ und 1 A'),
         '5\u00a0V an \$R = 5\\ \\Omega\$ und 1\u00a0A');
   });
+
+  test('µ vor Einheiten aufrecht, \mu als Variable bleibt', () {
+    expect(uprightUnitPrefixes(r'6{,}37\ \mu\text{F} = \mu \mathrm{H}'),
+        '6{,}37\\ \\text{\u00b5F} = \\text{\u00b5H}');
+    expect(uprightUnitPrefixes(r'\mu_r = 1'), r'\mu_r = 1');
+    expect(Math.tex(uprightUnitPrefixes(r'\mu\text{F}')).parseError, isNull);
+  });
 }

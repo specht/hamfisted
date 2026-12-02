@@ -11,6 +11,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 /// allein zu breit ist, wird verkleinert (statt seitlich zu scrollen).
 List<InlineSpan> mathSpans(String tex, TextStyle style,
     {bool display = false}) {
+  tex = uprightUnitPrefixes(tex);
   // Brüche im Fließtext in voller Größe, sonst auf dem Handy kaum lesbar
   if (!display) tex = tex.replaceAll(r'\frac{', r'\dfrac{');
   // Als WidgetSpan skaliert Flutter die Formel schon mit der Schriftgröße
@@ -75,6 +76,13 @@ String keepNumbersWithUnitsOutsideMath(String markdown) {
   b.write(keepNumbersWithUnits(markdown.substring(pos)));
   return b.toString();
 }
+
+final RegExp _muBeforeUnit = RegExp(r'\\mu\s*\\(?:text|mathrm)\{');
+
+/// Vorsatz µ vor einer Einheit aufrecht wie im Fließtext: TeX setzt \mu
+/// kursiv, weil es griechische Kleinbuchstaben für Variablen hält.
+String uprightUnitPrefixes(String tex) =>
+    tex.replaceAll(_muBeforeUnit, '\\text{\u00b5');
 
 const Set<String> _relations = {
   'approx',
@@ -177,6 +185,7 @@ class DisplayMath extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String tex = uprightUnitPrefixes(this.tex);
     final String? aligned = alignedTex(tex);
     final Widget oneLine = ScaleDownToWidth(child: _math(tex));
     return Padding(

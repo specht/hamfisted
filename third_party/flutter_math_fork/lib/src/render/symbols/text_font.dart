@@ -13,7 +13,8 @@ class MathTextFont {
   static List<FontFeature>? features;
 }
 
-final RegExp _textChar = RegExp(r'^[A-Za-z0-9.,]$');
+// µ (Mikrozeichen U+00B5, nicht \mu = U+03BC) für Einheiten wie µF
+final RegExp _textChar = RegExp(r'^[A-Za-z0-9.,\u00b5]$');
 
 /// Ob [character] in [font] durch [MathTextFont.family] ersetzt wird.
 bool usesMathTextFont(String character, FontOptions font) =>
