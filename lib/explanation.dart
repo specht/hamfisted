@@ -1,0 +1,279 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:markdown/markdown.dart' as md;
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'data.dart';
+
+const String GITHUB_ISSUES_URL = 'https://github.com/specht/hamfisted/issues/new';
+const String FEEDBACK_MAIL = 'specht@gymnasiumsteglitz.de';
+
+/// Erklärung zu einer Frage aus data/explanations.json, oder null.
+Map<String, dynamic>? explanationFor(String qid) {
+  return GlobalData.explanations[qid];
+}
+
+String displayQid(String qid) {
+  String s = qid.replaceFirst('${ROOT_HID}_', '');
+  if (s.endsWith('E') || s.endsWith('A')) {
+    s = s.substring(0, s.length - 1);
+  }
+  return s;
+}
+
+enum ExplanationState { checked, calculationChecked, draft }
+
+ExplanationState explanationState(Map<String, dynamic> e) {
+  if (e['status'] == 'geprueft') return ExplanationState.checked;
+  if (e['rechnung_geprueft'] == true) {
+    return ExplanationState.calculationChecked;
+  }
+  return ExplanationState.draft;
+}
+
+/// `$...$` (inline) und `$$...$$` (abgesetzt) als Formeln erkennen.
+class MathSyntax extends md.InlineSyntax {
+  MathSyntax() : super(r'\$\$(.+?)\$\$|\$(.+?)\$');
+
+  @override
+  bool onMatch(md.InlineParser parser, Match match) {
+    final bool display = match[1] != null;
+    final md.Element el = md.Element.text('math', display ? match[1]! : match[2]!);
+    el.attributes['display'] = display ? '1' : '0';
+    parser.addNode(el);
+    return true;
+  }
+}
+
+class MathBuilder extends MarkdownElementBuilder {
+  @override
+  Widget? visitElementAfterWithContext(BuildContext context, md.Element element,
+      TextStyle? preferredStyle, TextStyle? parentStyle) {
+    final String tex = element.textContent;
+    final bool display = element.attributes['display'] == '1';
+    final TextStyle style = parentStyle ?? DefaultTextStyle.of(context).style;
+    final Widget math = Math.tex(
+      tex,
+      mathStyle: display ? MathStyle.display : MathStyle.text,
+      textStyle: style,
+      onErrorFallback: (err) => Text(tex,
+          style: style.copyWith(color: Colors.red, fontFamily: 'monospace')),
+    );
+    if (display) {
+      // Lange Formeln horizontal scrollbar statt abgeschnitten
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: math,
+        ),
+      );
+    }
+    // Als WidgetSpan zurückgeben, damit die Formel im Fließtext bleibt
+    return Text.rich(WidgetSpan(
+      alignment: PlaceholderAlignment.baseline,
+      baseline: TextBaseline.alphabetic,
+      child: math,
+    ));
+  }
+}
+
+/// Markdown mit LaTeX-Formeln.
+class MarkdownWithMath extends StatelessWidget {
+  final String data;
+  const MarkdownWithMath(this.data, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return MarkdownBody(
+      data: data,
+      inlineSyntaxes: [MathSyntax()],
+      builders: {'math': MathBuilder()},
+      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+        p: theme.textTheme.bodyMedium?.copyWith(fontSize: 15, height: 1.4),
+        h2: theme.textTheme.titleMedium?.copyWith(
+            color: PRIMARY, fontWeight: FontWeight.bold),
+        h2Padding: const EdgeInsets.only(top: 12),
+        blockSpacing: 10,
+      ),
+    );
+  }
+}
+
+class ExplanationStatusChip extends StatelessWidget {
+  final Map<String, dynamic> explanation;
+  const ExplanationStatusChip(this.explanation, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    late final String label;
+    late final IconData icon;
+    late final Color color;
+    switch (explanationState(explanation)) {
+      case ExplanationState.checked:
+        final List names = explanation['geprueft_von'] ?? [];
+        label = 'Geprüft von ${names.join(', ')}';
+        icon = Icons.verified_outlined;
+        color = GREEN;
+      case ExplanationState.calculationChecked:
+        label = 'Rechnung nachgerechnet · Text Entwurf';
+        icon = Icons.calculate_outlined;
+        color = const Color(0xffb07d00);
+      case ExplanationState.draft:
+        label = 'Entwurf · noch nicht geprüft';
+        icon = Icons.edit_note;
+        color = const Color(0xffb07d00);
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: color),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(label,
+              style: TextStyle(fontSize: 12, color: color, height: 1.2)),
+        ),
+      ],
+    );
+  }
+}
+
+Future<void> reportExplanationError(BuildContext context, String qid) async {
+  final String nr = displayQid(qid);
+  String version = '';
+  try {
+    final info = await PackageInfo.fromPlatform();
+    version = '${info.version}+${info.buildNumber}';
+  } catch (_) {}
+  final String title = 'Erklärung zu $nr fehlerhaft';
+  final String body = 'Frage: $nr\nApp-Version: $version\n\n'
+      'Was ist falsch an der Erklärung?\n\n';
+  final Uri issue = Uri.parse(GITHUB_ISSUES_URL)
+      .replace(queryParameters: {'title': title, 'body': body});
+  final Uri mail = Uri(
+    scheme: 'mailto',
+    path: FEEDBACK_MAIL,
+    query: 'subject=${Uri.encodeComponent(title)}'
+        '&body=${Uri.encodeComponent(body)}',
+  );
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Text('Fehler in der Erklärung zu $nr melden',
+                style: Theme.of(context).textTheme.titleMedium),
+          ),
+          ListTile(
+            leading: const Icon(Icons.bug_report_outlined),
+            title: const Text('Auf GitHub melden'),
+            subtitle: const Text('Öffnet ein vorausgefülltes Issue'),
+            onTap: () {
+              Navigator.of(context).pop();
+              launchUrl(issue, mode: LaunchMode.externalApplication);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.mail_outline),
+            title: const Text('Per E-Mail melden'),
+            subtitle: const Text(FEEDBACK_MAIL),
+            onTap: () {
+              Navigator.of(context).pop();
+              launchUrl(mail);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Aufklappbare Karte mit der Erklärung zu einer Frage.
+class ExplanationCard extends StatelessWidget {
+  final String qid;
+  final bool expanded;
+  final ValueChanged<bool> onExpansionChanged;
+
+  const ExplanationCard({
+    super.key,
+    required this.qid,
+    required this.expanded,
+    required this.onExpansionChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<String, dynamic>? e = explanationFor(qid);
+    if (e == null) return const SizedBox.shrink();
+    final List quellen = e['quellen'] ?? [];
+    return Card(
+      elevation: 1,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            onTap: () => onExpansionChanged(!expanded),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+              child: Row(
+                children: [
+                  const Icon(Icons.lightbulb_outline, color: PRIMARY),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(expanded ? 'Erklärung' : 'Erklärung anzeigen',
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 2),
+                        ExplanationStatusChip(e),
+                      ],
+                    ),
+                  ),
+                  Icon(expanded ? Icons.expand_less : Icons.expand_more),
+                ],
+              ),
+            ),
+          ),
+          if (expanded) ...[
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: MarkdownWithMath(e['md']),
+            ),
+            if (quellen.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  'Quellen: ${quellen.join('; ')}',
+                  style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: TextButton.icon(
+                  onPressed: () => reportExplanationError(context, qid),
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  label: const Text('Erklärung falsch?'),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

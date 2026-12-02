@@ -18,3 +18,14 @@ jobs:
         run: python3 scripts/check_explanations.py --export
       - name: data/explanations.json ist aktuell
         run: git diff --exit-code data/explanations.json
+
+  flutter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - name: Formeln parsen und Erklärungen rendern
+        run: flutter test

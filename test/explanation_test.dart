@@ -1,0 +1,93 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_math_fork/tex.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:Hamfisted/data.dart';
+import 'package:Hamfisted/explanation.dart';
+
+final RegExp mathRe = RegExp(r'\$\$(.+?)\$\$|\$(.+?)\$');
+
+Map<String, dynamic> loadExplanations() =>
+    jsonDecode(File('data/explanations.json').readAsStringSync());
+
+void main() {
+  final explanations = loadExplanations();
+
+  test('es gibt Erklärungen', () {
+    expect(explanations, isNotEmpty);
+  });
+
+  test('alle Formeln lassen sich mit flutter_math_fork parsen', () {
+    final failures = <String>[];
+    explanations.forEach((qid, e) {
+      for (final m in mathRe.allMatches(e['md'])) {
+        final tex = m[1] ?? m[2]!;
+        try {
+          TexParser(tex, const TexParserSettings()).parse();
+        } catch (err) {
+          failures.add('$qid: $tex\n  $err');
+        }
+      }
+    });
+    expect(failures, isEmpty, reason: failures.join('\n'));
+  });
+
+  test('Parser erkennt fehlerhafte Formeln (Gegenprobe)', () {
+    expect(() => TexParser(r'\frac{1}{', const TexParserSettings()).parse(),
+        throwsA(anything));
+    expect(() => TexParser(r'\unbekannt', const TexParserSettings()).parse(),
+        throwsA(anything));
+  });
+
+  test('keine Verweise auf Antwortbuchstaben (Antworten werden gemischt)', () {
+    final re = RegExp(r'\b(Antwort|Option) [A-D]\b');
+    explanations.forEach((qid, e) {
+      expect(re.hasMatch(e['md']), isFalse, reason: qid);
+    });
+  });
+
+  test('Status wird richtig abgeleitet', () {
+    expect(
+        explanationState(
+            {'status': 'geprueft', 'rechnung_geprueft': false}),
+        ExplanationState.checked);
+    expect(explanationState({'status': 'entwurf', 'rechnung_geprueft': true}),
+        ExplanationState.calculationChecked);
+    expect(explanationState({'status': 'entwurf', 'rechnung_geprueft': false}),
+        ExplanationState.draft);
+  });
+
+  testWidgets('jede Erklärung lässt sich aufgeklappt rendern', (tester) async {
+    GlobalData.explanations = explanations;
+    for (final qid in explanations.keys) {
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ExplanationCard(
+              qid: qid,
+              expanded: true,
+              onExpansionChanged: (_) {},
+            ),
+          ),
+        ),
+      ));
+      expect(tester.takeException(), isNull, reason: qid);
+      expect(find.text('Erklärung falsch?'), findsOneWidget, reason: qid);
+    }
+  });
+
+  testWidgets('zugeklappt ist nur die Kopfzeile sichtbar', (tester) async {
+    GlobalData.explanations = explanations;
+    final qid = explanations.keys.first;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: ExplanationCard(
+            qid: qid, expanded: false, onExpansionChanged: (_) {}),
+      ),
+    ));
+    expect(find.text('Erklärung anzeigen'), findsOneWidget);
+    expect(find.text('Erklärung falsch?'), findsNothing);
+  });
+}

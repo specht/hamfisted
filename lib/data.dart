@@ -89,6 +89,7 @@ class GlobalData with ChangeNotifier {
   static bool ready = false;
 
   static Map<String, dynamic>? questions;
+  static Map<String, dynamic> explanations = {};
 
   final _initMemoizer = AsyncMemoizer<bool>();
 
@@ -110,6 +111,12 @@ class GlobalData with ChangeNotifier {
     configBox = await Hive.openBox('config');
 
     questions = jsonDecode(await rootBundle.loadString("data/questions.json"));
+    try {
+      explanations =
+          jsonDecode(await rootBundle.loadString("data/explanations.json"));
+    } catch (e) {
+      developer.log('[init] Keine Erklärungen geladen: $e');
+    }
 
     ready = true;
     developer.log('[init] GlobalData ready.');

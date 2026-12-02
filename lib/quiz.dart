@@ -1,13 +1,12 @@
 import 'dart:async';
-import 'dart:developer' as developer;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'data.dart';
+import 'explanation.dart';
 
 class Quiz extends StatefulWidget {
   const Quiz({super.key});
@@ -28,7 +27,9 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase2 = false;
   bool animationPhase3 = false;
   bool solvedAll = false;
+  bool explanationExpanded = false;
   Timer? _timer;
+  final ScrollController _listController = ScrollController();
   // double overallProgress = 0.0;
   // double? overallProgressFirst;
 
@@ -120,6 +121,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     _animationController.dispose();
     _animationController2.dispose();
     _animationController3.dispose();
+    _listController.dispose();
     super.dispose();
   }
 
@@ -146,6 +148,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     guessedWrong = false;
     foundCorrect = false;
     unsure = false;
+    explanationExpanded = false;
     // get all questions for this heading
     List<String> candidates = [];
     for (String x in GlobalData.questions!['questions_for_hid'][hid]) {
@@ -185,6 +188,17 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       ];
       answerIndex = [0, 1, 2, 3];
       answerIndex.shuffle();
+    });
+  }
+
+  void scrollToExplanation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_listController.hasClients) return;
+      _listController.animateTo(
+        _listController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOutCubic,
+      );
     });
   }
 
@@ -536,6 +550,28 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       );
     }
 
+    bool animating = animationPhase1 || animationPhase2 || animationPhase3;
+    if (!animating &&
+        explanationFor(qid!) != null &&
+        (foundCorrect || explanationExpanded)) {
+      cards.add(Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: MAX_WIDTH + 200),
+            child: ExplanationCard(
+              qid: qid!,
+              expanded: explanationExpanded,
+              onExpansionChanged: (value) {
+                setState(() => explanationExpanded = value);
+                if (value) scrollToExplanation();
+              },
+            ),
+          ),
+        ),
+      ));
+    }
+
     Switch unsureSwitch = Switch(
       value: unsure,
       activeColor: Colors.red[900],
@@ -591,6 +627,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           children: [
             Container(
               child: ListView(
+                controller: _listController,
                 children: cards,
               ),
               
@@ -638,15 +675,16 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           unsureSwitch.onChanged!(true);
           unsure = true;
         },
-        onHelp: GlobalData.questions!['questions'][qid]['hint'] == null
+        onHelp: explanationFor(qid!) == null
             ? null
             : () {
-                String? url = GlobalData.questions!['questions'][qid]['hint'];
-                developer.log("$url");
-                if (url != null) {
-                  setState(() => unsure = true);
-                  launchUrl(Uri.parse(url));
-                }
+                // Wer die Erklärung vor dem Antworten öffnet, bekommt die
+                // Frage nicht als gewusst angerechnet.
+                setState(() {
+                  unsure = true;
+                  explanationExpanded = true;
+                });
+                scrollToExplanation();
               },
         onStar: () {
           setState(() {
@@ -687,6 +725,40 @@ class QuizBottomMenu extends StatefulWidget {
 }
 
 class _QuizBottomMenuState extends State<QuizBottomMenu> {
+  Widget _item(
+      {required double width,
+      required Function? onTap,
+      required Widget icon,
+      required String label}) {
+    final bool enabled = onTap != null;
+    return SizedBox(
+      width: width,
+      child: InkWell(
+        onTap: enabled ? () => onTap() : null,
+        child: Opacity(
+          opacity: enabled ? 1.0 : 0.35,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: SizedBox(height: ICON_SIZE, child: icon),
+                ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(height: 1.2),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     bool questionIsStarred = GlobalData.starBox.get(widget.qid) ?? false;
@@ -697,106 +769,38 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
       ),
       child: Material(
         child: LayoutBuilder(builder: (context, constraints) {
+          final double w = constraints.maxWidth / 4;
           return Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: widget.onFeelingUnsure == null
-                      ? null
-                      : () {
-                          widget.onFeelingUnsure!();
-                        },
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: SizedBox(
-                            height: ICON_SIZE,
-                            child: FittedBox(
-                              child: widget.feelingUnsureWidget,
-                            ),
-                          ),
-                        ),
-                        const Text(
-                          "Ich bin mir\nunsicher",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              _item(
+                width: w,
+                onTap: widget.onFeelingUnsure,
+                icon: FittedBox(child: widget.feelingUnsureWidget),
+                label: "Ich bin mir\nunsicher",
               ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: widget.onStar == null
-                      ? null
-                      : () {
-                          widget.onStar!();
-                        },
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            questionIsStarred ? Icons.star : Icons.star_border,
-                            color:
-                                questionIsStarred ? Colors.yellow[700] : null,
-                            size: ICON_SIZE,
-                          ),
-                        ),
-                        const Text(
-                          "Frage für später\nmerken",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
-                        ),
-                      ],
-                    ),
-                  ),
+              _item(
+                width: w,
+                onTap: widget.onStar,
+                icon: Icon(
+                  questionIsStarred ? Icons.star : Icons.star_border,
+                  color: questionIsStarred ? Colors.yellow[700] : null,
+                  size: ICON_SIZE,
                 ),
+                label: "Für später\nmerken",
               ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: widget.onSkip == null
-                      ? null
-                      : () {
-                          widget.onSkip!();
-                        },
-                  child: const Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            Icons.skip_next_outlined,
-                            size: ICON_SIZE,
-                          ),
-                        ),
-                        Text(
-                          "Frage\nüberspringen",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.2),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              _item(
+                width: w,
+                onTap: widget.onHelp,
+                icon: const Icon(Icons.lightbulb_outline, size: ICON_SIZE),
+                label: "Erklärung\nanzeigen",
+              ),
+              _item(
+                width: w,
+                onTap: widget.onSkip,
+                icon: const Icon(Icons.skip_next_outlined, size: ICON_SIZE),
+                label: "Frage\nüberspringen",
               ),
             ],
           );
