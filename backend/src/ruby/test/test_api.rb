@@ -141,9 +141,47 @@ class ApiTest < Minitest::Test
         refute_includes stored.to_json, '192.0.2.99'
     end
 
+    def put_contact(data)
+        put '/api/device/contact', data.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    def test_kontakt_freiwillig
+        new_device
+        get '/api/device/contact'
+        assert_equal({ 'name' => '', 'email' => '', 'credit' => false }, body)
+
+        put_contact({ name: 'Anna DO1XYZ', email: 'anna@example.org', credit: true })
+        assert_equal 200, last_response.status, last_response.body
+        get '/api/device/contact'
+        assert_equal({ 'name' => 'Anna DO1XYZ', 'email' => 'anna@example.org', 'credit' => true }, body)
+
+        # Nennung nur mit Namen
+        put_contact({ name: '', email: 'anna@example.org', credit: true })
+        assert_equal false, body['credit']
+
+        put_contact({ email: 'keine-adresse' })
+        assert_equal 400, last_response.status
+        assert_equal 'email_ungueltig', body['error']
+        put_contact({ name: 'x' * 81 })
+        assert_equal 400, last_response.status
+
+        # Leeren löscht alles
+        put_contact({ name: '', email: '' })
+        assert_equal 200, last_response.status
+        row = neo4j_query('MATCH (d:Device) RETURN d.contact_email AS e, d.ts_contact AS ts').first
+        assert_nil row['e']
+        assert_nil row['ts']
+    end
+
+    def test_kontakt_braucht_geraet
+        put_contact({ name: 'Anna' })
+        assert_equal 401, last_response.status
+    end
+
     def test_admin
         new_device
         vote('falsch', 'Begründung mit genug Zeichen')
+        put_contact({ name: 'Anna', email: 'anna@example.org', credit: true })
         get '/api/admin/votes'
         assert_equal 401, last_response.status
         header 'Authorization', "Bearer #{SECRETS['admin_token']}"
@@ -154,6 +192,9 @@ class ApiTest < Minitest::Test
         assert_equal QID, rows[0]['qid']
         assert rows[0]['current']
         assert_equal 8, rows[0]['device'].size
+        # Kontakt nur, weil freiwillig angegeben
+        assert_equal 'anna@example.org', rows[0]['email']
+        assert_equal true, rows[0]['credit']
     end
 end
 

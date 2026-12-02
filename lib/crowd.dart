@@ -47,6 +47,34 @@ class VoteState {
   }
 }
 
+/// Freiwillige Kontaktangaben eines Geräts (für Rückfragen und, mit
+/// Einverständnis, eine Nennung in der App).
+class Contact {
+  final String name;
+  final String email;
+
+  /// Darf in der App namentlich gedankt werden (nur mit Namen).
+  final bool credit;
+
+  const Contact({this.name = '', this.email = '', this.credit = false});
+
+  bool get isEmpty => name.isEmpty && email.isEmpty;
+
+  factory Contact.fromJson(Map<String, dynamic> j) => Contact(
+        name: (j['name'] ?? '') as String,
+        email: (j['email'] ?? '') as String,
+        credit: j['credit'] == true,
+      );
+
+  Map<String, dynamic> toJson() =>
+      {'name': name, 'email': email, 'credit': credit && name.isNotEmpty};
+}
+
+/// Längen und Format wie im Backend.
+const int CONTACT_NAME_MAX = 80;
+const int CONTACT_EMAIL_MAX = 200;
+final RegExp CONTACT_EMAIL_RE = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
 class CrowdException implements Exception {
   final String code;
   const CrowdException(this.code);
@@ -59,6 +87,8 @@ class CrowdException implements Exception {
         'zu_viele_anfragen' => 'Zu viele Anfragen. Bitte später noch einmal.',
         'begruendung_fehlt' =>
           'Bitte kurz begründen, was falsch ist (mindestens $REASON_MIN Zeichen).',
+        'email_ungueltig' => 'Bitte eine gültige E-Mail-Adresse angeben.',
+        'name_zu_lang' => 'Der Name ist zu lang.',
         'keine_erklaerung' =>
           'Zu dieser Erklärung kann (noch) nicht abgestimmt werden.',
         _ => 'Abstimmen ist gerade nicht möglich. Bitte später noch einmal.',
@@ -114,32 +144,42 @@ class CrowdClient {
 
   /// Führt [request] aus; ist das Gerät dem Server unbekannt (z. B. nach
   /// einem Zurücksetzen der Datenbank), wird es einmal neu angemeldet.
-  Future<VoteState> _withDevice(
+  Future<Map<String, dynamic>> _withDevice(
       Future<http.Response> Function(Map<String, String> headers) request) async {
     try {
       final r = await request(await _headers())
           .timeout(const Duration(seconds: 10));
-      return VoteState.fromJson(await _decode(r));
+      return await _decode(r);
     } on CrowdException catch (e) {
       if (e.code != 'geraet_unbekannt') rethrow;
       await store.clear();
       final r = await request(await _headers())
           .timeout(const Duration(seconds: 10));
-      return VoteState.fromJson(await _decode(r));
+      return await _decode(r);
     }
   }
 
-  Future<VoteState> state(String qid) =>
-      _withDevice((h) => client.get(_uri('/api/explanation/$qid'), headers: h));
+  Future<VoteState> state(String qid) async => VoteState.fromJson(
+      await _withDevice(
+          (h) => client.get(_uri('/api/explanation/$qid'), headers: h)));
 
-  Future<VoteState> vote(String qid, String hash, Vote vote, String reason) =>
-      _withDevice((h) => client.put(
+  Future<VoteState> vote(String qid, String hash, Vote vote, String reason) async =>
+      VoteState.fromJson(await _withDevice((h) => client.put(
             _uri('/api/explanation/$qid/vote'),
             headers: h,
             body: jsonEncode(
                 {'hash': hash, 'vote': vote.name, 'reason': reason.trim()}),
-          ));
+          )));
 
-  Future<VoteState> withdraw(String qid) => _withDevice(
-      (h) => client.delete(_uri('/api/explanation/$qid/vote'), headers: h));
+  Future<VoteState> withdraw(String qid) async => VoteState.fromJson(
+      await _withDevice((h) =>
+          client.delete(_uri('/api/explanation/$qid/vote'), headers: h)));
+
+  /// Speichert Name und E-Mail für dieses Gerät; leere Angaben löschen sie.
+  Future<Contact> saveContact(Contact contact) async =>
+      Contact.fromJson(await _withDevice((h) => client.put(
+            _uri('/api/device/contact'),
+            headers: h,
+            body: jsonEncode(contact.toJson()),
+          )));
 }

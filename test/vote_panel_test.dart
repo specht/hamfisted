@@ -26,6 +26,14 @@ class MemoryStore implements DeviceStore {
   }
 }
 
+class MemoryContactStore implements ContactStore {
+  @override
+  Contact contact = const Contact();
+
+  @override
+  Future<void> save(Contact c) async => contact = c;
+}
+
 /// Nachgebautes Backend mit denselben Regeln wie backend/src/ruby/main.rb.
 class FakeServer {
   String hash = 'abc';
@@ -33,6 +41,7 @@ class FakeServer {
   int devices = 0;
   final Set<String> validDevices = {};
   final List<String> log = [];
+  Map<String, dynamic>? contact;
 
   Map<String, dynamic> stateFor(String device) {
     final mine = votes[device];
@@ -62,6 +71,15 @@ class FakeServer {
             request.headers['X-Device-Token'] != 'token-$device') {
           return json({'error': 'geraet_unbekannt'}, 401);
         }
+        if (request.url.path == '/api/device/contact') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          final String email = body['email'] ?? '';
+          if (email.isNotEmpty && !CONTACT_EMAIL_RE.hasMatch(email)) {
+            return json({'error': 'email_ungueltig'}, 400);
+          }
+          contact = body;
+          return json(body);
+        }
         if (request.method == 'PUT') {
           final body = jsonDecode(request.body);
           if (body['hash'] != hash) {
@@ -81,11 +99,15 @@ class FakeServer {
 
 void main() {
   Future<void> pump(WidgetTester tester, CrowdClient client,
-      {String hash = 'abc'}) async {
+      {String hash = 'abc', ContactStore? contacts}) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SingleChildScrollView(
-          child: VotePanel(qid: '2024_AB101', hash: hash, client: client),
+          child: VotePanel(
+              qid: '2024_AB101',
+              hash: hash,
+              client: client,
+              contactStore: contacts ?? MemoryContactStore()),
         ),
       ),
     ));
@@ -133,6 +155,58 @@ void main() {
     await tester.pumpAndSettle();
     expect(server.votes, isEmpty);
     expect(find.text('Ja, stimmt'), findsOneWidget);
+  });
+
+  testWidgets('nach der Stimme freiwillig Name und E-Mail angeben',
+      (tester) async {
+    final server = FakeServer();
+    final contacts = MemoryContactStore();
+    final client = CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    await pump(tester, client, contacts: contacts);
+
+    // vor der Stimme kein Angebot
+    expect(find.textContaining('freiwillig'), findsNothing);
+    await tester.tap(find.text('Ja, stimmt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name oder E-Mail angeben (freiwillig)'));
+    await tester.pumpAndSettle();
+
+    final save = find.widgetWithText(FilledButton, 'Speichern');
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+    // Nennung nur mit Namen möglich
+    expect(tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).onChanged,
+        isNull);
+
+    await tester.enterText(
+        find.widgetWithText(TextField, 'E-Mail-Adresse'), 'anna@');
+    await tester.pump();
+    expect(find.text('Bitte eine gültige E-Mail-Adresse angeben'), findsOneWidget);
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+    await tester.enterText(
+        find.widgetWithText(TextField, 'E-Mail-Adresse'), 'anna@example.org');
+    await tester.enterText(
+        find.widgetWithText(TextField, 'Name oder Rufzeichen'), 'Anna DO1XYZ');
+    await tester.pump();
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pump();
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(server.contact,
+        {'name': 'Anna DO1XYZ', 'email': 'anna@example.org', 'credit': true});
+    expect(contacts.contact.email, 'anna@example.org');
+    expect(find.text('Anna DO1XYZ · anna@example.org · darf genannt werden'),
+        findsOneWidget);
+
+    // Löschen entfernt alles
+    await tester.tap(find.text('Ändern').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Löschen'));
+    await tester.pumpAndSettle();
+    expect(server.contact, {'name': '', 'email': '', 'credit': false});
+    expect(contacts.contact.isEmpty, isTrue);
+    expect(find.text('Name oder E-Mail angeben (freiwillig)'), findsOneWidget);
   });
 
   testWidgets('andere Fassung auf dem Server: keine Abstimmung',

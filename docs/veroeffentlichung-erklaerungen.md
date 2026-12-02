@@ -36,9 +36,15 @@ feste Regeln:
 Es sind über tausend Fragen – zu viele, um jede Erklärung allein zu prüfen.
 Deshalb kannst du nach dem Beantworten einer Frage abstimmen: „Ja, stimmt“
 oder „Nein, Fehler gefunden“ mit einer kurzen Begründung. Deine Stimme ist
-anonym: Die App bekommt eine zufällige Kennung, wir speichern weder Namen noch
+anonym: Die App bekommt eine zufällige Kennung, wir speichern keine
 IP-Adressen. Die Stimmen zeigen uns, wo wir genauer hinsehen müssen.
 Entschieden wird am Ende trotzdem von Menschen, nicht durch Mehrheit.
+
+Wenn du möchtest, kannst du nach dem Abstimmen deinen Namen oder dein
+Rufzeichen und eine E-Mail-Adresse angeben. Dann können wir dir antworten,
+wenn wir eine Rückfrage haben oder einen Fehler korrigiert haben, und – nur
+wenn du das ankreuzt – dir in der App namentlich danken. Die Angaben sind
+freiwillig, werden nicht veröffentlicht und lassen sich jederzeit löschen.
 
 Wenn du einen Fehler findest, freuen wir uns besonders über eine Begründung,
 an der wir die Korrektur nachvollziehen können.
@@ -54,4 +60,7 @@ an der wir die Korrektur nachvollziehen können.
 - Der Lernstand wird beim ersten Start in FSRS übernommen (alte Daten bleiben
   erhalten). Die Fortschrittsbalken verschieben sich dadurch etwas.
 - Datenschutzerklärung um die Abstimmung ergänzen: anonyme Geräte-ID, Stimme
-  und Begründung, IP-Adresse nur als täglich wechselnder Hash.
+  und Begründung, IP-Adresse nur als täglich wechselnder Hash; freiwillig
+  Name/Rufzeichen und E-Mail (Zweck: Rückfragen, Nennung nur mit
+  Einverständnis; Löschen in der App). Play-Console-Datenschutzangaben
+  („Data safety“) entsprechend anpassen: E-Mail-Adresse und Name, optional.

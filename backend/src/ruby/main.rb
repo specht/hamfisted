@@ -2,7 +2,8 @@
 # Erklärung zu einer Prüfungsfrage stimmt („ok“) oder nicht („falsch“, mit
 # Begründung). Anonym: ein Gerät bekommt eine zufällige ID und ein
 # HMAC-signiertes Token, IP-Adressen werden nur als täglich wechselnder Hash
-# gespeichert.
+# gespeichert. Nur wer will, hinterlegt Name und/oder E-Mail-Adresse (für
+# Rückfragen und, mit Einverständnis, eine Nennung in der App).
 
 require 'digest'
 require 'json'
@@ -74,6 +75,9 @@ class Main < Sinatra::Base
     CONSTRAINTS_LIST = ['Device/id', 'Question/qid']
     INDEX_LIST = []
 
+    NAME_MAX = 80
+    EMAIL_MAX = 200
+    EMAIL_RE = /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/
     VOTES = %w(ok falsch)
     REASON_MIN = 10
     REASON_MAX = 2000
@@ -253,6 +257,42 @@ class Main < Sinatra::Base
         json({ :hash => current, :counts => counts(qid, current), :mine => nil })
     end
 
+    # Freiwillige Kontaktangaben des Geräts: Name, E-Mail, Nennung erlaubt
+    get '/api/device/contact' do
+        device = require_device!
+        row = neo4j_query_expect_one(<<~END_OF_QUERY, { :device => device })
+            MATCH (d:Device {id: $device})
+            RETURN d.contact_name AS name, d.contact_email AS email, d.credit AS credit
+        END_OF_QUERY
+        json({ :name => row['name'] || '', :email => row['email'] || '', :credit => row['credit'] == true })
+    end
+
+    put '/api/device/contact' do
+        device = require_device!
+        limit!(:vote_per_device_hour, device)
+        data = request_data
+        name = data['name'].to_s.strip
+        email = data['email'].to_s.strip
+        credit = data['credit'] == true
+        halt_json 400, 'name_zu_lang' if name.size > NAME_MAX
+        halt_json 400, 'email_ungueltig' if email.size > EMAIL_MAX || (!email.empty? && email !~ EMAIL_RE)
+        # Nennung nur mit Namen
+        credit = false if name.empty?
+        if name.empty? && email.empty?
+            neo4j_query(<<~END_OF_QUERY, { :device => device })
+                MATCH (d:Device {id: $device})
+                REMOVE d.contact_name, d.contact_email, d.credit, d.ts_contact
+            END_OF_QUERY
+        else
+            neo4j_query_expect_one(<<~END_OF_QUERY, { :device => device, :name => name, :email => email, :credit => credit, :ts => Time.now.to_i })
+                MATCH (d:Device {id: $device})
+                SET d.contact_name = $name, d.contact_email = $email, d.credit = $credit, d.ts_contact = $ts
+                RETURN d.id AS id
+            END_OF_QUERY
+        end
+        json({ :name => name, :email => email, :credit => credit })
+    end
+
     # Alle Stimmen zur Auswertung (Authorization: Bearer <admin_token>)
     get '/api/admin/votes' do
         expected = "Bearer #{settings.admin_token}"
@@ -263,7 +303,8 @@ class Main < Sinatra::Base
             MATCH (d:Device)-[v:VOTED]->(q:Question)
             RETURN q.qid AS qid, v.hash AS hash, v.vote AS vote, v.reason AS reason,
                    v.ts_updated AS ts, d.id AS device, d.ts_created AS device_created,
-                   d.ip_hash AS device_ip_hash
+                   d.ip_hash AS device_ip_hash, d.contact_name AS name,
+                   d.contact_email AS email, d.credit AS credit
             ORDER BY qid, ts
         END_OF_QUERY
         current = settings.explanations.hashes

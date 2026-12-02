@@ -345,7 +345,30 @@ class ExplanationCard extends StatelessWidget {
                   qid: qid,
                   hash: e['hash'],
                   client: voteClient)
-            else
+            else ...[
+              if (e['hash'] is String)
+                Container(
+                  margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: BoxDecoration(
+                    color: Color.lerp(PRIMARY, Colors.white, 0.93),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(children: [
+                    Icon(Icons.how_to_vote_outlined,
+                        size: 20, color: Colors.grey[700]),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                          'Stimmt diese Erklärung? Sobald du die Frage richtig '
+                          'beantwortet hast, kannst du hier abstimmen.',
+                          style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.grey[800],
+                              height: LINE_HEIGHT)),
+                    ),
+                  ]),
+                ),
               Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
@@ -357,6 +380,7 @@ class ExplanationCard extends StatelessWidget {
                   ),
                 ),
               ),
+            ],
           ],
         ],
       ),
