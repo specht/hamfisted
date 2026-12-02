@@ -82,8 +82,7 @@ class _VotePanelState extends State<VotePanel> {
   bool _changing = false;
 
   CrowdClient get _client => widget.client ?? defaultCrowdClient;
-  late final ContactStore _contacts =
-      widget.contactStore ?? HiveContactStore();
+  late final ContactStore _contacts = widget.contactStore ?? HiveContactStore();
 
   Future<void> _editContact() async {
     final Contact? saved = await showDialog<Contact>(
@@ -162,16 +161,14 @@ class _VotePanelState extends State<VotePanel> {
         canVote && (s.mine == null || _changing) && !_writingReason;
     final Contact contact = _contacts.contact;
 
-    return Container(
-      margin: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
-      decoration: BoxDecoration(
-        color: Color.lerp(PRIMARY, Colors.white, 0.93),
-        borderRadius: BorderRadius.circular(8),
-      ),
+    // Kein eigener Kasten: durch eine Linie abgesetzt, bündig mit der
+    // Erklärung darüber
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const Divider(height: 24),
           const Text('Stimmt diese Erklärung?',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           const SizedBox(height: 2),
@@ -230,9 +227,8 @@ class _VotePanelState extends State<VotePanel> {
             ),
             Wrap(alignment: WrapAlignment.end, children: [
               TextButton(
-                onPressed: _busy
-                    ? null
-                    : () => setState(() => _writingReason = false),
+                onPressed:
+                    _busy ? null : () => setState(() => _writingReason = false),
                 child: const Text('Abbrechen'),
               ),
               FilledButton(
@@ -273,16 +269,17 @@ class _VotePanelState extends State<VotePanel> {
               TextButton.icon(
                 onPressed: _editContact,
                 icon: const Icon(Icons.person_add_alt, size: 18),
-                label: const Text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'),
+                label: const Text(
+                    'Name, Rufzeichen oder E-Mail angeben (freiwillig)'),
               )
             else
               Row(children: [
                 Expanded(
                   child: Text(
                     [
-                      if (contact.name.isNotEmpty) contact.name,
-                      if (contact.email.isNotEmpty) contact.email,
-                    ].join(' · ') +
+                          if (contact.name.isNotEmpty) contact.name,
+                          if (contact.email.isNotEmpty) contact.email,
+                        ].join(' · ') +
                         (contact.credit ? ' · darf genannt werden' : ''),
                     style: small,
                   ),
@@ -419,14 +416,14 @@ class _ContactDialogState extends State<ContactDialog> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               value: _credit && hasName,
-              onChanged: hasName
-                  ? (v) => setState(() => _credit = v ?? false)
-                  : null,
+              onChanged:
+                  hasName ? (v) => setState(() => _credit = v ?? false) : null,
               title: const Text(
                   'Wenn meine Rückmeldungen helfen, darf mein Name in der App '
                   'unter „Danke“ stehen.'),
             ),
-            if (_error != null) Text(_error!, style: small.copyWith(color: RED)),
+            if (_error != null)
+              Text(_error!, style: small.copyWith(color: RED)),
           ],
         ),
       ),
@@ -441,8 +438,9 @@ class _ContactDialogState extends State<ContactDialog> {
           child: const Text('Abbrechen'),
         ),
         FilledButton(
-          onPressed:
-              _busy || _emailProblem != null || c.isEmpty ? null : () => _save(c),
+          onPressed: _busy || _emailProblem != null || c.isEmpty
+              ? null
+              : () => _save(c),
           child: const Text('Speichern'),
         ),
       ],
