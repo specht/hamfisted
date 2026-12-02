@@ -1,10 +1,11 @@
-// Darstellung: Textgröße und Breite der Inhaltsspalte.
+// Textbreite: Breite der Inhaltsspalte auf Tablets und im Querformat.
+// Die Schriftgröße kommt aus den Einstellungen des Systems.
 import 'package:flutter/material.dart';
 
 import 'data.dart';
 
 /// Liegt über allen Seiten (MaterialApp.builder). Wer [watch] aufruft, wird
-/// neu gebaut, wenn sich die Darstellung ändert.
+/// neu gebaut, wenn sich die Textbreite ändert.
 class DisplaySettingsScope extends InheritedNotifier<ValueNotifier<int>> {
   DisplaySettingsScope({super.key, required super.child})
       : super(notifier: displaySettingsChanged);
@@ -16,14 +17,14 @@ class DisplaySettingsScope extends InheritedNotifier<ValueNotifier<int>> {
 const PopupMenuItem<String> displaySettingsMenuItem = PopupMenuItem<String>(
   value: 'display_settings',
   child: ListTile(
-    title: Text('Darstellung'),
+    title: Text('Textbreite'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(Icons.format_size),
+    leading: Icon(Icons.width_normal_outlined),
   ),
 );
 
-/// Einstellungen als Blatt am unteren Rand; die Seite dahinter ändert sich
-/// sofort mit.
+/// Auswahl als Blatt am unteren Rand; die Seite dahinter ändert sich sofort
+/// mit.
 Future<void> showDisplaySettings(BuildContext context) {
   return showModalBottomSheet(
     context: context,
@@ -37,8 +38,12 @@ class _DisplaySettingsSheet extends StatelessWidget {
   const _DisplaySettingsSheet();
 
   static String _widthLabel(double w) =>
-      const {480: 'Schmal', 640: 'Mittel', 800: 'Breit', 1000: 'Sehr breit'}[
-          w.round()] ??
+      const {
+        480: 'Schmal',
+        640: 'Mittel',
+        800: 'Breit',
+        1000: 'Sehr breit'
+      }[w.round()] ??
       '${w.round()}';
 
   @override
@@ -64,24 +69,7 @@ class _DisplaySettingsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Textgröße', style: theme.titleMedium),
-            Row(children: [
-              const Icon(Icons.text_decrease, size: 20),
-              Expanded(
-                child: Slider(
-                  value: textScale.clamp(0.8, 1.6),
-                  min: 0.8,
-                  max: 1.6,
-                  divisions: 8,
-                  label: '${(textScale * 100).round()} %',
-                  onChanged: (v) =>
-                      setDisplaySettings(scale: (v * 10).round() / 10),
-                ),
-              ),
-              const Icon(Icons.text_increase, size: 24),
-            ]),
             if (widths.length > 1) ...[
-              const SizedBox(height: 8),
               Text('Textbreite', style: theme.titleMedium),
               const SizedBox(height: 8),
               SegmentedButton<double>(
@@ -90,21 +78,23 @@ class _DisplaySettingsSheet extends StatelessWidget {
                   for (final double w in widths)
                     ButtonSegment(
                         value: w,
-                        label: Text(w >= screenWidth
-                            ? 'Voll'
-                            : _widthLabel(w))),
+                        label:
+                            Text(w >= screenWidth ? 'Voll' : _widthLabel(w))),
                 ],
                 selected: {selected},
-                onSelectionChanged: (s) =>
-                    setDisplaySettings(columnWidth: s.first),
+                onSelectionChanged: (s) => setColumnWidth(s.first),
               ),
             ],
+            const SizedBox(height: 12),
+            Text(
+                'Die Schriftgröße richtet sich nach den Einstellungen deines '
+                'Geräts.',
+                style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () =>
-                    setDisplaySettings(scale: 1.0, columnWidth: CONTENT_MAX_WIDTH),
+                onPressed: () => setColumnWidth(CONTENT_MAX_WIDTH),
                 child: const Text('Zurücksetzen'),
               ),
             ),

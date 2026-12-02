@@ -20,7 +20,7 @@ const RED = Color(0xff992413);
 const PRIMARY = Color(0xff1d5479);
 const GREY = Color(0xffe0e0e0);
 /// Größte Breite der Inhaltsspalte (Voreinstellung); auf Tablets bleibt sie
-/// mittig. Einstellbar unter „Darstellung“, siehe [textColumnWidth].
+/// mittig. Einstellbar unter „Textbreite“, siehe [textColumnWidth].
 const double CONTENT_MAX_WIDTH = 640;
 const List<double> COLUMN_WIDTHS = [480, 640, 800, 1000];
 /// Zeilenabstand für allen Text der App (Vielfaches der Schriftgröße).
@@ -28,34 +28,34 @@ const double LINE_HEIGHT = 1.3;
 const double QUESTION_FONT_SIZE = 18;
 const double ANSWER_FONT_SIZE = 17;
 
-/// Meldet Änderungen an Textgröße und -breite; die App baut dann neu.
+/// Meldet Änderungen der Textbreite; die App baut dann neu.
 final ValueNotifier<int> displaySettingsChanged = ValueNotifier(0);
-
-/// Faktor für die Schrift von Fragen und Antworten (Einstellung).
-double get textScale =>
-    (GlobalData.configBox.get('text_scale') as num?)?.toDouble() ?? 1.0;
 
 /// Breite der Inhaltsspalte in logischen Pixeln (Einstellung).
 double get textColumnWidth =>
     (GlobalData.configBox.get('column_width') as num?)?.toDouble() ??
     CONTENT_MAX_WIDTH;
 
-Future<void> setDisplaySettings({double? scale, double? columnWidth}) async {
-  if (scale != null) await GlobalData.configBox.put('text_scale', scale);
-  if (columnWidth != null) {
-    await GlobalData.configBox.put('column_width', columnWidth);
-  }
+Future<void> setColumnWidth(double columnWidth) async {
+  await GlobalData.configBox.put('column_width', columnWidth);
   displaySettingsChanged.value++;
 }
 
-/// Kreis mit dem Antwortbuchstaben.
-double get answerBadgeRadius => 16 * textScale;
-double get answerBadgeFontSize => 16 * textScale;
+/// Textbreite lässt sich nur auf Bildschirmen wählen, die breiter als die
+/// schmalste Spalte sind (Tablets, Querformat).
+bool showTextWidthSetting(BuildContext context) =>
+    MediaQuery.sizeOf(context).width > COLUMN_WIDTHS.first;
+
+/// Kreis mit dem Antwortbuchstaben; wächst mit der Schriftgröße des Systems
+/// wie der Buchstabe darin.
+double answerBadgeRadius(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(16);
+const double answerBadgeFontSize = 16;
 
 /// Breite des Antworttexts neben dem Buchstaben in einer Zeile der Breite
 /// [cwidth].
-double answerTextWidth(double cwidth) =>
-    max(80.0, cwidth - 2 * answerBadgeRadius - 3 - 14 - 12);
+double answerTextWidth(BuildContext context, double cwidth) =>
+    max(80.0, cwidth - 2 * answerBadgeRadius(context) - 3 - 14 - 12);
 
 /// Innenrand für Listen: seitlich so viel, dass die Inhaltsspalte höchstens
 /// [textColumnWidth] breit ist. [safeBottom] für Seiten ohne Menüleiste.
@@ -260,13 +260,13 @@ String displayQid(String qid) {
 TextStyle questionTextStyle(BuildContext context) {
   DisplaySettingsScope.watch(context);
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
-        fontSize: QUESTION_FONT_SIZE * textScale,
+        fontSize: QUESTION_FONT_SIZE,
         height: LINE_HEIGHT,
         color: Colors.black.withValues(alpha: 0.87));
 }
 
 TextStyle answerTextStyle(BuildContext context) =>
-    questionTextStyle(context).copyWith(fontSize: ANSWER_FONT_SIZE * textScale);
+    questionTextStyle(context).copyWith(fontSize: ANSWER_FONT_SIZE);
 
 Widget getQuestionWidget(String qid) {
   final Map<String, dynamic> q = _question(qid);

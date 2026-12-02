@@ -155,7 +155,7 @@ class _StarredState extends State<Starred> {
                                 backgroundColor: i == 0
                                     ? Color.lerp(GREEN, Colors.white, 0.7)
                                     : Color.lerp(PRIMARY, Colors.white, 0.8),
-                                radius: answerBadgeRadius,
+                                radius: answerBadgeRadius(context),
                                 child: Text(
                                   String.fromCharCode(65 + i),
                                   style: GoogleFonts.alegreyaSans(
@@ -168,7 +168,7 @@ class _StarredState extends State<Starred> {
                           ),
                         ),
                         SizedBox(
-                          width: answerTextWidth(cwidth),
+                          width: answerTextWidth(context, cwidth),
                           child: getAnswerWidget(qid, i),
                         ),
                       ]),
@@ -239,7 +239,7 @@ class _StarredState extends State<Starred> {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
-              displaySettingsMenuItem,
+              if (showTextWidthSetting(context)) displaySettingsMenuItem,
               const PopupMenuItem<String>(
                 value: "clear_all_stars",
                 child: ListTile(

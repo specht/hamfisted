@@ -534,20 +534,20 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                                                 answerColor[i],
                                                                 Colors.white,
                                                                 0.7),
-                                                    radius: answerBadgeRadius,
+                                                    radius: answerBadgeRadius(context),
                                                     child:
                                                         answerColor[i] == GREEN
                                                             ? Icon(
                                                                 Icons.check,
                                                                 color: GREEN,
-                                                                size: answerBadgeRadius * 1.1,
+                                                                size: answerBadgeRadius(context) * 1.1,
                                                               )
                                                             : answerColor[i] ==
                                                                     RED
                                                                 ? Icon(
                                                                     Icons.clear,
                                                                     color: RED,
-                                                                    size: answerBadgeRadius * 1.1,
+                                                                    size: answerBadgeRadius(context) * 1.1,
                                                                   )
                                                                 : Text(
                                                                     String.fromCharCode(
@@ -570,7 +570,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                               ),
                                             ),
                                             Container(
-                                              width: answerTextWidth(cwidth),
+                                              width: answerTextWidth(context, cwidth),
                                               child: getAnswerWidget(qid!, i),
                                             ),
                                           ],
@@ -647,7 +647,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
-              displaySettingsMenuItem,
+              if (showTextWidthSetting(context)) displaySettingsMenuItem,
               // const PopupMenuDivider(),
               // PopupMenuItem<String>(
               //   enabled: solvedQuestionCount > 0,

@@ -254,16 +254,16 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                             backgroundColor:
                                                                 Colors
                                                                     .transparent,
-                                                            radius: answerBadgeRadius,
+                                                            radius: answerBadgeRadius(context),
                                                             child: Icon(
                                                                 Icons.close,
                                                                 color: RED,
-                                                                size: answerBadgeRadius * 1.1),
+                                                                size: answerBadgeRadius(context) * 1.1),
                                                           ),
                                                         ),
                                                       ),
                                                       SizedBox(
-                                                        width: answerTextWidth(cwidth),
+                                                        width: answerTextWidth(context, cwidth),
                                                         child: getAnswerWidget(
                                                             qid, i),
                                                       ),
@@ -308,16 +308,16 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                           backgroundColor:
                                                               Colors
                                                                   .transparent,
-                                                          radius: answerBadgeRadius,
+                                                          radius: answerBadgeRadius(context),
                                                           child: Icon(
                                                               Icons.check,
                                                               color: GREEN,
-                                                              size: answerBadgeRadius * 1.1),
+                                                              size: answerBadgeRadius(context) * 1.1),
                                                         ),
                                                       ),
                                                     ),
                                                     SizedBox(
-                                                      width: answerTextWidth(cwidth),
+                                                      width: answerTextWidth(context, cwidth),
                                                       child: getAnswerWidget(
                                                           qid, i),
                                                     ),
@@ -536,7 +536,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                         ? Color.lerp(PRIMARY, Colors.white, 0.7)
                                         : Color.lerp(
                                             PRIMARY, Colors.white, 0.8),
-                                radius: answerBadgeRadius,
+                                radius: answerBadgeRadius(context),
                                 child: Text(
                                   String.fromCharCode(65 + ti),
                                   style: GoogleFonts.alegreyaSans(
@@ -551,7 +551,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                             ),
                           ),
                           Container(
-                            width: answerTextWidth(cwidth),
+                            width: answerTextWidth(context, cwidth),
                             child: getAnswerWidget(qid, i),
                           ),
                         ],

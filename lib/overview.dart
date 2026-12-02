@@ -260,7 +260,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                           child: CircleAvatar(
                             backgroundColor:
                                 Color.lerp(PRIMARY, Colors.white, 0.8),
-                            radius: answerBadgeRadius,
+                            radius: answerBadgeRadius(context),
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: GoogleFonts.alegreyaSans(
@@ -272,7 +272,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                         ),
                       ),
                       Container(
-                        width: answerTextWidth(cwidth),
+                        width: answerTextWidth(context, cwidth),
                         child: getAnswerWidget(qid, i),
                       ),
                     ]),
@@ -1204,7 +1204,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
-              displaySettingsMenuItem,
+              if (showTextWidthSetting(context)) displaySettingsMenuItem,
               PopupMenuItem<String>(
                 enabled: solvedQuestionCount > 0,
                 value: "clear_progress",

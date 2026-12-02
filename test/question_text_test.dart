@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:Hamfisted/data.dart';
 import 'package:Hamfisted/math_text.dart';
 import 'package:Hamfisted/question_text.dart';
 
@@ -185,5 +186,20 @@ void main() {
     expect(size.width, 100);
     expect(size.height, 10);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Antwortkreis wächst mit der Schriftgröße des Systems',
+      (tester) async {
+    final radii = <double>[];
+    for (final scale in [1.0, 2.0]) {
+      await tester.pumpWidget(MediaQuery(
+        data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+        child: Builder(builder: (context) {
+          radii.add(answerBadgeRadius(context));
+          return const SizedBox();
+        }),
+      ));
+    }
+    expect(radii, [16, 32]);
   });
 }
