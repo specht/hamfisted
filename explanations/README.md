@@ -1,0 +1,107 @@
+# Erklärungen zu den Prüfungsfragen
+
+Eine Datei pro Frage: `explanations/2024/<Fragennummer>.md`, z. B. `AB205.md`.
+
+Geprüft und für die App exportiert wird mit
+
+    python3 scripts/check_explanations.py            # nur prüfen
+    python3 scripts/check_explanations.py --export   # prüfen und nach data/explanations.json schreiben
+    python3 scripts/check_explanations.py AB205      # nur einzelne Fragen
+
+Das Skript braucht nur die Python-Standardbibliothek. Die Tests dazu liegen in
+`scripts/test_check_explanations.py` (`python3 -m unittest discover -s scripts`).
+
+## Aufbau einer Datei
+
+```markdown
+---
+frage: AB205
+typ: rechnung            # rechnung | verstaendnis | vorschrift
+status: entwurf          # entwurf | geprueft
+geprueft_von: []         # Namen, wer den Text fachlich geprüft hat
+quellen:
+  - "BNetzA Hilfsmittel, Formelsammlung S. 11 (Innenwiderstand)"
+---
+**Richtige Antwort: 0,05 Ω**
+
+Ein Satz, warum.
+
+## Lösungsweg
+
+1. Schritt mit Formel $R_\text{i} = \dfrac{\Delta U}{\Delta I}$ …
+2. …
+
+## Warum die anderen Antworten falsch sind
+
+- **8,2 Ω**: typischer Fehler …
+
+```python pruefung
+U0 = 5.0
+...
+ergebnis = R_i
+einheit = "Ohm"
+falsch = {"c": ...}      # optional
+```
+```
+
+### Frontmatter
+
+| Feld           | Pflicht | Bedeutung |
+|----------------|---------|-----------|
+| `frage`        | ja      | Fragennummer, muss zum Dateinamen passen |
+| `typ`          | ja      | `rechnung` (maschinell nachgerechnet), `verstaendnis`, `vorschrift` |
+| `status`       | ja      | `entwurf` oder `geprueft` (Prüfung durch Menschen, siehe unten) |
+| `geprueft_von` | ja      | Liste der Prüfer; leer bei `entwurf`, mindestens ein Name bei `geprueft` |
+| `quellen`      | ja      | mindestens eine Quelle; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
+| `toleranz`     | nein    | relative Toleranz für den Zahlenvergleich (Standard 0,02), nur mit Begründung im Text |
+
+### Text (Markdown)
+
+- Formeln in LaTeX: inline `$…$`, abgesetzt `$$…$$` in eigener Zeile.
+- In der App werden die Antworten gemischt, daher **nie auf Buchstaben A–D verweisen**,
+  sondern auf den Wert („0,25 Ω“).
+- Pflichtabschnitte: `## Warum die anderen Antworten falsch sind`, bei `typ: rechnung`
+  zusätzlich `## Lösungsweg`.
+- Zahlen mit Einheit, deutsches Komma, Werte aus den BNetzA-Hilfsmitteln
+  (z. B. $c_0 = 3 \cdot 10^8$ m/s, $\rho_\text{Cu} = 0{,}018\ \Omega\,\text{mm}^2/\text{m}$).
+- DARC-Lehrgangstexte nicht kopieren, höchstens verlinken.
+
+### Prüfblock (nur `typ: rechnung`)
+
+Ein Codeblock ` ```python pruefung `. Er wird in der App nicht angezeigt. Er muss setzen:
+
+- `ergebnis`: das Ergebnis als Zahl (oder Liste, wenn die Antwort mehrere Zahlen enthält)
+- `einheit`: die Einheit ohne Vorsatz, so wie sie in den Antworten steht
+  (`"Ohm"`, `"W"`, `"Hz"`, `"dB"`, `"dBm"`, `"%"`, `""` für reine Zahlen, …).
+  Vorsätze (`m`, `k`, `M`, `u` …) in den Antworten rechnet das Skript selbst um.
+- optional `falsch = {"b": wert, ...}`: Rechnungen mit typischen Fehlern. Das Skript
+  prüft, dass jede davon genau die genannte falsche Option ergibt. Damit ist auch die
+  Begründung „warum falsch“ nachgerechnet. Buchstaben beziehen sich hier auf
+  `answer_b` … `answer_d` im BNetzA-Katalog.
+
+Zahlen, die im Text als Zwischenergebnis oder in einer Probe stehen, sichert der Block
+mit `assert` ab (z. B. `assert abs(X_C - 159) < 0.5`). So ist auch die Begründung
+„warum falsch“ nachgerechnet, wenn sie über eine Probe läuft.
+
+Verfügbar sind alle Funktionen aus `math` und die Konstanten der Hilfsmittel:
+`c0`, `k_B`, `Z_F0`, `rho_Cu`, `rho_Al`, `rho_Ag`, `rho_Au`.
+
+Das Skript verlangt:
+
+1. Das Ergebnis trifft die richtige Antwort (`answer_a`) innerhalb der Toleranz
+   (größere von: 2 % relativ oder halbe letzte angezeigte Stelle).
+2. Das Ergebnis trifft **keine** der falschen Antworten.
+3. Jeder Eintrag in `falsch` trifft seine Option und nicht die richtige.
+
+## Was „geprüft“ bedeutet
+
+Die App zeigt den Prüfstand an:
+
+| Anzeige in der App | Bedingung |
+|---|---|
+| **Geprüft** (mit Namen) | `status: geprueft`, d. h. von Menschen gegengelesen |
+| **Rechnung nachgerechnet, Text Entwurf** | `typ: rechnung`, Prüfskript erfolgreich, `status: entwurf` |
+| **Entwurf** | alles andere |
+
+Das Prüfskript sichert nur die Zahlen ab. Ob der erklärende Text stimmt, kann nur
+ein Mensch beurteilen. Deshalb wird `status: geprueft` nie automatisch gesetzt.

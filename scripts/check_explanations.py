@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""
+Prüft die Erklärungen in explanations/2024/*.md gegen den Fragenkatalog
+der BNetzA (bnetza-2024/fragenkatalog3b.json) und exportiert sie optional
+nach data/explanations.json für die App.
+
+Aufruf:
+    python3 scripts/check_explanations.py            # nur prüfen
+    python3 scripts/check_explanations.py --export   # prüfen und exportieren
+    python3 scripts/check_explanations.py AB205      # nur einzelne Fragen
+
+Format einer Erklärung siehe explanations/README.md.
+
+Keine Abhängigkeiten außer der Python-Standardbibliothek.
+"""
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG_PATH = ROOT / 'bnetza-2024' / 'fragenkatalog3b.json'
+EXPLANATIONS_DIR = ROOT / 'explanations' / '2024'
+EXPORT_PATH = ROOT / 'data' / 'explanations.json'
+
+TYPEN = {'rechnung', 'verstaendnis', 'vorschrift'}
+STATUS = {'entwurf', 'geprueft'}
+# Wie viele Personen eine Erklärung abgezeichnet haben müssen,
+# damit sie als "geprueft" gelten darf.
+MIN_PRUEFER = 1
+# Standard-Toleranz beim Vergleich von Rechenergebnis und Antwortoption
+# (relativ). Zusätzlich gilt immer die halbe letzte angezeigte Stelle.
+DEFAULT_RTOL = 0.02
+OPTIONEN = ['a', 'b', 'c', 'd']
+
+# Konstanten aus den BNetzA-Hilfsmitteln (Formelsammlung, S. 19-21).
+# Die Python-Blöcke sollen diese verwenden statt eigener Werte.
+KONSTANTEN = {
+    'c0': 3e8,             # m/s
+    'k_B': 1.38e-23,       # Ws/K
+    'Z_F0': 120 * math.pi, # Ohm
+    'rho_Cu': 0.018,       # Ohm mm²/m
+    'rho_Al': 0.028,
+    'rho_Ag': 0.016,
+    'rho_Au': 0.022,
+}
+
+PRAEFIXE = {
+    'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'm': 1e-3, 'c': 1e-2,
+    'k': 1e3, 'M': 1e6, 'G': 1e9, 'T': 1e12,
+}
+
+
+class Fehler(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------
+# Katalog
+# ---------------------------------------------------------------------------
+
+def lade_katalog(path=CATALOG_PATH):
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    fragen = {}
+
+    def walk(section):
+        for q in section.get('questions', []):
+            fragen[q['number']] = q
+        for s in section.get('sections', []):
+            walk(s)
+
+    walk(data)
+    return fragen
+
+
+# ---------------------------------------------------------------------------
+# Datei-Format: Frontmatter (kleine YAML-Teilmenge) + Markdown + Prüfblock
+# ---------------------------------------------------------------------------
+
+def _skalar(s):
+    s = s.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in '"\'':
+        return s[1:-1]
+    if s.startswith('[') and s.endswith(']'):
+        inner = s[1:-1].strip()
+        if not inner:
+            return []
+        return [_skalar(x) for x in inner.split(',')]
+    return s
+
+
+def parse_frontmatter(text):
+    """Liest eine kleine YAML-Teilmenge: `key: wert`, `key: [a, b]` und
+    Block-Listen (`key:` gefolgt von `  - eintrag`)."""
+    result = {}
+    current_list = None
+    for nr, line in enumerate(text.split('\n'), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        m = re.match(r'^\s+-\s+(.*)$', line)
+        if m:
+            if current_list is None:
+                raise Fehler(f'Frontmatter Zeile {nr}: Listeneintrag ohne Schlüssel')
+            current_list.append(_skalar(m.group(1)))
+            continue
+        m = re.match(r'^([a-z_]+):\s*(.*)$', line)
+        if not m:
+            raise Fehler(f'Frontmatter Zeile {nr}: nicht lesbar: {line!r}')
+        key, value = m.group(1), m.group(2)
+        if value == '':
+            result[key] = []
+            current_list = result[key]
+        else:
+            result[key] = _skalar(value)
+            current_list = None
+    return result
+
+
+PRUEFBLOCK_RE = re.compile(r'^```python pruefung\n(.*?)^```\s*$', re.M | re.S)
+
+
+def lade_erklaerung(path):
+    text = path.read_text(encoding='utf-8')
+    m = re.match(r'^---\n(.*?)\n---\n(.*)$', text, re.S)
+    if not m:
+        raise Fehler('Frontmatter fehlt (Datei muss mit --- beginnen)')
+    meta = parse_frontmatter(m.group(1))
+    body = m.group(2)
+    bloecke = PRUEFBLOCK_RE.findall(body)
+    if body.count('```python pruefung') != len(bloecke):
+        raise Fehler('```python pruefung-Block ist nicht mit ``` geschlossen')
+    if body.count('```') != 2 * len(bloecke):
+        raise Fehler('Codeblöcke im Text sind nicht erlaubt (nur der Prüfblock)')
+    if len(bloecke) > 1:
+        raise Fehler('Mehr als ein ```python pruefung-Block')
+    code = bloecke[0] if bloecke else None
+    anzeige = PRUEFBLOCK_RE.sub('', body).strip() + '\n'
+    return meta, anzeige, code
+
+
+# ---------------------------------------------------------------------------
+# Antwortoptionen in Zahlen mit Einheit zerlegen
+# ---------------------------------------------------------------------------
+
+def normalisiere_text(s):
+    s = s.replace('$', '')
+    s = re.sub(r'\\(?:textrm|mathrm|text)\{([^}]*)\}', r'\1', s)
+    s = s.replace('\\Omega', 'Ohm').replace('Ω', 'Ohm')
+    s = s.replace('\\mOhm', 'mOhm')
+    s = s.replace('\\mu ', 'u').replace('\\mu', 'u')
+    s = s.replace('μ', 'u').replace('µ', 'u')
+    s = s.replace('\\approx', '').replace('\\,', ' ').replace('~', ' ')
+    s = s.replace('\u00a0', ' ')
+    return s
+
+
+ZAHL_RE = re.compile(r'(?<![\w,.])([-+−]?\d+(?:,\d+)?)(?:\s*([A-Za-z%°][A-Za-z/%°]*))?')
+
+
+def in_einheit(wert, einheit, ziel):
+    """Rechnet (wert, einheit) in die Zieleinheit um. Liefert None, wenn die
+    Einheit nicht passt."""
+    if einheit == ziel:
+        return wert
+    if len(einheit) > 1 and einheit[0] in PRAEFIXE and einheit[1:] == ziel:
+        return wert * PRAEFIXE[einheit[0]]
+    return None
+
+
+def rundungstoleranz(zahl_text):
+    """Halbe Einheit der letzten angezeigten Stelle, z. B. '41,7' -> 0,05."""
+    if ',' in zahl_text:
+        stellen = len(zahl_text.split(',')[1])
+        return 0.5 * 10 ** (-stellen)
+    return 0.5
+
+
+def option_werte(text, ziel):
+    """Alle Zahlen einer Option in Zieleinheit, mit Rundungstoleranz.
+    Wirft Fehler, wenn eine Zahl eine unpassende Einheit hat."""
+    s = normalisiere_text(text)
+    out = []
+    for m in ZAHL_RE.finditer(s):
+        zahl = float(m.group(1).replace(',', '.').replace('−', '-'))
+        einheit = (m.group(2) or '').rstrip('.')
+        wert = in_einheit(zahl, einheit, ziel)
+        if wert is None:
+            raise Fehler(f'Option {text!r}: Einheit {einheit!r} passt nicht zu {ziel!r}')
+        faktor = wert / zahl if zahl else 1.0
+        out.append((wert, rundungstoleranz(m.group(1)) * abs(faktor)))
+    if not out:
+        raise Fehler(f'Option {text!r}: keine Zahl gefunden')
+    return out
+
+
+def passt(ergebnis, werte, rtol):
+    """Vergleicht ein Ergebnis (Zahl oder Liste) mit den Werten einer Option."""
+    erg = list(ergebnis) if isinstance(ergebnis, (list, tuple)) else [ergebnis]
+    if len(erg) != len(werte):
+        return False, None
+    max_abw = 0.0
+    for e, (w, rund) in zip(erg, werte):
+        tol = max(rund, rtol * abs(w))
+        if abs(e - w) > tol:
+            return False, None
+        if w != 0:
+            max_abw = max(max_abw, abs(e - w) / abs(w))
+    return True, max_abw
+
+
+# ---------------------------------------------------------------------------
+# Prüfungen
+# ---------------------------------------------------------------------------
+
+def fuehre_pruefblock_aus(code):
+    ns = {'__builtins__': __builtins__}
+    exec('from math import *', ns)
+    ns.update(KONSTANTEN)
+    exec(compile(code, '<pruefung>', 'exec'), ns)
+    return ns
+
+
+def pruefe_rechnung(frage, code, rtol):
+    """Rechnet den Prüfblock nach. Liefert eine Liste von Hinweisen.
+    Wirft Fehler, wenn die Rechnung nicht genau die richtige Option trifft."""
+    ns = fuehre_pruefblock_aus(code)
+    if 'ergebnis' not in ns:
+        raise Fehler('Prüfblock setzt keine Variable `ergebnis`')
+    if 'einheit' not in ns:
+        raise Fehler('Prüfblock setzt keine Variable `einheit` ("" für einheitenlos)')
+    ergebnis = ns['ergebnis']
+    einheit = ns['einheit']
+    rtol = ns.get('toleranz', rtol)
+    hinweise = []
+
+    werte = {o: option_werte(frage['answer_' + o], einheit) for o in OPTIONEN}
+    treffer = {}
+    for o in OPTIONEN:
+        ok, abw = passt(ergebnis, werte[o], rtol)
+        if ok:
+            treffer[o] = abw
+    if 'a' not in treffer:
+        raise Fehler(f'Ergebnis {ergebnis!r} {einheit} trifft die richtige Antwort '
+                     f'{frage["answer_a"]!r} nicht')
+    falsche_treffer = [o for o in treffer if o != 'a']
+    if falsche_treffer:
+        raise Fehler(f'Ergebnis {ergebnis!r} {einheit} trifft auch falsche Option(en): '
+                     + ', '.join(f'{o}) {frage["answer_" + o]!r}' for o in falsche_treffer))
+    if treffer['a'] > 0.005:
+        hinweise.append(f'Abweichung zur richtigen Antwort {treffer["a"] * 100:.1f} %')
+
+    # Optional: typische Fehler, die zu den falschen Antworten führen
+    falsch = ns.get('falsch', {})
+    if not isinstance(falsch, dict):
+        raise Fehler('`falsch` muss ein dict {"b": wert, ...} sein')
+    for o, wert in falsch.items():
+        if o not in ('b', 'c', 'd'):
+            raise Fehler(f'`falsch`: unbekannte Option {o!r}')
+        ok, _ = passt(wert, werte[o], rtol)
+        if not ok:
+            raise Fehler(f'`falsch[{o!r}]` = {wert!r} {einheit} ergibt nicht die Option '
+                         f'{frage["answer_" + o]!r}')
+        ok_a, _ = passt(wert, werte['a'], rtol)
+        if ok_a:
+            raise Fehler(f'`falsch[{o!r}]` trifft auch die richtige Antwort')
+    return hinweise, sorted(falsch.keys())
+
+
+def pruefe_datei(path, katalog):
+    """Prüft eine Erklärungsdatei. Liefert (eintrag_fuer_export, hinweise).
+    Wirft Fehler bei Verstößen."""
+    meta, anzeige, code = lade_erklaerung(path)
+    nummer = path.stem
+    if meta.get('frage') != nummer:
+        raise Fehler(f'frage: {meta.get("frage")!r} passt nicht zum Dateinamen {nummer}')
+    if nummer not in katalog:
+        raise Fehler(f'Frage {nummer} gibt es im Katalog nicht')
+    frage = katalog[nummer]
+
+    typ = meta.get('typ')
+    if typ not in TYPEN:
+        raise Fehler(f'typ muss eins von {sorted(TYPEN)} sein, ist {typ!r}')
+    status = meta.get('status')
+    if status not in STATUS:
+        raise Fehler(f'status muss eins von {sorted(STATUS)} sein, ist {status!r}')
+    pruefer = meta.get('geprueft_von', [])
+    if not isinstance(pruefer, list):
+        raise Fehler('geprueft_von muss eine Liste sein')
+    if status == 'geprueft' and len(pruefer) < MIN_PRUEFER:
+        raise Fehler(f'status: geprueft braucht mindestens {MIN_PRUEFER} Eintrag in geprueft_von')
+    if status == 'entwurf' and pruefer:
+        raise Fehler('geprueft_von ist gesetzt, aber status ist noch entwurf')
+    quellen = meta.get('quellen', [])
+    if not isinstance(quellen, list) or not quellen:
+        raise Fehler('quellen fehlt oder ist leer')
+    if typ == 'vorschrift' and not any('§' in q for q in quellen):
+        raise Fehler('Vorschriften-Erklärung braucht eine Quelle mit §-Angabe')
+
+    if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
+        raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
+
+    hinweise = []
+    rechnung_geprueft = False
+    falsch_geprueft = []
+    if typ == 'rechnung':
+        if code is None:
+            raise Fehler('typ: rechnung braucht einen ```python pruefung-Block')
+        if not re.search(r'^## Lösungsweg', anzeige, re.M):
+            raise Fehler('Abschnitt "## Lösungsweg" fehlt')
+        try:
+            rtol = float(meta.get('toleranz', DEFAULT_RTOL))
+        except ValueError:
+            raise Fehler('toleranz muss eine Zahl sein')
+        h, falsch_geprueft = pruefe_rechnung(frage, code, rtol)
+        hinweise += h
+        rechnung_geprueft = True
+    elif code is not None:
+        raise Fehler('Prüfblock nur bei typ: rechnung erlaubt')
+
+    eintrag = {
+        'typ': typ,
+        'status': status,
+        'geprueft_von': pruefer,
+        'quellen': quellen,
+        'rechnung_geprueft': rechnung_geprueft,
+        'md': anzeige,
+    }
+    return eintrag, hinweise
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('fragen', nargs='*', help='nur diese Fragen prüfen (z. B. AB205)')
+    ap.add_argument('--export', action='store_true',
+                    help=f'gültige Erklärungen nach {EXPORT_PATH.relative_to(ROOT)} schreiben')
+    args = ap.parse_args(argv)
+
+    katalog = lade_katalog()
+    dateien = sorted(EXPLANATIONS_DIR.glob('*.md'))
+    if args.fragen:
+        dateien = [d for d in dateien if d.stem in args.fragen]
+
+    fehler = 0
+    export = {}
+    for path in dateien:
+        try:
+            eintrag, hinweise = pruefe_datei(path, katalog)
+            export[f'2024_{path.stem}'] = eintrag
+            zusatz = []
+            if eintrag['rechnung_geprueft']:
+                zusatz.append('Rechnung ok')
+            zusatz.append(eintrag['status'])
+            print(f'  ok    {path.stem}  ({", ".join(zusatz)})')
+            for h in hinweise:
+                print(f'        Hinweis: {h}')
+        except Fehler as e:
+            fehler += 1
+            print(f'  FEHLER {path.stem}: {e}')
+        except Exception as e:  # Fehler im Prüfblock selbst
+            fehler += 1
+            print(f'  FEHLER {path.stem}: {type(e).__name__}: {e}')
+
+    # Abdeckung
+    gesamt = {}
+    erklaert = {}
+    for nummer in katalog:
+        k = nummer[0]
+        gesamt[k] = gesamt.get(k, 0) + 1
+        if f'2024_{nummer}' in export:
+            erklaert[k] = erklaert.get(k, 0) + 1
+    print()
+    print('Abdeckung: ' + ', '.join(
+        f'{k} {erklaert.get(k, 0)}/{gesamt[k]}' for k in sorted(gesamt)))
+    print(f'{len(dateien) - fehler} von {len(dateien)} Erklärungen gültig.')
+
+    if args.export:
+        if fehler:
+            print('Kein Export, solange Fehler vorhanden sind.')
+        else:
+            # Export sortiert und ohne Zeitstempel, damit er reproduzierbar ist
+            with open(EXPORT_PATH, 'w', encoding='utf-8') as f:
+                json.dump(export, f, ensure_ascii=False, indent=1, sort_keys=True)
+                f.write('\n')
+            print(f'Exportiert nach {EXPORT_PATH.relative_to(ROOT)}')
+
+    return 1 if fehler else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
