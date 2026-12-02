@@ -29,6 +29,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase3 = false;
   bool solvedAll = false;
   bool explanationExpanded = false;
+  // Erklärung vor dem Antworten geöffnet: zählt nicht als gewusst
+  bool peeked = false;
   bool emptyChapter = false;
   Timer? _timer;
   final ScrollController _listController = ScrollController();
@@ -135,10 +137,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     List<String> entries = [];
     for (String qid
         in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
-      entries.add("t/$qid");
-      entries.add("r/$qid");
-      entries.add("i/$qid");
-      entries.add("e/$qid");
+      entries.addAll(GlobalData.progressKeys(qid));
     }
 
     await GlobalData.box.deleteAll(entries);
@@ -150,6 +149,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     guessedWrong = false;
     foundCorrect = false;
     unsure = false;
+    peeked = false;
     explanationExpanded = false;
     // get all questions for this heading
     List<String> candidates = [];
@@ -162,24 +162,22 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       return;
     }
 
-    List<ListWithDecay> candidatesSorted = [
-      ListWithDecay(0),
-      ListWithDecay(1),
-      ListWithDecay(2),
-      ListWithDecay(3),
-      ListWithDecay(4)
-    ];
-    for (String qid in candidates) {
-      final int slot = recallSlot(
-          GlobalData.instance.getRecallProbabilityForQuestion(qid));
-      candidatesSorted[slot].entries.add(qid);
-    }
-    candidatesSorted.removeWhere((element) => element.entries.isEmpty);
-    solvedAll = (candidatesSorted.last.decay == 0);
-    candidates = candidatesSorted.last.entries;
-    candidates.shuffle();
+    final int now = timestamp();
+    final Map<String, SrsCard> cards = {
+      for (final q in candidates) q: GlobalData.instance.getCard(q)
+    };
+    solvedAll = candidates.every((q) =>
+        recallSlot(GlobalData.scheduler.retrievability(cards[q]!, now)) == 0);
+    final String next = pickNextQuestion(
+      candidates,
+      (q) => cards[q]!,
+      GlobalData.scheduler,
+      now,
+      Random(),
+      exclude: qid,
+    );
     setState(() {
-      qid = candidates[0];
+      qid = next;
       // if (kDebugMode) qid = "2024_AA112";
       // if (kDebugMode) qid = "2024_NA203";
       answerColor = [
@@ -277,9 +275,15 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       foundCorrect = true;
       answerColor[i] = GREEN;
       if (!guessedWrong) {
-        if (!unsure) {
-          GlobalData.instance.questionAnsweredCorrectly(qid!);
-        }
+        // Falsche Versuche wurden schon als „again“ verbucht.
+        GlobalData.instance.reviewQuestion(
+            qid!,
+            ratingForAnswer(
+              correct: true,
+              unsure: unsure,
+              peeked: peeked,
+              card: GlobalData.instance.getCard(qid!),
+            ));
       }
       if (!unsure) {
         launchAnimation();
@@ -287,8 +291,11 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     } else {
       // answer is wrong
       answerColor[i] = RED;
+      // nur der erste Fehlversuch zählt; nach dem Aufdecken nichts mehr
+      if (!guessedWrong && !foundCorrect) {
+        GlobalData.instance.questionAnsweredWrong(qid!);
+      }
       guessedWrong = true;
-      if (!unsure) GlobalData.instance.questionAnsweredWrong(qid!);
       unsure = true;
       solvedAll = false;
     }
@@ -388,7 +395,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       cards.add(Padding(
         padding: const EdgeInsets.only(top: 8.0),
         child: Text(
-            "Repetitions: ${GlobalData.instance.getRepetitionsForQuestion(qid!)}, Interval: ${GlobalData.instance.getIntervalForQuestion(qid!)}, Easiness: ${GlobalData.instance.getEasinessForQuestion(qid!).toStringAsFixed(1)}, Recall probability: ${(GlobalData.instance.getRecallProbabilityForQuestion(qid!) * 100).round()}%",
+            "${GlobalData.instance.getCard(qid!)}, R: ${(GlobalData.instance.getRecallProbabilityForQuestion(qid!) * 100).round()}%",
             textAlign: TextAlign.center),
       ));
       // cards.add(const Divider());
@@ -702,6 +709,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 // Frage nicht als gewusst angerechnet.
                 setState(() {
                   unsure = true;
+                  if (!foundCorrect && !guessedWrong) peeked = true;
                   explanationExpanded = true;
                 });
                 scrollToExplanation();

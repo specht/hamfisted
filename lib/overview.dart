@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
 import 'data.dart';
+import 'srs.dart';
 import 'quiz.dart';
 
 double calculateIntroBottom(BoxConstraints constraints, double dpr) {
@@ -119,10 +120,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     List<String> entries = [];
     for (String qid
         in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
-      entries.add("t/$qid");
-      entries.add("r/$qid");
-      entries.add("i/$qid");
-      entries.add("e/$qid");
+      entries.addAll(GlobalData.progressKeys(qid));
     }
 
     await GlobalData.box.deleteAll(entries);
@@ -140,16 +138,21 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     int daysOffset = 7;
     for (String qid
         in (GlobalData.questions!['questions_for_hid'][hid] ?? [])) {
-      GlobalData.instance.setLastReviewedForQuestion(
-          qid,
-          (DateTime.now().millisecondsSinceEpoch -
-                  random.nextInt(1000 * 60 * 60 * 24 * daysRange) -
-                  1000 * 60 * 60 * 24 * daysOffset)
-              .round());
-      GlobalData.instance.setRepetitionsForQuestion(qid, random.nextInt(3));
-      GlobalData.instance.setIntervalForQuestion(qid, random.nextInt(30));
-      GlobalData.instance
-          .setEasinessForQuestion(qid, 1.3 + random.nextDouble() * 1.7);
+      final int last = DateTime.now().millisecondsSinceEpoch -
+          random.nextInt(1000 * 60 * 60 * 24 * daysRange) -
+          1000 * 60 * 60 * 24 * daysOffset;
+      final double stability = 0.5 + random.nextDouble() * 30;
+      GlobalData.box.put(
+          "f/$qid",
+          SrsCard(
+            stability: stability,
+            difficulty: 1 + random.nextDouble() * 9,
+            lastReview: last,
+            due: last + (stability * MS_PER_DAY).round(),
+            phase: Phase.review,
+            reps: 1 + random.nextInt(3),
+          ).toList());
+      GlobalData.box.put("t/$qid", last);
     }
 
     setState(() {});

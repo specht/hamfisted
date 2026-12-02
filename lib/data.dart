@@ -84,6 +84,8 @@ class GlobalData with ChangeNotifier {
   static var box;
   static var starBox;
   static var configBox;
+  // Protokoll aller Antworten (Frage, Zeitpunkt, Bewertung)
+  static Box? reviewLog;
   // List<ScalableImage> aidScalableImages = [];
 
   static bool ready = false;
@@ -109,6 +111,7 @@ class GlobalData with ChangeNotifier {
     box = await Hive.openBox('settings');
     starBox = await Hive.openBox('starred');
     configBox = await Hive.openBox('config');
+    reviewLog = await Hive.openBox('reviews');
 
     questions = jsonDecode(await rootBundle.loadString("data/questions.json"));
     try {
@@ -126,73 +129,50 @@ class GlobalData with ChangeNotifier {
     return ready;
   }
 
-  int getLastReviewedForQuestion(String qid) {
-    return GlobalData.box.get("t/$qid", defaultValue: 0);
-    // return timestamp() -
-    // Random.secure().nextInt(1000 * 60 * 60 * 24 * 30); // For testing
+  static final FsrsScheduler scheduler = FsrsScheduler();
+
+  /// Lernstand einer Frage. Hive-Schlüssel f/<qid>; fehlt er, wird der
+  /// Stand aus dem früheren Verfahren (r/, i/, e/, t/) übernommen. Die alten
+  /// Schlüssel bleiben unangetastet.
+  SrsCard getCard(String qid) {
+    final dynamic stored = GlobalData.box.get("f/$qid");
+    if (stored is List) {
+      try {
+        return SrsCard.fromList(stored);
+      } catch (e) {
+        developer.log('Lernstand für $qid unlesbar: $e');
+      }
+    }
+    return scheduler.fromSm2(Sm2State(
+      repetitions: GlobalData.box.get("r/$qid", defaultValue: 0),
+      interval: GlobalData.box.get("i/$qid", defaultValue: 0),
+      easiness: (GlobalData.box.get("e/$qid", defaultValue: 2.5) as num)
+          .toDouble(),
+      lastReviewed: GlobalData.box.get("t/$qid", defaultValue: 0),
+    ));
   }
 
-  void setLastReviewedForQuestion(String qid, int timestamp) {
-    GlobalData.box.put("t/$qid", timestamp);
+  /// Antwort mit [rating] verbuchen und im Protokoll festhalten.
+  void reviewQuestion(String qid, Rating rating) {
+    final int now = timestamp();
+    final SrsCard card = scheduler.review(getCard(qid), rating, now);
+    GlobalData.box.put("f/$qid", card.toList());
+    // t/: Zeitpunkt der letzten richtigen Antwort, zählt als „bearbeitet“
+    if (rating.passed) GlobalData.box.put("t/$qid", now);
+    // Protokoll für eine spätere Anpassung der FSRS-Parameter
+    GlobalData.reviewLog?.add([qid, now, rating.value]);
   }
 
-  int getRepetitionsForQuestion(String qid) {
-    return GlobalData.box.get("r/$qid", defaultValue: 0);
-    // return Random.secure().nextInt(10); // For testing
-  }
+  void questionAnsweredCorrectly(String qid) => reviewQuestion(qid, Rating.good);
 
-  void setRepetitionsForQuestion(String qid, int repetitions) {
-    GlobalData.box.put("r/$qid", repetitions);
-  }
-
-  int getIntervalForQuestion(String qid) {
-    return GlobalData.box.get("i/$qid", defaultValue: 0);
-    // return Random.secure().nextInt(30) + 1; // For testing
-  }
-
-  void setIntervalForQuestion(String qid, int interval) {
-    GlobalData.box.put("i/$qid", interval);
-  }
-
-  double getEasinessForQuestion(String qid) {
-    return GlobalData.box.get("e/$qid", defaultValue: 2.5);
-  }
-
-  void setEasinessForQuestion(String qid, double easiness) {
-    GlobalData.box.put("e/$qid", easiness);
-  }
-
-  SrsState getSrsState(String qid) => SrsState(
-        repetitions: getRepetitionsForQuestion(qid),
-        interval: getIntervalForQuestion(qid),
-        easiness: getEasinessForQuestion(qid),
-        lastReviewed: getLastReviewedForQuestion(qid),
-      );
-
-  void _setSrsState(String qid, SrsState state) {
-    setRepetitionsForQuestion(qid, state.repetitions);
-    setIntervalForQuestion(qid, state.interval);
-    setEasinessForQuestion(qid, state.easiness);
-    setLastReviewedForQuestion(qid, state.lastReviewed);
-  }
-
-  double getRetentionSpanForQuestion(String qid) =>
-      retentionSpan(getSrsState(qid));
+  void questionAnsweredWrong(String qid) => reviewQuestion(qid, Rating.again);
 
   double getRecallProbabilityForQuestion(String qid) =>
-      recallProbability(getSrsState(qid), timestamp());
+      scheduler.retrievability(getCard(qid), timestamp());
 
-  void questionAnsweredCorrectly(String qid) {
-    _setSrsState(qid, srsAfterCorrect(getSrsState(qid), timestamp()));
-  }
-
-  void questionAnsweredWrong(String qid) {
-    final SrsState before = getSrsState(qid);
-    final SrsState after = srsAfterWrong(before);
-    setRepetitionsForQuestion(qid, after.repetitions);
-    setEasinessForQuestion(qid, after.easiness);
-    setIntervalForQuestion(qid, after.interval);
-  }
+  /// Hive-Schlüssel für den Lernstand einer Frage (zum Zurücksetzen).
+  static List<String> progressKeys(String qid) =>
+      ["f/$qid", "t/$qid", "r/$qid", "i/$qid", "e/$qid"];
 
   void starQuestion(String qid) {
     GlobalData.starBox.put(qid, true);
@@ -203,28 +183,16 @@ class GlobalData with ChangeNotifier {
   }
 
   double getExamSuccessProbability(String exam) {
-    int now = timestamp();
-    int tries = 0;
-    int successes = 0;
-    Random r = Random(now);
-    for (int i = 0; i < 1000; i++) {
-      int correct = 0;
-      for (String qid in pickExamQuestions(
-          GlobalData.questions!['exam_questions'][exam], r)) {
-        double p = GlobalData.instance.getRecallProbabilityForQuestion(qid);
-        if (r.nextDouble() < p) correct += 1;
-      }
-      tries += 1;
-      if (isExamPassed(correct)) successes += 1;
-    }
-    return successes / tries;
+    final int now = timestamp();
+    final List<dynamic> blocks = GlobalData.questions!['exam_questions'][exam];
+    return examPassProbability([
+      for (final List<dynamic> block in blocks)
+        [
+          for (final qid in block)
+            scheduler.retrievability(getCard(qid as String), now)
+        ]
+    ]);
   }
-}
-
-int getDueTimestampForQuestion(String qid) {
-  int lastReviewed = GlobalData.instance.getLastReviewedForQuestion(qid);
-  double retentionSpan = GlobalData.instance.getRetentionSpanForQuestion(qid);
-  return lastReviewed + (retentionSpan * 1000 * 60 * 60 * 24).round();
 }
 
 // Vorgerenderte Formelbilder (.si) werden einmal geladen und dann aus dem
@@ -414,12 +382,6 @@ Widget getAnswerWidget(String qid, int i) {
                 ),
               ));
   });
-}
-
-class ListWithDecay {
-  ListWithDecay(this.decay);
-  int decay = 0;
-  List<String> entries = [];
 }
 
 class ProgressBarForHid extends StatefulWidget {
