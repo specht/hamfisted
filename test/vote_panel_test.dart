@@ -121,14 +121,15 @@ void main() {
     final client = CrowdClient(server.client, store, base: 'http://test');
     await pump(tester, client);
 
-    // Gerät wurde angemeldet, Zählung erst nach eigener Stimme sichtbar
+    // Gerät wurde angemeldet
     expect(store.deviceId, 'device-0');
     expect(find.textContaining('Bisher'), findsNothing);
 
     await tester.tap(find.text('Ja, stimmt'));
     await tester.pumpAndSettle();
     expect(find.text('Deine Stimme: stimmt', findRichText: true), findsOneWidget);
-    expect(find.text('Bisher: 1 × stimmt, 0 × fehlerhaft'), findsOneWidget);
+    // Zwischenstände werden nicht gezeigt
+    expect(find.textContaining('Bisher'), findsNothing);
 
     await tester.tap(find.text('Ändern'));
     await tester.pumpAndSettle();
@@ -149,7 +150,6 @@ void main() {
     expect(server.votes['device-0'],
         {'vote': 'falsch', 'reason': 'Der Strom ist 2 A, nicht 0,5 A.'});
     expect(find.text('Deine Stimme: fehlerhaft – „Der Strom ist 2 A, nicht 0,5 A.“', findRichText: true), findsOneWidget);
-    expect(find.text('Bisher: 0 × stimmt, 1 × fehlerhaft'), findsOneWidget);
 
     await tester.tap(find.text('Zurücknehmen'));
     await tester.pumpAndSettle();
@@ -168,7 +168,7 @@ void main() {
     expect(find.textContaining('freiwillig'), findsNothing);
     await tester.tap(find.text('Ja, stimmt'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Name oder E-Mail angeben (freiwillig)'));
+    await tester.tap(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'));
     await tester.pumpAndSettle();
 
     final save = find.widgetWithText(FilledButton, 'Speichern');
@@ -186,7 +186,7 @@ void main() {
     await tester.enterText(
         find.widgetWithText(TextField, 'E-Mail-Adresse'), 'anna@example.org');
     await tester.enterText(
-        find.widgetWithText(TextField, 'Name oder Rufzeichen'), 'Anna DO1XYZ');
+        find.widgetWithText(TextField, 'Name und/oder Rufzeichen'), 'Anna DO1XYZ');
     await tester.pump();
     await tester.tap(find.byType(CheckboxListTile));
     await tester.pump();
@@ -206,7 +206,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(server.contact, {'name': '', 'email': '', 'credit': false});
     expect(contacts.contact.isEmpty, isTrue);
-    expect(find.text('Name oder E-Mail angeben (freiwillig)'), findsOneWidget);
+    expect(find.text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'), findsOneWidget);
   });
 
   testWidgets('andere Fassung auf dem Server: keine Abstimmung',

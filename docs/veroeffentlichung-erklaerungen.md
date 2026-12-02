@@ -40,11 +40,13 @@ anonym: Die App bekommt eine zufällige Kennung, wir speichern keine
 IP-Adressen. Die Stimmen zeigen uns, wo wir genauer hinsehen müssen.
 Entschieden wird am Ende trotzdem von Menschen, nicht durch Mehrheit.
 
-Wenn du möchtest, kannst du nach dem Abstimmen deinen Namen oder dein
-Rufzeichen und eine E-Mail-Adresse angeben. Dann können wir dir antworten,
+Wenn du möchtest, kannst du nach dem Abstimmen deinen Namen und/oder dein
+Rufzeichen und eine E-Mail-Adresse angeben. Die App merkt sich die Angaben
+und schickt sie mit deinen Stimmen mit. Dann können wir dir antworten,
 wenn wir eine Rückfrage haben oder einen Fehler korrigiert haben, und – nur
 wenn du das ankreuzt – dir in der App namentlich danken. Die Angaben sind
 freiwillig, werden nicht veröffentlicht und lassen sich jederzeit löschen.
+Dein Lernfortschritt bleibt in jedem Fall auf deinem Gerät.
 
 Wenn du einen Fehler findest, freuen wir uns besonders über eine Begründung,
 an der wir die Korrektur nachvollziehen können.

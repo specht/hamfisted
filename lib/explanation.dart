@@ -360,8 +360,10 @@ class ExplanationCard extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                          'Stimmt diese Erklärung? Sobald du die Frage richtig '
-                          'beantwortet hast, kannst du hier abstimmen.',
+                          'Die Erklärungen hat eine KI entworfen, wir prüfen '
+                          'sie gemeinsam mit allen, die die App nutzen. Hilf '
+                          'mit: Sobald du die Frage richtig beantwortet hast, '
+                          'kannst du hier sagen, ob diese Erklärung stimmt.',
                           style: TextStyle(
                               fontSize: 13,
                               color: Colors.grey[800],

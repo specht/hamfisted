@@ -155,11 +155,10 @@ class _VotePanelState extends State<VotePanel> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           const SizedBox(height: 2),
           Text(
-              contact.isEmpty
-                  ? 'Deine Stimme ist anonym und hilft, Fehler zu finden. '
-                      'Geprüft wird eine Erklärung trotzdem erst von Menschen.'
-                  : 'Deine Stimme hilft, Fehler zu finden. Geprüft wird eine '
-                      'Erklärung trotzdem erst von Menschen.',
+              'Die Erklärungen hat eine KI entworfen. Damit sie '
+              'verlässlich werden, prüfen wir sie gemeinsam mit allen, die '
+              'die App nutzen: Lies sie kritisch und sag uns, ob sie stimmt. '
+              '${contact.isEmpty ? 'Deine Stimme ist anonym.' : 'Deine Stimme wird mit deinen Angaben gespeichert.'}',
               style: small),
           const SizedBox(height: 8),
           if (_busy && s == null)
@@ -212,20 +211,13 @@ class _VotePanelState extends State<VotePanel> {
               ),
             ]),
           ],
-          if (s != null && s.mine != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                  'Bisher: ${s.ok} × stimmt, ${s.falsch} × fehlerhaft',
-                  style: small),
-            ),
           if (s != null && s.mine != null && !_changing) ...[
             const Divider(height: 12),
             if (contact.isEmpty)
               TextButton.icon(
                 onPressed: _editContact,
                 icon: const Icon(Icons.person_add_alt, size: 18),
-                label: const Text('Name oder E-Mail angeben (freiwillig)'),
+                label: const Text('Name, Rufzeichen oder E-Mail angeben (freiwillig)'),
               )
             else
               Row(children: [
@@ -387,11 +379,12 @@ class _ContactDialogState extends State<ContactDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-                'Mit E-Mail-Adresse können wir dir antworten, wenn wir zu '
-                'deiner Rückmeldung eine Frage haben oder einen Fehler '
-                'korrigiert haben. Die Angaben gelten für alle deine Stimmen, '
-                'werden nicht veröffentlicht und lassen sich hier jederzeit '
-                'löschen.',
+                'Die App merkt sich deine Angaben und schickt sie mit deinen '
+                'Stimmen mit. Mit E-Mail-Adresse können wir dir antworten, '
+                'wenn wir eine Rückfrage haben oder einen Fehler korrigiert '
+                'haben. Die Angaben werden nicht veröffentlicht und lassen '
+                'sich hier jederzeit löschen. Dein Lernfortschritt bleibt '
+                'auf diesem Gerät.',
                 style: small),
             const SizedBox(height: 12),
             TextField(
@@ -401,7 +394,7 @@ class _ContactDialogState extends State<ContactDialog> {
               autofillHints: const [AutofillHints.name],
               onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
-                labelText: 'Name oder Rufzeichen',
+                labelText: 'Name und/oder Rufzeichen',
                 border: OutlineInputBorder(),
               ),
             ),
