@@ -95,6 +95,7 @@ const List<String> introTitles = [
   "Trainiere die Fragen",
   "Trainiere die Fragen",
   "Trainiere die Fragen",
+  "Trainiere die Fragen",
   "Prüfungssimulation",
   "Hilfsmittel",
 ];

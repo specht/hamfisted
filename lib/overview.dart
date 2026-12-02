@@ -67,14 +67,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     duration: const Duration(milliseconds: 500),
     vsync: this,
   );
-  late final AnimationController _animationControllerSpotShift1 =
+  // Lichtkegel über dem unteren Menü: 0 = unsicher, 1 = merken,
+  // 2 = Erklärung, 3 = überspringen
+  late final AnimationController _animationControllerSpotPos =
       AnimationController(
     duration: const Duration(milliseconds: 500),
-    vsync: this,
-  );
-  late final AnimationController _animationControllerSpotShift2 =
-      AnimationController(
-    duration: const Duration(milliseconds: 500),
+    upperBound: 3.0,
     vsync: this,
   );
 
@@ -93,8 +91,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     _animationControllerExamOverview.dispose();
     _animationControllerAid.dispose();
     _animationControllerSpotSize.dispose();
-    _animationControllerSpotShift1.dispose();
-    _animationControllerSpotShift2.dispose();
+    _animationControllerSpotPos.dispose();
     super.dispose();
   }
 
@@ -110,8 +107,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     _animationControllerExamOverview.value = 0.0;
     _animationControllerAid.value = 0.0;
     _animationControllerSpotSize.value = 0.0;
-    _animationControllerSpotShift1.value = 0.0;
-    _animationControllerSpotShift2.value = 0.0;
+    _animationControllerSpotPos.value = 0.0;
   }
 
   Future<void> clearProgress() async {
@@ -423,6 +419,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                           120),
                                   child: QuizBottomMenu(
                                     qid: qid,
+                                    // In der Einführung nur zum Zeigen, aber
+                                    // nicht ausgegraut
+                                    onFeelingUnsure: () {},
+                                    onStar: () {},
+                                    onHelp: () {},
+                                    onSkip: () {},
                                     feelingUnsureWidget: Switch(
                                       value: false,
                                       activeColor: Colors.red[900],
@@ -446,75 +448,52 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                   alignment: Alignment.bottomCenter,
                                   child: LayoutBuilder(
                                       builder: (context, constraints) {
-                                    return Transform.translate(
-                                      offset: Offset(
-                                          -1 * constraints.maxWidth / 3, 60),
-                                      child: AnimatedBuilder(
-                                          animation:
-                                              _animationControllerSpotShift2,
-                                          builder: (context, child) {
-                                            return AnimatedBuilder(
-                                                animation:
-                                                    _animationControllerSpotShift1,
-                                                builder: (context, child) {
-                                                  return AnimatedBuilder(
-                                                      animation:
-                                                          _animationControllerSpotSize,
-                                                      builder:
-                                                          (context, child) {
-                                                        return Opacity(
-                                                          opacity:
-                                                              _animationControllerSpotSize
-                                                                  .value,
-                                                          child: Transform
-                                                              .translate(
-                                                            offset: Offset(
-                                                                constraints
-                                                                        .maxWidth /
-                                                                    3 *
-                                                                    (_animationControllerSpotShift1
-                                                                            .value +
-                                                                        _animationControllerSpotShift2
-                                                                            .value),
-                                                                0),
-                                                            child:
-                                                                Transform.scale(
-                                                              scale: 4.0 -
-                                                                  3.0 *
-                                                                      _animationControllerSpotSize
-                                                                          .value,
-                                                              child: ClipPath(
-                                                                clipper:
-                                                                    MyClipper(),
-                                                                child:
-                                                                    Container(
-                                                                        decoration:
-                                                                            BoxDecoration(
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(1000),
-                                                                          gradient:
-                                                                              const RadialGradient(
-                                                                            colors: [
-                                                                              Color(0x80000000),
-                                                                              Color(0x00000000),
-                                                                            ],
-                                                                            stops: [
-                                                                              0.0,
-                                                                              1.0
-                                                                            ],
-                                                                          ),
-                                                                        ),
-                                                                        width:
-                                                                            200,
-                                                                        height:
-                                                                            200),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        );
-                                                      });
-                                                });
-                                          }),
+                                    // Lichtkegel über einem der vier Felder
+                                    // des unteren Menüs
+                                    return AnimatedBuilder(
+                                      animation: Listenable.merge([
+                                        _animationControllerSpotPos,
+                                        _animationControllerSpotSize,
+                                      ]),
+                                      builder: (context, child) =>
+                                          Transform.translate(
+                                        offset: Offset(
+                                            constraints.maxWidth /
+                                                4 *
+                                                (_animationControllerSpotPos
+                                                        .value -
+                                                    1.5),
+                                            60),
+                                        child: Opacity(
+                                          opacity: _animationControllerSpotSize
+                                              .value,
+                                          child: Transform.scale(
+                                            scale: 4.0 -
+                                                3.0 *
+                                                    _animationControllerSpotSize
+                                                        .value,
+                                            child: child,
+                                          ),
+                                        ),
+                                      ),
+                                      child: ClipPath(
+                                        clipper: MyClipper(),
+                                        child: Container(
+                                          decoration: const BoxDecoration(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(1000)),
+                                            gradient: RadialGradient(
+                                              colors: [
+                                                Color(0x80000000),
+                                                Color(0x00000000),
+                                              ],
+                                              stops: [0.0, 1.0],
+                                            ),
+                                          ),
+                                          width: 200,
+                                          height: 200,
+                                        ),
+                                      ),
                                     );
                                   }),
                                 ),
@@ -913,20 +892,19 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     curve: Curves.easeInOutCubic);
               }
               _animationControllerQuiz.animateTo(
-                  (page < 2) ? 0.0 : ((page >= 2 && page <= 5) ? 0.5 : 1.0),
+                  (page < 2) ? 0.0 : ((page >= 2 && page <= 6) ? 0.5 : 1.0),
                   curve: Curves.easeInOutCubic);
               _animationControllerExamOverview.animateTo(
-                  (page < 6) ? 0.0 : ((page == 6) ? 0.5 : 1.0),
-                  curve: Curves.easeInOutCubic);
-              _animationControllerAid.animateTo(
                   (page < 7) ? 0.0 : ((page == 7) ? 0.5 : 1.0),
                   curve: Curves.easeInOutCubic);
+              _animationControllerAid.animateTo(
+                  (page < 8) ? 0.0 : ((page == 8) ? 0.5 : 1.0),
+                  curve: Curves.easeInOutCubic);
               _animationControllerSpotSize.animateTo(
-                  (page >= 3 && page <= 5) ? 1.0 : 0.0,
+                  (page >= 3 && page <= 6) ? 1.0 : 0.0,
                   curve: Curves.easeInOutCubic);
-              _animationControllerSpotShift1.animateTo((page >= 4) ? 1.0 : 0.0,
-                  curve: Curves.easeInOutCubic);
-              _animationControllerSpotShift2.animateTo((page >= 5) ? 1.0 : 0.0,
+              _animationControllerSpotPos.animateTo(
+                  (page - 3).clamp(0, 3).toDouble(),
                   curve: Curves.easeInOutCubic);
 
               oldPage = page;
@@ -1041,6 +1019,28 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                       padding: EdgeInsets.all(8.0),
                       child: Text(
                         "Du kannst dir alle gemerkten Fragen später ansehen und üben.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IntroScreenColumn(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text(
+                        "Zu vielen Fragen gibt es eine Erklärung mit Lösungsweg. Tippe auf die Glühbirne, um sie zu lesen. Schaust du vor dem Antworten nach, kommt die Frage später noch einmal.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text(
+                        "Die Erklärungen hat eine KI entworfen. Du kannst helfen, sie zu prüfen: Unter jeder Erklärung kannst du sagen, ob sie stimmt.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
