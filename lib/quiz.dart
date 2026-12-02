@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'data.dart';
+import 'my_votes.dart';
 import 'display_settings.dart';
 import 'explanation.dart';
 import 'srs.dart';
@@ -644,6 +645,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
               showDisplaySettings(context);
             } else if (value == 'clear_progress') {
               showMyDialog(context);
+            } else if (value == 'my_votes') {
+              openMyVotes(context);
             }
           }, itemBuilder: (itemBuilder) {
             return <PopupMenuEntry>[
@@ -656,6 +659,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 ),
               ),
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
+              if (hasMyVotes) myVotesMenuItem,
               // const PopupMenuDivider(),
               // PopupMenuItem<String>(
               //   enabled: solvedQuestionCount > 0,

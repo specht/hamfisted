@@ -11,6 +11,47 @@ import 'explanation.dart' hide displayQid;
 import 'question_text.dart';
 import 'vote_panel.dart';
 
+/// Menüeintrag „Deine Stimmen“; nur zeigen, wenn [hasMyVotes].
+const PopupMenuItem<String> myVotesMenuItem = PopupMenuItem<String>(
+  value: 'my_votes',
+  child: ListTile(
+    title: Text('Deine Stimmen'),
+    visualDensity: VisualDensity.compact,
+    leading: Icon(Icons.how_to_vote_outlined),
+  ),
+);
+
+/// Ob von diesem Gerät Stimmen bekannt sind.
+bool get hasMyVotes => HiveContactStore().hasVoted;
+
+void openMyVotes(BuildContext context) => Navigator.of(context)
+    .push(MaterialPageRoute(builder: (context) => const MyVotesPage()));
+
+bool _checkedEarlierVotes = false;
+
+/// Einmalig beim Server nachfragen, ob dieses Gerät schon abgestimmt hat
+/// (Stimmen aus Versionen, die sich das noch nicht gemerkt haben). Liefert
+/// true, wenn dadurch der Menüeintrag dazukommt.
+Future<bool> checkForEarlierVotes() async {
+  if (_checkedEarlierVotes) return false;
+  _checkedEarlierVotes = true;
+  final ContactStore contacts = HiveContactStore();
+  if (contacts.hasVoted ||
+      HiveDeviceStore().deviceId == null ||
+      GlobalData.configBox.get('crowd_votes_checked') == true) {
+    return false;
+  }
+  try {
+    final List<MyVote> votes = await defaultCrowdClient.myVotes();
+    await GlobalData.configBox.put('crowd_votes_checked', true);
+    if (votes.isEmpty) return false;
+    await contacts.rememberVoted();
+    return true;
+  } catch (_) {
+    return false; // nächster Start versucht es wieder
+  }
+}
+
 class MyVotesPage extends StatefulWidget {
   final CrowdClient? client;
   final ContactStore? contactStore;
@@ -170,13 +211,7 @@ class _VoteTile extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 2, right: 12),
-                child: Icon(
-                  ok
-                      ? Icons.thumb_up_alt_outlined
-                      : Icons.thumb_down_alt_outlined,
-                  color: vote.current ? (ok ? GREEN : RED) : Colors.grey,
-                  size: 22,
-                ),
+                child: voteIcon(vote.vote, muted: !vote.current, size: 22),
               ),
               Expanded(
                 child: Column(

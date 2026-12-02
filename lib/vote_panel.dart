@@ -66,6 +66,34 @@ CrowdClient? _defaultClient;
 CrowdClient get defaultCrowdClient =>
     _defaultClient ??= CrowdClient(http.Client(), HiveDeviceStore());
 
+/// Daumen hoch (grün) oder runter (rot), überall gleich für eine Stimme.
+Widget voteIcon(Vote vote, {bool muted = false, double size = 20}) => Icon(
+      vote == Vote.ok
+          ? Icons.thumb_up_alt_outlined
+          : Icons.thumb_down_alt_outlined,
+      color: muted ? Colors.grey : (vote == Vote.ok ? GREEN : RED),
+      size: size,
+    );
+
+/// Textknopf ohne Innenabstand an den Seiten: steht bündig mit dem Text
+/// darüber statt eingerückt.
+Widget flushTextButton(String label, VoidCallback? onPressed,
+    {IconData? icon}) {
+  final ButtonStyle style = TextButton.styleFrom(
+    padding: EdgeInsets.zero,
+    minimumSize: const Size(0, 44),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  );
+  if (icon == null) {
+    return TextButton(onPressed: onPressed, style: style, child: Text(label));
+  }
+  return TextButton.icon(
+      onPressed: onPressed,
+      style: style,
+      icon: Icon(icon, size: 18),
+      label: Text(label));
+}
+
 class VotePanel extends StatefulWidget {
   final String qid;
 
@@ -216,12 +244,12 @@ class _VotePanelState extends State<VotePanel> {
                   onPressed: () => _run(() => _client.vote(
                       widget.qid, widget.hash, Vote.ok, '',
                       answered: widget.answered)),
-                  icon: const Icon(Icons.check, color: GREEN),
+                  icon: voteIcon(Vote.ok),
                   label: const Text('Ja, stimmt'),
                 ),
                 OutlinedButton.icon(
                   onPressed: _startWrong,
-                  icon: const Icon(Icons.close, color: RED),
+                  icon: voteIcon(Vote.falsch),
                   label: const Text('Nein, Fehler gefunden'),
                 ),
               ],
@@ -260,46 +288,47 @@ class _VotePanelState extends State<VotePanel> {
             ]),
           ],
           if (s != null && s.mine != null && !_changing && !_writingReason) ...[
-            Text.rich(TextSpan(children: [
-              const TextSpan(text: 'Deine Stimme: '),
-              TextSpan(
-                text: s.mine == Vote.ok ? 'stimmt' : 'fehlerhaft',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: voteIcon(s.mine!),
               ),
-              if (s.mine == Vote.falsch && (s.myReason ?? '').isNotEmpty)
-                TextSpan(text: ' – „${s.myReason}“'),
-            ])),
-            Wrap(children: [
-              TextButton(
-                onPressed:
-                    _busy ? null : () => setState(() => _changing = true),
-                child: const Text('Ändern'),
+              Expanded(
+                child: Text.rich(TextSpan(children: [
+                  const TextSpan(text: 'Deine Stimme: '),
+                  TextSpan(
+                    text: s.mine == Vote.ok ? 'stimmt' : 'fehlerhaft',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  if (s.mine == Vote.falsch && (s.myReason ?? '').isNotEmpty)
+                    TextSpan(text: ' – „${s.myReason}“'),
+                ])),
               ),
-              TextButton(
-                onPressed: _busy
-                    ? null
-                    : () => _run(() => _client.withdraw(widget.qid)),
-                child: const Text('Zurücknehmen'),
-              ),
+            ]),
+            Wrap(spacing: 20, children: [
+              flushTextButton('Ändern',
+                  _busy ? null : () => setState(() => _changing = true)),
+              flushTextButton(
+                  'Zurücknehmen',
+                  _busy
+                      ? null
+                      : () => _run(() => _client.withdraw(widget.qid))),
               if (widget.linkToAllVotes)
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => MyVotesPage(
-                          client: widget.client,
-                          contactStore: widget.contactStore))),
-                  child: const Text('Alle deine Stimmen'),
-                ),
+                flushTextButton(
+                    'Alle deine Stimmen',
+                    () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => MyVotesPage(
+                            client: widget.client,
+                            contactStore: widget.contactStore)))),
             ]),
           ],
           if (s != null && s.mine != null && !_changing) ...[
             const Divider(height: 12),
             if (contact.isEmpty)
-              TextButton.icon(
-                onPressed: _editContact,
-                icon: const Icon(Icons.person_add_alt, size: 18),
-                label: const Text(
-                    'Name, Rufzeichen oder E-Mail angeben (freiwillig)'),
-              )
+              flushTextButton(
+                  'Name, Rufzeichen oder E-Mail angeben (freiwillig)',
+                  _editContact,
+                  icon: Icons.person_add_alt)
             else
               Row(children: [
                 Expanded(
@@ -312,24 +341,17 @@ class _VotePanelState extends State<VotePanel> {
                     style: small,
                   ),
                 ),
-                TextButton(
-                    onPressed: _editContact, child: const Text('Ändern')),
+                flushTextButton('Ändern', _editContact),
               ]),
           ],
           if (_error != null) ...[
             Text(_error!, style: small.copyWith(color: RED)),
-            Wrap(children: [
+            Wrap(spacing: 20, children: [
               if (s == null)
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _run(() => _client.state(widget.qid)),
-                  child: const Text('Erneut versuchen'),
-                ),
-              TextButton(
-                onPressed: () => reportExplanationError(context, widget.qid),
-                child: const Text('Fehler anders melden'),
-              ),
+                flushTextButton('Erneut versuchen',
+                    _busy ? null : () => _run(() => _client.state(widget.qid))),
+              flushTextButton('Fehler anders melden',
+                  () => reportExplanationError(context, widget.qid)),
             ]),
           ],
         ],
