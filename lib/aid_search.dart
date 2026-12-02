@@ -71,7 +71,7 @@ class AidSearchHit {
     final List<Rect> rects = [];
     if (tokens.length == words.length) {
       for (int i = 0; i < tokens.length; i++) {
-        final String t = _foldAe(normalizeForSearch(tokens[i]));
+        final String t = foldAe(normalizeForSearch(tokens[i]));
         if (t.isEmpty || !query.any((q) => t.contains(q) || (t.length >= 3 && q.contains(t)))) {
           continue;
         }
@@ -120,7 +120,8 @@ String normalizeForSearch(String s) {
   return s.trim();
 }
 
-String _foldAe(String s) =>
+/// "ae"/"oe"/"ue" wie Umlaute behandeln (nach [normalizeForSearch]).
+String foldAe(String s) =>
     s.replaceAll('ae', 'a').replaceAll('oe', 'o').replaceAll('ue', 'u');
 
 class AidSearchIndex {
@@ -159,12 +160,12 @@ class AidSearchIndex {
     final List<String> words = normalizeForSearch(query)
         .split(' ')
         .where((w) => w.isNotEmpty)
-        .map(_foldAe)
+        .map(foldAe)
         .toList();
     if (words.isEmpty || words.join().length < 2) return [];
 
     bool matches(String key) {
-      final String folded = _foldAe(key);
+      final String folded = foldAe(key);
       return words.every((w) => folded.contains(w));
     }
 
@@ -183,7 +184,7 @@ class AidSearchIndex {
     final List<int> starts = [], others = [];
     for (int i = 0; i < lines.length; i++) {
       if (!matches(_lineKeys[i])) continue;
-      (_foldAe(_lineKeys[i]).startsWith(words.first) ? starts : others).add(i);
+      (foldAe(_lineKeys[i]).startsWith(words.first) ? starts : others).add(i);
     }
     for (final i in [...starts, ...others]) {
       add(lines[i].withMarks(words));

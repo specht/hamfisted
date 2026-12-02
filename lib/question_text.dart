@@ -8,6 +8,8 @@ import 'math_text.dart';
 final RegExp _token =
     RegExp(r'\\\[(.+?)\\\]|\$([^$]+)\$|<u>|</u>|\n', dotAll: true);
 
+final RegExp _word = RegExp(r'[A-Za-zÄÖÜäöüß0-9]+');
+
 class QuestionText extends StatelessWidget {
   final String text;
   final TextStyle style;
@@ -16,10 +18,14 @@ class QuestionText extends StatelessWidget {
   final InlineSpan? lead;
   final TextAlign textAlign;
 
+  /// Hebt Wörter hervor, für die das true liefert (Suchtreffer).
+  final bool Function(String word)? highlight;
+
   const QuestionText(this.text,
       {super.key,
       required this.style,
       this.lead,
+      this.highlight,
       this.textAlign = TextAlign.start});
 
   /// Alle Formeln in [text], z. B. für Tests.
@@ -34,11 +40,33 @@ class QuestionText extends StatelessWidget {
 
     void addText(String s) {
       if (s.isEmpty) return;
-      spans.add(TextSpan(
-          text: keepNumbersWithUnits(s),
-          style: underline
-              ? const TextStyle(decoration: TextDecoration.underline)
-              : null));
+      final TextStyle? base = underline
+          ? const TextStyle(decoration: TextDecoration.underline)
+          : null;
+      final bool Function(String)? hit = highlight;
+      if (hit == null) {
+        spans.add(TextSpan(text: keepNumbersWithUnits(s), style: base));
+        return;
+      }
+      // Wortweise, damit Treffer markiert werden können
+      int pos = 0;
+      for (final Match m in _word.allMatches(s)) {
+        if (!hit(m[0]!)) continue;
+        if (m.start > pos) {
+          spans.add(TextSpan(
+              text: keepNumbersWithUnits(s.substring(pos, m.start)),
+              style: base));
+        }
+        spans.add(TextSpan(
+            text: m[0],
+            style: (base ?? const TextStyle()).copyWith(
+                backgroundColor: const Color(0x66FFE14D))));
+        pos = m.end;
+      }
+      if (pos < s.length) {
+        spans.add(
+            TextSpan(text: keepNumbersWithUnits(s.substring(pos)), style: base));
+      }
     }
 
     void flush() {

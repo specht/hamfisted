@@ -10,6 +10,7 @@ import 'package:introduction_screen/introduction_screen.dart';
 import 'backup_ui.dart';
 import 'data.dart';
 import 'my_votes.dart';
+import 'question_search.dart';
 import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
@@ -1137,6 +1138,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            tooltip: 'Fragen durchsuchen',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => const QuestionSearchPage())),
+          ),
           PopupMenuButton(onSelected: (value) async {
             if (value == 'show_aid') {
               Navigator.of(context).pushNamed('/aid');
