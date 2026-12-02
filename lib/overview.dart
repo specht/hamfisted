@@ -159,8 +159,10 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
 
   List<Widget> getChapterCards({String hid = '', bool demo = false}) {
     List<Widget> cards = [];
+    final double codeWidth = MediaQuery.textScalerOf(context).scale(38);
     for (var subhid in (GlobalData.questions!['children'][hid] ?? [])) {
       String label = GlobalData.questions!['headings'][subhid] ?? subhid;
+      final String? code = chapterCode(subhid);
       cards.add(
         InkWell(
           child: Card(
@@ -173,6 +175,14 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Kürzel wie am Anfang der Fragennummern (AC108 steht
+                  // in AC), damit man Fragen im Katalog wiederfindet
+                  if (code != null)
+                    SizedBox(
+                      width: codeWidth,
+                      child:
+                          Text(code, style: TextStyle(color: Colors.grey[600])),
+                    ),
                   Expanded(
                     child: Text(
                       label,
@@ -349,8 +359,9 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                     physics:
                                         const NeverScrollableScrollPhysics(),
                                     child: Column(
+                                      // passend zum Titel „Klasse N“
                                       children: getChapterCards(
-                                          hid: '2024/TA', demo: true),
+                                          hid: '2024/TN', demo: true),
                                     ),
                                   ),
                                 ),
@@ -418,85 +429,32 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                                           .abs()) *
                                                   2.0) *
                                           120),
-                                  child: QuizBottomMenu(
-                                    qid: qid,
-                                    // In der Einführung nur zum Zeigen, aber
-                                    // nicht ausgegraut
-                                    onFeelingUnsure: () {},
-                                    onStar: () {},
-                                    onHelp: () {},
-                                    onSkip: () {},
-                                    feelingUnsureWidget: Switch(
-                                      value: false,
-                                      activeColor: Colors.red[900],
-                                      onChanged: (value) {},
+                                  child: Stack(children: [
+                                    QuizBottomMenu(
+                                      qid: qid,
+                                      // In der Einführung nur zum Zeigen, aber
+                                      // nicht ausgegraut
+                                      onFeelingUnsure: () {},
+                                      onStar: () {},
+                                      onHelp: () {},
+                                      onSkip: () {},
+                                      feelingUnsureWidget: Switch(
+                                        value: false,
+                                        activeColor: Colors.red[900],
+                                        onChanged: (value) {},
+                                      ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                              Transform.translate(
-                                offset: Offset(
-                                    0,
-                                    (1.0 -
-                                            (0.5 -
-                                                    (0.5 -
-                                                            _animationControllerQuiz
-                                                                .value)
-                                                        .abs()) *
-                                                2.0) *
-                                        120),
-                                child: Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: LayoutBuilder(
-                                      builder: (context, constraints) {
-                                    // Lichtkegel über einem der vier Felder
-                                    // des unteren Menüs
-                                    return AnimatedBuilder(
-                                      animation: Listenable.merge([
-                                        _animationControllerSpotPos,
-                                        _animationControllerSpotSize,
-                                      ]),
-                                      builder: (context, child) =>
-                                          Transform.translate(
-                                        offset: Offset(
-                                            constraints.maxWidth /
-                                                4 *
-                                                (_animationControllerSpotPos
-                                                        .value -
-                                                    1.5),
-                                            60),
-                                        child: Opacity(
-                                          opacity: _animationControllerSpotSize
-                                              .value,
-                                          child: Transform.scale(
-                                            scale: 4.0 -
-                                                3.0 *
-                                                    _animationControllerSpotSize
-                                                        .value,
-                                            child: child,
-                                          ),
+                                    // Hervorhebung des besprochenen Felds
+                                    Positioned.fill(
+                                      child: IgnorePointer(
+                                        child: IntroMenuHighlight(
+                                          position: _animationControllerSpotPos,
+                                          visibility:
+                                              _animationControllerSpotSize,
                                         ),
                                       ),
-                                      child: ClipPath(
-                                        clipper: MyClipper(),
-                                        child: Container(
-                                          decoration: const BoxDecoration(
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(1000)),
-                                            gradient: RadialGradient(
-                                              colors: [
-                                                Color(0x80000000),
-                                                Color(0x00000000),
-                                              ],
-                                              stops: [0.0, 1.0],
-                                            ),
-                                          ),
-                                          width: 200,
-                                          height: 200,
-                                        ),
-                                      ),
-                                    );
-                                  }),
+                                    ),
+                                  ]),
                                 ),
                               ),
                             ],
@@ -921,7 +879,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                         Padding(
                           padding: EdgeInsets.all(8.0),
                           child: Text(
-                            "Hamfisted hilft dir, dich auf die Amateurfunkprüfung vorzubereiten. Eine smarte Lernmethode (Spaced Repetition) hilft dir dabei, deinen Fortschritt zu maximieren.",
+                            "Hamfisted bereitet dich auf die Amateurfunkprüfung vor. Die App merkt sich, welche Fragen du schon kannst, und fragt sie wieder ab, kurz bevor du sie vergessen würdest (Spaced Repetition).",
                             textAlign: TextAlign.center,
                             style: TextStyle(fontSize: 15),
                           ),
@@ -953,7 +911,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Die Fortschrittsbalken zeigen dir an, wie gut du die Fragen in diesem Kapitel bereits beherrschst. Sie verändern sich mit deinem Fortschritt.",
+                        "Die Balken zeigen, wie sicher du die Fragen eines Kapitels schon beherrschst. Das Kürzel vor dem Kapitel steht auch am Anfang der Fragennummern.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -967,7 +925,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Wenn du dir sicher bist, kannst du die richtige Antwort einfach antippen. Falls deine Antwort falsch sein sollte, kannst du die anderen Antworten aufdecken, um sie zu überprüfen.",
+                        "Tippe die Antwort an, die du für richtig hältst. War sie falsch, kannst du weitere Antworten antippen, bis du die richtige gefunden hast.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -975,29 +933,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Die App merkt sich deine Antworten und wählt auf dieser Basis die nächsten Fragen aus.",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 15),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IntroScreenColumn(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text(
-                        "Falls du dir unsicher bist, tippe auf den Schalter unten links (oder tippe lang auf eine Antwort).",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 15),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text(
-                        "Du kannst dann in Ruhe alle Antworten aufdecken, bis du die richtige Antwort gefunden hast. Du bekommst die Frage später noch einmal gezeigt.",
+                        "Aus deinen Antworten berechnet die App, welche Fragen du als Nächstes üben solltest.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1011,7 +947,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Wenn du dir eine Frage für später merken möchtest, tippe auf den Stern.",
+                        "Bist du dir nicht sicher, tippe auf »Ich bin mir unsicher« (oder halte eine Antwort etwas länger gedrückt).",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1019,7 +955,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Du kannst dir alle gemerkten Fragen später ansehen und üben.",
+                        "Dann kannst du in Ruhe alle Antworten aufdecken. Die Frage kommt bald noch einmal.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1033,7 +969,29 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Zu vielen Fragen gibt es eine Erklärung mit Lösungsweg. Tippe auf die Glühbirne, um sie zu lesen. Schaust du vor dem Antworten nach, kommt die Frage später noch einmal.",
+                        "Möchtest du dir eine Frage für später merken, tippe auf den Stern.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text(
+                        "Alle gemerkten Fragen kannst du dir später gesammelt ansehen und üben.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IntroScreenColumn(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text(
+                        "Zu vielen Fragen gibt es eine Erklärung mit Lösungsweg. Tippe auf die Glühbirne, um sie zu lesen. Schaust du vor dem Antworten nach, kommt die Frage bald noch einmal.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1055,7 +1013,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Tippe auf »Frage überspringen«, wenn du eine Frage gerade nicht beantworten möchtest.",
+                        "Möchtest du eine Frage gerade nicht beantworten, tippe auf »Frage überspringen«.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1069,7 +1027,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Wenn du genügend Fragen geübt hast, kannst du eine Prüfungssimulation starten, in der du 25 Fragen quer aus dem Fragenkatalog beantworten musst, während die Zeit läuft.",
+                        "Hast du genügend Fragen geübt, starte eine Prüfungssimulation: 25 Fragen quer aus dem Fragenkatalog, mit Zeitlimit wie in der echten Prüfung.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1077,7 +1035,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Die geschätzte Erfolgswahrscheinlichkeit ist umso höher, je mehr Fragen du geübt hast.",
+                        "Die geschätzte Erfolgswahrscheinlichkeit steigt, je mehr Fragen du sicher beherrschst.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1091,7 +1049,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
-                        "Du kannst jederzeit in den Hilfsmitteln nachschlagen, die von der Bundesnetzagentur bereitgestellt werden – so wie in der echten Prüfung auch.",
+                        "Die Hilfsmittel der Bundesnetzagentur liegen auch in der echten Prüfung aus. In der App kannst du jederzeit darin nachschlagen und suchen.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 15),
                       ),
@@ -1435,27 +1393,6 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
   }
 }
 
-class MyClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    Path path = Path();
-    path
-      ..addOval(Rect.fromCircle(
-          center: Offset(size.width / 2, size.height / 2), radius: 55))
-      ..close();
-
-    return Path.combine(
-        PathOperation.difference,
-        Path()
-          ..addRRect(
-              RRect.fromLTRBR(0, 0, size.width, size.height, Radius.zero)),
-        path);
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
-}
-
 class IntroScreenColumn extends StatelessWidget {
   const IntroScreenColumn({super.key, required this.child});
   final Widget child;
@@ -1478,6 +1415,60 @@ class IntroScreenColumn extends StatelessWidget {
           ),
         ),
       );
+    });
+  }
+}
+
+/// Hebt in der Einführung eines der vier Felder des unteren Menüs hervor:
+/// Rahmen mit leichter Tönung, die anderen Felder treten zurück. [position]
+/// läuft von 0 (unsicher) bis 3 (überspringen) und gleitet zwischen den
+/// Feldern; [visibility] blendet alles ein und aus.
+class IntroMenuHighlight extends AnimatedWidget {
+  final Animation<double> position;
+  final Animation<double> visibility;
+
+  IntroMenuHighlight(
+      {super.key, required this.position, required this.visibility})
+      : super(listenable: Listenable.merge([position, visibility]));
+
+  @override
+  Widget build(BuildContext context) {
+    final double v = visibility.value;
+    if (v == 0) return const SizedBox.shrink();
+    final double bottom = MediaQuery.of(context).viewPadding.bottom;
+    return LayoutBuilder(builder: (context, constraints) {
+      final double w = constraints.maxWidth / 4;
+      final double p = position.value;
+      return Stack(children: [
+        // die anderen Felder abblenden, je nach Abstand zur Hervorhebung
+        for (int i = 0; i < 4; i++)
+          Positioned(
+            left: i * w,
+            width: w,
+            top: 0,
+            bottom: bottom,
+            child: ColoredBox(
+              color: Colors.white
+                  .withValues(alpha: 0.7 * v * min(1.0, (p - i).abs())),
+            ),
+          ),
+        Positioned(
+          left: p * w + 3,
+          width: w - 6,
+          top: 4,
+          bottom: bottom + 4,
+          child: Opacity(
+            opacity: v,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: PRIMARY.withValues(alpha: 0.06),
+                border: Border.all(color: PRIMARY, width: 2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+      ]);
     });
   }
 }

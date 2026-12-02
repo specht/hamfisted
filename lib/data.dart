@@ -92,10 +92,10 @@ const List<String> introTitles = [
   "Lerne für deine Amateurfunkprüfung",
   "Kapitel auswählen und üben",
   "Trainiere die Fragen",
-  "Trainiere die Fragen",
-  "Trainiere die Fragen",
-  "Trainiere die Fragen",
-  "Trainiere die Fragen",
+  "Unsicher?",
+  "Für später merken",
+  "Erklärungen",
+  "Frage überspringen",
   "Prüfungssimulation",
   "Hilfsmittel",
 ];
@@ -274,6 +274,30 @@ TextStyle questionTextStyle(BuildContext context) {
 
 TextStyle answerTextStyle(BuildContext context) =>
     questionTextStyle(context).copyWith(fontSize: ANSWER_FONT_SIZE);
+
+/// Kürzel eines Kapitels wie am Anfang der Fragennummern: „AC“ für ein
+/// Kapitel, „AC1“ für einen Abschnitt darin. Null für die oberen Ebenen
+/// (Betrieb, Vorschriften, Technik N/E/A), die mehrere Kapitel umfassen.
+String? chapterCode(String hid) {
+  final List qids =
+      GlobalData.questions?['questions_for_hid']?[hid] ?? const [];
+  String? prefix;
+  for (final q in qids) {
+    final String c = displayQid(q as String);
+    final String code = c.length >= 3 ? c.substring(0, 3) : c;
+    if (prefix == null) {
+      prefix = code;
+    } else {
+      int n = 0;
+      while (n < prefix.length && n < code.length && prefix[n] == code[n]) {
+        n++;
+      }
+      prefix = prefix.substring(0, n);
+    }
+    if (prefix.length < 2) return null;
+  }
+  return prefix;
+}
 
 Widget getQuestionWidget(String qid) {
   final Map<String, dynamic> q = _question(qid);

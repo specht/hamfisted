@@ -256,4 +256,29 @@ void main() {
     expect(uprightUnitPrefixes(r'\mu_r = 1'), r'\mu_r = 1');
     expect(Math.tex(uprightUnitPrefixes(r'\mu\text{F}')).parseError, isNull);
   });
+
+  test('Kapitelkürzel wie in den Fragennummern', () {
+    GlobalData.questions =
+        jsonDecode(File('data/questions.json').readAsStringSync());
+    expect(chapterCode('2024/TA_only/2'), 'AC');
+    expect(chapterCode('2024/TA_only/2/1'), 'AC1');
+    expect(chapterCode('2024/TN/2'), 'NC');
+    // „Klassen A, E und N“ fasst AC, EC und NC zusammen: kein Kürzel
+    expect(chapterCode('2024/TA/2'), isNull);
+    expect(chapterCode('2024/1/1/1'), 'BB2');
+    expect(chapterCode('2024/1'), isNull);
+    expect(chapterCode('2024/TN'), isNull);
+    expect(chapterCode('2024'), isNull);
+    // In den Bäumen einer einzelnen Klasse hat jeder Abschnitt mit Fragen
+    // ein dreistelliges Kürzel
+    final Map qfh = GlobalData.questions!['questions_for_hid'];
+    for (final String hid in qfh.keys) {
+      final bool single =
+          RegExp(r'^2024/(TN|TE_only|TA_only|1|2)/').hasMatch(hid);
+      if (!single || (qfh[hid] as List).isEmpty) continue;
+      if (GlobalData.questions!['children'][hid] != null) continue;
+      expect(chapterCode(hid), hasLength(3), reason: hid);
+    }
+    GlobalData.questions = null;
+  });
 }
