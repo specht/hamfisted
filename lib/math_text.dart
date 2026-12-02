@@ -1,6 +1,7 @@
 // Formeln im Fließtext: LaTeX über flutter_math_fork, an Rechenzeichen
 // umbrechbar und nie breiter als der verfügbare Platz.
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -46,7 +47,8 @@ List<InlineSpan> mathSpans(String tex, TextStyle style,
       WidgetSpan(
         alignment: PlaceholderAlignment.baseline,
         baseline: TextBaseline.alphabetic,
-        child: ScaleDownToWidth(child: parts[i]),
+        child: InlineBaselineFix(
+            style: style, child: ScaleDownToWidth(child: parts[i])),
       ),
     ],
   ];
@@ -346,6 +348,109 @@ class _RenderScaleDown extends RenderProxyBox {
   void applyPaintTransform(RenderBox child, Matrix4 transform) {
     transform.multiply(Matrix4.diagonal3Values(_scale, _scale, 1));
   }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      false;
+}
+
+/// Skia zeichnet den Fließtext auf der auf ganze Pixel gerundeten
+/// Grundlinie, setzt eine Formel (Platzhalter) aber auf die ungerundete und
+/// verschiebt sie bei Zeilenhöhe ≠ 1 zusätzlich. Ohne Ausgleich steht eine
+/// Formel bis über einen Pixel neben der Schriftlinie. Der Versatz wird mit
+/// einem TextPainter im selben Stil ermittelt (die Formel allein in einer
+/// Zeile mit Text) und beim Zeichnen ausgeglichen.
+class InlineBaselineFix extends SingleChildRenderObjectWidget {
+  final TextStyle style;
+  const InlineBaselineFix({super.key, required this.style, super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      RenderInlineBaselineFix(style, MediaQuery.textScalerOf(context));
+
+  @override
+  void updateRenderObject(
+      BuildContext context, RenderInlineBaselineFix renderObject) {
+    renderObject
+      ..style = style
+      ..scaler = MediaQuery.textScalerOf(context);
+  }
+}
+
+class RenderInlineBaselineFix extends RenderProxyBox {
+  RenderInlineBaselineFix(this._style, this._scaler);
+
+  TextStyle _style;
+  set style(TextStyle v) {
+    if (v == _style) return;
+    _style = v;
+    markNeedsLayout();
+  }
+
+  TextScaler _scaler;
+  set scaler(TextScaler v) {
+    if (v == _scaler) return;
+    _scaler = v;
+    markNeedsLayout();
+  }
+
+  double _shift = 0;
+
+  static final Map<(TextStyle, TextScaler, int, int), double> _cache = {};
+
+  /// Versatz (in Koordinaten der Formel) zwischen gezeichneter Grundlinie
+  /// des Texts und der Grundlinie des Platzhalters.
+  static double _offset(
+      TextStyle style, TextScaler scaler, double height, double baseline) {
+    final key =
+        (style, scaler, (height * 100).round(), (baseline * 100).round());
+    final double? cached = _cache[key];
+    if (cached != null) return cached;
+    final double fs = style.fontSize ?? 14;
+    final double s = fs == 0 ? 1 : scaler.scale(fs) / fs;
+    final TextPainter tp = TextPainter(
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+      text: TextSpan(style: style, children: const [
+        TextSpan(text: 'x'),
+        WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: SizedBox.shrink()),
+      ]),
+    );
+    tp.setPlaceholderDimensions([
+      PlaceholderDimensions(
+          size: Size(1, height * s),
+          alignment: ui.PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          baselineOffset: baseline * s),
+    ]);
+    tp.layout();
+    final double text =
+        tp.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+    final double placeholder =
+        tp.inlinePlaceholderBoxes!.first.top + baseline * s;
+    tp.dispose();
+    if (_cache.length > 2000) _cache.clear();
+    return _cache[key] = (text.roundToDouble() - placeholder) / s;
+  }
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final double? b =
+        child?.getDistanceToBaseline(TextBaseline.alphabetic);
+    _shift = b == null ? 0 : _offset(_style, _scaler, size.height, b);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      super.paint(context, offset.translate(0, _shift));
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) =>
+      transform.translateByDouble(0.0, _shift, 0.0, 1.0);
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>

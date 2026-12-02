@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart';
 
 import '../../ast/options.dart';
@@ -139,7 +138,8 @@ Widget makeChar(String character, FontOptions font,
   final charWidget = ResetDimension(
     height: characterMetrics?.height.cssEm.toLpUnder(options),
     depth: characterMetrics?.depth.cssEm.toLpUnder(options),
-    child: RichText(
+    child: GlyphBaselineFix(
+        child: RichText(
       text: TextSpan(
         text: character,
         style: TextStyle(
@@ -155,7 +155,7 @@ Widget makeChar(String character, FontOptions font,
       ),
       softWrap: false,
       overflow: TextOverflow.visible,
-    ),
+    )),
   );
   if (needItalic && !textFont) {
     final italic = characterMetrics?.italic.cssEm.toLpUnder(options) ?? 0.0;
