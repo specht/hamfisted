@@ -534,27 +534,34 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                                                 answerColor[i],
                                                                 Colors.white,
                                                                 0.7),
-                                                    radius: answerBadgeRadius(context),
+                                                    radius: answerBadgeRadius(
+                                                        context),
                                                     child:
                                                         answerColor[i] == GREEN
                                                             ? Icon(
                                                                 Icons.check,
                                                                 color: GREEN,
-                                                                size: answerBadgeRadius(context) * 1.1,
+                                                                size: answerBadgeRadius(
+                                                                        context) *
+                                                                    1.1,
                                                               )
                                                             : answerColor[i] ==
                                                                     RED
                                                                 ? Icon(
                                                                     Icons.clear,
                                                                     color: RED,
-                                                                    size: answerBadgeRadius(context) * 1.1,
+                                                                    size: answerBadgeRadius(
+                                                                            context) *
+                                                                        1.1,
                                                                   )
                                                                 : Text(
                                                                     String.fromCharCode(
                                                                         65 +
                                                                             ti),
                                                                     style: GoogleFonts.alegreyaSans(
-                                                                        fontSize: answerBadgeFontSize,
+                                                                        fontSize:
+                                                                            answerBadgeFontSize(
+                                                                                context),
                                                                         color: answerColor[i] == Colors.transparent
                                                                             ? Colors
                                                                                 .black87
@@ -570,7 +577,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                               ),
                                             ),
                                             Container(
-                                              width: answerTextWidth(context, cwidth),
+                                              width: answerTextWidth(
+                                                  context, cwidth),
                                               child: getAnswerWidget(qid!, i),
                                             ),
                                           ],
@@ -788,11 +796,13 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: SizedBox(height: ICON_SIZE, child: icon),
                 ),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(height: LINE_HEIGHT),
-                ),
+                FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(height: LINE_HEIGHT),
+                    )),
               ],
             ),
           ),
@@ -804,53 +814,59 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
   @override
   Widget build(BuildContext context) {
     bool questionIsStarred = GlobalData.starBox.get(widget.qid) ?? false;
-    return Container(
-      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
-      decoration: const BoxDecoration(
-        boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-        color: Colors.white,
-      ),
-      child: Material(
-        child: LayoutBuilder(builder: (context, constraints) {
-          final double w = constraints.maxWidth / 4;
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _item(
-                width: w,
-                onTap: widget.onFeelingUnsure,
-                icon: FittedBox(child: widget.feelingUnsureWidget),
-                label: "Ich bin mir\nunsicher",
-              ),
-              _item(
-                width: w,
-                onTap: widget.onStar,
-                icon: Icon(
-                  questionIsStarred ? Icons.star : Icons.star_border,
-                  color: questionIsStarred ? Colors.yellow[700] : null,
-                  size: ICON_SIZE,
-                ),
-                label: "Für später\nmerken",
-              ),
-              _item(
-                width: w,
-                onTap: widget.onHelp,
-                icon: const Icon(Icons.lightbulb_outline, size: ICON_SIZE),
-                label: "Erklärung\nanzeigen",
-              ),
-              _item(
-                width: w,
-                onTap: widget.onSkip,
-                icon: const Icon(Icons.skip_next_outlined, size: ICON_SIZE),
-                label: "Frage\nüberspringen",
-              ),
-            ],
-          );
-        }),
-      ),
-    );
+    // Beschriftungen wachsen mit der Systemschrift nur begrenzt mit (wie
+    // Materials NavigationBar), sonst passen sie nicht mehr unter die Symbole
+    return MediaQuery.withClampedTextScaling(
+        maxScaleFactor: BOTTOM_MENU_MAX_TEXT_SCALE,
+        child: Container(
+          // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+          padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewPadding.bottom),
+          decoration: const BoxDecoration(
+            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
+            color: Colors.white,
+          ),
+          child: Material(
+            child: LayoutBuilder(builder: (context, constraints) {
+              final double w = constraints.maxWidth / 4;
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Symbole oben auf einer Linie, auch bei unterschiedlich langen
+                // Beschriftungen
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _item(
+                    width: w,
+                    onTap: widget.onFeelingUnsure,
+                    icon: FittedBox(child: widget.feelingUnsureWidget),
+                    label: "Ich bin mir\nunsicher",
+                  ),
+                  _item(
+                    width: w,
+                    onTap: widget.onStar,
+                    icon: Icon(
+                      questionIsStarred ? Icons.star : Icons.star_border,
+                      color: questionIsStarred ? Colors.yellow[700] : null,
+                      size: ICON_SIZE,
+                    ),
+                    label: "Für später\nmerken",
+                  ),
+                  _item(
+                    width: w,
+                    onTap: widget.onHelp,
+                    icon: const Icon(Icons.lightbulb_outline, size: ICON_SIZE),
+                    label: "Erklärung\nanzeigen",
+                  ),
+                  _item(
+                    width: w,
+                    onTap: widget.onSkip,
+                    icon: const Icon(Icons.skip_next_outlined, size: ICON_SIZE),
+                    label: "Frage\nüberspringen",
+                  ),
+                ],
+              );
+            }),
+          ),
+        ));
   }
 }

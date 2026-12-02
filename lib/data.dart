@@ -19,10 +19,12 @@ const YELLOW = Color(0xfff2c94c);
 const RED = Color(0xff992413);
 const PRIMARY = Color(0xff1d5479);
 const GREY = Color(0xffe0e0e0);
+
 /// Größte Breite der Inhaltsspalte (Voreinstellung); auf Tablets bleibt sie
 /// mittig. Einstellbar unter „Textbreite“, siehe [textColumnWidth].
 const double CONTENT_MAX_WIDTH = 640;
 const List<double> COLUMN_WIDTHS = [480, 640, 800, 1000];
+
 /// Zeilenabstand für allen Text der App (Vielfaches der Schriftgröße).
 const double LINE_HEIGHT = 1.3;
 const double QUESTION_FONT_SIZE = 18;
@@ -50,7 +52,13 @@ bool showTextWidthSetting(BuildContext context) =>
 /// wie der Buchstabe darin.
 double answerBadgeRadius(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(16);
-const double answerBadgeFontSize = 16;
+
+/// CircleAvatar schaltet die Textskalierung für seinen Inhalt ab, deshalb
+/// wächst der Buchstabe hier ausdrücklich mit.
+double answerBadgeFontSize(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(16);
+
+const double BOTTOM_MENU_MAX_TEXT_SCALE = 1.3;
 
 /// Breite des Antworttexts neben dem Buchstaben in einer Zeile der Breite
 /// [cwidth].
@@ -64,10 +72,7 @@ EdgeInsets contentPadding(BuildContext context,
   DisplaySettingsScope.watch(context);
   final double side =
       max(0.0, (MediaQuery.sizeOf(context).width - textColumnWidth) / 2);
-  return EdgeInsets.fromLTRB(
-      side,
-      0,
-      side,
+  return EdgeInsets.fromLTRB(side, 0, side,
       bottom + (safeBottom ? MediaQuery.of(context).viewPadding.bottom : 0));
 }
 
@@ -198,8 +203,8 @@ class GlobalData with ChangeNotifier {
     return scheduler.fromSm2(Sm2State(
       repetitions: GlobalData.box.get("r/$qid", defaultValue: 0),
       interval: GlobalData.box.get("i/$qid", defaultValue: 0),
-      easiness: (GlobalData.box.get("e/$qid", defaultValue: 2.5) as num)
-          .toDouble(),
+      easiness:
+          (GlobalData.box.get("e/$qid", defaultValue: 2.5) as num).toDouble(),
       lastReviewed: GlobalData.box.get("t/$qid", defaultValue: 0),
     ));
   }
@@ -215,7 +220,8 @@ class GlobalData with ChangeNotifier {
     GlobalData.reviewLog?.add([qid, now, rating.value]);
   }
 
-  void questionAnsweredCorrectly(String qid) => reviewQuestion(qid, Rating.good);
+  void questionAnsweredCorrectly(String qid) =>
+      reviewQuestion(qid, Rating.good);
 
   void questionAnsweredWrong(String qid) => reviewQuestion(qid, Rating.again);
 
@@ -260,9 +266,9 @@ String displayQid(String qid) {
 TextStyle questionTextStyle(BuildContext context) {
   DisplaySettingsScope.watch(context);
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
-        fontSize: QUESTION_FONT_SIZE,
-        height: LINE_HEIGHT,
-        color: Colors.black.withValues(alpha: 0.87));
+      fontSize: QUESTION_FONT_SIZE,
+      height: LINE_HEIGHT,
+      color: Colors.black.withValues(alpha: 0.87));
 }
 
 TextStyle answerTextStyle(BuildContext context) =>

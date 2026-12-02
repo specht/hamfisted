@@ -100,10 +100,13 @@ void main() {
     await pumpAt(
         tester,
         300,
-        const QuestionText('Was ist <u>nicht</u> richtig, wenn \$U = R \\cdot I\$?',
+        const QuestionText(
+            'Was ist <u>nicht</u> richtig, wenn \$U = R \\cdot I\$?',
             style: TextStyle(fontSize: 16),
             lead: TextSpan(text: 'AB101   ')));
-    expect(find.textContaining('AB101   Was ist nicht richtig, wenn ', findRichText: true),
+    expect(
+        find.textContaining('AB101   Was ist nicht richtig, wenn ',
+            findRichText: true),
         findsOneWidget);
     final RichText rt = tester.widget(find.byType(RichText).first);
     final TextSpan root = rt.text as TextSpan;
@@ -179,7 +182,9 @@ void main() {
           alignment: Alignment.topLeft,
           child: ScaleDownToWidth(
             child: SizedBox(
-                width: 400, height: 40, child: Text('x', style: TextStyle(fontSize: 30))),
+                width: 400,
+                height: 40,
+                child: Text('x', style: TextStyle(fontSize: 30))),
           ),
         ));
     final Size size = tester.getSize(find.byType(ScaleDownToWidth));
@@ -196,10 +201,52 @@ void main() {
         data: MediaQueryData(textScaler: TextScaler.linear(scale)),
         child: Builder(builder: (context) {
           radii.add(answerBadgeRadius(context));
+          radii.add(answerBadgeFontSize(context));
           return const SizedBox();
         }),
       ));
     }
-    expect(radii, [16, 32]);
+    // Kreis und Buchstabe
+    expect(radii, [16, 16, 32, 32]);
+  });
+
+  testWidgets('Formeln wachsen mit der Systemschrift genau wie der Text',
+      (tester) async {
+    Future<Size> measure(String text, double scale) async {
+      await tester.pumpWidget(MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: QuestionText(text, style: const TextStyle(fontSize: 16)),
+          ),
+        ),
+      ));
+      // auf dem Bildschirm, also mit der Skalierung des WidgetSpans
+      return tester.getRect(find.byType(Math).first).size;
+    }
+
+    // Formel im Fließtext und als eigener Absatz
+    for (final t in [
+      r'x $\dfrac{1}{2}\sqrt{2}$ x',
+      r'\[\dfrac{1}{2}\sqrt{2}\]'
+    ]) {
+      final Size one = await measure(t, 1);
+      final Size two = await measure(t, 2);
+      expect(two.height / one.height, closeTo(2, 0.25), reason: t);
+    }
+  });
+
+  test('Zahl und Einheit werden nicht getrennt', () {
+    expect(keepNumbersWithUnits('3,2 mA und 7 MHz, 50 Ohm, 10 % bei 2 Minuten'),
+        '3,2\u00a0mA und 7\u00a0MHz, 50\u00a0Ohm, 10\u00a0% bei 2 Minuten');
+    expect(keepNumbersWithUnits('2 m-Band, 3 Antennen'),
+        '2\u00a0m-Band, 3 Antennen');
+    expect(keepNumbersWithUnitsOutsideMath(r'5 V an $R = 5\ \Omega$ und 1 A'),
+        '5\u00a0V an \$R = 5\\ \\Omega\$ und 1\u00a0A');
   });
 }

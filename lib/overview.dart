@@ -264,7 +264,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: GoogleFonts.alegreyaSans(
-                                  fontSize: answerBadgeFontSize,
+                                  fontSize: answerBadgeFontSize(context),
                                   color: Colors.black87,
                                   fontWeight: FontWeight.normal),
                             ),
@@ -1289,129 +1289,139 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
       hid = (ModalRoute.of(context)!.settings.arguments ?? ROOT_HID).toString();
     }
 
-    return Container(
-      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
-      decoration: const BoxDecoration(
-        boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-        color: Colors.white,
-      ),
-      child: Material(
-        child: LayoutBuilder(builder: (context, constraints) {
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: () {
-                    Navigator.of(context)
-                        .pushNamed('/quiz', arguments: hid)
-                        .then((value) {
-                      setState(() {});
-                    });
-                  },
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            Icons.list,
-                            size: ICON_SIZE,
-                          ),
-                        ),
-                        Text(
-                          "Alle ${(GlobalData.questions!['questions_for_hid'][hid] ?? []).length} Fragen\nüben",
-                          style: TextStyle(height: LINE_HEIGHT),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: GlobalData.starBox.length == 0
-                      ? null
-                      : () {
-                          Navigator.of(context)
-                              .pushNamed('/starred')
-                              .then((value) {
-                            setState(() {});
-                          });
-                        },
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Opacity(
-                      opacity: GlobalData.starBox.length == 0 ? 0.5 : 1.0,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8.0),
-                            child: Icon(
-                              GlobalData.starBox.length == 0
-                                  ? Icons.star_border
-                                  : Icons.star,
-                              size: ICON_SIZE,
+    // Beschriftungen wachsen mit der Systemschrift nur begrenzt mit (wie
+    // Materials NavigationBar), sonst passen sie nicht mehr unter die Symbole
+    return MediaQuery.withClampedTextScaling(
+        maxScaleFactor: BOTTOM_MENU_MAX_TEXT_SCALE,
+        child: Container(
+          // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+          padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewPadding.bottom),
+          decoration: const BoxDecoration(
+            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
+            color: Colors.white,
+          ),
+          child: Material(
+            child: LayoutBuilder(builder: (context, constraints) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.of(context)
+                            .pushNamed('/quiz', arguments: hid)
+                            .then((value) {
+                          setState(() {});
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 8.0),
+                              child: Icon(
+                                Icons.list,
+                                size: ICON_SIZE,
+                              ),
                             ),
-                          ),
-                          Text(
-                            GlobalData.starBox.length == 0
-                                ? "Keine gemerkten\nFragen"
-                                : "Gemerkte\nFragen (${GlobalData.starBox.length})",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(height: LINE_HEIGHT),
-                          ),
-                        ],
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "Alle ${(GlobalData.questions!['questions_for_hid'][hid] ?? []).length} Fragen\nüben",
+                                  style: TextStyle(height: LINE_HEIGHT),
+                                  textAlign: TextAlign.center,
+                                )),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: () {
-                    Navigator.of(context).pushNamed('/exam_overview');
-                  },
-                  child: const Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            Icons.alarm,
-                            size: ICON_SIZE,
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      onTap: GlobalData.starBox.length == 0
+                          ? null
+                          : () {
+                              Navigator.of(context)
+                                  .pushNamed('/starred')
+                                  .then((value) {
+                                setState(() {});
+                              });
+                            },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 12),
+                        child: Opacity(
+                          opacity: GlobalData.starBox.length == 0 ? 0.5 : 1.0,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8.0),
+                                child: Icon(
+                                  GlobalData.starBox.length == 0
+                                      ? Icons.star_border
+                                      : Icons.star,
+                                  size: ICON_SIZE,
+                                ),
+                              ),
+                              FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    GlobalData.starBox.length == 0
+                                        ? "Keine gemerkten\nFragen"
+                                        : "Gemerkte\nFragen (${GlobalData.starBox.length})",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(height: LINE_HEIGHT),
+                                  )),
+                            ],
                           ),
                         ),
-                        Text(
-                          "Prüfungs-\nsimulation",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: LINE_HEIGHT),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ],
-          );
-        }),
-      ),
-    );
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.of(context).pushNamed('/exam_overview');
+                      },
+                      child: const Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 8.0),
+                              child: Icon(
+                                Icons.alarm,
+                                size: ICON_SIZE,
+                              ),
+                            ),
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "Prüfungs-\nsimulation",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(height: LINE_HEIGHT),
+                                )),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ),
+        ));
   }
 }
 

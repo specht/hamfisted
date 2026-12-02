@@ -159,7 +159,7 @@ class _StarredState extends State<Starred> {
                                 child: Text(
                                   String.fromCharCode(65 + i),
                                   style: GoogleFonts.alegreyaSans(
-                                      fontSize: answerBadgeFontSize,
+                                      fontSize: answerBadgeFontSize(context),
                                       color: Colors.black87,
                                       fontWeight: FontWeight.normal),
                                 ),

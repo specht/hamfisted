@@ -13,10 +13,13 @@ List<InlineSpan> mathSpans(String tex, TextStyle style,
     {bool display = false}) {
   // Brüche im Fließtext in voller Größe, sonst auf dem Handy kaum lesbar
   if (!display) tex = tex.replaceAll(r'\frac{', r'\dfrac{');
+  // Als WidgetSpan skaliert Flutter die Formel schon mit der Schriftgröße
+  // des Systems; flutter_math darf das nicht ein zweites Mal tun.
   final Math math = Math.tex(
     tex,
     mathStyle: display ? MathStyle.display : MathStyle.text,
     textStyle: style,
+    textScaleFactor: 1,
     onErrorFallback: (err) => Text(tex,
         style: style.copyWith(color: Colors.red, fontFamily: 'monospace')),
   );
@@ -30,6 +33,7 @@ List<InlineSpan> mathSpans(String tex, TextStyle style,
               piece,
               mathStyle: display ? MathStyle.display : MathStyle.text,
               textStyle: style,
+              textScaleFactor: 1,
               onErrorFallback: (err) => Text(piece, style: style),
             ),
         ];
@@ -47,9 +51,48 @@ List<InlineSpan> mathSpans(String tex, TextStyle style,
   ];
 }
 
+// Einheiten hinter Zahlen, auch mit Vorsatz (kHz, μF, kOhm …)
+final RegExp _numberUnit = RegExp(
+    r'(\d) (?=(?:[pnμµmkMG]?(?:Hz|Ohm|Ω|W|Wh|V|A|Ah|F|H|J|s|m|m²|dB[imdW]?|'
+    r'Bit|Baud)|%|°|ppm|UTC|MESZ|MEZ)(?![A-Za-zÄÖÜäöüß]))');
+
+/// Zahl und Einheit bleiben in einer Zeile („3,2 mA“ nie getrennt): das
+/// Leerzeichen dazwischen wird geschützt. Nur für Text außerhalb von Formeln.
+String keepNumbersWithUnits(String text) =>
+    text.replaceAllMapped(_numberUnit, (m) => '${m[1]}\u00a0');
+
+final RegExp _markdownMath = RegExp(r'\$\$.+?\$\$|\$.+?\$', dotAll: true);
+
+/// Wie [keepNumbersWithUnits], aber für Markdown: Formeln bleiben unberührt.
+String keepNumbersWithUnitsOutsideMath(String markdown) {
+  final StringBuffer b = StringBuffer();
+  int pos = 0;
+  for (final Match m in _markdownMath.allMatches(markdown)) {
+    b.write(keepNumbersWithUnits(markdown.substring(pos, m.start)));
+    b.write(m[0]);
+    pos = m.end;
+  }
+  b.write(keepNumbersWithUnits(markdown.substring(pos)));
+  return b.toString();
+}
+
 const Set<String> _relations = {
-  'approx', 'gg', 'll', 'le', 'leq', 'ge', 'geq', 'neq', 'ne', 'equiv',
-  'sim', 'simeq', 'to', 'rightarrow', 'Rightarrow', 'propto',
+  'approx',
+  'gg',
+  'll',
+  'le',
+  'leq',
+  'ge',
+  'geq',
+  'neq',
+  'ne',
+  'equiv',
+  'sim',
+  'simeq',
+  'to',
+  'rightarrow',
+  'Rightarrow',
+  'propto',
 };
 
 /// Lage der Relationszeichen auf oberster Ebene (nicht in Klammern {…} oder
@@ -283,8 +326,9 @@ class _RenderScaleDown extends RenderProxyBox {
       context.paintChild(child!, offset);
       return;
     }
-    context.pushTransform(needsCompositing, offset,
-        Matrix4.diagonal3Values(_scale, _scale, 1), (context, offset) {
+    context.pushTransform(
+        needsCompositing, offset, Matrix4.diagonal3Values(_scale, _scale, 1),
+        (context, offset) {
       context.paintChild(child!, offset);
     });
   }

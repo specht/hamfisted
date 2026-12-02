@@ -221,7 +221,9 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                             selectedAnswerForQuestion[qid] == i)
                                           LayoutBuilder(
                                               builder: (context, constraints) {
-                                            double cwidth = min(constraints.maxWidth, textColumnWidth);
+                                            double cwidth = min(
+                                                constraints.maxWidth,
+                                                textColumnWidth);
                                             return Card(
                                               elevation: 1,
                                               shape: RoundedRectangleBorder(
@@ -254,16 +256,21 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                             backgroundColor:
                                                                 Colors
                                                                     .transparent,
-                                                            radius: answerBadgeRadius(context),
+                                                            radius:
+                                                                answerBadgeRadius(
+                                                                    context),
                                                             child: Icon(
                                                                 Icons.close,
                                                                 color: RED,
-                                                                size: answerBadgeRadius(context) * 1.1),
+                                                                size: answerBadgeRadius(
+                                                                        context) *
+                                                                    1.1),
                                                           ),
                                                         ),
                                                       ),
                                                       SizedBox(
-                                                        width: answerTextWidth(context, cwidth),
+                                                        width: answerTextWidth(
+                                                            context, cwidth),
                                                         child: getAnswerWidget(
                                                             qid, i),
                                                       ),
@@ -276,7 +283,9 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                       for (int i = 0; i < 1; i++)
                                         LayoutBuilder(
                                             builder: (context, constraints) {
-                                          double cwidth = min(constraints.maxWidth, textColumnWidth);
+                                          double cwidth = min(
+                                              constraints.maxWidth,
+                                              textColumnWidth);
                                           return Card(
                                             elevation: 1,
                                             shape: RoundedRectangleBorder(
@@ -308,16 +317,21 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                           backgroundColor:
                                                               Colors
                                                                   .transparent,
-                                                          radius: answerBadgeRadius(context),
+                                                          radius:
+                                                              answerBadgeRadius(
+                                                                  context),
                                                           child: Icon(
                                                               Icons.check,
                                                               color: GREEN,
-                                                              size: answerBadgeRadius(context) * 1.1),
+                                                              size: answerBadgeRadius(
+                                                                      context) *
+                                                                  1.1),
                                                         ),
                                                       ),
                                                     ),
                                                     SizedBox(
-                                                      width: answerTextWidth(context, cwidth),
+                                                      width: answerTextWidth(
+                                                          context, cwidth),
                                                       child: getAnswerWidget(
                                                           qid, i),
                                                     ),
@@ -540,7 +554,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                 child: Text(
                                   String.fromCharCode(65 + ti),
                                   style: GoogleFonts.alegreyaSans(
-                                      fontSize: answerBadgeFontSize,
+                                      fontSize: answerBadgeFontSize(context),
                                       color: Colors.black87,
                                       fontWeight:
                                           selectedAnswerForQuestion[qid] == i
@@ -668,140 +682,152 @@ class ExamBottomMenu extends StatefulWidget {
 class _ExamBottomMenuState extends State<ExamBottomMenu> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // Platz für die Gestenleiste bzw. Navigationstasten des Systems
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewPadding.bottom),
-      decoration: const BoxDecoration(
-        boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
-        color: Colors.white,
-      ),
-      child: Material(
-        child: LayoutBuilder(builder: (context, constraints) {
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: () => widget.exam.showPopConfirmationDialog(),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            Icons.cancel_outlined,
-                            size: ICON_SIZE,
-                          ),
-                        ),
-                        const Text(
-                          "Prüfung\nabbrechen",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: LINE_HEIGHT),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: SizedBox(
-                            height: ICON_SIZE,
-                            child: FittedBox(
-                              child: CircularProgressIndicator(
-                                backgroundColor: Colors.black12,
-                                value: widget
-                                        .exam.selectedAnswerForQuestion.length /
-                                    25,
+    // Beschriftungen wachsen mit der Systemschrift nur begrenzt mit (wie
+    // Materials NavigationBar), sonst passen sie nicht mehr unter die Symbole
+    return MediaQuery.withClampedTextScaling(
+        maxScaleFactor: BOTTOM_MENU_MAX_TEXT_SCALE,
+        child: Container(
+          // Platz für die Gestenleiste bzw. Navigationstasten des Systems
+          padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewPadding.bottom),
+          decoration: const BoxDecoration(
+            boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 5)],
+            color: Colors.white,
+          ),
+          child: Material(
+            child: LayoutBuilder(builder: (context, constraints) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      onTap: () => widget.exam.showPopConfirmationDialog(),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 8.0),
+                              child: Icon(
+                                Icons.cancel_outlined,
+                                size: ICON_SIZE,
                               ),
                             ),
-                          ),
-                        ),
-                        Text(
-                          "${widget.exam.selectedAnswerForQuestion.length} von 25 Fragen beantwortet",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: LINE_HEIGHT),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: constraints.maxWidth / 3,
-                child: InkWell(
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: const Text('Prüfungbogen abgeben'),
-                          content: const Text(
-                              'Möchtest du den Prüfungsbogen jetzt abgeben?'),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop(false);
-                              },
-                              child: const Text('Nein'),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop(true);
-                              },
-                              child: const Text('Ja'),
-                            ),
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: const Text(
+                                  "Prüfung\nabbrechen",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(height: LINE_HEIGHT),
+                                )),
                           ],
-                        );
-                      },
-                    ).then((result) {
-                      if (result == true) {
-                        setState(() {
-                          widget.exam.showResults = true;
-                        });
-                      }
-                    });
-                  },
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: Icon(
-                            Icons.check,
-                            size: ICON_SIZE,
-                          ),
                         ),
-                        Text(
-                          "Prüfungsbogen abgeben",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: LINE_HEIGHT),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ],
-          );
-        }),
-      ),
-    );
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8.0),
+                              child: SizedBox(
+                                height: ICON_SIZE,
+                                child: FittedBox(
+                                  child: CircularProgressIndicator(
+                                    backgroundColor: Colors.black12,
+                                    value: widget.exam.selectedAnswerForQuestion
+                                            .length /
+                                        25,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "${widget.exam.selectedAnswerForQuestion.length} von 25 Fragen beantwortet",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(height: LINE_HEIGHT),
+                                )),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: constraints.maxWidth / 3,
+                    child: InkWell(
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              title: const Text('Prüfungbogen abgeben'),
+                              content: const Text(
+                                  'Möchtest du den Prüfungsbogen jetzt abgeben?'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop(false);
+                                  },
+                                  child: const Text('Nein'),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop(true);
+                                  },
+                                  child: const Text('Ja'),
+                                ),
+                              ],
+                            );
+                          },
+                        ).then((result) {
+                          if (result == true) {
+                            setState(() {
+                              widget.exam.showResults = true;
+                            });
+                          }
+                        });
+                      },
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 8.0),
+                              child: Icon(
+                                Icons.check,
+                                size: ICON_SIZE,
+                              ),
+                            ),
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "Prüfungsbogen abgeben",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(height: LINE_HEIGHT),
+                                )),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ),
+        ));
   }
 }

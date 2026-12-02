@@ -23,10 +23,8 @@ class QuestionText extends StatelessWidget {
       this.textAlign = TextAlign.start});
 
   /// Alle Formeln in [text], z. B. für Tests.
-  static Iterable<String> formulas(String text) => _token
-      .allMatches(text)
-      .map((m) => m[1] ?? m[2])
-      .whereType<String>();
+  static Iterable<String> formulas(String text) =>
+      _token.allMatches(text).map((m) => m[1] ?? m[2]).whereType<String>();
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +35,7 @@ class QuestionText extends StatelessWidget {
     void addText(String s) {
       if (s.isEmpty) return;
       spans.add(TextSpan(
-          text: s,
+          text: keepNumbersWithUnits(s),
           style: underline
               ? const TextStyle(decoration: TextDecoration.underline)
               : null));

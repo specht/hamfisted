@@ -78,7 +78,7 @@ class MarkdownWithMath extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return MarkdownBody(
-      data: data,
+      data: keepNumbersWithUnitsOutsideMath(data),
       inlineSyntaxes: [MathSyntax()],
       builders: {'math': MathBuilder()},
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
