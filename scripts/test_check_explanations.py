@@ -121,6 +121,25 @@ class TestZahlenformen(unittest.TestCase):
         self.assertEqual(self.werte('muss eine Länge von $3/4 \\lambda$ haben.', 'lambda'),
                          [(0.75, 'lambda')])
 
+    def test_weitere_formen(self):
+        self.assertEqual(self.werte('ca. 3,41 \\milliOhm', 'Ohm'), [(0.00341, 'Ohm')])
+        self.assertEqual(self.werte('150 Ohm/0,1 W', ['Ohm', 'W']), [(150, 'Ohm'), (0.1, 'W')])
+        self.assertEqual(self.werte('48 Widerstände, 48 W', ['Widerstände', 'W']),
+                         [(48, 'Widerstände'), (48, 'W')])
+        self.assertEqual(self.werte('2 V/m', 'V/m'), [(2, 'V/m')])
+        w = ce.option_werte('144,99855 MHz - 145,00145 MHz', 'Hz')
+        self.assertEqual(len(w), 1)
+        self.assertAlmostEqual(w[0].bis, 145001450)
+        self.assertEqual(self.werte('-500 mW', 'W'), [(-0.5, 'W')])
+
+    def test_falsche_option_mit_anderer_einheit(self):
+        frage = {'answer_a': '3 dB', 'answer_b': '6 dBm', 'answer_c': '9 dB', 'answer_d': '1 dB'}
+        ce.pruefe_rechnung(frage, 'ergebnis = 3\neinheit = "dB"', 0.02)
+        with self.assertRaises(ce.Fehler):
+            ce.pruefe_rechnung(frage, 'ergebnis = 3\neinheit = "dB"\nfalsch = {"b": 6}', 0.02)
+        with self.assertRaises(ce.Fehler):
+            ce.pruefe_rechnung(dict(frage, answer_a='3 dBm'), 'ergebnis = 3\neinheit = "dB"', 0.02)
+
     def test_s_meter(self):
         self.assertEqual(self.werte('S9+4 dB', 'S'), [(round(9 + 4 / 6, 9), 'S')])
         self.assertEqual(self.werte('S9', 'S'), [(9, 'S')])

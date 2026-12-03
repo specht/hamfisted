@@ -278,7 +278,7 @@ def normalisiere_text(s):
     s = s.replace('$', '')
     s = re.sub(r'\\(?:textrm|mathrm|text)\{([^}]*)\}', r'\1', s)
     s = s.replace('\\Omega', 'Ohm').replace('Ω', 'Ohm')
-    s = s.replace('\\mOhm', 'mOhm')
+    s = s.replace('\\milliOhm', 'mOhm').replace('\\mOhm', 'mOhm')
     s = s.replace('\\mu ', 'u').replace('\\mu', 'u')
     s = s.replace('μ', 'u').replace('µ', 'u')
     s = s.replace('\\lambda', 'lambda').replace('λ', 'lambda')
@@ -289,12 +289,15 @@ def normalisiere_text(s):
     return s
 
 
-EINHEIT = r'(?!bis\b)[A-Za-z%°][A-Za-z/%°]*'
+_BUCHST = 'A-Za-zÄÖÜäöüß%°'
+# Einheit oder Wort hinter der Zahl; ein "/" nur zwischen Buchstaben ("V/m",
+# nicht "Ohm/0,1 W")
+EINHEIT = rf'(?!bis\b)[{_BUCHST}](?:[{_BUCHST}/]*[{_BUCHST}])?'
 ZAHL = r'[-+−]?\d+(?:,\d+)?'
 ZAHL_RE = re.compile(rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?')
 # "3,2 bis 4", "10 kHz bis 12 kHz", "10 – 12 kHz"
 BEREICH_RE = re.compile(
-    rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?\s*(?:bis|–)\s*({ZAHL})(?:\s*({EINHEIT}))?')
+    rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?(?:\s*(?:bis|–)\s*|\s+-\s+)({ZAHL})(?:\s*({EINHEIT}))?')
 # Zahlenformen, die als ein Wert zählen (nach normalisiere_text):
 # "2 * 10^{3} Ohm", "10^{0,5} W", "1/50 Ohm", "3:1" (ohne Einheit dahinter)
 POTENZ_RE = re.compile(
@@ -517,10 +520,19 @@ def pruefe_rechnung(frage, code, rtol):
     hinweise = []
 
     ziele = list(einheit) if isinstance(einheit, (list, tuple)) else einheit
-    werte = {o: option_werte(frage['answer_' + o], ziele) for o in OPTIONEN}
+    # Eine falsche Option mit anderer Einheit ("6 dBm" bei einheit "dB")
+    # kann nicht treffen; nur die richtige muss lesbar sein.
+    werte, unlesbar = {}, {}
+    for o in OPTIONEN:
+        try:
+            werte[o] = option_werte(frage['answer_' + o], ziele)
+        except Fehler as e:
+            if o == 'a':
+                raise
+            unlesbar[o] = e
     grenzen = nachbar_abstaende(werte)
     treffer = {}
-    for o in OPTIONEN:
+    for o in werte:
         if stichwort is not None and not hat_stichwort(frage['answer_' + o], stichwort):
             continue
         ok, abw = passt(ergebnis, werte[o], rtol, grenzen[o])
@@ -544,6 +556,8 @@ def pruefe_rechnung(frage, code, rtol):
     for o, wert in falsch.items():
         if o not in ('b', 'c', 'd'):
             raise Fehler(f'`falsch`: unbekannte Option {o!r}')
+        if o in unlesbar:
+            raise Fehler(f'`falsch[{o!r}]`: {unlesbar[o]}')
         wert_n = ergebnis_liste(wert, einheit)
         ok, _ = passt(wert_n, werte[o], rtol, grenzen[o])
         if not ok:

@@ -121,6 +121,11 @@ Ein Codeblock ` ```python pruefung `. Er wird in der App nicht angezeigt. Er mus
   Brüche `"1/50 Ohm"`, `"5/8 λ"` (Einheit `"lambda"`). S-Meter-Werte (`"S8"`,
   `"S9+4 dB"`) liest das Skript nur mit `einheit = "S"`, als S-Stufen mit 6 dB je
   Stufe: `"S9+4 dB"` → 9 + 4/6.
+- Als Einheit zählt auch ein Wort hinter der Zahl (`"48 Widerstände"` → `"Widerstände"`).
+  Ein `/` gehört nur zwischen Buchstaben zur Einheit (`"V/m"`); `"150 Ohm/0,1 W"` sind
+  zwei Werte. Bereiche dürfen auch `" - "` (mit Leerzeichen) als Strich haben.
+- Eine falsche Option mit anderer Einheit (`"6 dBm"` bei `einheit = "dB"`) trifft
+  einfach nicht; nur die richtige Antwort muss in der Einheit lesbar sein.
 - optional `stichwort = "geringer"` (oder Liste): Nur Antworten, die das Wort enthalten,
   kommen in Frage. Für Antworten mit gleicher Zahl, die sich nur im Wortlaut
   unterscheiden („um 3 dB geringeres“ / „um 3 dB höheres“). Das Skript prüft damit nur

@@ -86,6 +86,9 @@ void main() {
       base: 'http://test');
 
   testWidgets('jede Erklärung lässt sich aufgeklappt rendern', (tester) async {
+    // Handybreite: breite Tabellen oder Formeln dürfen nicht überlaufen
+    await tester.binding.setSurfaceSize(const Size(360, 780));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     GlobalData.explanations = explanations;
     for (final qid in explanations.keys) {
       await tester.pumpWidget(MaterialApp(
