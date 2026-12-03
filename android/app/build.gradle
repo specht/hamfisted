@@ -28,12 +28,8 @@ android {
     ndkVersion flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     sourceSets {
@@ -80,6 +76,14 @@ android {
                 signingConfig signingConfigs.debug
             }
         }
+    }
+}
+
+// Kotlin wie Java auf 17, sonst nähme Kotlin die JDK-Version des Rechners
+// (lokal 21, bei Codemagic 25) und der Build bricht ab
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
