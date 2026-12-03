@@ -86,6 +86,12 @@ ist kein amtliches Hilfsmittel.
 
 Jede Sachaussage im Text, die nicht nachgerechnet wird (Definitionen, Normen,
 Bandpläne, Vorschriften), braucht eine Quelle, die genau diese Aussage enthält.
+
+Reihenfolge der Quellen: Hilfsmittel, Gesetze, unsere Listen, IARU-/ITU-/CEPT-
+Dokumente, dann neutrale Nachschlagewerke (Wikipedia). Lernplattformen anderer
+Apps (50ohm.de, DARC-Lehrgang) nur, wenn keine andere Quelle die Aussage
+enthält; für allgemeine Technik (Schaltzeichen, AM/FM/SSB, Bauteile,
+Schaltungen) gibt es fast immer einen Wikipedia-Artikel.
 Links bitte direkt auf die Seite (`…pdf#page=104`). `--links` prüft, ob alle Links
 erreichbar sind.
 
