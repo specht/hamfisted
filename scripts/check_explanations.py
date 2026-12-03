@@ -569,6 +569,22 @@ def pruefe_rechnung(frage, code, rtol):
     return hinweise, sorted(falsch.keys())
 
 
+FORMEL_RE = re.compile(r'\$\$.+?\$\$|\$.+?\$', re.S)
+TEX_BEFEHL_RE = re.compile(r'\\(?:text|frac|dfrac|cdot|approx|mathrm|sqrt|Omega|Delta|mu|pi|lg|log)\b')
+
+
+def pruefe_formeln(anzeige):
+    """Formeln müssen vollständig sein. Fängt z. B. ab, dass eine Shell beim
+    Schreiben $$ durch die Prozessnummer oder $7 durch nichts ersetzt hat."""
+    if anzeige.count('$') % 2:
+        raise Fehler('ungerade Anzahl $: eine Formel ist nicht geschlossen')
+    ausserhalb = FORMEL_RE.sub('', anzeige)
+    m = TEX_BEFEHL_RE.search(ausserhalb)
+    if m:
+        stelle = ausserhalb[max(0, m.start() - 30):m.end() + 10].replace('\n', ' ')
+        raise Fehler(f'TeX-Befehl außerhalb einer Formel: …{stelle}…')
+
+
 def pruefe_datei(path, katalog, abschnitte=None):
     """Prüft eine Erklärungsdatei. Liefert (eintrag_fuer_export, hinweise).
     Wirft Fehler bei Verstößen."""
@@ -618,6 +634,7 @@ def pruefe_datei(path, katalog, abschnitte=None):
 
     if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
         raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
+    pruefe_formeln(anzeige)
 
     if status == 'bestaetigt' and meta.get('bestaetigt_hash') != text_hash(anzeige):
         raise Fehler('Text seit der Bestätigung geändert: status: entwurf setzen '
@@ -675,17 +692,19 @@ def pruefe_links(export):
     for url in urls:
         # Umlaute im Pfad kodieren; bei Zeitüberschreitung ein zweiter Versuch
         abruf = urllib.parse.quote(url, safe=':/?#[]@!$&\'()*+,;=%~')
-        for versuch in range(2):
+        # Erst HEAD; manche Server (bfs.de) beantworten nur GET richtig
+        for methode in ('HEAD', 'HEAD', 'GET'):
             try:
                 req = urllib.request.Request(
-                    abruf, method='HEAD', headers={'User-Agent': 'hamfisted-check'})
+                    abruf, method=methode, headers={'User-Agent': 'hamfisted-check'})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     ok = r.status < 400
                     grund = f'HTTP {r.status}'
-                break
             except Exception as e:
                 ok = False
                 grund = e
+            if ok:
+                break
         if not ok:
             print(f'  FEHLER Link {url}: {grund}')
         if ok:

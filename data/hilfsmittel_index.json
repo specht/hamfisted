@@ -96,6 +96,9 @@
 {"bild":20,"text":"Abtasttheorem","x":0.12,"y":0.43,"box":[0.1185,0.4347,0.0944,0.0077]},
 {"bild":20,"text":"Datenübertragungs-/Symbolrate","x":0.12,"y":0.57,"box":[0.1202,0.5696,0.2052,0.0103]},
 {"bild":21,"text":"Formelzeichen, Konstanten und Tabellen","x":0.12,"y":0.09,"box":[0.121,0.0835,0.4278,0.0154]},
+{"bild":22,"text":"Feldwellenwiderstand des freien Raumes","x":0.6,"y":0.33,"box":[0.6101,0.333,0.2625,0.0091]},
+{"bild":22,"text":"Elektrische Feldkonstante","x":0.6,"y":0.59,"box":[0.6101,0.5935,0.1653,0.0091]},
+{"bild":22,"text":"Magnetische Feldkonstante","x":0.6,"y":0.72,"box":[0.6101,0.7201,0.177,0.01]},
 {"bild":23,"text":"Spezifischer Widerstand","x":0.12,"y":0.09,"box":[0.1198,0.0835,0.1838,0.0137]},
 {"bild":23,"text":"Relative Dielektrizitätszahl","x":0.12,"y":0.27,"box":[0.1206,0.2722,0.2056,0.0094]},
 {"bild":24,"text":"Kabeldämpfungsdiagramm Koaxialkabel","x":0.13,"y":0.08,"w":0.78,"box":[0.1335,0.0841,0.421,0.0165]}
