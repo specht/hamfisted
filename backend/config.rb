@@ -167,7 +167,11 @@ docker_compose[:services].each_pair do |name, service|
     service[:networks] = { 'default' => { :aliases => aliases } }
 end
 docker_compose[:networks] = { 'default' => {} }
-if DOCKER_NETWORK_EXTERNAL
+# Docker-Standardnetz „bridge“ (nginx-proxy auf het2): Compose kann dort nicht
+# anschließen (keine Aliasse möglich), deshalb verbindet config.rb nginx nach
+# jedem „up“ selbst (siehe unten).
+NGINX_JOINS_BRIDGE = DOCKER_NETWORK_EXTERNAL && DOCKER_NETWORK_NAME == 'bridge'
+if DOCKER_NETWORK_EXTERNAL && !NGINX_JOINS_BRIDGE
     docker_compose[:services][:nginx][:networks][DOCKER_NETWORK_NAME] = {}
     docker_compose[:networks][DOCKER_NETWORK_NAME] = { :external => true }
 end
@@ -178,5 +182,17 @@ File.write(COMPOSE_FILE_PATH, JSON.parse(docker_compose.to_json).to_yaml)
 DOCKER_COMPOSE = ($? == 0) ? 'docker compose' : 'docker-compose'
 exit if ARGV.empty?
 compose_file_arg = COMPOSE_FILE_PATH == 'docker-compose.yaml' ? '' : " -f #{COMPOSE_FILE_PATH}"
-system("#{DOCKER_COMPOSE}#{compose_file_arg} --project-name #{PROJECT_NAME} #{ARGV.map { |x| '"' + x + '"' }.join(' ')}")
-exit($?.exitstatus || 1)
+compose = "#{DOCKER_COMPOSE}#{compose_file_arg} --project-name #{PROJECT_NAME}"
+system("#{compose} #{ARGV.map { |x| '"' + x + '"' }.join(' ')}")
+status = $?.exitstatus || 1
+if status == 0 && NGINX_JOINS_BRIDGE && ['up', 'restart', 'start'].include?(ARGV.first)
+    nginx_id = `#{compose} ps -q nginx`.strip
+    unless nginx_id.empty?
+        networks = `docker inspect -f '{{json .NetworkSettings.Networks}}' #{nginx_id}`
+        unless JSON.parse(networks).key?('bridge')
+            system("docker network connect bridge #{nginx_id}")
+            status = $?.exitstatus || 1
+        end
+    end
+end
+exit(status)

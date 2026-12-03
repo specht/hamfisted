@@ -13,7 +13,7 @@
 set -eu
 
 HOST=${HAMFISTED_HOST:-het2}
-DIR=${HAMFISTED_DIR:-hamfisted}
+DIR=${HAMFISTED_DIR:-services/hamfisted}
 
 cd "$(dirname "$0")/.."
 
