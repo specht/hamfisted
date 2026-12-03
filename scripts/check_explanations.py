@@ -569,6 +569,22 @@ def pruefe_rechnung(frage, code, rtol):
     return hinweise, sorted(falsch.keys())
 
 
+FORMEL_RE = re.compile(r'\$\$.+?\$\$|\$.+?\$', re.S)
+TEX_BEFEHL_RE = re.compile(r'\\(?:text|frac|dfrac|cdot|approx|mathrm|sqrt|Omega|Delta|mu|pi|lg|log)\b')
+
+
+def pruefe_formeln(anzeige):
+    """Formeln müssen vollständig sein. Fängt z. B. ab, dass eine Shell beim
+    Schreiben $$ durch die Prozessnummer oder $7 durch nichts ersetzt hat."""
+    if anzeige.count('$') % 2:
+        raise Fehler('ungerade Anzahl $: eine Formel ist nicht geschlossen')
+    ausserhalb = FORMEL_RE.sub('', anzeige)
+    m = TEX_BEFEHL_RE.search(ausserhalb)
+    if m:
+        stelle = ausserhalb[max(0, m.start() - 30):m.end() + 10].replace('\n', ' ')
+        raise Fehler(f'TeX-Befehl außerhalb einer Formel: …{stelle}…')
+
+
 def pruefe_datei(path, katalog, abschnitte=None):
     """Prüft eine Erklärungsdatei. Liefert (eintrag_fuer_export, hinweise).
     Wirft Fehler bei Verstößen."""
@@ -618,6 +634,7 @@ def pruefe_datei(path, katalog, abschnitte=None):
 
     if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
         raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
+    pruefe_formeln(anzeige)
 
     if status == 'bestaetigt' and meta.get('bestaetigt_hash') != text_hash(anzeige):
         raise Fehler('Text seit der Bestätigung geändert: status: entwurf setzen '
