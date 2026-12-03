@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'aid_search.dart';
 import 'data.dart';
+import 'laws.dart';
 
 /// Ziel für einen Sprung in die Hilfsmittel, z. B. aus einer Quellenangabe.
 /// [image] ist die Nummer der Bilddatei (gedruckte Seite + 2), [x] und [y]
@@ -325,6 +326,8 @@ class _AidState extends State<Aid>
               if (value.startsWith("bookmark_")) {
                 int page = int.parse(value.split("_")[1]);
                 _goToPage(page);
+              } else if (value == 'show_laws') {
+                openLaws(context);
               } else if (value == "save_pdf") {
                 launchUrl(Uri.parse(
                   "https://www.bundesnetzagentur.de/SharedDocs/Downloads/DE/Sachgebiete/Telekommunikation/Unternehmen_Institutionen/Frequenzen/Amateurfunk/AntraegeFormulare/Hilfsmittel_12062024.pdf",
@@ -342,6 +345,7 @@ class _AidState extends State<Aid>
                       ),
                     )),
                 const PopupMenuDivider(),
+                lawsMenuItem,
                 const PopupMenuItem<String>(
                   value: "save_pdf",
                   child: ListTile(

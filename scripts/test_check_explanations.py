@@ -125,6 +125,14 @@ class TestQuellen(unittest.TestCase):
         self.assertEqual(q, {'text': '§ 16 AFuV',
                              'url': 'https://www.gesetze-im-internet.de/afuv_2005/__16.html'})
 
+    def test_url_gesetz_unbekannte_norm(self):
+        with self.assertRaises(ce.Fehler):
+            ce.parse_quelle('§ 99 AFuV <https://www.gesetze-im-internet.de/afuv_2005/__99.html>',
+                            self.abschnitte)
+        # nicht gebündelte Gesetze werden nicht geprüft
+        ce.parse_quelle('§ 1 FreqV <https://www.gesetze-im-internet.de/freqv/__1.html>',
+                        self.abschnitte)
+
     def test_text(self):
         self.assertEqual(ce.parse_quelle('IARU R.1', self.abschnitte), {'text': 'IARU R.1'})
 

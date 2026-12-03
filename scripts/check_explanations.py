@@ -177,6 +177,27 @@ def lade_ueberschriften():
             for a in index['abschnitte'] if 'box' in a}
 
 
+GESETZE_PATH = ROOT / 'data' / 'gesetze'
+GESETZ_URL_RE = re.compile(r'^https://www\.gesetze-im-internet\.de/([a-z0-9_]+)/([A-Za-z0-9_]+)\.html$')
+_gesetze_ids = {}
+
+
+def pruefe_gesetzeslink(text, url):
+    """Links auf Gesetze, die in der App liegen (scripts/gesetze.py), öffnet die
+    App selbst; die Norm muss es dort geben."""
+    m = GESETZ_URL_RE.match(url)
+    if not m or m.group(2) == 'index':
+        return
+    datei = GESETZE_PATH / f'{m.group(1)}.json'
+    if not datei.exists():
+        return
+    if m.group(1) not in _gesetze_ids:
+        with open(datei, encoding='utf-8') as f:
+            _gesetze_ids[m.group(1)] = {n['id'] for n in json.load(f)['normen'] if 'id' in n}
+    if m.group(2) not in _gesetze_ids[m.group(1)]:
+        raise Fehler(f'Quelle {text!r}: {m.group(2)} gibt es in {m.group(1)} nicht')
+
+
 def parse_quelle(text, abschnitte):
     """Zerlegt eine Quellenangabe in ein Objekt für die App.
 
@@ -210,6 +231,7 @@ def parse_quelle(text, abschnitte):
                      f'"Hilfsmittel S. <Seite>: <Abschnitt>" angeben')
     m = URL_RE.match(text)
     if m:
+        pruefe_gesetzeslink(text, m.group(2))
         return {'text': m.group(1), 'url': m.group(2)}
     return {'text': text}
 

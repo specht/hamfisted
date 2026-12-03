@@ -10,6 +10,7 @@ import 'data.dart';
 import 'my_votes.dart';
 import 'display_settings.dart';
 import 'explanation.dart';
+import 'laws.dart';
 import 'srs.dart';
 
 class Quiz extends StatefulWidget {
@@ -644,6 +645,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           PopupMenuButton(onSelected: (value) async {
             if (value == "show_aid") {
               Navigator.of(context).pushNamed('/aid');
+            } else if (value == 'show_laws') {
+              openLaws(context);
             } else if (value == 'display_settings') {
               showDisplaySettings(context);
             } else if (value == 'clear_progress') {
@@ -661,6 +664,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
+              lawsMenuItem,
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
               if (hasMyVotes) myVotesMenuItem,
               // const PopupMenuDivider(),

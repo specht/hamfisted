@@ -11,6 +11,7 @@ import 'backup_ui.dart';
 import 'data.dart';
 import 'my_votes.dart';
 import 'question_search.dart';
+import 'laws.dart';
 import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
@@ -1147,6 +1148,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           PopupMenuButton(onSelected: (value) async {
             if (value == 'show_aid') {
               Navigator.of(context).pushNamed('/aid');
+            } else if (value == 'show_laws') {
+              openLaws(context);
             } else if (value == 'display_settings') {
               showDisplaySettings(context);
             } else if (value == 'clear_progress') {
@@ -1177,6 +1180,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   leading: Icon(Icons.menu_book),
                 ),
               ),
+              lawsMenuItem,
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,

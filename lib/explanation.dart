@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'aid.dart';
 import 'crowd.dart';
 import 'data.dart';
+import 'laws.dart';
 import 'math_text.dart';
 import 'vote_panel.dart';
 
@@ -81,6 +82,9 @@ class MarkdownWithMath extends StatelessWidget {
       data: keepNumbersWithUnitsOutsideMath(data),
       inlineSyntaxes: [MathSyntax()],
       builders: {'math': MathBuilder()},
+      onTapLink: (text, href, title) {
+        if (href != null) openLawUrl(context, href);
+      },
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
         p: theme.textTheme.bodyMedium
             ?.copyWith(fontSize: 15, height: LINE_HEIGHT),
@@ -225,6 +229,10 @@ class SourceList extends StatelessWidget {
               Rect.fromLTWH(_d(box[0]), _d(box[1]), _d(box[2]), _d(box[3]))
           ]);
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
+    } else if (q['url'] != null && lawTargetForUrl(q['url']) != null) {
+      // Gesetz liegt in der App: dort öffnen, auch ohne Netz
+      icon = Icons.gavel;
+      onTap = () => openLawUrl(context, q['url']);
     } else if (q['url'] != null) {
       icon = Icons.open_in_new;
       onTap = () =>
