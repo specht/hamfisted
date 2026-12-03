@@ -2,11 +2,58 @@
   "_info": "Abschnitte der BNetzA-Hilfsmittel (Stand 12.06.2024), wie sie in Quellenangaben zitiert werden dürfen. Schlüssel: gedruckte Seitenzahl. x/y: linke obere Ecke der Überschrift als Anteil von Seitenbreite/-höhe, optional w: angezeigte Breite als Anteil der Seitenbreite (Standard 0,5, für Abschnitte über die ganze Seitenbreite größer). Die Bilddatei assets/hilfsmittel-<n>-*.jpg hat n = Seite + 2.",
   "anker": {
     "_info": "Abschnitte, deren Titel so nicht auf der Seite steht: gedruckter Text, an dem die Markierung ausgerichtet wird.",
+    "1": {"Belegte Bandbreite": "Die belegte Bandbreite einer", "Primäre und sekundäre Funkdienste": "Die Funkdienste werden nach primären"},
+    "3": {"Status und Leistung": "P: Amateurfunkdienst ist primärer Funkdienst"},
+    "4": {"Aufbau deutscher Rufzeichen": "Deutsche Amateurfunkrufzeichen bestehen aus"},
+    "5": {"Abkürzungen im Rufzeichenplan": "Abkürzungen"},
+    "7": {"Klubstationsrufzeichen für Notfunk": "Klubstationsrufzeichen für Angehörige"},
     "11": {"Zehnerpotenzen": "Zehnerpotenz", "Farbcode von Widerständen": "Farbe Wert Multiplikator"},
     "15": {"Pegeltabelle": "Leistungsverhältnis Spannungsverhältnis"},
     "16": {"AM-Bandbreite": "Bandbreite"}
   },
   "seiten": {
+    "1": {
+      "Amateurfunkverordnung Anlage 1": [0.12, 0.06, 0.78],
+      "Belegte Bandbreite": [0.13, 0.31, 0.78],
+      "Primäre und sekundäre Funkdienste": [0.13, 0.39, 0.78]
+    },
+    "2": {
+      "Tabellarische Übersicht": [0.45, 0.03, 0.3]
+    },
+    "3": {
+      "Status und Leistung": [0.15, 0.05, 0.75],
+      "Zusätzliche Nutzungsbestimmungen": [0.42, 0.11, 0.4]
+    },
+    "4": {
+      "Rufzeichenplan für den Amateurfunkdienst in Deutschland": [0.12, 0.10, 0.75],
+      "Aufbau deutscher Rufzeichen": [0.12, 0.27, 0.75]
+    },
+    "5": {
+      "Rufzeichen mit 2- oder 3-buchstabigen Suffixen": [0.15, 0.06, 0.75],
+      "Abkürzungen im Rufzeichenplan": [0.12, 0.79, 0.75]
+    },
+    "6": {
+      "Rufzeichen mit 1-buchstabigen Suffixen für Klubstationen": [0.15, 0.06, 0.75],
+      "Rufzeichen mit 4- bis 7-stelligen Suffixen für Klubstationen": [0.15, 0.50, 0.75]
+    },
+    "7": {
+      "Klubstationsrufzeichen für Notfunk": [0.15, 0.06, 0.75],
+      "Kurzzeitzulassungen für ausländische Funkamateure": [0.15, 0.33, 0.75],
+      "Kennungen zum Betrieb von leistungsschwachen Sendern": [0.15, 0.41, 0.75],
+      "Nicht zulässige Rufzeichen": [0.15, 0.48, 0.75],
+      "Befristung von Rufzeichenzuteilungen": [0.15, 0.62, 0.75]
+    },
+    "8": {
+      "International gebräuchliche Rufzeichenzusätze": [0.16, 0.06, 0.75],
+      "Ausbildungsfunkbetrieb": [0.16, 0.36, 0.75],
+      "Remotebetrieb": [0.16, 0.54, 0.75]
+    },
+    "9": {
+      "IARU Bandplan 2m": [0.12, 0.08, 0.78]
+    },
+    "10": {
+      "IARU Bandplan 70cm": [0.12, 0.08, 0.78]
+    },
     "11": {
       "Formelsammlung": [0.12, 0.08],
       "Zehnerpotenzen": [0.12, 0.18],

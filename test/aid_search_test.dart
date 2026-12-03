@@ -38,6 +38,21 @@ void main() {
     expect(hit.printedPage, 17);
   });
 
+  test('Abschnitte auf den Seiten 1 bis 10 (AFuV, Rufzeichenplan, Bandpläne)',
+      () {
+    for (final (query, page) in [
+      ('Remotebetrieb', 8),
+      ('Tabellarische Übersicht', 2),
+      ('Zusätzliche Nutzungsbestimmungen', 3),
+      ('IARU Bandplan 70cm', 10),
+      ('Nicht zulässige Rufzeichen', 7),
+    ]) {
+      final hit = index.search(query).first;
+      expect(hit.section, isTrue, reason: query);
+      expect(hit.printedPage, page, reason: query);
+    }
+  });
+
   test('alle Wörter müssen vorkommen, Reihenfolge egal', () {
     final hits = index.search('leistung rücklaufende');
     expect(hits, isNotEmpty);
