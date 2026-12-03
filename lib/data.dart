@@ -14,7 +14,7 @@ import 'display_settings.dart';
 import 'question_text.dart';
 import 'srs.dart';
 
-const GREEN = Color(0xff73a946);
+const GREEN = Color(0xff2e9e44);
 const YELLOW = Color(0xfff2c94c);
 const RED = Color(0xff992413);
 const PRIMARY = Color(0xff1d5479);
