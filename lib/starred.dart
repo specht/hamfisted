@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'app_menu.dart';
 import 'icons.dart';
 
 import 'data.dart';
@@ -257,35 +258,21 @@ class _StarredState extends State<Starred> {
         actions: [
           PopupMenuButton(
               icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
-            if (value == "show_aid") {
-              Navigator.of(context).pushNamed('/aid');
-            } else if (value == 'display_settings') {
-              showDisplaySettings(context);
-            } else if (value == 'clear_all_stars') {
+            if (handleCommonMenuEntry(context, value)) return;
+            if (value == 'clear_all_stars') {
               await showMyDialog(context);
               if (GlobalData.starBox.keys.length == 0) {
                 Navigator.of(context).pop();
               }
             }
           }, itemBuilder: (itemBuilder) {
-            return <PopupMenuEntry>[
-              const PopupMenuItem<String>(
-                value: "show_aid",
-                child: ListTile(
-                  title: Text("Hilfsmittel"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.book),
-                ),
-              ),
+            return <PopupMenuEntry<String>>[
+              ...referenceMenuItems(),
+              const PopupMenuDivider(),
               displaySettingsMenuItem,
-              const PopupMenuItem<String>(
-                value: "clear_all_stars",
-                child: ListTile(
-                  title: Text("Alle gemerkten Fragen löschen"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.trash),
-                ),
-              ),
+              const PopupMenuDivider(),
+              menuEntry('clear_all_stars', AppIcons.trash,
+                  'Alle gemerkten Fragen löschen'),
             ];
           })
         ],

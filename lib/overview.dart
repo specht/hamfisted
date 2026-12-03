@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'app_menu.dart';
 import 'icons.dart';
 
 import 'backup_ui.dart';
@@ -13,8 +14,6 @@ import 'data.dart';
 import 'my_votes.dart';
 import 'review.dart';
 import 'question_search.dart';
-import 'lists.dart';
-import 'laws.dart';
 import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
@@ -1139,15 +1138,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           ),
           PopupMenuButton(
               icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
-            if (value == 'show_aid') {
-              Navigator.of(context).pushNamed('/aid');
-            } else if (value == 'show_laws') {
-              openLaws(context);
-            } else if (value == 'show_lists') {
-              openLists(context);
-            } else if (value == 'display_settings') {
-              showDisplaySettings(context);
-            } else if (value == 'clear_progress') {
+            if (handleCommonMenuEntry(context, value)) return;
+            if (value == 'clear_progress') {
               showMyDialog(context);
             } else if (value == 'feign_progress') {
               feignProgress();
@@ -1158,8 +1150,6 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               });
             } else if (value == 'about') {
               Navigator.of(context).pushNamed('/about');
-            } else if (value == 'my_votes') {
-              openMyVotes(context);
             } else if (value == 'review_explanations') {
               openReview(context);
             } else if (value == 'export_progress') {
@@ -1168,72 +1158,31 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               if (await importProgress(context)) setState(() {});
             }
           }, itemBuilder: (itemBuilder) {
-            return <PopupMenuEntry>[
-              const PopupMenuItem<String>(
-                value: "show_aid",
-                child: ListTile(
-                  title: Text("Hilfsmittel"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.book),
-                ),
-              ),
-              lawsMenuItem,
-              listsMenuItem,
-              displaySettingsMenuItem,
+            return <PopupMenuEntry<String>>[
+              // Nachschlagen
+              ...referenceMenuItems(),
+              const PopupMenuDivider(),
+              // Deine Daten; Löschen zuletzt
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,
-              if (isDevBuild) reviewMenuItem,
-              PopupMenuItem<String>(
-                enabled: solvedQuestionCount > 0,
-                value: "clear_progress",
-                child: const ListTile(
-                  title: Text("Fortschritt löschen"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.trash),
-                ),
-              ),
-              const PopupMenuItem<String>(
-                value: "export_progress",
-                child: ListTile(
-                  title: Text("Fortschritt sichern"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.download),
-                ),
-              ),
-              const PopupMenuItem<String>(
-                value: "import_progress",
-                child: ListTile(
-                  title: Text("Fortschritt laden"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.upload),
-                ),
-              ),
-              if (kDebugMode)
-                const PopupMenuItem<String>(
-                  value: "feign_progress",
-                  child: ListTile(
-                    title: Text("Fortschritt simulieren"),
-                    visualDensity: VisualDensity.compact,
-                    leading: Icon(AppIcons.flask),
-                  ),
-                ),
+              menuEntry('export_progress', AppIcons.download,
+                  'Fortschritt sichern'),
+              menuEntry('import_progress', AppIcons.upload,
+                  'Fortschritt laden'),
+              menuEntry('clear_progress', AppIcons.trash, 'Fortschritt löschen',
+                  enabled: solvedQuestionCount > 0),
               const PopupMenuDivider(),
-              const PopupMenuItem<String>(
-                value: "show_intro",
-                child: ListTile(
-                  title: Text("Einführung wiederholen"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.refresh),
-                ),
-              ),
-              const PopupMenuItem<String>(
-                value: "about",
-                child: ListTile(
-                  title: Text("Über diese App"),
-                  visualDensity: VisualDensity.compact,
-                  leading: Icon(AppIcons.info_circle),
-                ),
-              ),
+              // App
+              displaySettingsMenuItem,
+              menuEntry('show_intro', AppIcons.refresh,
+                  'Einführung wiederholen'),
+              menuEntry('about', AppIcons.info_circle, 'Über diese App'),
+              // Nur in Entwicklerversionen
+              if (isDevBuild || kDebugMode) const PopupMenuDivider(),
+              if (isDevBuild) reviewMenuItem,
+              if (kDebugMode)
+                menuEntry('feign_progress', AppIcons.flask,
+                    'Fortschritt simulieren'),
             ];
           })
         ],

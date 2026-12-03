@@ -5,12 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:printing/printing.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'app_menu.dart';
 import 'icons.dart';
 
 import 'aid_search.dart';
 import 'data.dart';
-import 'lists.dart';
-import 'laws.dart';
 
 /// Ziel für einen Sprung in die Hilfsmittel, z. B. aus einer Quellenangabe.
 /// [image] ist die Nummer der Bilddatei (gedruckte Seite + 2), [x] und [y]
@@ -330,10 +329,8 @@ class _AidState extends State<Aid>
               if (value.startsWith("bookmark_")) {
                 int page = int.parse(value.split("_")[1]);
                 _goToPage(page);
-              } else if (value == 'show_laws') {
-                openLaws(context);
-              } else if (value == 'show_lists') {
-                openLists(context);
+              } else if (handleCommonMenuEntry(context, value)) {
+                return;
               } else if (value == "print_pdf") {
                 // Amtliches PDF liegt der App bei: Drucken geht auch offline,
                 // der Systemdialog bietet zusätzlich „Als PDF speichern“.
@@ -351,34 +348,17 @@ class _AidState extends State<Aid>
               }
             },
             itemBuilder: (context) {
-              return [
-                ...bookmarks.map((b) => PopupMenuItem<String>(
-                      value: "bookmark_${b.page}",
-                      child: ListTile(
-                        title: Text(b.title),
-                        leading: const Icon(AppIcons.bookmark),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                    )),
+              return <PopupMenuEntry<String>>[
+                // Kapitel dieses Dokuments
+                ...bookmarks.map((b) => menuEntry(
+                    "bookmark_${b.page}", AppIcons.bookmark, b.title)),
                 const PopupMenuDivider(),
-                lawsMenuItem,
-                listsMenuItem,
-                const PopupMenuItem<String>(
-                  value: "print_pdf",
-                  child: ListTile(
-                    title: Text("Drucken"),
-                    visualDensity: VisualDensity.compact,
-                    leading: Icon(AppIcons.printer),
-                  ),
-                ),
-                const PopupMenuItem<String>(
-                  value: "save_pdf",
-                  child: ListTile(
-                    title: Text("Im Browser öffnen"),
-                    visualDensity: VisualDensity.compact,
-                    leading: Icon(AppIcons.world),
-                  ),
-                ),
+                // Dieses Dokument
+                menuEntry("print_pdf", AppIcons.printer, "Drucken"),
+                menuEntry("save_pdf", AppIcons.world, "Im Browser öffnen"),
+                const PopupMenuDivider(),
+                // Weitere Nachschlagewerke
+                ...referenceMenuItems(aid: false),
               ];
             },
           )
