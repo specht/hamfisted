@@ -108,7 +108,8 @@ void main() {
       expect(tester.takeException(), isNull, reason: qid);
       // Abstimmen auch ohne vorherige Antwort (die Erklärung verrät sie)
       expect(find.byType(VotePanel), findsOneWidget, reason: qid);
-      expect(find.text('Fehler anders melden'), findsOneWidget, reason: qid);
+      // Server nicht erreichbar: Abstimmung ausgeblendet, keine Fehlermeldung
+      expect(find.text('Stimmt diese Erklärung?'), findsNothing, reason: qid);
     }
   });
 

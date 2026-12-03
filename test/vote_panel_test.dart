@@ -313,15 +313,14 @@ void main() {
     expect(find.text('Ja, stimmt'), findsOneWidget);
   });
 
-  testWidgets('Server nicht erreichbar: Hinweis und anderer Meldeweg',
+  testWidgets('Server nicht erreichbar: Abstimmung ausgeblendet',
       (tester) async {
     final client = CrowdClient(
         MockClient((_) async => throw http.ClientException('offline')),
         MemoryStore(),
         base: 'http://test');
     await pump(tester, client);
-    expect(find.textContaining('nicht möglich'), findsOneWidget);
-    expect(find.text('Erneut versuchen'), findsOneWidget);
-    expect(find.text('Fehler anders melden'), findsOneWidget);
+    expect(find.text('Stimmt diese Erklärung?'), findsNothing);
+    expect(find.textContaining('nicht möglich'), findsNothing);
   });
 }

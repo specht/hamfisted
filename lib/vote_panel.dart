@@ -209,6 +209,10 @@ class _VotePanelState extends State<VotePanel> {
     final bool showButtons =
         canVote && (s.mine == null || _changing) && !_writingReason;
     final Contact contact = _contacts.contact;
+    // Noch kein Stand vom Server (lädt oder nicht erreichbar): nichts zeigen.
+    // Ohne Server gibt es nichts abzustimmen, eine Fehlermeldung hilft dann
+    // niemandem.
+    if (s == null) return const SizedBox.shrink();
 
     // Kein eigener Kasten: durch eine Linie abgesetzt, bündig mit der
     // Erklärung darüber
@@ -228,14 +232,6 @@ class _VotePanelState extends State<VotePanel> {
               '${contact.isEmpty ? 'Deine Stimme ist anonym.' : 'Deine Stimme wird mit deinen Angaben gespeichert.'}',
               style: small),
           const SizedBox(height: 8),
-          if (_busy && s == null)
-            const Padding(
-              padding: EdgeInsets.all(8),
-              child: SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2)),
-            ),
           if (showButtons)
             Wrap(
               spacing: 8,
@@ -348,9 +344,6 @@ class _VotePanelState extends State<VotePanel> {
           if (_error != null) ...[
             Text(_error!, style: small.copyWith(color: RED)),
             Wrap(spacing: 20, children: [
-              if (s == null)
-                flushTextButton('Erneut versuchen',
-                    _busy ? null : () => _run(() => _client.state(widget.qid))),
               flushTextButton('Fehler anders melden',
                   () => reportExplanationError(context, widget.qid)),
             ]),

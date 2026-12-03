@@ -126,7 +126,7 @@ class ExplanationStatusChip extends StatelessWidget {
         icon = TablerIcons.users;
         color = GREEN;
       case ExplanationState.calculationChecked:
-        label = 'Rechnung nachgerechnet · Text Entwurf';
+        label = 'Rechnung nachgerechnet';
         icon = TablerIcons.calculator;
         color = const Color(0xffb07d00);
       case ExplanationState.draft:
