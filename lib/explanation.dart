@@ -11,6 +11,7 @@ import 'data.dart';
 import 'lists.dart';
 import 'laws.dart';
 import 'math_text.dart';
+import 'screenshot_mode.dart';
 import 'vote_panel.dart';
 
 const String GITHUB_ISSUES_URL =
@@ -379,7 +380,10 @@ class ExplanationCard extends StatelessWidget {
               child: Text(explanationOrigin(e),
                   style: TextStyle(fontSize: 13, color: Colors.grey[700])),
             ),
-            if (e['hash'] is String)
+            // Store-Bilder: ohne Server zeigte die Abstimmung nur einen Fehler
+            if (kScreenshotMode)
+              const SizedBox(height: 16)
+            else if (e['hash'] is String)
               VotePanel(
                   key: ValueKey('vote_$qid'),
                   qid: qid,
