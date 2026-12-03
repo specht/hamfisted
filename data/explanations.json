@@ -79,6 +79,114 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AA106": {
+  "geprueft_von": [],
+  "hash": "7a8c7d6ea4c55e33",
+  "md": "**Richtige Antwort: 40 W**\n\nEine Verstärkung in dB wird zuerst in einen Leistungsfaktor umgerechnet. Mit diesem Faktor wird die Eingangsleistung multipliziert. Die 100 W sind nur die Obergrenze des Verstärkers, sie werden hier nicht erreicht.\n\n## Lösungsweg\n\n**Schritt 1:** $g = 10 \\cdot \\lg\\left(\\dfrac{P_2}{P_1}\\right)\\ \\text{dB}$ nach dem Leistungsverhältnis umstellen:\n\n$$\\frac{P_2}{P_1} = 10^{\\frac{g}{10\\ \\text{dB}}} = 10^{1{,}6} \\approx 39{,}8$$\n\n**Schritt 2:** Ausgangsleistung:\n\n$$P_2 = 1\\ \\text{W} \\cdot 39{,}8 \\approx 40\\ \\text{W}$$\n\n**Kopfrechnen mit der Pegeltabelle:** $16\\ \\text{dB} = 10\\ \\text{dB} + 3\\ \\text{dB} + 3\\ \\text{dB}$, also Faktor $10 \\cdot 2 \\cdot 2 = 40$.\n\n40 W liegen unter den maximal 100 W, der Verstärker kann sie also liefern.\n\n## Warum die anderen Antworten falsch sind\n\n- **16 W**: Hier wurde der dB-Wert direkt als Faktor genommen $(16 \\cdot 1\\ \\text{W})$. Dezibel sind aber ein logarithmisches Maß.\n- **4 W**: Probe: Faktor 4 entspricht nur $10 \\cdot \\lg(4) \\approx 6\\ \\text{dB}$, nicht 16 dB.\n- **20 W**: Probe: Faktor 20 entspricht nur $10 \\cdot \\lg(20) \\approx 13\\ \\text{dB}$, nicht 16 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AA107": {
+  "geprueft_von": [],
+  "hash": "917cd52e4fe7c52e",
+  "md": "**Richtige Antwort: 10 dBW**\n\nZuerst die Senderleistung als Pegel in dBW ausdrücken, dann die Verstärkung in dB dazuzählen.\n\n## Lösungsweg\n\n**Schritt 1:** 1 W als Pegel bezogen auf 1 W:\n\n$$p_\\text{ein} = 10 \\cdot \\lg\\left(\\frac{1\\ \\text{W}}{1\\ \\text{W}}\\right)\\ \\text{dBW} = 10 \\cdot \\lg(1)\\ \\text{dBW} = 0\\ \\text{dBW}$$\n\n**Schritt 2:** Pegel und Verstärkung in dB werden addiert:\n\n$$p_\\text{aus} = 0\\ \\text{dBW} + 10\\ \\text{dB} = 10\\ \\text{dBW}$$\n\n**Probe:** 10 dB sind Faktor 10, also 10 W am Ausgang. $10 \\cdot \\lg(10) = 10$.\n\n## Warum die anderen Antworten falsch sind\n\n- **1 dBW**: Probe: 1 dBW sind etwa 1,26 W. Das wäre nur 1 dB mehr als die Eingangsleistung von 1 W.\n- **3 dBW**: Probe: 3 dBW sind etwa 2 W. Das wäre eine Verstärkung von nur 3 dB.\n- **20 dBW**: Probe: 20 dBW sind 100 W. Dafür bräuchte die Endstufe 20 dB Verstärkung.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.1183,
+     0.1931,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AA108": {
+  "geprueft_von": [],
+  "hash": "1fbc3d7cf2a5c4e9",
+  "md": "**Richtige Antwort: $10^2$ W.**\n\ndBW ist ein Leistungspegel bezogen auf 1 W. Um zur Leistung zurückzukommen, teilt man den Pegel durch 10 und nimmt das Ergebnis als Zehnerexponent.\n\n## Lösungsweg\n\nDie Formel $p = 10 \\cdot \\lg\\left(\\dfrac{P}{1\\ \\text{W}}\\right)\\ \\text{dBW}$ nach $P$ umstellen:\n\n$$P = 1\\ \\text{W} \\cdot 10^{\\frac{p}{10\\ \\text{dB}}} = 1\\ \\text{W} \\cdot 10^{\\frac{20}{10}} = 10^2\\ \\text{W} = 100\\ \\text{W}$$\n\n**Mit der Pegeltabelle:** 20 dB entsprechen dem Leistungsverhältnis 100.\n\n## Warum die anderen Antworten falsch sind\n\n- **$10^1$ W.**: Hier wurde durch 20 statt durch 10 geteilt $(10^{20/20})$. Der Faktor 20 gilt für Spannungspegel, dBW ist aber ein Leistungspegel.\n- **$10^{20}$ W.**: Hier wurde der dB-Wert direkt als Exponent genommen, ohne durch 10 zu teilen.\n- **$10^{0{,}5}$ W.**: Probe: $10^{0{,}5}\\ \\text{W} \\approx 3{,}16\\ \\text{W}$, das sind nur $10 \\cdot \\lg(3{,}16) \\approx 5\\ \\text{dBW}$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.1183,
+     0.1931,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AA109": {
   "geprueft_von": [],
   "hash": "f2e9f60b858ad8cd",
@@ -161,6 +269,50 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AA112": {
+  "geprueft_von": [],
+  "hash": "50aa02471d60a24f",
+  "md": "**Richtige Antwort: 1 V/m.**\n\ndBµV/m ist ein Pegel der elektrischen Feldstärke bezogen auf 1 µV/m. Die Feldstärke ist wie die Spannung eine Feldgröße, deshalb rechnet man mit $20 \\cdot \\lg$, genau wie beim Spannungspegel in dBµV oder dBu.\n\n## Lösungsweg\n\nDie Formel $e = 20 \\cdot \\lg\\left(\\dfrac{E}{1\\ \\mu\\text{V/m}}\\right)\\ \\text{dB}\\mu\\text{V/m}$ nach $E$ umstellen:\n\n$$E = 1\\ \\mu\\text{V/m} \\cdot 10^{\\frac{120}{20}} = 1\\ \\mu\\text{V/m} \\cdot 10^{6} = 1\\ \\text{V/m}$$\n\n**Merkregel:** Jede 20 dB verzehnfachen die Feldstärke. 120 dB sind sechsmal Faktor 10, also $10^6$. Und $10^6\\ \\mu\\text{V/m}$ sind 1 V/m.\n\n## Warum die anderen Antworten falsch sind\n\n- **1000 kV/m.**: Das ergibt sich mit $10 \\cdot \\lg$ statt $20 \\cdot \\lg$: $1\\ \\mu\\text{V/m} \\cdot 10^{120/10} = 10^{12}\\ \\mu\\text{V/m} = 10^6\\ \\text{V/m}$. Für Feldgrößen gilt aber der Faktor 20.\n- **0,78 V/m.**: Probe: $20 \\cdot \\lg\\left(\\dfrac{0{,}78\\ \\text{V/m}}{1\\ \\mu\\text{V/m}}\\right) \\approx 117{,}8\\ \\text{dB}\\mu\\text{V/m}$, nicht 120.\n- **41,6 V/m.**: Probe: $20 \\cdot \\lg\\left(\\dfrac{41{,}6\\ \\text{V/m}}{1\\ \\mu\\text{V/m}}\\right) \\approx 152{,}4\\ \\text{dB}\\mu\\text{V/m}$, viel mehr als 120.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia (englisch): Decibel, Abschnitt Radio power, energy, and field strength",
+    "url": "https://en.wikipedia.org/wiki/Decibel#Radio_power,_energy,_and_field_strength"
+   },
+   {
+    "text": "Wikipedia: Pegel (Physik), Abschnitt Rechnen mit Pegeln",
+    "url": "https://de.wikipedia.org/wiki/Pegel_(Physik)#Rechnen_mit_Pegeln"
+   },
+   {
+    "box": [
+     0.1202,
+     0.1183,
+     0.1931,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AA113": {
   "geprueft_von": [],
   "hash": "ccd3a2b656d1fc7f",
@@ -168,7 +320,25 @@
   "quellen": [
    {
     "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation R.1 (S-Meter Readings, Brighton 1981)",
-    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=104"
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=105"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AA114": {
+  "geprueft_von": [],
+  "hash": "56f5666c99d42652",
+  "md": "**Richtige Antwort: 26 dB.**\n\nWerte über S9 werden in dB über S9 angegeben: S9+20 dB liegt 20 dB über S9. Eine S-Stufe entspricht nach der IARU-Empfehlung 6 dB.\n\n## Lösungsweg\n\n**Schritt 1:** Von S9+20 dB herunter auf S9:\n\n$$20\\ \\text{dB}$$\n\n**Schritt 2:** Von S9 auf S8, eine S-Stufe:\n\n$$6\\ \\text{dB}$$\n\n**Schritt 3:** Zusammen:\n\n$$20\\ \\text{dB} + 6\\ \\text{dB} = 26\\ \\text{dB}$$\n\nDie Eingangsspannung sinkt also auf etwa ein Zwanzigstel, denn $10^{26/20} \\approx 20$.\n\n## Warum die anderen Antworten falsch sind\n\n- **23 dB.**: Hier wurde die S-Stufe mit 3 dB gerechnet. 3 dB sind eine Verdopplung der *Leistung*. Eine S-Stufe ist aber eine Verdopplung der *Spannung* und damit 6 dB.\n- **20 dB.**: Das ist nur der Abstand von S9+20 dB bis S9. Die S-Stufe von S9 auf S8 fehlt.\n- **6 dB.**: Das ist nur die S-Stufe von S9 auf S8. Die 20 dB über S9 fehlen.\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation R.1 (S-Meter Readings, Brighton 1981)",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=105"
+   },
+   {
+    "text": "Wikipedia: S-Meter, Abschnitt Technische Spezifizierung",
+    "url": "https://de.wikipedia.org/wiki/S-Meter#Technische_Spezifizierung"
    }
   ],
   "rechnung_geprueft": true,
@@ -198,10 +368,73 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AA116": {
+  "geprueft_von": [],
+  "hash": "3ef773ddac1b5b85",
+  "md": "**Richtige Antwort: Zwischen 14,199858 bis 14,200142 MHz**\n\nppm heißt „parts per million“, also Millionstel: $1\\ \\text{ppm} = 10^{-6}$. 10 ppm sind $10 \\cdot 10^{-6} = 10^{-5}$. Die Abweichung kann nach oben und nach unten gehen.\n\n## Lösungsweg\n\n**Schritt 1:** Größte Abweichung:\n\n$$\\Delta f = 14{,}2\\ \\text{MHz} \\cdot 10 \\cdot 10^{-6} = 14{,}2 \\cdot 10^{6}\\ \\text{Hz} \\cdot 10^{-5} = 142\\ \\text{Hz}$$\n\n**Schritt 2:** Grenzen:\n\n$$14{,}200000\\ \\text{MHz} - 0{,}000142\\ \\text{MHz} = 14{,}199858\\ \\text{MHz}$$\n\n$$14{,}200000\\ \\text{MHz} + 0{,}000142\\ \\text{MHz} = 14{,}200142\\ \\text{MHz}$$\n\n**Merkregel:** 1 ppm von $x$ MHz sind $x$ Hz. Also sind 10 ppm von 14,2 MHz zehnmal 14,2 Hz.\n\n## Warum die anderen Antworten falsch sind\n\n- **Zwischen 14,199986 bis 14,200014 MHz**: Das sind nur ±14 Hz, also 1 ppm statt 10 ppm.\n- **Zwischen 14,199990 bis 14,200010 MHz**: Das sind ±10 Hz. 10 Hz von 14,2 MHz sind aber nur etwa 0,7 ppm.\n- **Zwischen 14,198580 bis 14,201420 MHz**: Das sind ±1420 Hz, also 100 ppm statt 10 ppm.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Parts per million",
+    "url": "https://de.wikipedia.org/wiki/Parts_per_million"
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AB101": {
   "geprueft_von": [],
   "hash": "1ecd184d3f536afa",
   "md": "**Richtige Antwort: 1,02 Ω**\n\nDer Widerstand eines Drahtes wächst mit der Länge und sinkt mit dem Querschnitt. Der Querschnitt ist eine Kreisfläche und muss aus dem Durchmesser berechnet werden.\n\n## Lösungsweg\n\n**Schritt 1:** Querschnitt aus dem Durchmesser $d = 0{,}2$ mm:\n\n$$A_\\text{Dr} = \\frac{d^2 \\cdot \\pi}{4} = \\frac{(0{,}2\\ \\text{mm})^2 \\cdot \\pi}{4} \\approx 0{,}0314\\ \\text{mm}^2$$\n\n**Schritt 2:** Widerstand mit $\\rho_\\text{Cu} = 0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m}$:\n\n$$R = \\frac{\\rho \\cdot l}{A_\\text{Dr}} = \\frac{0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m} \\cdot 1{,}8\\ \\text{m}}{0{,}0314\\ \\text{mm}^2} \\approx 1{,}03\\ \\Omega$$\n\nDas liegt am nächsten an 1,02 Ω. Der Katalogwert ergibt sich genau mit dem etwas genaueren Wert $\\rho_\\text{Cu} = 0{,}0178\\ \\Omega\\,\\text{mm}^2/\\text{m}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,26 Ω**: Der Durchmesser wurde als Radius eingesetzt ($A = \\pi \\cdot d^2$ statt $\\pi \\cdot d^2/4$). Der Querschnitt wird dadurch viermal zu groß.\n- **0,16 Ω**: Der Durchmesser wurde direkt als Fläche verwendet $(0{,}018 \\cdot 1{,}8 / 0{,}2)$.\n- **56,0 Ω**: So viel hätte erst ein etwa 98 m langer Draht dieser Dicke $(l = R \\cdot A / \\rho)$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.6642,
+     0.1525,
+     0.0143
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Widerstand von Drähten",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.66
+   },
+   {
+    "box": [
+     0.1198,
+     0.0835,
+     0.1838,
+     0.0137
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Spezifischer Widerstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB102": {
+  "geprueft_von": [],
+  "hash": "12286874bc78ab82",
+  "md": "**Richtige Antwort: 41,7 m**\n\nDie Formel für den Drahtwiderstand wird nach der Länge umgestellt. Der spezifische Widerstand von Kupfer steht in der Tabelle der Hilfsmittel: $\\rho_\\text{Cu} = 0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m}$.\n\n## Lösungsweg\n\n$R = \\dfrac{\\rho \\cdot l}{A_\\text{Dr}}$ nach $l$ umstellen:\n\n$$l = \\frac{R \\cdot A_\\text{Dr}}{\\rho} = \\frac{1{,}5\\ \\Omega \\cdot 0{,}5\\ \\text{mm}^2}{0{,}018\\ \\Omega\\,\\text{mm}^2/\\text{m}} = \\frac{0{,}75}{0{,}018}\\ \\text{m} \\approx 41{,}7\\ \\text{m}$$\n\n**Probe:** $R = \\dfrac{0{,}018 \\cdot 41{,}7}{0{,}5}\\ \\Omega \\approx 1{,}5\\ \\Omega$.\n\n## Warum die anderen Antworten falsch sind\n\n- **4,2 m**: Um den Faktor 10 zu kurz. Probe: $R = \\dfrac{0{,}018 \\cdot 4{,}2}{0{,}5}\\ \\Omega \\approx 0{,}15\\ \\Omega$ statt 1,5 Ω.\n- **3,0 m**: Probe: $R = \\dfrac{0{,}018 \\cdot 3{,}0}{0{,}5}\\ \\Omega \\approx 0{,}11\\ \\Omega$ statt 1,5 Ω.\n- **16,5 m**: Probe: $R = \\dfrac{0{,}018 \\cdot 16{,}5}{0{,}5}\\ \\Omega \\approx 0{,}59\\ \\Omega$ statt 1,5 Ω.\n",
   "quellen": [
    {
     "box": [
@@ -264,6 +497,151 @@
     "w": 0.5,
     "x": 0.12,
     "y": 0.6
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB206": {
+  "geprueft_von": [],
+  "hash": "cea92ec33c6f5969",
+  "md": "**Richtige Antwort: 1,22 Ω**\n\nUnter Last fällt ein Teil der Leerlaufspannung am Innenwiderstand ab. Dieser Spannungsverlust geteilt durch den Strom ergibt $R_\\text{i}$.\n\n## Lösungsweg\n\n**Schritt 1:** Spannung, die am Innenwiderstand verloren geht:\n\n$$\\Delta U = U_0 - U_\\text{Kl} = 13{,}5\\ \\text{V} - 12{,}4\\ \\text{V} = 1{,}1\\ \\text{V}$$\n\n**Schritt 2:** Innenwiderstand mit $\\Delta I = 0{,}9\\ \\text{A}$ (ohne Last fließt kein Strom):\n\n$$R_\\text{i} = \\frac{\\Delta U}{\\Delta I} = \\frac{1{,}1\\ \\text{V}}{0{,}9\\ \\text{A}} \\approx 1{,}22\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0,82 Ω**: Hier wurde der Bruch umgedreht $(0{,}9 / 1{,}1 \\approx 0{,}82)$. Ampere durch Volt ergibt aber keinen Widerstand.\n- **0,99 Ω**: Hier wurde multipliziert statt geteilt $(1{,}1 \\cdot 0{,}9 = 0{,}99)$. Volt mal Ampere ergibt eine Leistung in W.\n- **15,0 Ω**: Hier wurde die ganze Leerlaufspannung durch den Strom geteilt $(13{,}5 / 0{,}9 = 15)$. Für $R_\\text{i}$ zählt nur der Spannungsverlust von 1,1 V.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.6066,
+     0.106,
+     0.014
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Innenwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB207": {
+  "geprueft_von": [],
+  "hash": "680782fac4c66f7c",
+  "md": "**Richtige Antwort: 0,25 Ω**\n\nUnter Last fällt ein Teil der Leerlaufspannung am Innenwiderstand ab. Dieser Spannungsverlust geteilt durch den Strom ergibt $R_\\text{i}$.\n\n## Lösungsweg\n\n**Schritt 1:** Spannung, die am Innenwiderstand verloren geht:\n\n$$\\Delta U = U_0 - U_\\text{Kl} = 13{,}5\\ \\text{V} - 13\\ \\text{V} = 0{,}5\\ \\text{V}$$\n\n**Schritt 2:** Innenwiderstand mit $\\Delta I = 2\\ \\text{A}$ (ohne Last fließt kein Strom):\n\n$$R_\\text{i} = \\frac{\\Delta U}{\\Delta I} = \\frac{0{,}5\\ \\text{V}}{2\\ \\text{A}} = 0{,}25\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **4 Ω**: Hier wurde der Bruch umgedreht $(2 / 0{,}5 = 4)$. Ampere durch Volt ergibt aber keinen Widerstand.\n- **1 Ω**: Hier wurde multipliziert statt geteilt $(0{,}5 \\cdot 2 = 1)$. Volt mal Ampere ergibt eine Leistung in W.\n- **6,75 Ω**: Hier wurde die ganze Leerlaufspannung durch den Strom geteilt $(13{,}5 / 2 = 6{,}75)$. Für $R_\\text{i}$ zählt nur der Spannungsverlust von 0,5 V.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.6066,
+     0.106,
+     0.014
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Innenwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB208": {
+  "geprueft_von": [],
+  "hash": "4d2191657797d5d0",
+  "md": "**Richtige Antwort: 10 mΩ**\n\nUnter Last fällt ein Teil der Leerlaufspannung am Innenwiderstand ab. Dieser Spannungsverlust geteilt durch den Strom ergibt $R_\\text{i}$.\n\n## Lösungsweg\n\n**Schritt 1:** Spannung, die am Innenwiderstand verloren geht:\n\n$$\\Delta U = U_0 - U_\\text{Kl} = 13{,}8\\ \\text{V} - 13{,}6\\ \\text{V} = 0{,}2\\ \\text{V}$$\n\n**Schritt 2:** Innenwiderstand mit $\\Delta I = 20\\ \\text{A}$ (ohne Last fließt kein Strom):\n\n$$R_\\text{i} = \\frac{\\Delta U}{\\Delta I} = \\frac{0{,}2\\ \\text{V}}{20\\ \\text{A}} = 0{,}01\\ \\Omega = 10\\ \\text{m}\\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0,2 Ω**: Das ist nur die Zahl des Spannungsverlusts von 0,2 V. Die Division durch den Strom fehlt.\n- **20 mΩ**: Probe: Mit 20 mΩ fielen bei 20 A schon $20\\ \\text{A} \\cdot 0{,}02\\ \\Omega = 0{,}4\\ \\text{V}$ ab. Die Klemmenspannung wäre dann 13,4 V statt 13,6 V.\n- **0,1 Ω**: Probe: Mit 0,1 Ω fielen bei 20 A $20\\ \\text{A} \\cdot 0{,}1\\ \\Omega = 2\\ \\text{V}$ ab. Die Klemmenspannung wäre dann nur 11,8 V.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.6066,
+     0.106,
+     0.014
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Innenwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "box": [
+     0.1198,
+     0.518,
+     0.11,
+     0.012
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Ohmsches Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.52
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB211": {
+  "geprueft_von": [],
+  "hash": "50a02fd01f294564",
+  "md": "**Richtige Antwort: 67 Stunden und 30 Minuten**\n\nDie Kapazität in Amperestunden ist die Ladung, die der Akku abgeben kann. Teilt man sie durch den Strom, erhält man die Laufzeit. Hier darf der Akku aber nur bis auf 10 % entladen werden, nutzbar sind also 90 % der Kapazität.\n\n## Lösungsweg\n\n**Schritt 1:** Nutzbare Ladung:\n\n$$Q = 0{,}9 \\cdot 60\\ \\text{Ah} = 54\\ \\text{Ah}$$\n\n**Schritt 2:** Laufzeit:\n\n$$t = \\frac{Q}{I} = \\frac{54\\ \\text{Ah}}{0{,}8\\ \\text{A}} = 67{,}5\\ \\text{h}$$\n\n**Schritt 3:** In Stunden und Minuten: $0{,}5\\ \\text{h} = 30\\ \\text{min}$, also 67 Stunden und 30 Minuten.\n\n## Warum die anderen Antworten falsch sind\n\n- **74 Stunden und 60 Minuten**: Das sind 75 Stunden, also die volle Kapazität $(60\\ \\text{Ah} / 0{,}8\\ \\text{A})$. Die Restladung von 10 % wurde nicht abgezogen.\n- **43 Stunden und 12 Minuten**: Hier wurde mit dem Strom multipliziert statt durch ihn geteilt $(54 \\cdot 0{,}8 = 43{,}2)$. Ah mal A ergibt aber keine Zeit.\n- **48 Stunden und 0 Minuten**: Beide Fehler zusammen: volle Kapazität und multipliziert $(60 \\cdot 0{,}8 = 48)$.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Amperestunde",
+    "url": "https://de.wikipedia.org/wiki/Amperestunde"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB213": {
+  "geprueft_von": [],
+  "hash": "f21c911554da6107",
+  "md": "**Richtige Antwort: 62,5 %**\n\nDer Wirkungsgrad ist das Verhältnis von abgegebener zu aufgenommener Leistung. Er kann nie über 100 % liegen. Dass der Wandler mehr Strom abgibt als aufnimmt, ist kein Widerspruch: Die Ausgangsspannung ist kleiner.\n\n## Lösungsweg\n\n**Schritt 1:** Aufgenommene Leistung (Eingang):\n\n$$P_\\text{zu} = 12\\ \\text{V} \\cdot 2\\ \\text{A} = 24\\ \\text{W}$$\n\n**Schritt 2:** Abgegebene Leistung (Ausgang):\n\n$$P_\\text{ab} = 5\\ \\text{V} \\cdot 3\\ \\text{A} = 15\\ \\text{W}$$\n\n**Schritt 3:** Wirkungsgrad:\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}} \\cdot 100\\ \\% = \\frac{15\\ \\text{W}}{24\\ \\text{W}} \\cdot 100\\ \\% = 62{,}5\\ \\%$$\n\nDie übrigen 9 W werden im Wandler zu Wärme.\n\n## Warum die anderen Antworten falsch sind\n\n- **160 %**: Hier wurde $P_\\text{zu} / P_\\text{ab}$ gerechnet, also der Bruch umgedreht. Ein Wirkungsgrad über 100 % ist physikalisch unmöglich.\n- **41,7 %**: Das ist nur das Verhältnis der Spannungen $(5\\ \\text{V} / 12\\ \\text{V})$. Die Ströme wurden nicht berücksichtigt.\n- **27,7 %**: Probe: Dann kämen bei 24 W Eingangsleistung nur etwa 6,6 W heraus, der Wandler gibt aber 15 W ab.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
    }
   ],
   "rechnung_geprueft": true,
@@ -342,6 +720,69 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AB409": {
+  "geprueft_von": [],
+  "hash": "aebd59523210efdf",
+  "md": "**Richtige Antwort: verringert sich um etwa 7 dB.**\n\nDie thermische Rauschleistung ist proportional zur Bandbreite: $P_\\text{R} = k \\cdot T_\\text{K} \\cdot B$. Ein schmaleres Filter lässt also weniger Rauschleistung durch. Der Pegelunterschied ist ein Leistungsverhältnis und wird mit $10 \\cdot \\lg$ berechnet.\n\n## Lösungsweg\n\n$$\\Delta p_\\text{R} = 10 \\cdot \\lg\\left(\\frac{B_1}{B_2}\\right)\\ \\text{dB} = 10 \\cdot \\lg\\left(\\frac{2{,}5\\ \\text{kHz}}{0{,}5\\ \\text{kHz}}\\right)\\ \\text{dB} = 10 \\cdot \\lg(5)\\ \\text{dB} \\approx 7\\ \\text{dB}$$\n\nWeil Durchlassdämpfung und Flankensteilheit gleich bleiben, zählt nur die Bandbreite. Sie sinkt auf ein Fünftel, also sinkt auch die Rauschleistung auf ein Fünftel, um etwa 7 dB.\n\n## Warum die anderen Antworten falsch sind\n\n- **erhöht sich um etwa 7 dB.**: Der Betrag stimmt, aber die Richtung nicht. Mit kleinerer Bandbreite wird die Rauschleistung kleiner, nicht größer.\n- **verringert sich um etwa 14 dB.**: Hier wurde mit $20 \\cdot \\lg(5) \\approx 14$ gerechnet. Der Faktor 20 gilt für Spannungsverhältnisse, die Rauschleistung ist aber eine Leistung.\n- **erhöht sich um etwa 14 dB.**: Falsche Richtung und dazu $20 \\cdot \\lg$ statt $10 \\cdot \\lg$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.119,
+     0.1183,
+     0.1427,
+     0.0077
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Thermisches Rauschen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AB501": {
+  "geprueft_von": [],
+  "hash": "3f61f1e1898b51c6",
+  "md": "**Richtige Antwort: 60,0 Wh**\n\nDie Kapazität in Amperestunden ist eine Ladung: Strom mal Zeit. Energie ist Leistung mal Zeit, also Spannung mal Strom mal Zeit. Deshalb ergibt Spannung mal Kapazität die gespeicherte Energie.\n\n## Lösungsweg\n\nMit $W = P \\cdot t$ und $P = U \\cdot I$:\n\n$$W = U \\cdot I \\cdot t = 12\\ \\text{V} \\cdot 5\\ \\text{Ah} = 60\\ \\text{Wh}$$\n\nAnschaulich: Der Akku kann zum Beispiel 1 Stunde lang 5 A bei 12 V liefern, also 60 W für 1 Stunde.\n\n## Warum die anderen Antworten falsch sind\n\n- **12,0 Wh**: Das ist nur die Zahl der Spannung. Die Kapazität von 5 Ah fehlt in der Rechnung.\n- **5,0 Wh**: Das ist nur die Zahl der Kapazität. Ah ist eine Ladung, keine Energie. Erst mit der Spannung wird daraus Wh.\n- **2,4 Wh**: Hier wurde geteilt statt multipliziert $(12 / 5 = 2{,}4)$. V durch Ah ergibt keine Energie.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4139,
+     0.0931,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Arbeit/Energie",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.41
+   },
+   {
+    "text": "Wikipedia: Amperestunde",
+    "url": "https://de.wikipedia.org/wiki/Amperestunde"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AB502": {
   "geprueft_von": [],
   "hash": "543021cc05c1b188",
@@ -401,6 +842,104 @@
   "typ": "verstaendnis",
   "unsicher": "Pluspol am langen Strich nur durch ein beschriftetes Bild belegt"
  },
+ "2024_AC104": {
+  "geprueft_von": [],
+  "hash": "24d4bc2b08c9c0b7",
+  "md": "**Richtige Antwort: 159 Ω**\n\nDer Blindwiderstand eines Kondensators sinkt mit steigender Frequenz und steigender Kapazität.\n\n## Lösungsweg\n\n$$X_\\text{C} = \\frac{1}{\\omega \\cdot C} = \\frac{1}{2 \\pi \\cdot f \\cdot C}$$\n\nWerte in Grundeinheiten: $f = 100\\ \\text{MHz} = 10^8\\ \\text{Hz}$, $C = 10\\ \\text{pF} = 10^{-11}\\ \\text{F}$.\n\n$$X_\\text{C} = \\frac{1}{2 \\pi \\cdot 10^{8}\\ \\text{Hz} \\cdot 10^{-11}\\ \\text{F}} = \\frac{1}{2\\pi \\cdot 10^{-3}}\\ \\Omega = \\frac{1000}{2\\pi}\\ \\Omega \\approx 159\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **1,59 kΩ**: Um den Faktor 10 zu groß, ein Fehler bei den Zehnerpotenzen. So viel hätte ein Kondensator mit 1 pF.\n- **318 Ω**: Hier fehlt im Nenner der Faktor 2 ($1/(\\pi f C)$ statt $1/(2 \\pi f C)$).\n- **31,8 Ω**: Probe: So wenig hätte erst ein Kondensator mit 50 pF, also der fünffachen Kapazität.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5981,
+     0.1754,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC105": {
+  "geprueft_von": [],
+  "hash": "5ae23386c6b5f4e9",
+  "md": "**Richtige Antwort: ca. 22 Ω**\n\nDer Blindwiderstand eines Kondensators sinkt mit steigender Frequenz und steigender Kapazität.\n\n## Lösungsweg\n\n$$X_\\text{C} = \\frac{1}{\\omega \\cdot C} = \\frac{1}{2 \\pi \\cdot f \\cdot C}$$\n\nWerte in Grundeinheiten: $f = 145\\ \\text{MHz} = 145 \\cdot 10^6\\ \\text{Hz}$, $C = 50\\ \\text{pF} = 50 \\cdot 10^{-12}\\ \\text{F}$.\n\n$$X_\\text{C} = \\frac{1}{2 \\pi \\cdot 145 \\cdot 10^{6}\\ \\text{Hz} \\cdot 50 \\cdot 10^{-12}\\ \\text{F}} \\approx \\frac{1}{0{,}0456}\\ \\Omega \\approx 22\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 0,045 Ω**: Das ist nur der Nenner $2 \\pi f C \\approx 0{,}0456$. Der Kehrwert wurde vergessen.\n- **ca. 69 Ω**: Hier fehlt im Nenner das $\\pi$: $1/(2 f C) \\approx 69\\ \\Omega$.\n- **ca. 18,2 kΩ**: Probe: So viel hätte erst ein Kondensator mit etwa 0,06 pF.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5981,
+     0.1754,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AC106": {
   "geprueft_von": [],
   "hash": "1d39f6acd0904c2f",
@@ -437,6 +976,55 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AC107": {
+  "geprueft_von": [],
+  "hash": "baf26e2465c378c7",
+  "md": "**Richtige Antwort: ca. 3,7 Ω**\n\nDer Blindwiderstand eines Kondensators sinkt mit steigender Frequenz und steigender Kapazität.\n\n## Lösungsweg\n\n$$X_\\text{C} = \\frac{1}{\\omega \\cdot C} = \\frac{1}{2 \\pi \\cdot f \\cdot C}$$\n\nWerte in Grundeinheiten: $f = 435\\ \\text{MHz} = 435 \\cdot 10^6\\ \\text{Hz}$, $C = 100\\ \\text{pF} = 10^{-10}\\ \\text{F}$.\n\n$$X_\\text{C} = \\frac{1}{2 \\pi \\cdot 435 \\cdot 10^{6}\\ \\text{Hz} \\cdot 10^{-10}\\ \\text{F}} \\approx \\frac{1}{0{,}273}\\ \\Omega \\approx 3{,}66\\ \\Omega \\approx 3{,}7\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 0,27 Ω**: Das ist nur der Nenner $2 \\pi f C \\approx 0{,}273$. Der Kehrwert wurde vergessen.\n- **ca. 11,5 Ω**: Hier fehlt im Nenner das $\\pi$: $1/(2 f C) \\approx 11{,}5\\ \\Omega$.\n- **ca. 27,3 kΩ**: Probe: So viel hätte erst ein Kondensator mit etwa 0,013 pF.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5981,
+     0.1754,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AC108": {
   "geprueft_von": [],
   "hash": "2c6d396b8e5fa980",
@@ -467,6 +1055,144 @@
     "w": 0.5,
     "x": 0.12,
     "y": 0.6
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC111": {
+  "geprueft_von": [],
+  "hash": "964982b144b6fffc",
+  "md": "**Richtige Antwort: Näherungsweise 0 W**\n\nEin idealer Kondensator ist ein reiner Blindwiderstand. Er verursacht nur Blindleistung, nimmt aber keine Wirkleistung auf.\n\n## Lösungsweg\n\n**Schritt 1:** Blindwiderstand und Strom:\n\n$$X_\\text{C} = \\frac{1}{2\\pi \\cdot f \\cdot C} = \\frac{1}{2\\pi \\cdot 10^4\\ \\text{Hz} \\cdot 10^{-6}\\ \\text{F}} \\approx 15{,}9\\ \\Omega, \\qquad I = \\frac{U}{X_\\text{C}} = \\frac{12\\ \\text{V}}{15{,}9\\ \\Omega} \\approx 0{,}754\\ \\text{A}$$\n\n**Schritt 2:** Am Kondensator ist die Spannung gegenüber dem Strom um 90° verschoben. Für die Wirkleistung bei Sinusgrößen gilt $P = U \\cdot I \\cdot \\cos\\varphi$:\n\n$$P = 12\\ \\text{V} \\cdot 0{,}754\\ \\text{A} \\cdot \\cos 90° = 0\\ \\text{W}$$\n\nEs fließt also ein Strom, aber er transportiert im Mittel keine Energie. Das Produkt $U \\cdot I \\approx 9{,}05$ ist die Blindleistung (in var), keine Wirkleistung.\n\n## Warum die anderen Antworten falsch sind\n\n- **9 W**: Das ist die Blindleistung $U \\cdot I \\approx 9{,}05\\ \\text{var}$. Gefragt ist aber die Wirkleistung.\n- **0,75 W**: Das ist der Zahlenwert des Stroms $(0{,}754\\ \\text{A})$, keine Leistung.\n- **0,9 W**: Auch das ist keine Wirkleistung. Probe: Eine Blindleistung von etwa 0,9 var ergäbe sich erst mit einem Kondensator von 0,1 µF.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Blindwiderstand",
+    "url": "https://de.wikipedia.org/wiki/Blindwiderstand"
+   },
+   {
+    "text": "Wikipedia: Phasenverschiebung, Abschnitt Elektrotechnik",
+    "url": "https://de.wikipedia.org/wiki/Phasenverschiebung#Elektrotechnik"
+   },
+   {
+    "text": "Wikipedia: Wirkleistung, Abschnitt Wirkleistung bei sinusförmigem Strom",
+    "url": "https://de.wikipedia.org/wiki/Wirkleistung"
+   },
+   {
+    "box": [
+     0.1202,
+     0.5981,
+     0.1754,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Kapazitiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.6
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC201": {
+  "geprueft_von": [],
+  "hash": "67862d4992e21be0",
+  "md": "**Richtige Antwort: um 90 ° nach.**\n\nEine Spule ist träge gegenüber Stromänderungen. Die Spannung an ihr ist proportional dazu, wie schnell sich der Strom ändert $(u = L \\cdot \\mathrm{d}i/\\mathrm{d}t)$. Sie ist also am größten, wenn sich der Strom am schnellsten ändert, also beim Nulldurchgang des Stroms. Der Strom erreicht seinen Höchstwert erst eine Viertelperiode später. Bei einer idealen Spule (ohne Wirkwiderstand) eilt die Spannung dem Strom deshalb um genau 90° voraus, der Strom eilt um 90° nach.\n\n## Warum die anderen Antworten falsch sind\n\n- **um 90 ° voraus.**: Das gilt für den idealen Kondensator. Dort folgt die Spannung dem Strom um 90°, der Strom eilt also voraus.\n- **um 45 ° nach.**: Bei einer idealen Spule gibt es keinen Wirkwiderstand, der die Verschiebung verkleinern könnte. Sie beträgt genau 90°.\n- **um 45 ° voraus.**: Falsche Richtung und falscher Winkel.\n\n**Merkhilfe:** „Bei Induktivitäten die Ströme sich verspäten.“\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Spule (Elektrotechnik), Abschnitt Wechselstromverhalten",
+    "url": "https://de.wikipedia.org/wiki/Spule_(Elektrotechnik)#Wechselstromverhalten"
+   },
+   {
+    "text": "Wikipedia: Phasenverschiebung, Abschnitt Elektrotechnik",
+    "url": "https://de.wikipedia.org/wiki/Phasenverschiebung#Elektrotechnik"
+   },
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AC204": {
+  "geprueft_von": [],
+  "hash": "09dfecdd41fea807",
+  "md": "**Richtige Antwort: ca. 1885 Ω**\n\nDer Blindwiderstand einer Spule wächst mit der Frequenz und mit der Induktivität.\n\n## Lösungsweg\n\n$$X_\\text{L} = \\omega \\cdot L = 2 \\pi \\cdot f \\cdot L$$\n\nWerte in Grundeinheiten: $f = 100\\ \\text{MHz} = 10^8\\ \\text{Hz}$, $L = 3\\ \\mu\\text{H} = 3 \\cdot 10^{-6}\\ \\text{H}$.\n\n$$X_\\text{L} = 2 \\pi \\cdot 10^{8}\\ \\text{Hz} \\cdot 3 \\cdot 10^{-6}\\ \\text{H} = 2\\pi \\cdot 300\\ \\Omega \\approx 1885\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 942,0 Ω**: Hier fehlt der Faktor 2: $\\pi \\cdot f \\cdot L \\approx 942\\ \\Omega$.\n- **ca. 1885 kΩ**: Um den Faktor 1000 zu groß, ein Fehler bei den Vorsätzen. So viel hätte eine Spule mit 3 mH.\n- **ca. 1,942 Ω**: Probe: So wenig hätte erst eine Spule mit etwa 3,1 nH.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC205": {
+  "geprueft_von": [],
+  "hash": "c8590f9b7cdf7a82",
+  "md": "**Richtige Antwort: 0,294 µH**\n\nDer $A_\\text{L}$-Wert gibt die Induktivität für eine Windung an. Die Induktivität wächst mit dem **Quadrat** der Windungszahl: $L = N^2 \\cdot A_\\text{L}$.\n\n## Lösungsweg\n\n$$L = N^2 \\cdot A_\\text{L} = 14^2 \\cdot 1{,}5\\ \\text{nH} = 196 \\cdot 1{,}5\\ \\text{nH} = 294\\ \\text{nH}$$\n\nUmrechnen: $294\\ \\text{nH} = 0{,}294\\ \\mu\\text{H}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **2,94 µH**: Um den Faktor 10 zu groß. Beim Umrechnen von nH in µH wurde das Komma nur um zwei statt um drei Stellen verschoben.\n- **29,4 nH**: Um den Faktor 10 zu klein, ein Fehler bei den Zehnerpotenzen.\n- **2,94 nH**: Um den Faktor 100 zu klein, ebenfalls ein Fehler bei den Zehnerpotenzen.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.1884,
+     0.202,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivität von Ringkernspulen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.19
    }
   ],
   "rechnung_geprueft": true,
@@ -513,6 +1239,134 @@
     "w": 0.5,
     "x": 0.52,
     "y": 0.19
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC208": {
+  "geprueft_von": [],
+  "hash": "1a9290d8db913a81",
+  "md": "**Richtige Antwort: 20**\n\n$L = N^2 \\cdot A_\\text{L}$ wird nach der Windungszahl umgestellt. Dabei die Einheiten angleichen: beide Größen in nH oder beide in H.\n\n## Lösungsweg\n\n$$N = \\sqrt{\\frac{L}{A_\\text{L}}} = \\sqrt{\\frac{12\\ \\mu\\text{H}}{30\\ \\text{nH}}} = \\sqrt{\\frac{12\\,000\\ \\text{nH}}{30\\ \\text{nH}}} = \\sqrt{400} = 20$$\n\n**Probe:** $20^2 \\cdot 30\\ \\text{nH} = 400 \\cdot 30\\ \\text{nH} = 12\\,000\\ \\text{nH} = 12\\ \\mu\\text{H}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **400**: Das ist $N^2$. Die Wurzel wurde nicht gezogen.\n- **360**: Probe: $360^2 \\cdot 30\\ \\text{nH} \\approx 3{,}89\\ \\text{mH}$, also über 300-mal mehr als 12 µH.\n- **6**: Probe: $6^2 \\cdot 30\\ \\text{nH} = 1080\\ \\text{nH} \\approx 1{,}08\\ \\mu\\text{H}$, also nur etwa ein Elftel von 12 µH.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.1884,
+     0.202,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivität von Ringkernspulen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.19
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC302": {
+  "geprueft_von": [],
+  "hash": "cee5730a655e0f80",
+  "md": "**Richtige Antwort: 30 mA**\n\nBeim verlustfreien Transformator verhalten sich die Ströme umgekehrt wie die Spannungen: $\\dfrac{U_\\text{P}}{U_\\text{S}} = \\dfrac{I_\\text{S}}{I_\\text{P}}$. Die Spannung wird heruntergesetzt, also ist der Primärstrom kleiner als der Sekundärstrom.\n\n## Lösungsweg\n\n**Schritt 1:** Übersetzungsverhältnis:\n\n$$ü = \\frac{U_\\text{P}}{U_\\text{S}} = \\frac{230\\ \\text{V}}{6\\ \\text{V}} \\approx 38{,}3$$\n\n**Schritt 2:** Primärstrom:\n\n$$I_\\text{P} = \\frac{I_\\text{S}}{ü} = I_\\text{S} \\cdot \\frac{U_\\text{S}}{U_\\text{P}} = 1{,}15\\ \\text{A} \\cdot \\frac{6\\ \\text{V}}{230\\ \\text{V}} = 0{,}03\\ \\text{A} = 30\\ \\text{mA}$$\n\n**Probe über die Leistung:** Ohne Verluste nimmt die Primärseite so viel Leistung auf, wie die Sekundärseite abgibt: $6\\ \\text{V} \\cdot 1{,}15\\ \\text{A} = 6{,}9\\ \\text{W}$ und $230\\ \\text{V} \\cdot 30\\ \\text{mA} = 6{,}9\\ \\text{W}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **22,7 mA**: Probe: $230\\ \\text{V} \\cdot 22{,}7\\ \\text{mA} \\approx 5{,}22\\ \\text{W}$. Die Primärseite nähme weniger Leistung auf, als die Sekundärseite abgibt (6,9 W).\n- **0,83 mA**: Probe: $230\\ \\text{V} \\cdot 0{,}83\\ \\text{mA} \\approx 0{,}19\\ \\text{W}$, viel zu wenig für 6,9 W.\n- **33,3 mA**: Probe: $230\\ \\text{V} \\cdot 33{,}3\\ \\text{mA} \\approx 7{,}66\\ \\text{W}$. Das wären mehr als 6,9 W, ohne Verluste geht aber keine Leistung verloren und keine kommt dazu.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4607,
+     0.1476,
+     0.0117
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Übersetzungsverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.46
+   },
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC305": {
+  "geprueft_von": [],
+  "hash": "b4ee2f03567592ab",
+  "md": "**Richtige Antwort: 3:1 verwendet werden.**\n\nEin Übertrager transformiert Widerstände mit dem **Quadrat** des Windungsverhältnisses. Umgekehrt ist das Windungsverhältnis die Wurzel aus dem Widerstandsverhältnis: $ü = \\dfrac{N_\\text{P}}{N_\\text{S}} = \\sqrt{\\dfrac{Z_\\text{P}}{Z_\\text{S}}}$.\n\n## Lösungsweg\n\n**Schritt 1:** Widerstandsverhältnis (Antenne zu Leitung):\n\n$$\\frac{Z_\\text{P}}{Z_\\text{S}} = \\frac{450\\ \\Omega}{50\\ \\Omega} = 9$$\n\n**Schritt 2:** Windungsverhältnis:\n\n$$ü = \\sqrt{9} = 3 \\quad\\Rightarrow\\quad 3:1$$\n\n**Probe:** $50\\ \\Omega \\cdot 3^2 = 450\\ \\Omega$.\n\n## Warum die anderen Antworten falsch sind\n\n- **9:1**: Das ist das Widerstandsverhältnis. Die Wurzel wurde nicht gezogen.\n- **4:1**: Probe: Mit 4:1 würden 50 Ω auf $50\\ \\Omega \\cdot 4^2 = 800\\ \\Omega$ transformiert, nicht auf 450 Ω.\n- **16:1**: Probe: Mit 16:1 würden 50 Ω auf $50\\ \\Omega \\cdot 16^2 = 12\\,800\\ \\Omega$ transformiert.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4607,
+     0.1476,
+     0.0117
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Übersetzungsverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.46
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC306": {
+  "geprueft_von": [],
+  "hash": "e9e3a492e418178f",
+  "md": "**Richtige Antwort: 1:7 aufweisen.**\n\nEin Übertrager transformiert Widerstände mit dem **Quadrat** des Windungsverhältnisses. Umgekehrt ist das Windungsverhältnis die Wurzel aus dem Widerstandsverhältnis: $ü = \\dfrac{N_\\text{P}}{N_\\text{S}} = \\sqrt{\\dfrac{Z_\\text{P}}{Z_\\text{S}}}$.\n\n## Lösungsweg\n\n**Schritt 1:** Widerstandsverhältnis (Antenne zu Leitung):\n\n$$\\frac{2500\\ \\Omega}{50\\ \\Omega} = 50$$\n\n**Schritt 2:** Windungsverhältnis:\n\n$$\\sqrt{50} \\approx 7{,}07 \\quad\\Rightarrow\\quad \\text{etwa } 1:7$$\n\nDie Leitung (50 Ω) liegt an der Seite mit wenigen Windungen, die Antenne (2,5 kΩ) an der Seite mit vielen Windungen.\n\n**Probe:** $50\\ \\Omega \\cdot 7^2 = 2450\\ \\Omega \\approx 2{,}5\\ \\text{k}\\Omega$.\n\n## Warum die anderen Antworten falsch sind\n\n- **1:49**: 49 liegt nahe am Widerstandsverhältnis 50. Das Windungsverhältnis ist aber dessen Wurzel. Probe: Mit 1:49 würden 50 Ω auf $50\\ \\Omega \\cdot 49^2 \\approx 120\\ \\text{k}\\Omega$ transformiert.\n- **1:3**: Probe: Mit 1:3 würden 50 Ω auf $50\\ \\Omega \\cdot 3^2 = 450\\ \\Omega$ transformiert, nicht auf 2,5 kΩ.\n- **1:14**: Probe: Mit 1:14 würden 50 Ω auf $50\\ \\Omega \\cdot 14^2 = 9800\\ \\Omega$ transformiert, fast das Vierfache von 2,5 kΩ.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4607,
+     0.1476,
+     0.0117
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Übersetzungsverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.46
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AC307": {
+  "geprueft_von": [],
+  "hash": "053a0071c863f9a6",
+  "md": "**Richtige Antwort: ca. 0,49 A**\n\nDer zulässige Strom ist Stromdichte mal Drahtquerschnitt: $I = S \\cdot A_\\text{Dr}$. Gegeben ist aber der Durchmesser, daraus muss zuerst die Kreisfläche berechnet werden.\n\n## Lösungsweg\n\n**Schritt 1:** Querschnittsfläche aus dem Durchmesser:\n\n$$A_\\text{Dr} = \\frac{\\pi \\cdot d^2}{4} = \\frac{\\pi \\cdot (0{,}5\\ \\text{mm})^2}{4} \\approx 0{,}196\\ \\text{mm}^2$$\n\n**Schritt 2:** Zulässiger Strom:\n\n$$I = S \\cdot A_\\text{Dr} = 2{,}5\\ \\frac{\\text{A}}{\\text{mm}^2} \\cdot 0{,}196\\ \\text{mm}^2 \\approx 0{,}49\\ \\text{A}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 1,96 A**: Hier wurde der Durchmesser als Radius eingesetzt: $\\pi \\cdot (0{,}5\\ \\text{mm})^2 \\approx 0{,}785\\ \\text{mm}^2$. Die Fläche ist dann viermal zu groß.\n- **ca. 1,25 A**: Hier wurde die Stromdichte mit dem Durchmesser malgenommen $(2{,}5 \\cdot 0{,}5)$ statt mit der Fläche.\n- **ca. 0,19 A**: Das entspricht etwa dem Zahlenwert der Fläche (0,196 mm²) allein. Probe: Bei 0,19 A wäre die Stromdichte nur $0{,}19\\ \\text{A} / 0{,}196\\ \\text{mm}^2 \\approx 0{,}97\\ \\text{A/mm}^2$ statt 2,5 A/mm².\n",
+  "quellen": [
+   {
+    "box": [
+     0.525,
+     0.4609,
+     0.1851,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Belastbarkeit von Wicklungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.46
    }
   ],
   "rechnung_geprueft": true,
@@ -622,6 +1476,29 @@
   "status": "entwurf",
   "typ": "verstaendnis"
  },
+ "2024_AC523": {
+  "geprueft_von": [],
+  "hash": "facb16d498c879f8",
+  "md": "**Richtige Antwort: 2,5 W**\n\nIm durchgeschalteten Zustand wirkt die Drain-Source-Strecke wie ein Widerstand $R_\\text{DSon}$. Die Verlustleistung ergibt sich aus Strom und Widerstand: $P = I^2 \\cdot R$.\n\n## Lösungsweg\n\n$$P = I^2 \\cdot R_\\text{DSon} = (25\\ \\text{A})^2 \\cdot 0{,}004\\ \\Omega = 625\\ \\text{A}^2 \\cdot 0{,}004\\ \\Omega = 2{,}5\\ \\text{W}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0,1 W**: Hier wurde nur $I \\cdot R = 25\\ \\text{A} \\cdot 0{,}004\\ \\Omega$ gerechnet. Das ergibt die Spannung an der Drain-Source-Strecke (0,1 V), keine Leistung. Die Leistung ist $0{,}1\\ \\text{V} \\cdot 25\\ \\text{A} = 2{,}5\\ \\text{W}$.\n- **1 W**: Probe: 1 W bei 25 A ergäbe sich erst mit $R = 1\\ \\text{W} / 625\\ \\text{A}^2 = 1{,}6\\ \\text{m}\\Omega$.\n- **6,25 W**: Probe: 6,25 W bei 25 A ergäbe sich erst mit $R = 6{,}25\\ \\text{W} / 625\\ \\text{A}^2 = 10\\ \\text{m}\\Omega$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AD101": {
   "geprueft_von": [],
   "hash": "ed44bcf9625a149a",
@@ -639,6 +1516,42 @@
     "w": 0.5,
     "x": 0.12,
     "y": 0.66
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD102": {
+  "geprueft_von": [],
+  "hash": "cda179fe06a32c7b",
+  "md": "**Richtige Antwort: 185,2 µH**\n\nIn Reihe geschaltete Spulen (ohne gegenseitige Kopplung) werden addiert. Vorher müssen alle Werte in dieselbe Einheit umgerechnet werden.\n\n## Lösungsweg\n\n**Schritt 1:** Alles in µH:\n\n$$2200\\ \\text{nH} = 2{,}2\\ \\mu\\text{H} \\qquad 0{,}033\\ \\text{mH} = 33\\ \\mu\\text{H} \\qquad 150\\ \\mu\\text{H}$$\n\n**Schritt 2:** Addieren:\n\n$$L_\\text{G} = L_1 + L_2 + L_3 = 2{,}2\\ \\mu\\text{H} + 33\\ \\mu\\text{H} + 150\\ \\mu\\text{H} = 185{,}2\\ \\mu\\text{H}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **155,5 µH**: Hier wurden 0,033 mH als 3,3 µH gerechnet: $2{,}2 + 3{,}3 + 150 = 155{,}5$. Richtig sind 33 µH.\n- **205,0 µH**: Hier wurden 2200 nH als 22 µH gerechnet: $22 + 33 + 150 = 205$. Richtig sind 2,2 µH.\n- **205,0 nH**: Derselbe Fehler wie bei 205,0 µH, zusätzlich mit der falschen Einheit nH.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.181,
+     0.2136,
+     0.01
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivitäten in Reihenschaltung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   },
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
    }
   ],
   "rechnung_geprueft": true,
@@ -681,6 +1594,55 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AD105": {
+  "geprueft_von": [],
+  "hash": "34f6ad6dbf66fcb0",
+  "md": "**Richtige Antwort: |Z| = 636 Ohm**\n\nWirkwiderstand und Blindwiderstand dürfen nicht einfach addiert werden. Der Betrag des Scheinwiderstands ist $Z = \\sqrt{R^2 + X^2}$.\n\n## Lösungsweg\n\n**Schritt 1:** Blindwiderstand der Spule:\n\n$$X_\\text{L} = 2\\pi \\cdot f \\cdot L = 2\\pi \\cdot 10^{6}\\ \\text{Hz} \\cdot 100 \\cdot 10^{-6}\\ \\text{H} \\approx 628\\ \\Omega$$\n\n**Schritt 2:** Scheinwiderstand:\n\n$$|Z| = \\sqrt{R^2 + X_\\text{L}^2} = \\sqrt{(100\\ \\Omega)^2 + (628\\ \\Omega)^2} \\approx 636\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **628 Ohm**: Das ist nur der Blindwiderstand $X_\\text{L}$. Der Widerstand von 100 Ω fehlt. Weil $X_\\text{L}$ hier viel größer ist als $R$, liegen 628 Ω und 636 Ω nur gut 1 % auseinander. Genau rechnen lohnt sich.\n- **188 Ohm**: Probe: Für $|Z| = 188\\ \\Omega$ müsste der Blindwiderstand $\\sqrt{188^2 - 100^2}\\ \\Omega \\approx 159\\ \\Omega$ sein, nicht 628 Ω.\n- **259 Ohm**: Probe: Für $|Z| = 259\\ \\Omega$ müsste der Blindwiderstand $\\sqrt{259^2 - 100^2}\\ \\Omega \\approx 239\\ \\Omega$ sein, nicht 628 Ω.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.5246,
+     0.6747,
+     0.1105,
+     0.008
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Scheinwiderstand",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.67
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AD223": {
   "geprueft_von": [],
   "hash": "398e6c786b4fd921",
@@ -698,6 +1660,42 @@
     "w": 0.85,
     "x": 0.12,
     "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD224": {
+  "geprueft_von": [],
+  "hash": "3148bdf09d4d9488",
+  "md": "**Richtige Antwort: 2,84 MHz**\n\nBeim Parallelschwingkreis hängt die Bandbreite nur vom Parallelwiderstand und von der Kapazität ab: $B = \\dfrac{1}{2\\pi \\cdot R_\\text{p} \\cdot C}$.\n\n## Lösungsweg\n\n$$B = \\frac{1}{2\\pi \\cdot R_\\text{p} \\cdot C} = \\frac{1}{2\\pi \\cdot 1000\\ \\Omega \\cdot 56 \\cdot 10^{-12}\\ \\text{F}} \\approx 2{,}84 \\cdot 10^{6}\\ \\text{Hz} = 2{,}84\\ \\text{MHz}$$\n\n**Gegenprobe über die Güte:**\n\n$$f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}} = \\frac{1}{2\\pi\\sqrt{2{,}2 \\cdot 10^{-6}\\ \\text{H} \\cdot 56 \\cdot 10^{-12}\\ \\text{F}}} \\approx 14{,}3\\ \\text{MHz}, \\qquad X_\\text{L} = 2\\pi f_0 L \\approx 198\\ \\Omega$$\n\n$$Q = \\frac{R_\\text{p}}{X_\\text{L}} = \\frac{1000\\ \\Omega}{198\\ \\Omega} \\approx 5{,}05, \\qquad B = \\frac{f_0}{Q} = \\frac{14{,}3\\ \\text{MHz}}{5{,}05} \\approx 2{,}84\\ \\text{MHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **28,4 MHz**: Um den Faktor 10 zu groß, ein Fehler bei den Zehnerpotenzen (z. B. 56 pF als 5,6 pF).\n- **284 kHz**: Um den Faktor 10 zu klein, ein Fehler bei den Zehnerpotenzen.\n- **28,4 kHz**: Um den Faktor 100 zu klein, ein Fehler bei den Zehnerpotenzen.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2452,
+     0.1,
+     0.012
+    ],
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Schwingkreis",
+    "w": 0.85,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
    }
   ],
   "rechnung_geprueft": true,
@@ -753,6 +1751,42 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AD226": {
+  "geprueft_von": [],
+  "hash": "faa16b661706e682",
+  "md": "**Richtige Antwort: 5**\n\nBeim Parallelschwingkreis ist die Güte das Verhältnis von Parallelwiderstand zu Blindwiderstand bei der Resonanzfrequenz: $Q = \\dfrac{R_\\text{p}}{X_\\text{L}}$. Man braucht also zuerst $X_\\text{L}$ bei Resonanz.\n\n## Lösungsweg\n\n**Schritt 1:** Resonanzfrequenz:\n\n$$f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}} = \\frac{1}{2\\pi\\sqrt{2{,}2 \\cdot 10^{-6}\\ \\text{H} \\cdot 56 \\cdot 10^{-12}\\ \\text{F}}} \\approx 14{,}3\\ \\text{MHz}$$\n\n**Schritt 2:** Blindwiderstand der Spule bei $f_0$:\n\n$$X_\\text{L} = 2\\pi \\cdot f_0 \\cdot L \\approx 2\\pi \\cdot 14{,}3\\ \\text{MHz} \\cdot 2{,}2\\ \\mu\\text{H} \\approx 198\\ \\Omega$$\n\n**Schritt 3:** Güte:\n\n$$Q = \\frac{R_\\text{p}}{X_\\text{L}} = \\frac{1000\\ \\Omega}{198\\ \\Omega} \\approx 5{,}05 \\approx 5$$\n\n**Abkürzung:** Bei Resonanz gilt $X_\\text{L} = \\sqrt{L/C} = \\sqrt{2{,}2 \\cdot 10^{-6}\\ \\text{H} / 56 \\cdot 10^{-12}\\ \\text{F}} \\approx 198\\ \\Omega$.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,2**: Hier wurde der Bruch umgedreht: $X_\\text{L} / R_\\text{p} = 198\\ \\Omega / 1000\\ \\Omega \\approx 0{,}2$. Beim Reihenschwingkreis stünde der Widerstand unten, beim Parallelschwingkreis steht er oben.\n- **50**: Probe: Mit $Q = 50$ wäre die Bandbreite $B = f_0 / Q \\approx 287\\ \\text{kHz}$. Tatsächlich ist $B = \\dfrac{1}{2\\pi \\cdot R_\\text{p} \\cdot C} \\approx 2{,}84\\ \\text{MHz}$.\n- **15**: Probe: Mit $Q = 15$ wäre die Bandbreite $B = f_0 / Q \\approx 956\\ \\text{kHz}$ statt 2,84 MHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2452,
+     0.1,
+     0.012
+    ],
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Schwingkreis",
+    "w": 0.85,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AD308": {
   "geprueft_von": [],
   "hash": "480fc1bb790b33d7",
@@ -802,6 +1836,104 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AD310": {
+  "geprueft_von": [],
+  "hash": "35e13cac8b21d519",
+  "md": "**Richtige Antwort: 100 Hz**\n\nEin Vollweggleichrichter nutzt beide Halbwellen der Wechselspannung. Die negative Halbwelle wird „umgeklappt“, am Ausgang erscheinen in jeder Periode der Netzspannung zwei gleich gerichtete Halbwellen. Die Welligkeit hat deshalb die doppelte Frequenz der Eingangsspannung.\n\n## Lösungsweg\n\n$$f_\\text{aus} = 2 \\cdot f_\\text{Netz} = 2 \\cdot 50\\ \\text{Hz} = 100\\ \\text{Hz}$$\n\nDiese 100 Hz hört man bei schlecht gesiebten Netzteilen als Brummton.\n\n## Warum die anderen Antworten falsch sind\n\n- **50 Hz**: Das ist die Frequenz beim Einweggleichrichter. Er nutzt nur eine Halbwelle je Periode, die Welligkeit hat dort die Frequenz der Eingangsspannung.\n- **25 Hz**: Ein Gleichrichter verringert die Frequenz nicht. Schon der Einweggleichrichter liefert die volle Netzfrequenz von 50 Hz.\n- **200 Hz**: Das wäre die vierfache Netzfrequenz. Ein Vollweggleichrichter liefert aber zwei Halbwellen je Periode, nicht vier.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Gleichrichter, Abschnitte Einweggleichrichter, Mittelpunktgleichrichter (M2) und Brückengleichrichter (B2)",
+    "url": "https://de.wikipedia.org/wiki/Gleichrichter"
+   },
+   {
+    "text": "Wikipedia: Brummspannung, Abschnitt Allgemeines",
+    "url": "https://de.wikipedia.org/wiki/Brummspannung#Allgemeines"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD319": {
+  "geprueft_von": [],
+  "hash": "411c4acd4e01f966",
+  "md": "**Richtige Antwort: 4,32 W**\n\nEin linearer Spannungsregler (Längsregler) liegt in Reihe mit der Last. Der Laststrom fließt durch ihn hindurch, und die überschüssige Spannung fällt an ihm ab. Das Produkt aus Spannungsdifferenz und Strom wird im Regler in Wärme umgewandelt. Der geringe Eigenstrom des Reglers wird dabei vernachlässigt.\n\n## Lösungsweg\n\n**Schritt 1:** Spannung, die am Regler abfällt:\n\n$$\\Delta U = U_\\text{ein} - U_\\text{aus} = 13{,}8\\ \\text{V} - 9\\ \\text{V} = 4{,}8\\ \\text{V}$$\n\n**Schritt 2:** Verlustleistung:\n\n$$P_\\text{V} = \\Delta U \\cdot I = 4{,}8\\ \\text{V} \\cdot 0{,}9\\ \\text{A} = 4{,}32\\ \\text{W}$$\n\n**Probe über die Leistungsbilanz:** Aufgenommen werden $13{,}8\\ \\text{V} \\cdot 0{,}9\\ \\text{A} = 12{,}42\\ \\text{W}$, abgegeben $9\\ \\text{V} \\cdot 0{,}9\\ \\text{A} = 8{,}1\\ \\text{W}$. Die Differenz ist $P_\\text{V} = 12{,}42\\ \\text{W} - 8{,}1\\ \\text{W} = 4{,}32\\ \\text{W}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **8,10 W**: Das ist die Leistung, die an die Last abgegeben wird $(9\\ \\text{V} \\cdot 0{,}9\\ \\text{A})$, nicht die Verlustleistung im Regler.\n- **12,42 W**: Das ist die aufgenommene Leistung $(13{,}8\\ \\text{V} \\cdot 0{,}9\\ \\text{A})$, nicht die Verlustleistung.\n- **1,53 W**: 1,53 ist das Verhältnis der Spannungen $(13{,}8\\ \\text{V} / 9\\ \\text{V})$, eine reine Zahl und keine Leistung.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "text": "Wikipedia: Spannungsregler, Abschnitt Schaltregler",
+    "url": "https://de.wikipedia.org/wiki/Spannungsregler#Schaltregler"
+   },
+   {
+    "text": "Wikipedia: Spannungsregler, Abschnitt Wirkungsgrad",
+    "url": "https://de.wikipedia.org/wiki/Spannungsregler#Wirkungsgrad"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD320": {
+  "geprueft_von": [],
+  "hash": "66aae4939518e8a9",
+  "md": "**Richtige Antwort: 0,36**\n\nDer Wirkungsgrad ist das Verhältnis von abgegebener zu aufgenommener Leistung: $\\eta = \\dfrac{P_\\text{ab}}{P_\\text{zu}}$. Beide Leistungen ergeben sich aus Spannung mal Strom auf der jeweiligen Seite.\n\n## Lösungsweg\n\n**Schritt 1:** Aufgenommene Leistung:\n\n$$P_\\text{zu} = 13{,}8\\ \\text{V} \\cdot 0{,}455\\ \\text{A} \\approx 6{,}28\\ \\text{W}$$\n\n**Schritt 2:** Abgegebene Leistung:\n\n$$P_\\text{ab} = 5\\ \\text{V} \\cdot 0{,}45\\ \\text{A} = 2{,}25\\ \\text{W}$$\n\n**Schritt 3:** Wirkungsgrad:\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}} = \\frac{2{,}25\\ \\text{W}}{6{,}28\\ \\text{W}} \\approx 0{,}36$$\n\nNur gut ein Drittel der Leistung kommt an der Last an, der Rest wird im Regler zu Wärme.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,99**: Das ist nur das Verhältnis der Ströme $(450\\ \\text{mA} / 455\\ \\text{mA})$. Die Spannungen fehlen.\n- **0,64**: Das ist der Anteil, der verloren geht: $1 - 0{,}36 = 0{,}64$.\n- **0,56**: Probe: Mit $\\eta = 0{,}56$ kämen $0{,}56 \\cdot 6{,}28\\ \\text{W} \\approx 3{,}52\\ \\text{W}$ an der Last an. Tatsächlich sind es 2,25 W.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AD322": {
   "geprueft_von": [],
   "hash": "05b2b3d51e6a58b0",
@@ -836,6 +1968,50 @@
    {
     "text": "DARC-Lernplattform 50ohm.de, Klasse A: Frequenzvervielfacher II",
     "url": "https://50ohm.de/A_frequenzvervielfacher_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD405": {
+  "geprueft_von": [],
+  "hash": "5407228448f0ee94",
+  "md": "**Richtige Antwort: 0 °**\n\nBei der Kollektorschaltung wird das Signal an die Basis gelegt und am Emitter abgenommen. Die Spannung am Emitter folgt der Spannung an der Basis: Steigt die Basisspannung, steigt der Strom und damit auch die Spannung am Emitterwiderstand. Deshalb heißt die Schaltung auch Emitterfolger. Ein- und Ausgangsspannung sind phasengleich, die Phasenverschiebung beträgt 0°.\n\n## Warum die anderen Antworten falsch sind\n\n- **180 °**: Das ist die Phasenverschiebung der Emitterschaltung. Dort wird die Ausgangsspannung am Kollektor abgenommen und sinkt, wenn die Eingangsspannung steigt.\n- **90 °**: Eine Verschiebung um eine Viertelperiode tritt nicht auf. Die Emitterspannung folgt der Basisspannung im selben Moment, sie hat also dieselbe Phase.\n- **270 °**: Auch das wäre eine Verschiebung um eine Viertelperiode, nur in die andere Richtung. Beim Emitterfolger sind Ein- und Ausgang phasengleich.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Kollektorschaltung",
+    "url": "https://50ohm.de/A_kollektorschaltung.html"
+   },
+   {
+    "text": "Wikipedia: Transistorgrundschaltungen, Abschnitt Kollektorschaltung (Emitterfolger)",
+    "url": "https://de.wikipedia.org/wiki/Transistorgrundschaltungen#Emitterfolger"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Emitterschaltung",
+    "url": "https://50ohm.de/A_emitterschaltung.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD407": {
+  "geprueft_von": [],
+  "hash": "98456d5515a61a0f",
+  "md": "**Richtige Antwort: 180 °**\n\nBei der Emitterschaltung wird das Signal an die Basis gelegt und am Kollektor abgenommen. Eine positive Halbwelle an der Basis erhöht den Kollektorstrom. Dadurch fällt am Kollektorwiderstand mehr Spannung ab, und die Spannung am Kollektor sinkt. Aus einer positiven Halbwelle am Eingang wird eine negative am Ausgang. Die Emitterschaltung ist invertierend, die Phasenverschiebung beträgt 180°.\n\n## Warum die anderen Antworten falsch sind\n\n- **0 °**: Das ist die Phasenverschiebung der Kollektorschaltung (Emitterfolger). Dort wird am Emitter abgenommen, und die Emitterspannung folgt der Basisspannung.\n- **90 °**: Eine Verschiebung um eine Viertelperiode tritt nicht auf. Die Kollektorspannung ändert sich im selben Moment wie die Basisspannung, nur in die entgegengesetzte Richtung.\n- **270 °**: Auch das wäre eine Verschiebung um eine Viertelperiode. Bei der Emitterschaltung ist die Ausgangsspannung genau gegenphasig zur Eingangsspannung.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Emitterschaltung",
+    "url": "https://50ohm.de/A_emitterschaltung.html"
+   },
+   {
+    "text": "Wikipedia: Transistorgrundschaltungen, Abschnitt Emitterschaltung",
+    "url": "https://de.wikipedia.org/wiki/Transistorgrundschaltungen#Emitterschaltung"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Kollektorschaltung",
+    "url": "https://50ohm.de/A_kollektorschaltung.html"
    }
   ],
   "rechnung_geprueft": false,
@@ -880,6 +2056,158 @@
   "typ": "verstaendnis",
   "unsicher": "„Geringer Oberschwingungsanteil“ im B-Betrieb gilt nur mit Gegentakt oder Schwingkreis"
  },
+ "2024_AD424": {
+  "geprueft_von": [],
+  "hash": "c9ff68bb2f87e46e",
+  "md": "**Richtige Antwort: ≈ 40 W**\n\nDrainspannung mal Drainstrom ist die zugeführte Gleichstromleistung. Davon kommt nur ein Teil als HF-Leistung heraus. Im A-Betrieb fließt auch ohne Signal ein hoher Ruhestrom, der Wirkungsgrad liegt üblicherweise nur bei etwa 40 %.\n\n## Lösungsweg\n\n**Schritt 1:** Zugeführte Gleichstromleistung:\n\n$$P_\\text{zu} = U_\\text{D} \\cdot I_\\text{D} = 50\\ \\text{V} \\cdot 2\\ \\text{A} = 100\\ \\text{W}$$\n\n**Schritt 2:** Ausgangsleistung mit $\\eta \\approx 0{,}4$ im A-Betrieb:\n\n$$P_\\text{ab} = \\eta \\cdot P_\\text{zu} \\approx 0{,}4 \\cdot 100\\ \\text{W} = 40\\ \\text{W}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **≈ 85 W**: Das entspräche einem Wirkungsgrad von 85 %. So hohe Werte (etwa 80 bis 87 %) erreicht der C-Betrieb, nicht der A-Betrieb.\n- **≈ 75 W**: Das entspräche einem Wirkungsgrad von 75 %. Solche Werte erreichen AB- oder B-Betrieb (bis etwa 80 %), aber nicht der A-Betrieb.\n- **≈ 60 W**: Das entspräche einem Wirkungsgrad von 60 %. Das liegt im Bereich des AB-Betriebs (50 bis 80 %), deutlich über den etwa 40 % des A-Betriebs.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verstärkerklassen",
+    "url": "https://50ohm.de/A_verstaerker_klasse.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD425": {
+  "geprueft_von": [],
+  "hash": "33e284288383925a",
+  "md": "**Richtige Antwort: ≈ 85 W**\n\nDrainspannung mal Drainstrom ist die zugeführte Gleichstromleistung. Davon kommt nur ein Teil als HF-Leistung heraus. Im C-Betrieb fließt ohne Signal kein Ruhestrom, der Transistor leitet nur kurz während der Signalspitzen. Deshalb ist der Wirkungsgrad hoch, typisch etwa 80 bis 87 %.\n\n## Lösungsweg\n\n**Schritt 1:** Zugeführte Gleichstromleistung:\n\n$$P_\\text{zu} = U_\\text{D} \\cdot I_\\text{D} = 50\\ \\text{V} \\cdot 2\\ \\text{A} = 100\\ \\text{W}$$\n\n**Schritt 2:** Ausgangsleistung mit $\\eta \\approx 0{,}80 \\dots 0{,}87$ im C-Betrieb:\n\n$$P_\\text{ab} = \\eta \\cdot P_\\text{zu} \\approx 80 \\dots 87\\ \\text{W}$$\n\nVon den Antworten liegt nur ≈ 85 W in diesem Bereich.\n\n## Warum die anderen Antworten falsch sind\n\n- **≈ 40 W**: Das entspräche einem Wirkungsgrad von 40 %. Das ist typisch für den A-Betrieb, nicht für den C-Betrieb.\n- **≈ 60 W**: Das entspräche einem Wirkungsgrad von 60 %. Das liegt im Bereich des AB-Betriebs (50 bis 80 %), unter dem des C-Betriebs.\n- **≈ 70 W**: Das entspräche einem Wirkungsgrad von 70 %. Auch das liegt im Bereich des AB-Betriebs, unter den 80 bis 87 % des C-Betriebs.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verstärkerklassen",
+    "url": "https://50ohm.de/A_verstaerker_klasse.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD426": {
+  "geprueft_von": [],
+  "hash": "4790e084ecf0340b",
+  "md": "**Richtige Antwort: 40 W**\n\nEine Verstärkung in dB wird mit $10^{g/10}$ in ein Leistungsverhältnis umgerechnet. Mit diesem Faktor wird die Eingangsleistung malgenommen.\n\n## Lösungsweg\n\n**Schritt 1:** Leistungsverhältnis:\n\n$$\\frac{P_2}{P_1} = 10^{\\frac{16\\ \\text{dB}}{10\\ \\text{dB}}} = 10^{1{,}6} \\approx 39{,}8$$\n\n**Schritt 2:** Ausgangsleistung:\n\n$$P_2 = 1\\ \\text{W} \\cdot 39{,}8 \\approx 40\\ \\text{W}$$\n\n**Ohne Taschenrechner:** $16\\ \\text{dB} = 10\\ \\text{dB} + 6\\ \\text{dB}$. Laut Pegeltabelle sind 10 dB der Faktor 10 und 6 dB der Faktor 4. Zusammen: $10 \\cdot 4 = 40$.\n\n## Warum die anderen Antworten falsch sind\n\n- **16 W**: Hier wurde die dB-Zahl direkt als Faktor genommen. 16 dB bedeuten aber nicht das 16-Fache.\n- **20 W**: Probe: Faktor 20 sind $10 \\cdot \\lg(20)\\ \\text{dB} \\approx 13\\ \\text{dB}$, nicht 16 dB.\n- **80 W**: Probe: Faktor 80 sind $10 \\cdot \\lg(80)\\ \\text{dB} \\approx 19\\ \\text{dB}$, nicht 16 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD427": {
+  "geprueft_von": [],
+  "hash": "281142478f6da910",
+  "md": "**Richtige Antwort: 12 dB**\n\nFür ein Spannungsverhältnis gilt $g = 20 \\cdot \\lg\\left(\\dfrac{U_2}{U_1}\\right)\\ \\text{dB}$, mit dem Faktor 20 statt 10.\n\n## Lösungsweg\n\n**Schritt 1:** Spannungsverhältnis:\n\n$$\\frac{U_2}{U_1} = \\frac{4\\ \\text{mV}}{1\\ \\text{mV}} = 4$$\n\n**Schritt 2:** In dB:\n\n$$g = 20 \\cdot \\lg(4)\\ \\text{dB} \\approx 12\\ \\text{dB}$$\n\n**Ohne Taschenrechner:** $4 = 2 \\cdot 2$. Laut Pegeltabelle ist das Spannungsverhältnis 2 gleich 6 dB. Zweimal 6 dB ergibt 12 dB.\n\nWeil Ein- und Ausgangswiderstand gleich sind, steigt die Leistung mit dem Quadrat der Spannung $(P = U^2/R)$, also auf das 16-Fache. Auch $10 \\cdot \\lg(16)\\ \\text{dB} \\approx 12\\ \\text{dB}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **6 dB**: Hier wurde mit $10 \\cdot \\lg(4)$ gerechnet. Der Faktor 10 gilt für Leistungsverhältnisse, nicht für Spannungen.\n- **3 dB**: Probe: 3 dB entsprechen einem Spannungsverhältnis von etwa 1,41, nicht 4.\n- **9 dB**: Probe: 9 dB entsprechen einem Spannungsverhältnis von etwa 2,82, nicht 4.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AD428": {
   "geprueft_von": [],
   "hash": "90a25298abcfa300",
@@ -897,6 +2225,69 @@
     "w": 0.5,
     "x": 0.12,
     "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD429": {
+  "geprueft_von": [],
+  "hash": "fd60cdcd14d379f6",
+  "md": "**Richtige Antwort: 40 %**\n\nDer Wirkungsgrad eines Verstärkers ist das Verhältnis der abgegebenen HF-Leistung zur zugeführten Gleichstromleistung. Die HF-Eingangsleistung von 1 W wird bei dieser Definition nicht mitgerechnet.\n\n## Lösungsweg\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}} \\cdot 100\\ \\% = \\frac{10\\ \\text{W}}{25\\ \\text{W}} \\cdot 100\\ \\% = 40\\ \\%$$\n\nDie übrigen 15 W der Gleichstromleistung werden in der Stufe zu Wärme.\n\n## Warum die anderen Antworten falsch sind\n\n- **10 %**: Das ist das Verhältnis von Eingangs- zu Ausgangsleistung $(1\\ \\text{W} / 10\\ \\text{W})$, also der Kehrwert der Verstärkung. Mit der Gleichstromleistung hat es nichts zu tun.\n- **25 %**: Probe: Bei 25 % Wirkungsgrad gäbe die Stufe aus 25 W Gleichstromleistung nur 6,25 W ab, nicht 10 W.\n- **15 %**: Probe: Bei 15 % wären es nur 3,75 W am Ausgang. 15 W ist die Verlustleistung der Stufe, kein Wirkungsgrad.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Wirkungsgrad",
+    "url": "https://50ohm.de/A_verstaerker_wirkungsgrad.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD430": {
+  "geprueft_von": [],
+  "hash": "f46c49197fdbd8dd",
+  "md": "**Richtige Antwort: 45 %.**\n\nAus Versorgungsspannung und Strom ergibt sich die zugeführte Gleichstromleistung. Der Wirkungsgrad ist die HF-Ausgangsleistung geteilt durch diese Leistung.\n\n## Lösungsweg\n\n**Schritt 1:** Zugeführte Leistung:\n\n$$P_\\text{zu} = U \\cdot I = 12{,}5\\ \\text{V} \\cdot 16\\ \\text{A} = 200\\ \\text{W}$$\n\n**Schritt 2:** Wirkungsgrad:\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}} \\cdot 100\\ \\% = \\frac{90\\ \\text{W}}{200\\ \\text{W}} \\cdot 100\\ \\% = 45\\ \\%$$\n\nDie restlichen $P_\\text{V} = P_\\text{zu} - P_\\text{ab} = 110\\ \\text{W}$ werden im Verstärker zu Wärme.\n\n## Warum die anderen Antworten falsch sind\n\n- **55 %.**: Das ist der Anteil der Verlustleistung $(110\\ \\text{W} / 200\\ \\text{W})$, nicht der Wirkungsgrad.\n- **222 %.**: Hier wurde der Bruch umgedreht $(200\\ \\text{W} / 90\\ \\text{W})$. Ein Wirkungsgrad über 100 % ist unmöglich, der Verstärker gäbe dann mehr Leistung ab, als er aufnimmt.\n- **100 %.**: Dann müsste der Verstärker die vollen 200 W als HF abgeben. Er liefert aber nur 90 W.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
    }
   ],
   "rechnung_geprueft": true,
@@ -983,6 +2374,102 @@
   "status": "entwurf",
   "typ": "verstaendnis"
  },
+ "2024_AE204": {
+  "geprueft_von": [],
+  "hash": "0d05d5f2ed511e30",
+  "md": "**Richtige Antwort: 100 % liegen.**\n\nDer Modulationsgrad ist $m = \\dfrac{\\hat{U}_\\text{mod}}{\\hat{U}_\\text{T}}$. Bei 100 % ist die Amplitude des Modulationssignals so groß wie die Trägeramplitude, die Hüllkurve geht in den Tiefpunkten gerade bis auf null. Wird der Modulationsgrad größer als 100 %, spricht man von Übermodulation. Die Hüllkurve wird dann verzerrt, und es entstehen zusätzliche Spektralanteile neben dem Signal: Seitenband-Splatter. Die Grenze, die man nicht überschreiten darf, liegt also bei 100 %.\n\n## Warum die anderen Antworten falsch sind\n\n- **50 % liegen.**, **75 % liegen.** und **25 % liegen.**: Auch bei diesen Werten entsteht kein Splatter, denn sie liegen unter 100 %. Sie sind aber nicht die Grenze. Splatter beginnt erst bei Übermodulation, also oberhalb von 100 %. Mit kleinerem Modulationsgrad wird nur die Amplitude des Modulationssignals kleiner. Die Seitenbänder, die die Information tragen, werden schwächer, ohne dass man dadurch Splatter vermeidet.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5117,
+     0.106,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Modulationsgrad",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.51
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Amplitudenmodulation (AM) II",
+    "url": "https://50ohm.de/A_am_2.html"
+   },
+   {
+    "text": "Wikipedia: Amplitudenmodulation, Abschnitt Modulationsgrad",
+    "url": "https://de.wikipedia.org/wiki/Amplitudenmodulation#Modulationsgrad_von_CDSB-AM_(A3E)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE208": {
+  "geprueft_von": [],
+  "hash": "efd51b20540c696a",
+  "md": "**Richtige Antwort: 2,7 kHz nicht überschreiten.**\n\nEin SSB-Signal ist ungefähr so breit wie das NF-Signal, mit dem es moduliert wird. Wer Bandbreite sparen will, muss also den Frequenzumfang der Sprache begrenzen. Für gute Verständlichkeit genügt der Bereich von etwa 300 Hz bis 3 kHz. Das ergibt einen Frequenzumfang von rund 2,7 kHz. Auch der IARU-Bandplan sieht in den SSB-Bereichen höchstens 2,7 kHz Bandbreite vor.\n\n## Warum die anderen Antworten falsch sind\n\n- **1,8 kHz nicht überschreiten.**: Das spart zwar noch mehr Bandbreite, schneidet aber einen großen Teil des Sprachbereichs von 300 Hz bis 3 kHz ab. Die Sprache wird schlechter verständlich.\n- **800 Hz nicht überschreiten.**: Das ist viel zu schmal für Sprache, nicht einmal ein Drittel des Bereichs von 300 Hz bis 3 kHz. So schmal sind im Bandplan die Bereiche für Telegrafie (500 Hz), nicht die für SSB.\n- **15 kHz nicht überschreiten.**: Das ist die obere Grenze des Audiosignals beim UKW-Hörfunk, also Musikqualität. Ein SSB-Signal wäre damit mehr als fünfmal so breit wie nötig.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Einseitenbandmodulation (SSB) III",
+    "url": "https://50ohm.de/A_ssb_3.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Einseitenbandmodulation (SSB) II",
+    "url": "https://50ohm.de/E_ssb_2.html"
+   },
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.1979,
+     0.0165
+    ],
+    "hilfsmittel_bild": 11,
+    "text": "Hilfsmittel S. 9: IARU Bandplan 2m",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   },
+   {
+    "text": "Wikipedia: Einseitenbandmodulation, Abschnitt Demodulation",
+    "url": "https://de.wikipedia.org/wiki/Einseitenbandmodulation#Demodulation"
+   },
+   {
+    "text": "Wikipedia: Frequenzmodulation, Abschnitt Kenngrößen",
+    "url": "https://de.wikipedia.org/wiki/Frequenzmodulation#Kenngr%C3%B6%C3%9Fen"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE209": {
+  "geprueft_von": [],
+  "hash": "e4b771dd19e88703",
+  "md": "**Richtige Antwort: 3 kHz**\n\nEin SSB-Sprechfunksignal ist höchstens etwa 2,7 kHz breit. Diesen Wert gibt der IARU-Bandplan für die SSB-Bereiche als größte Bandbreite an. Liegen zwei SSB-Signale 3 kHz auseinander, überlappen sie sich nicht, und es bleibt noch ein kleiner Abstand zwischen ihnen. Mehr Abstand ist nicht nötig, weniger führt zu gegenseitigen Störungen.\n\n## Warum die anderen Antworten falsch sind\n\n- **12,5 kHz**: Das ist ein Kanalraster für FM-Sprechfunk auf 2 m und 70 cm. Für SSB wäre dieser Abstand mehr als viermal so groß wie nötig und würde das Band verschwenden.\n- **25 kHz**: Auch das ist ein Kanalraster für FM, z. B. für Simplexkanäle im 70-cm-Band. Für SSB viel zu viel.\n- **455 kHz**: Das ist eine übliche Zwischenfrequenz in AM-Empfängern, kein Abstand zwischen Sendefrequenzen.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Einseitenbandmodulation (SSB) III",
+    "url": "https://50ohm.de/A_ssb_3.html"
+   },
+   {
+    "text": "IARU Region 1 HF Band Plan, Spalte Max. Bandwidth",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/06/hf_r1_bandplan.pdf#page=1"
+   },
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 42: 70-cm-Bandplan, Kanäle im 12,5- und 25-kHz-Raster",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=43"
+   },
+   {
+    "text": "Wikipedia: Zwischenfrequenz",
+    "url": "https://de.wikipedia.org/wiki/Zwischenfrequenz"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AE212": {
   "geprueft_von": [],
   "hash": "cf958f7800cc321c",
@@ -1054,7 +2541,7 @@
    },
    {
     "text": "IARU Region 1 VHF Handbook 10.03, S. 65: Kanalbezeichnung, FM-Kanäle im 12,5-kHz-Raster",
-    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=65"
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=66"
    }
   ],
   "rechnung_geprueft": true,
@@ -1084,6 +2571,51 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AE310": {
+  "geprueft_von": [],
+  "hash": "4a100bf05abbd524",
+  "md": "**Richtige Antwort: 2,5 kHz.**\n\nFür FM-Sprechfunk mit 12,5 kHz Kanalabstand ist ein Hub von 2,5 kHz üblich. Das passt zur Carson-Formel: Das NF-Signal reicht bis etwa 3 kHz (IARU-Empfehlung FM.1). Damit wird das Signal\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max}) = 2 \\cdot (2{,}5\\ \\text{kHz} + 3\\ \\text{kHz}) = 11\\ \\text{kHz}$$\n\nbreit. Das bleibt unter den 12 kHz, die der IARU-Bandplan für FM auf 2 m vorsieht, und passt in einen Kanal von 12,5 kHz.\n\n## Warum die anderen Antworten falsch sind\n\nMit derselben Rechnung ($f_\\text{mod max} = 3\\ \\text{kHz}$) wird jedes dieser Signale breiter als der Kanal:\n\n- **6,25 kHz.**: $B \\approx 2 \\cdot (6{,}25 + 3)\\ \\text{kHz} = 18{,}5\\ \\text{kHz}$. 6,25 kHz ist der halbe Kanalabstand, aber für die Modulationsfrequenz bliebe dann nichts übrig.\n- **12,5 kHz.**: $B \\approx 2 \\cdot (12{,}5 + 3)\\ \\text{kHz} = 31\\ \\text{kHz}$. 12,5 kHz ist der Kanalabstand selbst, kein Hub.\n- **25 kHz.**: $B \\approx 2 \\cdot (25 + 3)\\ \\text{kHz} = 56\\ \\text{kHz}$. Das ist mehr als das Vierfache des Kanals.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia (englisch): Professional mobile radio, Abschnitt Modulation",
+    "url": "https://en.wikipedia.org/wiki/Professional_mobile_radio#Modulation"
+   },
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   },
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.1979,
+     0.0165
+    ],
+    "hilfsmittel_bild": 11,
+    "text": "Hilfsmittel S. 9: IARU Bandplan 2m",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   },
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 118: Technical Recommendation FM.1 (NF-Band bis 3 kHz)",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=119"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis",
+  "unsicher": "Kein BNetzA- oder IARU-Dokument nennt 2,5 kHz Hub bei 12,5 kHz Raster wörtlich; Beleg nur englische Wikipedia plus Carson-Rechnung"
+ },
  "2024_AE311": {
   "geprueft_von": [],
   "hash": "4b25dec63abdc67c",
@@ -1107,6 +2639,101 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AE312": {
+  "geprueft_von": [],
+  "hash": "d5b892904de0a02f",
+  "md": "**Richtige Antwort: 2,3 kHz**\n\nDie Carson-Formel verknüpft Bandbreite, Hub und höchste Modulationsfrequenz. Man stellt sie nach dem Hub um und setzt die erlaubte Bandbreite von 10 kHz ein.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max})$$\n\nnach $\\Delta f_\\text{T}$ umstellen:\n\n$$\\Delta f_\\text{T} = \\frac{B}{2} - f_\\text{mod max} = \\frac{10\\ \\text{kHz}}{2} - 2{,}7\\ \\text{kHz} = 5\\ \\text{kHz} - 2{,}7\\ \\text{kHz} = 2{,}3\\ \\text{kHz}$$\n\n**Probe:** $2 \\cdot (2{,}3\\ \\text{kHz} + 2{,}7\\ \\text{kHz}) = 10\\ \\text{kHz}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **7,7 kHz**: Hier wurde die Modulationsfrequenz addiert statt abgezogen $(5\\ \\text{kHz} + 2{,}7\\ \\text{kHz})$. Probe: $2 \\cdot (7{,}7 + 2{,}7)\\ \\text{kHz} = 20{,}8\\ \\text{kHz}$, viel mehr als 10 kHz.\n- **4,6 kHz**: Das ist das Doppelte des richtigen Werts $(10\\ \\text{kHz} - 2 \\cdot 2{,}7\\ \\text{kHz})$. Hier fehlt die Division durch 2. Probe: $2 \\cdot (4{,}6 + 2{,}7)\\ \\text{kHz} = 14{,}6\\ \\text{kHz}$.\n- **12,7 kHz**: Probe: $2 \\cdot (12{,}7 + 2{,}7)\\ \\text{kHz} = 30{,}8\\ \\text{kHz}$. Schon der Hub allein wäre größer als die erlaubte Bandbreite.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE405": {
+  "geprueft_von": [],
+  "hash": "182a938f184b3201",
+  "md": "**Richtige Antwort: 45,45 Bit/s**\n\nDie Datenrate ist die Symbolrate mal die Zahl der Bit pro Symbol. Mit zwei Symbolfrequenzen trägt jedes Symbol genau ein Bit, denn $2^1 = 2$.\n\n## Lösungsweg\n\n$$C = R_\\text{S} \\cdot n = 45{,}45\\ \\text{Bd} \\cdot 1\\ \\frac{\\text{Bit}}{\\text{Symbol}} = 45{,}45\\ \\text{Bit/s}$$\n\nBei einem Bit pro Symbol sind Symbolrate und Datenrate also zahlenmäßig gleich.\n\n## Warum die anderen Antworten falsch sind\n\n- **90,9 Bit/s**: Hier wurde die Zahl der Symbolfrequenzen (2) als Bit pro Symbol eingesetzt. Zwei Bit pro Symbol bräuchten aber $2^2 = 4$ Symbolfrequenzen.\n- **22,725 Bit/s**: Das wäre ein halbes Bit pro Symbol. Mit zwei unterscheidbaren Frequenzen überträgt jedes Symbol aber ein ganzes Bit.\n- **181,8 Bit/s**: Das wären 4 Bit pro Symbol. Dafür bräuchte man $2^4 = 16$ Symbolfrequenzen.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5696,
+     0.2052,
+     0.0103
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Datenübertragungs-/Symbolrate",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.57
+   },
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE406": {
+  "geprueft_von": [],
+  "hash": "f5fed3fd88ca41bd",
+  "md": "**Richtige Antwort: 46,8 Bit/s**\n\nDie Datenrate ist die Symbolrate mal die Zahl der Bit pro Symbol. Mit vier Symbolfrequenzen trägt jedes Symbol zwei Bit, denn $2^2 = 4$.\n\n## Lösungsweg\n\n$$C = R_\\text{S} \\cdot n = 23{,}4\\ \\text{Bd} \\cdot 2\\ \\frac{\\text{Bit}}{\\text{Symbol}} = 46{,}8\\ \\text{Bit/s}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **93,6 Bit/s**: Hier wurde die Zahl der Symbolfrequenzen (4) als Bit pro Symbol eingesetzt. Vier Bit pro Symbol bräuchten aber $2^4 = 16$ Symbolfrequenzen.\n- **23,4 Bit/s**: Das wäre ein Bit pro Symbol, wie bei nur zwei Symbolfrequenzen. Hier sind es vier, also zwei Bit pro Symbol.\n- **11,7 Bit/s**: Das wäre ein halbes Bit pro Symbol. Hier wurde durch 2 geteilt statt mit 2 multipliziert.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5696,
+     0.2052,
+     0.0103
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Datenübertragungs-/Symbolrate",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.57
+   },
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AE410": {
   "geprueft_von": [],
   "hash": "ef297b499937dc3d",
@@ -1120,6 +2747,243 @@
   "rechnung_geprueft": false,
   "status": "entwurf",
   "typ": "verstaendnis"
+ },
+ "2024_AE417": {
+  "geprueft_von": [],
+  "hash": "c368da45f88e5a23",
+  "md": "**Richtige Antwort: ca. 2,7 kBit/s**\n\nEin SNR von 0 dB heißt: Signal- und Rauschleistung sind gleich groß, $P_\\text{S}/P_\\text{N} = 1$. Dann ist $\\log_2(1 + 1) = 1$, und die maximale Bitrate in Bit/s ist zahlenmäßig gleich der Bandbreite in Hz.\n\n## Lösungsweg\n\n**Schritt 1:** SNR in ein Leistungsverhältnis umrechnen:\n\n$$\\frac{P_\\text{S}}{P_\\text{N}} = 10^{\\frac{0\\ \\text{dB}}{10\\ \\text{dB}}} = 1$$\n\n**Schritt 2:** Shannon-Hartley:\n\n$$C = \\frac{B}{1\\ \\text{Hz}} \\cdot \\log_2\\left(1 + \\frac{P_\\text{S}}{P_\\text{N}}\\right) \\frac{\\text{bit}}{\\text{s}} = 2700 \\cdot \\log_2(2)\\ \\frac{\\text{bit}}{\\text{s}} = 2700\\ \\text{Bit/s} = 2{,}7\\ \\text{kBit/s}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0 Bit/s (Übertragung nicht möglich)**: Hier wurden die 0 dB als Leistungsverhältnis 0 eingesetzt. Dann wäre $\\log_2(1 + 0) = 0$. 0 dB bedeutet aber das Verhältnis 1, nicht 0.\n- **ca. 2,7 Bit/s**: Der richtige Zahlenwert, aber um den Faktor 1000 zu klein. Die Bandbreite beträgt 2700 Hz, nicht 2,7 Hz.\n- **ca. 39 Bit/s**: Probe: So wenig ergibt sich erst bei einem SNR von −20 dB, also $P_\\text{S}/P_\\text{N} = 0{,}01$: $2700 \\cdot \\log_2(1{,}01) \\approx 39$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2711,
+     0.1968,
+     0.0103
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Signal-Rausch-Verhältnis (SNR)",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   },
+   {
+    "box": [
+     0.1198,
+     0.3635,
+     0.1552,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Shannon-Hartley-Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.36
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE418": {
+  "geprueft_von": [],
+  "hash": "6ae724e22a5cf644",
+  "md": "**Richtige Antwort: ca. 10 MBit/s**\n\nEin SNR von 0 dB heißt: Signal- und Rauschleistung sind gleich groß, $P_\\text{S}/P_\\text{N} = 1$. Dann ist $\\log_2(1 + 1) = 1$, und die maximale Bitrate in Bit/s ist zahlenmäßig gleich der Bandbreite in Hz.\n\n## Lösungsweg\n\n**Schritt 1:** SNR in ein Leistungsverhältnis umrechnen:\n\n$$\\frac{P_\\text{S}}{P_\\text{N}} = 10^{\\frac{0\\ \\text{dB}}{10\\ \\text{dB}}} = 1$$\n\n**Schritt 2:** Shannon-Hartley:\n\n$$C = \\frac{B}{1\\ \\text{Hz}} \\cdot \\log_2\\left(1 + \\frac{P_\\text{S}}{P_\\text{N}}\\right) \\frac{\\text{bit}}{\\text{s}} = 10^7 \\cdot \\log_2(2)\\ \\frac{\\text{bit}}{\\text{s}} = 10\\ \\text{MBit/s}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 7 MBit/s**: Hier wurde mit dem natürlichen Logarithmus statt mit $\\log_2$ gerechnet: $10^7 \\cdot \\ln(2) \\approx 6{,}93 \\cdot 10^6$. Die Formel verlangt den Logarithmus zur Basis 2.\n- **ca. 8 MBit/s**: Probe: 8 MBit/s ergäben sich erst bei einem SNR von etwa −1,3 dB, also bei einem Signal, das schwächer ist als das Rauschen.\n- **ca. 100 MBit/s**: Probe: Dafür müsste $\\log_2(1 + P_\\text{S}/P_\\text{N}) = 10$ sein, also $P_\\text{S}/P_\\text{N} = 1023$. Das sind etwa 30 dB, nicht 0 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2711,
+     0.1968,
+     0.0103
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Signal-Rausch-Verhältnis (SNR)",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   },
+   {
+    "box": [
+     0.1198,
+     0.3635,
+     0.1552,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Shannon-Hartley-Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.36
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE419": {
+  "geprueft_von": [],
+  "hash": "b9973ca036e955e8",
+  "md": "**Richtige Antwort: ca. 100 MBit/s**\n\nZuerst rechnet man das SNR von 30 dB in ein Leistungsverhältnis um. Dann setzt man es mit der Bandbreite in die Shannon-Hartley-Formel ein.\n\n## Lösungsweg\n\n**Schritt 1:** SNR in ein Leistungsverhältnis umrechnen:\n\n$$\\frac{P_\\text{S}}{P_\\text{N}} = 10^{\\frac{30\\ \\text{dB}}{10\\ \\text{dB}}} = 1000$$\n\n**Schritt 2:** Shannon-Hartley:\n\n$$C = \\frac{B}{1\\ \\text{Hz}} \\cdot \\log_2\\left(1 + \\frac{P_\\text{S}}{P_\\text{N}}\\right) \\frac{\\text{bit}}{\\text{s}} = 10^7 \\cdot \\log_2(1001)\\ \\frac{\\text{bit}}{\\text{s}} \\approx 10^7 \\cdot 9{,}97\\ \\frac{\\text{bit}}{\\text{s}} \\approx 99{,}7\\ \\text{MBit/s}$$\n\nZum Kopfrechnen: $2^{10} = 1024 \\approx 1000$, also ist $\\log_2(1001) \\approx 10$.\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 10 MBit/s**: Probe: Das ergäbe sich bei einem SNR von 0 dB $(P_\\text{S}/P_\\text{N} = 1$, $\\log_2(2) = 1)$. Bei 30 dB ist das Signal aber 1000-mal stärker als das Rauschen.\n- **ca. 8 MBit/s**: Probe: Das ergäbe sich erst bei einem SNR von etwa −1,3 dB.\n- **ca. 7 MBit/s**: Probe: Das ergäbe sich erst bei einem SNR von etwa −2 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2711,
+     0.1968,
+     0.0103
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Signal-Rausch-Verhältnis (SNR)",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   },
+   {
+    "box": [
+     0.1198,
+     0.3635,
+     0.1552,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Shannon-Hartley-Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.36
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE420": {
+  "geprueft_von": [],
+  "hash": "cb9a7cf92fbaa246",
+  "md": "**Richtige Antwort: ca. 39 Bit/s**\n\nBei −20 dB ist das Signal 100-mal schwächer als das Rauschen. Trotzdem ist eine Übertragung möglich, nur sehr langsam. Die Shannon-Hartley-Formel liefert für jedes SNR größer als null eine positive Bitrate.\n\n## Lösungsweg\n\n**Schritt 1:** SNR in ein Leistungsverhältnis umrechnen:\n\n$$\\frac{P_\\text{S}}{P_\\text{N}} = 10^{\\frac{-20\\ \\text{dB}}{10\\ \\text{dB}}} = 0{,}01$$\n\n**Schritt 2:** Shannon-Hartley:\n\n$$C = \\frac{B}{1\\ \\text{Hz}} \\cdot \\log_2\\left(1 + \\frac{P_\\text{S}}{P_\\text{N}}\\right) \\frac{\\text{bit}}{\\text{s}} = 2700 \\cdot \\log_2(1{,}01)\\ \\frac{\\text{bit}}{\\text{s}}$$\n\nMit $\\log_2(x) = \\dfrac{\\log_{10}(x)}{\\log_{10}(2)}$:\n\n$$\\log_2(1{,}01) = \\frac{0{,}00432}{0{,}301} \\approx 0{,}01436, \\qquad C \\approx 2700 \\cdot 0{,}01436\\ \\text{Bit/s} \\approx 38{,}8\\ \\text{Bit/s} \\approx 39\\ \\text{Bit/s}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0 Bit/s (Übertragung nicht möglich)**: Ein negativer dB-Wert heißt nur, dass das Verhältnis kleiner als 1 ist. Das Verhältnis 0,01 ist aber größer als null, also ist auch $\\log_2(1{,}01)$ größer als null.\n- **ca. 2,7 kBit/s**: Probe: Das ergäbe sich bei einem SNR von 0 dB $(P_\\text{S}/P_\\text{N} = 1$, $\\log_2(2) = 1)$, nicht bei −20 dB.\n- **ca. 5,4 kBit/s**: Probe: Dafür müsste $\\log_2(1 + P_\\text{S}/P_\\text{N}) = 2$ sein, also $P_\\text{S}/P_\\text{N} = 3$. Das sind etwa +4,8 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2711,
+     0.1968,
+     0.0103
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Signal-Rausch-Verhältnis (SNR)",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   },
+   {
+    "box": [
+     0.1198,
+     0.3635,
+     0.1552,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Shannon-Hartley-Gesetz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.36
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF103": {
+  "geprueft_von": [],
+  "hash": "2db6fce35449418a",
+  "md": "**Richtige Antwort: S9+4 dB**\n\nDie zehnfache Leistung kommt beim Empfänger als 10 dB mehr an. Eine S-Stufe entspricht 6 dB, Werte über S9 werden in dB über S9 angegeben.\n\n## Lösungsweg\n\n**Schritt 1:** Leistungserhöhung in dB:\n\n$$g = 10 \\cdot \\lg\\left(\\frac{100\\ \\text{W}}{10\\ \\text{W}}\\right)\\ \\text{dB} = 10 \\cdot \\lg(10)\\ \\text{dB} = 10\\ \\text{dB}$$\n\n**Schritt 2:** Auf das S-Meter übertragen: Die ersten 6 dB bringen die Anzeige von S8 auf S9. Die restlichen $10\\ \\text{dB} - 6\\ \\text{dB} = 4\\ \\text{dB}$ kommen über S9 hinzu. Die Anzeige steigt also auf S9+4 dB.\n\n## Warum die anderen Antworten falsch sind\n\n- **S9**: Probe: Das wäre nur eine S-Stufe, also 6 dB mehr. Dafür genügt die vierfache Leistung (40 W statt 100 W).\n- **S9+7 dB**: Probe: Das wären $6 + 7 = 13\\ \\text{dB}$ mehr, also die 20-fache Leistung (200 W statt 100 W).\n- **S9+9 dB**: Probe: Das wären $6 + 9 = 15\\ \\text{dB}$ mehr, also etwa die 32-fache Leistung (rund 320 W statt 100 W).\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation S-Meter Readings",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=105"
+   },
+   {
+    "text": "Wikipedia: S-Meter, Abschnitt Technische Spezifizierung",
+    "url": "https://de.wikipedia.org/wiki/S-Meter#Technische_Spezifizierung"
+   },
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF104": {
+  "geprueft_von": [],
+  "hash": "f2dea37957ce9aea",
+  "md": "**Richtige Antwort: 100-fach**\n\nMan zählt zusammen, um wie viele dB die Anzeige gestiegen ist, und rechnet diesen Pegel in ein Leistungsverhältnis um. Eine S-Stufe entspricht 6 dB, Werte über S9 werden in dB über S9 angegeben.\n\n## Lösungsweg\n\n**Schritt 1:** Pegelanstieg: Von S7 bis S9 sind es 2 S-Stufen, dazu kommen 8 dB über S9:\n\n$$2 \\cdot 6\\ \\text{dB} + 8\\ \\text{dB} = 20\\ \\text{dB}$$\n\n**Schritt 2:** In ein Leistungsverhältnis umrechnen:\n\n$$\\frac{P_2}{P_1} = 10^{\\frac{20\\ \\text{dB}}{10\\ \\text{dB}}} = 10^2 = 100$$\n\n## Warum die anderen Antworten falsch sind\n\n- **20-fach**: Hier wurde der Pegel von 20 dB direkt als Faktor genommen. Dezibel sind ein logarithmisches Maß, 20 dB bedeuten den Faktor 100.\n- **10-fach**: Das ist das *Spannungs*verhältnis zu 20 dB, denn für Spannungen gilt $20 \\cdot \\lg$. Die Spannung am Empfängereingang steigt auf das 10-fache, die Leistung auf das 100-fache.\n- **120-fach**: Probe: $10 \\cdot \\lg(120)\\ \\text{dB} \\approx 20{,}8\\ \\text{dB}$. Das S-Meter müsste dann etwa S9+8,8 dB anzeigen, nicht S9+8 dB.\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation S-Meter Readings",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=105"
+   },
+   {
+    "text": "Wikipedia: S-Meter, Abschnitt Technische Spezifizierung",
+    "url": "https://de.wikipedia.org/wiki/S-Meter#Technische_Spezifizierung"
+   },
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF105": {
+  "geprueft_von": [],
+  "hash": "3329904ebd785ee5",
+  "md": "**Richtige Antwort: 25 μV**\n\nEine S-Stufe entspricht 6 dB. 6 dB weniger bedeuten die halbe Spannung.\n\n## Lösungsweg\n\n**Schritt 1:** Von S9 auf S8 ist eine S-Stufe, also −6 dB.\n\n**Schritt 2:** −6 dB entsprechen laut Pegeltabelle dem Spannungsverhältnis 0,5:\n\n$$U_\\text{S8} = 0{,}5 \\cdot 50\\ \\mu\\text{V} = 25\\ \\mu\\text{V}$$\n\n**Probe:** $20 \\cdot \\lg\\left(\\dfrac{25\\ \\mu\\text{V}}{50\\ \\mu\\text{V}}\\right)\\ \\text{dB} \\approx -6\\ \\text{dB}$.\n\n## Warum die anderen Antworten falsch sind\n\nGefragt ist ein Spannungsverhältnis, also gilt $20 \\cdot \\lg$:\n\n- **40 μV**: Probe: $20 \\cdot \\lg(40/50)\\ \\text{dB} \\approx -1{,}9\\ \\text{dB}$. Das ist weniger als ein Drittel einer S-Stufe.\n- **37 μV**: Probe: $20 \\cdot \\lg(37/50)\\ \\text{dB} \\approx -2{,}6\\ \\text{dB}$. Das ist weniger als eine halbe S-Stufe.\n- **30 μV**: Probe: $20 \\cdot \\lg(30/50)\\ \\text{dB} \\approx -4{,}4\\ \\text{dB}$. Auch das ist weniger als eine ganze S-Stufe von 6 dB.\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 104: Technical Recommendation S-Meter Readings",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=105"
+   },
+   {
+    "text": "Wikipedia: S-Meter, Abschnitt Technische Spezifizierung",
+    "url": "https://de.wikipedia.org/wiki/S-Meter#Technische_Spezifizierung"
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
  },
  "2024_AF115": {
   "geprueft_von": [],
@@ -1170,6 +3034,55 @@
   "rechnung_geprueft": true,
   "status": "entwurf",
   "typ": "rechnung"
+ },
+ "2024_AF206": {
+  "geprueft_von": [],
+  "hash": "2e88fe5206f20c10",
+  "md": "**Richtige Antwort: SSB: 2,7 kHz; RTTY: 500 Hz; FM: 12 kHz**\n\nDas ZF-Filter soll das gewünschte Signal ganz durchlassen, aber nicht breiter sein, damit Nachbarsignale draußen bleiben. Die passenden Werte stehen im IARU-Bandplan als größte Bandbreiten der Betriebsarten:\n\n- **SSB-Sprechfunk: 2,7 kHz.** Das ist die größte Bandbreite in den SSB-Bereichen.\n- **RTTY: 500 Hz.** RTTY zählt zu den Schmalbandverfahren bis 500 Hz, wie Telegrafie.\n- **FM-Sprechfunk: 12 kHz.** Das ist die größte Bandbreite in den FM-Bereichen auf 2 m.\n\n## Warum die anderen Antworten falsch sind\n\n- **SSB: 6 kHz; RTTY: 1,5 kHz; FM: 12 kHz**: Für SSB und RTTY ist das Filter viel zu breit. Es ließe neben dem gewünschten Signal auch benachbarte Stationen durch.\n- **SSB: 2,7 kHz; RTTY: 340 Hz; FM: 3,6 kHz**: 3,6 kHz ist für FM viel zu schmal. Nach der Carson-Formel ist ein FM-Signal etwa $2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max})$ breit. Bei Sprache bis etwa 3 kHz sind das schon ohne Hub 6 kHz. Ein 3,6-kHz-Filter würde einen großen Teil davon abschneiden.\n- **SSB: 3,6 kHz; RTTY: 170 Hz; FM: 25 kHz**: 170 Hz ist nur der Abstand der beiden RTTY-Töne. Ein so schmales Filter lässt die Töne bestenfalls an seinen Rändern durch. 25 kHz für FM sind doppelt so breit wie der Bandplan vorsieht, und auch 3,6 kHz für SSB sind breiter als nötig.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Trennschärfe II",
+    "url": "https://50ohm.de/A_trennschaerfe_2.html"
+   },
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.1979,
+     0.0165
+    ],
+    "hilfsmittel_bild": 11,
+    "text": "Hilfsmittel S. 9: IARU Bandplan 2m",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   },
+   {
+    "text": "IARU Region 1 HF Band Plan, Definitions: Narrow band modes",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/06/hf_r1_bandplan.pdf#page=3"
+   },
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   },
+   {
+    "text": "IARU Region 1 VHF Handbook 10.03, S. 118: Technical Recommendation FM.1 (NF-Band bis 3 kHz)",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf#page=119"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis",
+  "unsicher": "Begründung gegen RTTY 170 Hz und 340 Hz ist eigene Schlussfolgerung"
  },
  "2024_AF215": {
   "geprueft_von": [],
@@ -1318,6 +3231,222 @@
   "typ": "verstaendnis",
   "unsicher": "Gate-Spannung und MOSFET-Typ aus dem Schaltbild gelesen"
  },
+ "2024_AF608": {
+  "geprueft_von": [],
+  "hash": "8a5ba72e87d0d644",
+  "md": "**Richtige Antwort: 256**\n\nJedes Bit kann 0 oder 1 sein. Mit $n$ Bit gibt es $2^n$ verschiedene Kombinationen. Jeder Kombination ordnet der A/D-Umsetzer einen Bereich von Eingangswerten zu.\n\n## Lösungsweg\n\n$$2^8 = 256$$\n\nDer Wert steht auch in der Tabelle der Zweierpotenzen in den Hilfsmitteln (Zeile 8 Bit).\n\n## Warum die anderen Antworten falsch sind\n\n- **8**: Das ist nur die Zahl der Bit, nicht die Zahl der möglichen Werte.\n- **64**: Das ist $2^6$, also die Zahl der Werte bei 6 Bit.\n- **1024**: Das ist $2^{10}$, also die Zahl der Werte bei 10 Bit.\n",
+  "quellen": [
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: A/D- und D/A-Umsetzung",
+    "url": "https://50ohm.de/A_dac_adc.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF609": {
+  "geprueft_von": [],
+  "hash": "6ca293f0f2de5af4",
+  "md": "**Richtige Antwort: 1024**\n\nJedes Bit kann 0 oder 1 sein. Mit $n$ Bit gibt es $2^n$ verschiedene Eingangswerte. Ein idealer D/A-Umsetzer erzeugt zu jedem davon einen eigenen Ausgangswert.\n\n## Lösungsweg\n\n$$2^{10} = 1024$$\n\nDer Wert steht auch in der Tabelle der Zweierpotenzen in den Hilfsmitteln (Zeile 10 Bit).\n\n## Warum die anderen Antworten falsch sind\n\n- **10**: Das ist nur die Zahl der Bit, nicht die Zahl der möglichen Werte.\n- **100**: Das ist $10^2$, keine Zweierpotenz. Mit Bits ergeben sich nur Zweierpotenzen: $2^6 = 64$, $2^7 = 128$, …\n- **256**: Das ist $2^8$, also die Zahl der Werte bei 8 Bit.\n",
+  "quellen": [
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: A/D- und D/A-Umsetzung",
+    "url": "https://50ohm.de/A_dac_adc.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF610": {
+  "geprueft_von": [],
+  "hash": "17fcb2c1e3b061cf",
+  "md": "**Richtige Antwort: ca. 4 mV**\n\nMit 8 Bit kann der D/A-Umsetzer $2^8 = 256$ verschiedene Spannungen erzeugen. Arbeitet er linear, teilt er den Wertebereich von 1 V in gleich große Stufen.\n\n## Lösungsweg\n\n$$\\Delta U = \\frac{1\\ \\text{V}}{2^8} = \\frac{1\\ \\text{V}}{256} \\approx 3{,}9\\ \\text{mV} \\approx 4\\ \\text{mV}$$\n\nGenau genommen liegen zwischen 256 Werten nur 255 Stufen. Mit $1\\ \\text{V} / 255 \\approx 3{,}92\\ \\text{mV}$ ergibt sich aber ebenfalls ca. 4 mV.\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 1 mV**: Probe: $1\\ \\text{V} / 2^{10} = 1\\ \\text{V} / 1024 \\approx 0{,}98\\ \\text{mV}$. Das wäre die Schrittweite eines 10-Bit-Umsetzers.\n- **ca. 2 mV**: Probe: $1\\ \\text{V} / 2^9 = 1\\ \\text{V} / 512 \\approx 1{,}95\\ \\text{mV}$. Das wäre die Schrittweite eines 9-Bit-Umsetzers.\n- **ca. 8 mV**: Probe: $1\\ \\text{V} / 2^7 = 1\\ \\text{V} / 128 \\approx 7{,}8\\ \\text{mV}$. Das wäre die Schrittweite eines 7-Bit-Umsetzers.\n",
+  "quellen": [
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: A/D- und D/A-Umsetzung",
+    "url": "https://50ohm.de/A_dac_adc.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF611": {
+  "geprueft_von": [],
+  "hash": "62036b6fc4ff9a9b",
+  "md": "**Richtige Antwort: ca. 1 mV**\n\nEin D/A-Umsetzer mit 10 Bit kann $2^{10} = 1024$ verschiedene Spannungen ausgeben. Arbeitet er linear, liegen diese Stufen gleichmäßig verteilt zwischen 0 V und 1 V. Zwischen 1024 Stufen liegen 1023 gleich große Schritte.\n\n## Lösungsweg\n\n**Schritt 1:** Zahl der Stufen (Zweierpotenzen):\n\n$$N = 2^{10} = 1024$$\n\n**Schritt 2:** Den Wertebereich auf die $N - 1 = 1023$ Schritte verteilen:\n\n$$\\Delta U = \\frac{1\\ \\text{V}}{1023} \\approx 0{,}98\\ \\text{mV} \\approx 1\\ \\text{mV}$$\n\nOb man durch 1023 oder durch 1024 teilt, macht hier kaum einen Unterschied: Beides ergibt ungefähr 1 mV.\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 10 mV**: Mit Schritten von 10 mV gäbe es zwischen 0 V und 1 V nur etwa 100 Schritte $(1\\ \\text{V} / 10\\ \\text{mV} = 100)$. Ein 10-Bit-Umsetzer hat aber 1024 Stufen.\n- **ca. 0,1 V**: Mit Schritten von 0,1 V gäbe es nur 10 Schritte $(1\\ \\text{V} / 0{,}1\\ \\text{V} = 10)$.\n- **ca. 1 V**: Dann gäbe es nur zwei Stufen, 0 V und 1 V. Das entspricht einem Umsetzer mit 1 Bit $(2^1 = 2)$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.7246,
+     0.1916,
+     0.1069,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zweierpotenzen",
+    "w": 0.5,
+    "x": 0.7,
+    "y": 0.18
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: A/D- und D/A-Umsetzung",
+    "url": "https://50ohm.de/A_dac_adc.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF619": {
+  "geprueft_von": [],
+  "hash": "ddc203af84faba16",
+  "md": "**Richtige Antwort: 9600 Samples/s**\n\nNach dem Abtasttheorem muss die Abtastrate mehr als doppelt so hoch sein wie die höchste Frequenz im Signal. Sonst entstehen Alias-Effekte. Das Sprachsignal reicht bis 4 kHz, also muss die Abtastrate über 8000 Samples/s liegen. Von den angebotenen Werten liegt nur 9600 Samples/s darüber.\n\n## Lösungsweg\n\nAbtasttheorem mit $f_\\text{max} = 4\\ \\text{kHz}$:\n\n$$f_\\text{abtast} > 2 \\cdot f_\\text{max} = 2 \\cdot 4000\\ \\text{Hz} = 8000\\ \\text{Samples/s}$$\n\nDie angebotenen Abtastraten 4800, 4000 und 2400 Samples/s liegen alle unter 8000 Samples/s. Nur 9600 Samples/s erfüllt die Bedingung und ist damit die kleinste Abtastrate unter den Antworten, die Alias-Effekte vermeidet.\n\n## Warum die anderen Antworten falsch sind\n\n- **4800 Samples/s**: Damit ließen sich nur Frequenzen unter 2400 Hz $(4800 / 2)$ eindeutig abtasten. Das Signal reicht aber bis 4000 Hz.\n- **4000 Samples/s**: Damit ließen sich nur Frequenzen unter 2000 Hz $(4000 / 2)$ eindeutig abtasten.\n- **2400 Samples/s**: Damit ließen sich nur Frequenzen unter 1200 Hz $(2400 / 2)$ eindeutig abtasten.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.4347,
+     0.0944,
+     0.0077
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Abtasttheorem",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.43
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Abtasttheorem",
+    "url": "https://50ohm.de/A_abtasttheorem.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF634": {
+  "geprueft_von": [],
+  "hash": "b6b6ee89543fa60d",
+  "md": "**Richtige Antwort: −24 kHz und +24 kHz.**\n\nEin einzelnes, reelles Signal mit der Abtastrate $f_\\text{S}$ kann nach dem Abtasttheorem nur Frequenzen unter $f_\\text{S}/2$ eindeutig abbilden. Ein I/Q-Datenstrom stellt einen Frequenzbereich um eine Mittenfrequenz dar: Frequenzen unterhalb der Mittenfrequenz erscheinen als negative, Frequenzen oberhalb als positive Abweichungen. Werden I und Q jeweils mit $f_\\text{S}$ abgetastet, reicht der Bereich von $-f_\\text{S}/2$ bis $+f_\\text{S}/2$. Die gesamte Bandbreite ist damit so groß wie die Abtastrate.\n\n## Lösungsweg\n\n$$\\pm \\frac{f_\\text{S}}{2} = \\pm \\frac{48\\,000\\ \\text{Hz}}{2} = \\pm 24\\ \\text{kHz}$$\n\nDer Datenstrom bildet also den Bereich von −24 kHz bis +24 kHz um die Mittenfrequenz ab, insgesamt 48 kHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **−48 kHz und +48 kHz.**: Dieser Bereich ist 96 kHz breit. Dafür müssten I und Q jeweils mit 96000 Samples/s abgetastet werden.\n- **0 Hz und 96 kHz.**: Auch dieser Bereich ist 96 kHz breit, doppelt so breit wie die Abtastrate von 48000 Samples/s erlaubt.\n- **0 Hz und 6 kHz.**: Dieser Bereich ist nur 6 kHz breit, ein Achtel der möglichen 48 kHz. Gefragt ist der größte eindeutig abbildbare Bereich.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.4347,
+     0.0944,
+     0.0077
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Abtasttheorem",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.43
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Digitale I/Q-Signalverarbeitung",
+    "url": "https://50ohm.de/A_digital_iq.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF635": {
+  "geprueft_von": [],
+  "hash": "a3a22bc8e2928d95",
+  "md": "**Richtige Antwort: −48 kHz und +48 kHz.**\n\nEin einzelnes, reelles Signal mit der Abtastrate $f_\\text{S}$ kann nach dem Abtasttheorem nur Frequenzen unter $f_\\text{S}/2$ eindeutig abbilden. Ein I/Q-Datenstrom stellt einen Frequenzbereich um eine Mittenfrequenz dar: Frequenzen unterhalb der Mittenfrequenz erscheinen als negative, Frequenzen oberhalb als positive Abweichungen. Werden I und Q jeweils mit $f_\\text{S}$ abgetastet, reicht der Bereich von $-f_\\text{S}/2$ bis $+f_\\text{S}/2$. Die gesamte Bandbreite ist damit so groß wie die Abtastrate.\n\n## Lösungsweg\n\n$$\\pm \\frac{f_\\text{S}}{2} = \\pm \\frac{96\\,000\\ \\text{Hz}}{2} = \\pm 48\\ \\text{kHz}$$\n\nDer Datenstrom bildet also den Bereich von −48 kHz bis +48 kHz um die Mittenfrequenz ab, insgesamt 96 kHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **−24 kHz und +24 kHz.**: Dieser Bereich ist nur 48 kHz breit. So viel bildet ein I/Q-Datenstrom mit jeweils 48000 Samples/s ab, also mit der halben Abtastrate.\n- **0 Hz und 192 kHz.**: Dieser Bereich ist 192 kHz breit, doppelt so breit wie die Abtastrate von 96000 Samples/s erlaubt.\n- **0 Hz und 9,6 kHz.**: Dieser Bereich ist nur 9,6 kHz breit, ein Zehntel der möglichen 96 kHz. Gefragt ist der größte eindeutig abbildbare Bereich.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.4347,
+     0.0944,
+     0.0077
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Abtasttheorem",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.43
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Digitale I/Q-Signalverarbeitung",
+    "url": "https://50ohm.de/A_digital_iq.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AF636": {
+  "geprueft_von": [],
+  "hash": "b3c1ac91c91b1c4a",
+  "md": "**Richtige Antwort: −5 MHz und +5 MHz.**\n\nEin einzelnes, reelles Signal mit der Abtastrate $f_\\text{S}$ kann nach dem Abtasttheorem nur Frequenzen unter $f_\\text{S}/2$ eindeutig abbilden. Ein I/Q-Datenstrom stellt einen Frequenzbereich um eine Mittenfrequenz dar: Frequenzen unterhalb der Mittenfrequenz erscheinen als negative, Frequenzen oberhalb als positive Abweichungen. Werden I und Q jeweils mit $f_\\text{S}$ abgetastet, reicht der Bereich von $-f_\\text{S}/2$ bis $+f_\\text{S}/2$. Die gesamte Bandbreite ist damit so groß wie die Abtastrate.\n\n## Lösungsweg\n\n$$\\pm \\frac{f_\\text{S}}{2} = \\pm \\frac{10 \\cdot 10^6\\ \\text{Hz}}{2} = \\pm 5\\ \\text{MHz}$$\n\nDer Datenstrom bildet also den Bereich von −5 MHz bis +5 MHz um die Mittenfrequenz ab, insgesamt 10 MHz. Bei einer Mittenfrequenz von 435 MHz wären das 430 MHz bis 440 MHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **−10 MHz und +10 MHz.**: Dieser Bereich ist 20 MHz breit, doppelt so breit wie die Abtastrate von 10 Millionen Samples/s erlaubt.\n- **0 Hz und 512 kHz.**: Dieser Bereich ist nur 512 kHz breit, also etwa 5 % der möglichen 10 MHz. Gefragt ist der größte eindeutig abbildbare Bereich.\n- **0 Hz und 1024 kHz.**: Dieser Bereich ist nur 1024 kHz breit, also etwa 10 % der möglichen 10 MHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1185,
+     0.4347,
+     0.0944,
+     0.0077
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Abtasttheorem",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.43
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Digitale I/Q-Signalverarbeitung",
+    "url": "https://50ohm.de/A_digital_iq.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AF637": {
   "geprueft_von": [],
   "hash": "0025885f10fcc333",
@@ -1331,6 +3460,166 @@
   "rechnung_geprueft": false,
   "status": "entwurf",
   "typ": "verstaendnis"
+ },
+ "2024_AG101": {
+  "geprueft_von": [],
+  "hash": "8d77e3e9ff060e91",
+  "md": "**Richtige Antwort: Je 5,02 m**\n\nEin Halbwellendipol ist insgesamt $\\lambda/2$ lang und besteht aus zwei gleich langen Drähten. Jeder Draht ist also $\\lambda/4$ lang. Die mechanische Länge ergibt sich, indem man die elektrische Länge mit dem Verkürzungsfaktor malnimmt $(l_\\text{G} = k_\\text{v} \\cdot l_\\text{E})$.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 14,2 MHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{14{,}2 \\cdot 10^6\\ \\text{Hz}} \\approx 21{,}13\\ \\text{m}$$\n\n**Schritt 2:** Gesamtlänge des Dipols mit Verkürzungsfaktor:\n\n$$l = k_\\text{v} \\cdot \\frac{\\lambda}{2} = 0{,}95 \\cdot 10{,}56\\ \\text{m} \\approx 10{,}035\\ \\text{m}$$\n\n**Schritt 3:** Jeder der beiden Drähte ist halb so lang:\n\n$$l_\\text{Draht} = \\frac{10{,}035\\ \\text{m}}{2} \\approx 5{,}02\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **Je 10,56 m**: Das ist die halbe Wellenlänge ohne Verkürzungsfaktor, also die elektrische Gesamtlänge des Dipols. Gefragt ist aber die mechanische Länge jedes einzelnen Drahts.\n- **Je 10,03 m**: Das ist die mechanische Gesamtlänge beider Drähte zusammen (10,035 m), nicht die Länge je Draht.\n- **Je 5,28 m**: Das ist $\\lambda/4$ ohne Verkürzungsfaktor. Jeder Draht muss um den Faktor 0,95 kürzer sein.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verkürzungsfaktor II",
+    "url": "https://50ohm.de/A_verkuerzungsfaktor_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG102": {
+  "geprueft_von": [],
+  "hash": "184c7110e39f00f3",
+  "md": "**Richtige Antwort: Je 10,04 m**\n\nEin Halbwellendipol ist insgesamt $\\lambda/2$ lang und besteht aus zwei gleich langen Drähten. Jeder Draht ist also $\\lambda/4$ lang. Die mechanische Länge ergibt sich, indem man die elektrische Länge mit dem Verkürzungsfaktor malnimmt $(l_\\text{G} = k_\\text{v} \\cdot l_\\text{E})$.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 7,1 MHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{7{,}1 \\cdot 10^6\\ \\text{Hz}} \\approx 42{,}25\\ \\text{m}$$\n\n**Schritt 2:** Gesamtlänge des Dipols mit Verkürzungsfaktor:\n\n$$l = k_\\text{v} \\cdot \\frac{\\lambda}{2} = 0{,}95 \\cdot 21{,}13\\ \\text{m} \\approx 20{,}07\\ \\text{m}$$\n\n**Schritt 3:** Jeder der beiden Drähte ist halb so lang:\n\n$$l_\\text{Draht} = \\frac{20{,}07\\ \\text{m}}{2} \\approx 10{,}04\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **Je 10,56 m**: Das ist $\\lambda/4$ ohne Verkürzungsfaktor. Jeder Draht muss um den Faktor 0,95 kürzer sein.\n- **Je 20,07 m**: Das ist die mechanische Gesamtlänge beider Drähte zusammen, nicht die Länge je Draht.\n- **Je 21,13 m**: Das ist die halbe Wellenlänge ohne Verkürzungsfaktor, also die elektrische Gesamtlänge des Dipols. Gefragt ist aber die mechanische Länge jedes einzelnen Drahts.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verkürzungsfaktor II",
+    "url": "https://50ohm.de/A_verkuerzungsfaktor_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG103": {
+  "geprueft_von": [],
+  "hash": "e5d8d583fd229f4f",
+  "md": "**Richtige Antwort: 7,125 MHz**\n\nDie 20 m sind die mechanische Länge des Drahts. Elektrisch ist der Dipol länger: Aus $k_\\text{v} = \\dfrac{l_\\text{G}}{l_\\text{E}}$ folgt $l_\\text{E} = \\dfrac{l_\\text{G}}{k_\\text{v}}$. Ein Dipol ist resonant, wenn seine elektrische Länge eine halbe Wellenlänge beträgt.\n\n## Lösungsweg\n\n**Schritt 1:** Elektrische Länge:\n\n$$l_\\text{E} = \\frac{l_\\text{G}}{k_\\text{v}} = \\frac{20\\ \\text{m}}{0{,}95} \\approx 21{,}05\\ \\text{m}$$\n\n**Schritt 2:** Das ist die halbe Wellenlänge, also:\n\n$$\\lambda = 2 \\cdot l_\\text{E} \\approx 42{,}11\\ \\text{m}$$\n\n**Schritt 3:** Frequenz:\n\n$$f = \\frac{c_0}{\\lambda} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{42{,}11\\ \\text{m}} \\approx 7{,}125\\ \\text{MHz}$$\n\nDie Antworten liegen nur wenige Prozent auseinander. Deshalb lohnt es sich, ohne grobes Runden zu rechnen.\n\n## Warum die anderen Antworten falsch sind\n\n- **7,500 MHz**: Das ist die Resonanzfrequenz ohne Verkürzungsfaktor: $\\lambda = 2 \\cdot 20\\ \\text{m} = 40\\ \\text{m}$, $f = 300 / 40\\ \\text{MHz} = 7{,}5\\ \\text{MHz}$. Durch den Verkürzungsfaktor ist der Draht elektrisch länger, die Frequenz also niedriger.\n- **6,768 MHz**: Probe: Ein Dipol für 6,768 MHz müsste mechanisch $0{,}95 \\cdot \\frac{300}{6{,}768}\\ \\text{m} / 2 \\approx 21{,}05\\ \\text{m}$ lang sein, nicht 20 m. Diese Frequenz ergibt sich, wenn man den Verkürzungsfaktor zweimal einrechnet $(7{,}5\\ \\text{MHz} \\cdot 0{,}95 \\cdot 0{,}95 \\approx 6{,}77\\ \\text{MHz})$.\n- **7,000 MHz**: Probe: Ein Dipol für 7,0 MHz müsste mechanisch $0{,}95 \\cdot \\frac{300}{7{,}0}\\ \\text{m} / 2 \\approx 20{,}36\\ \\text{m}$ lang sein, nicht 20 m.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verkürzungsfaktor II",
+    "url": "https://50ohm.de/A_verkuerzungsfaktor_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG105": {
+  "geprueft_von": [],
+  "hash": "500dd30cf1453d8b",
+  "md": "**Richtige Antwort: 12,80 m**\n\nErst die Wellenlänge ausrechnen, dann davon fünf Achtel nehmen. Das ist die elektrische Länge. Die mechanische Länge des Drahts ergibt sich, indem man sie mit dem Verkürzungsfaktor malnimmt $(l_\\text{G} = k_\\text{v} \\cdot l_\\text{E})$.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 14,2 MHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{14{,}2 \\cdot 10^6\\ \\text{Hz}} \\approx 21{,}13\\ \\text{m}$$\n\n**Schritt 2:** Elektrische Länge des 5/8-λ-Strahlers:\n\n$$l_\\text{E} = \\frac{5}{8} \\cdot 21{,}13\\ \\text{m} \\approx 13{,}20\\ \\text{m}$$\n\n**Schritt 3:** Mechanische Länge:\n\n$$l_\\text{G} = k_\\text{v} \\cdot l_\\text{E} = 0{,}97 \\cdot 13{,}20\\ \\text{m} \\approx 12{,}80\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **13,20 m**: Das ist die elektrische Länge ohne Verkürzungsfaktor. Der Draht muss um den Faktor 0,97 kürzer sein.\n- **13,61 m**: Hier wurde durch den Verkürzungsfaktor geteilt statt mit ihm malgenommen $(13{,}20\\ \\text{m} / 0{,}97 \\approx 13{,}61\\ \\text{m})$. Der Draht würde dadurch länger statt kürzer.\n- **10,03 m**: Probe: Mit dem Verkürzungsfaktor entsprächen 10,03 m nur etwa $0{,}49\\,\\lambda$ $(10{,}03\\ \\text{m} / (0{,}97 \\cdot 21{,}13\\ \\text{m}))$, also ungefähr einer halben Wellenlänge statt fünf Achteln.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verkürzungsfaktor II",
+    "url": "https://50ohm.de/A_verkuerzungsfaktor_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
  },
  "2024_AG116": {
   "geprueft_von": [],
@@ -1370,6 +3659,33 @@
     "w": 0.85,
     "x": 0.12,
     "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG118": {
+  "geprueft_von": [],
+  "hash": "091d3a442ba49ac7",
+  "md": "**Richtige Antwort: 43,10 m**\n\nDer Draht einer Delta-Loop ist eine ganze Wellenlänge lang. Bei Ganzwellen-Schleifenantennen gibt es statt eines Verkürzungsfaktors einen Korrekturfaktor größer als 1: Der Draht muss etwas länger sein als die Wellenlänge im Freiraum. Deshalb wird die Wellenlänge mit 1,02 malgenommen.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 7,1 MHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{7{,}1 \\cdot 10^6\\ \\text{Hz}} \\approx 42{,}25\\ \\text{m}$$\n\n**Schritt 2:** Drahtlänge mit Korrekturfaktor:\n\n$$l = 1{,}02 \\cdot 42{,}25\\ \\text{m} \\approx 43{,}10\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **42,25 m**: Das ist die Wellenlänge ohne Korrekturfaktor. Sie liegt nur 2 % unter dem richtigen Wert, deshalb hier genau rechnen.\n- **21,55 m**: Das ist die halbe Wellenlänge mit Korrekturfaktor $(1{,}02 \\cdot 21{,}13\\ \\text{m})$. Die Delta-Loop ist aber eine Ganzwellenschleife.\n- **21,12 m**: Das ist die halbe Wellenlänge ohne Korrekturfaktor.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verkürzungsfaktor II",
+    "url": "https://50ohm.de/A_verkuerzungsfaktor_2.html"
    }
   ],
   "rechnung_geprueft": true,
@@ -1429,6 +3745,535 @@
   "typ": "verstaendnis",
   "unsicher": "Endspeisung mit Harmonischen ohne eigene Quelle, aus dem Bild abgeleitet"
  },
+ "2024_AG211": {
+  "geprueft_von": [],
+  "hash": "145f79a3463616b7",
+  "md": "**Richtige Antwort: ca. 65 bis 75 Ohm**\n\nEin mittengespeister Halbwellendipol hat im freien Raum einen Fußpunktwiderstand von etwa 73 Ω. In der Praxis beeinflusst der Erdboden diesen Wert, besonders bei geringer Aufbauhöhe. Ab etwa einer Wellenlänge Höhe nähert sich der Widerstand wieder dem Freiraumwert. Je nach genauer Höhe und Umgebung liegt er dann bei etwa 65 bis 75 Ω.\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 30 Ohm**: So niedrig ist der Fußpunktwiderstand einer Groundplane-Antenne (etwa 30 bis 50 Ω). Bei ihr ersetzt die Erde einen der beiden Dipolschenkel, der Widerstand ist dadurch etwa halb so groß wie beim Dipol.\n- **ca. 120 Ohm**: Das liegt weit über dem Freiraumwert von etwa 73 Ω. Selbst bei geringer Aufbauhöhe bewegt sich der Fußpunktwiderstand eines Dipols nur etwa zwischen 40 Ω und 90 Ω.\n- **ca. 240 bis 300 Ohm**: Das ist der Fußpunktwiderstand eines Faltdipols. Durch die gefaltete Bauweise ist er etwa viermal so hoch wie beim gestreckten Dipol.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Fußpunktimpedanz II",
+    "url": "https://50ohm.de/A_fusspunktimpedanz_2.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Fußpunktimpedanz I",
+    "url": "https://50ohm.de/E_fusspunktimpedanz_1.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG215": {
+  "geprueft_von": [],
+  "hash": "a9260a5c328fb62e",
+  "md": "**Richtige Antwort: 10 W**\n\nDie ERP bezieht sich auf den Halbwellendipol. In Hauptrichtung kommt der Gewinn von 10 dB zur Sendeleistung dazu. Das Vor-Rück-Verhältnis gibt an, um wie viel schwächer die Antenne nach hinten strahlt als nach vorn: hier um 20 dB. Da die Antenne direkt gespeist wird, gibt es keine Kabelverluste $(a = 0\\ \\text{dB})$.\n\n## Lösungsweg\n\n**Schritt 1:** Gewinn nach hinten, bezogen auf den Dipol:\n\n$$g_\\text{rück} = g_\\text{d} - \\text{VRV} = 10\\ \\text{dB} - 20\\ \\text{dB} = -10\\ \\text{dB}$$\n\n**Schritt 2:** ERP nach hinten (−10 dB entspricht laut Pegeltabelle dem Faktor 0,1):\n\n$$P_\\text{ERP,rück} = P_\\text{S} \\cdot 10^{\\frac{-10\\ \\text{dB}}{10\\ \\text{dB}}} = 100\\ \\text{W} \\cdot 0{,}1 = 10\\ \\text{W}$$\n\n**Gegenprobe:** Nach vorn sind es $100\\ \\text{W} \\cdot 10 = 1000\\ \\text{W}$ ERP. 20 dB weniger, also ein Hundertstel davon, sind 10 W.\n\n## Warum die anderen Antworten falsch sind\n\n- **1 W**: Das ergibt sich, wenn man von den 100 W nur die 20 dB Vor-Rück-Verhältnis abzieht und den Gewinn weglässt. Das Vor-Rück-Verhältnis bezieht sich aber auf die Hauptrichtung, in der der Gewinn schon enthalten ist.\n- **0,1 W**: Das ergibt sich, wenn man den Gewinn abzieht statt addiert: $100\\ \\text{W} \\cdot 10^{-30/10} = 0{,}1\\ \\text{W}$.\n- **100 W**: Probe: Bei 1000 W ERP nach vorn und 100 W nach hinten wäre das Vor-Rück-Verhältnis nur 10 dB, nicht 20 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4723,
+     0.0242,
+     0.0074
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: ERP",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Vor-/Rückverhältnis",
+    "url": "https://50ohm.de/A_vor_rueck_verhaeltnis.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG216": {
+  "geprueft_von": [],
+  "hash": "a04a77ddc44564e7",
+  "md": "**Richtige Antwort: 0,6 W**\n\nDie ERP bezieht sich auf den Halbwellendipol. In Hauptrichtung kommt der Gewinn von 15 dB zur Sendeleistung dazu. Das Vor-Rück-Verhältnis gibt an, um wie viel schwächer die Antenne nach hinten strahlt als nach vorn: hier um 25 dB. Da die Antenne direkt gespeist wird, gibt es keine Kabelverluste $(a = 0\\ \\text{dB})$.\n\n## Lösungsweg\n\n**Schritt 1:** Gewinn nach hinten, bezogen auf den Dipol:\n\n$$g_\\text{rück} = g_\\text{d} - \\text{VRV} = 15\\ \\text{dB} - 25\\ \\text{dB} = -10\\ \\text{dB}$$\n\n**Schritt 2:** ERP nach hinten (−10 dB entspricht laut Pegeltabelle dem Faktor 0,1):\n\n$$P_\\text{ERP,rück} = P_\\text{S} \\cdot 10^{\\frac{-10\\ \\text{dB}}{10\\ \\text{dB}}} = 6\\ \\text{W} \\cdot 0{,}1 = 0{,}6\\ \\text{W}$$\n\n**Gegenprobe:** Nach vorn sind es $6\\ \\text{W} \\cdot 10^{1{,}5} \\approx 190\\ \\text{W}$ ERP. 25 dB weniger (Faktor $10^{2{,}5} \\approx 316$) ergeben $190\\ \\text{W} / 316 \\approx 0{,}6\\ \\text{W}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,019 W**: Das ergibt sich, wenn man von den 6 W nur die 25 dB Vor-Rück-Verhältnis abzieht und den Gewinn weglässt: $6\\ \\text{W} \\cdot 10^{-2{,}5} \\approx 0{,}019\\ \\text{W}$. Das Vor-Rück-Verhältnis bezieht sich aber auf die Hauptrichtung, in der der Gewinn schon enthalten ist.\n- **60 W**: Hier wurde mit +10 dB statt −10 dB gerechnet: $6\\ \\text{W} \\cdot 10 = 60\\ \\text{W}$. Nach hinten strahlt die Antenne aber schwächer als nach vorn und hier auch schwächer als ein Dipol.\n- **0,19 W**: Probe: 0,19 W sind 15 dB weniger als 6 W. Mit 15 dB Gewinn hieße das ein Vor-Rück-Verhältnis von 30 dB statt 25 dB.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4723,
+     0.0242,
+     0.0074
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: ERP",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Vor-/Rückverhältnis",
+    "url": "https://50ohm.de/A_vor_rueck_verhaeltnis.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG223": {
+  "geprueft_von": [],
+  "hash": "b4b88823323bc0ef",
+  "md": "**Richtige Antwort: 5/8 $\\lambda$**\n\nEine gegen Erde erregte Vertikalantenne strahlt umso mehr Leistung flach zum Horizont, je länger sie ist, bis zu einer Länge von etwa 5/8 λ. Dort ist die flache Abstrahlung am stärksten. Wird der Strahler noch länger, wächst eine Strahlungskeule, die steil nach oben in den Himmel zeigt, und die flache Abstrahlung nimmt schnell ab.\n\nEin 5/8-λ-Strahler ist allerdings nicht resonant. Er wird meist mit einer Spule am Fußpunkt elektrisch auf 3/4 λ verlängert und so angepasst.\n\n## Warum die anderen Antworten falsch sind\n\n- **$\\lambda$/4**: Ein λ/4-Strahler ist resonant und sehr verbreitet. Er strahlt aber weniger Leistung flach ab als ein 5/8-λ-Strahler. Resonanz allein sagt nichts über eine flache Abstrahlung aus.\n- **$\\lambda$/2**: Auch mit λ/2 ist die flache Abstrahlung noch schwächer als mit 5/8 λ. Erst bei 5/8 λ wird sie am stärksten.\n- **3/4 $\\lambda$**: Diese Länge liegt über 5/8 λ. Ein Teil der Leistung geht dann in die steil nach oben gerichtete Keule, die flache Abstrahlung ist schwächer.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Antennenformen III",
+    "url": "https://50ohm.de/A_antennenformen_3.html"
+   },
+   {
+    "text": "Wikipedia (englisch): Monopole antenna, Abschnitt Radiation pattern",
+    "url": "https://en.wikipedia.org/wiki/Monopole_antenna#Radiation_pattern"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG226": {
+  "geprueft_von": [],
+  "hash": "e44386e1e3c7083a",
+  "md": "**Richtige Antwort: 25,1 dBi**\n\nDen Gewinn eines Parabolspiegels liefert die Formel aus den Hilfsmitteln:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left[\\left(\\frac{\\pi \\cdot d}{\\lambda}\\right)^2 \\cdot \\eta\\right]\\ \\text{dB}$$\n\nDafür braucht man die Wellenlänge, und Durchmesser und Wellenlänge müssen in derselben Einheit stehen.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 5,7 GHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{5{,}7 \\cdot 10^9\\ \\text{Hz}} \\approx 0{,}0526\\ \\text{m}$$\n\n**Schritt 2:** Verhältnis von Umfang zu Wellenlänge, mit $d = 0{,}30\\ \\text{m}$:\n\n$$\\frac{\\pi \\cdot d}{\\lambda} = \\frac{\\pi \\cdot 0{,}30\\ \\text{m}}{0{,}0526\\ \\text{m}} \\approx 17{,}9$$\n\n**Schritt 3:** Quadrieren, mit $\\eta = 1$ malnehmen und in dB umrechnen:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left(17{,}9^2 \\cdot 1\\right)\\ \\text{dB} \\approx 10 \\cdot \\log_{10}\\left(320{,}7\\right)\\ \\text{dB} \\approx 25{,}1\\ \\text{dBi}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **12,5 dBi**: Hier fehlt das Quadrat: $10 \\cdot \\log_{10}(17{,}9) \\approx 12{,}5\\ \\text{dB}$, genau die Hälfte des richtigen dB-Werts.\n- **28,1 dBi**: Probe: Diesen Gewinn hätte bei 5,7 GHz und $\\eta = 1$ ein Spiegel mit etwa 43 cm Durchmesser, nicht 30 cm.\n- **16,8 dBi**: Probe: Diesen Gewinn hätte bei 5,7 GHz und $\\eta = 1$ ein Spiegel mit etwa 12 cm Durchmesser, nicht 30 cm.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.6505,
+     0.144,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Parabolspiegelantenne",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.65
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG227": {
+  "geprueft_von": [],
+  "hash": "ef141813cfecda99",
+  "md": "**Richtige Antwort: 33,6 dBi**\n\nDen Gewinn eines Parabolspiegels liefert die Formel aus den Hilfsmitteln:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left[\\left(\\frac{\\pi \\cdot d}{\\lambda}\\right)^2 \\cdot \\eta\\right]\\ \\text{dB}$$\n\nDafür braucht man die Wellenlänge, und Durchmesser und Wellenlänge müssen in derselben Einheit stehen.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 5,7 GHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{5{,}7 \\cdot 10^9\\ \\text{Hz}} \\approx 0{,}0526\\ \\text{m}$$\n\n**Schritt 2:** Verhältnis von Umfang zu Wellenlänge, mit $d = 0{,}80\\ \\text{m}$:\n\n$$\\frac{\\pi \\cdot d}{\\lambda} = \\frac{\\pi \\cdot 0{,}80\\ \\text{m}}{0{,}0526\\ \\text{m}} \\approx 47{,}8$$\n\n**Schritt 3:** Quadrieren, mit $\\eta = 1$ malnehmen und in dB umrechnen:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left(47{,}8^2 \\cdot 1\\right)\\ \\text{dB} \\approx 10 \\cdot \\log_{10}\\left(2280\\right)\\ \\text{dB} \\approx 33{,}6\\ \\text{dBi}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **16,8 dBi**: Hier fehlt das Quadrat: $10 \\cdot \\log_{10}(47{,}8) \\approx 16{,}8\\ \\text{dB}$, genau die Hälfte des richtigen dB-Werts.\n- **36,4 dBi**: Probe: Diesen Gewinn hätte bei 5,7 GHz und $\\eta = 1$ ein Spiegel mit etwa 1,11 m Durchmesser, nicht 80 cm.\n- **21,8 dBi**: Probe: Diesen Gewinn hätte bei 5,7 GHz und $\\eta = 1$ ein Spiegel mit etwa 21 cm Durchmesser, nicht 80 cm.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.6505,
+     0.144,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Parabolspiegelantenne",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.65
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG228": {
+  "geprueft_von": [],
+  "hash": "6135a1fe25bcbd9d",
+  "md": "**Richtige Antwort: 38,8 dBi**\n\nDen Gewinn eines Parabolspiegels liefert die Formel aus den Hilfsmitteln:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left[\\left(\\frac{\\pi \\cdot d}{\\lambda}\\right)^2 \\cdot \\eta\\right]\\ \\text{dB}$$\n\nDafür braucht man die Wellenlänge, und Durchmesser und Wellenlänge müssen in derselben Einheit stehen.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 10,4 GHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{10{,}4 \\cdot 10^9\\ \\text{Hz}} \\approx 0{,}0288\\ \\text{m}$$\n\n**Schritt 2:** Verhältnis von Umfang zu Wellenlänge, mit $d = 0{,}80\\ \\text{m}$:\n\n$$\\frac{\\pi \\cdot d}{\\lambda} = \\frac{\\pi \\cdot 0{,}80\\ \\text{m}}{0{,}0288\\ \\text{m}} \\approx 87{,}1$$\n\n**Schritt 3:** Quadrieren, mit $\\eta = 1$ malnehmen und in dB umrechnen:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left(87{,}1^2 \\cdot 1\\right)\\ \\text{dB} \\approx 10 \\cdot \\log_{10}\\left(7591\\right)\\ \\text{dB} \\approx 38{,}8\\ \\text{dBi}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **19,4 dBi**: Hier fehlt das Quadrat: $10 \\cdot \\log_{10}(87{,}1) \\approx 19{,}4\\ \\text{dB}$, genau die Hälfte des richtigen dB-Werts.\n- **42,4 dBi**: Probe: Diesen Gewinn hätte bei 10,4 GHz und $\\eta = 1$ ein Spiegel mit etwa 1,21 m Durchmesser, nicht 80 cm.\n- **25,2 dBi**: Probe: Diesen Gewinn hätte bei 10,4 GHz und $\\eta = 1$ ein Spiegel mit etwa 17 cm Durchmesser, nicht 80 cm.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.6505,
+     0.144,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Parabolspiegelantenne",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.65
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG229": {
+  "geprueft_von": [],
+  "hash": "3c24e29df7b56b84",
+  "md": "**Richtige Antwort: 42,3 dBi**\n\nDen Gewinn eines Parabolspiegels liefert die Formel aus den Hilfsmitteln:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left[\\left(\\frac{\\pi \\cdot d}{\\lambda}\\right)^2 \\cdot \\eta\\right]\\ \\text{dB}$$\n\nDafür braucht man die Wellenlänge, und Durchmesser und Wellenlänge müssen in derselben Einheit stehen.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 10,4 GHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{10{,}4 \\cdot 10^9\\ \\text{Hz}} \\approx 0{,}0288\\ \\text{m}$$\n\n**Schritt 2:** Verhältnis von Umfang zu Wellenlänge, mit $d = 1{,}20\\ \\text{m}$:\n\n$$\\frac{\\pi \\cdot d}{\\lambda} = \\frac{\\pi \\cdot 1{,}20\\ \\text{m}}{0{,}0288\\ \\text{m}} \\approx 130{,}7$$\n\n**Schritt 3:** Quadrieren, mit $\\eta = 1$ malnehmen und in dB umrechnen:\n\n$$g_\\text{i} = 10 \\cdot \\log_{10}\\left(130{,}7^2 \\cdot 1\\right)\\ \\text{dB} \\approx 10 \\cdot \\log_{10}\\left(17\\,080\\right)\\ \\text{dB} \\approx 42{,}3\\ \\text{dBi}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **21,2 dBi**: Hier fehlt das Quadrat: $10 \\cdot \\log_{10}(130{,}7) \\approx 21{,}2\\ \\text{dB}$, genau die Hälfte des richtigen dB-Werts.\n- **25,9 dBi**: Probe: Diesen Gewinn hätte bei 10,4 GHz und $\\eta = 1$ ein Spiegel mit etwa 18 cm Durchmesser, nicht 120 cm.\n- **50,5 dBi**: Probe: Diesen Gewinn hätte bei 10,4 GHz und $\\eta = 1$ ein Spiegel mit etwa 3,08 m Durchmesser, nicht 120 cm.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.6505,
+     0.144,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Parabolspiegelantenne",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.65
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG305": {
+  "geprueft_von": [],
+  "hash": "72828efbeacfe8a6",
+  "md": "**Richtige Antwort: ca. 635 Ohm**\n\nDer Wellenwiderstand einer symmetrischen Zweidrahtleitung hängt vom Mittenabstand $a$ der Leiter, ihrem Durchmesser $d$ und dem Dielektrikum ab:\n\n$$Z = \\frac{120\\ \\Omega}{\\sqrt{\\varepsilon_\\text{r}}} \\cdot \\ln\\left(\\frac{2 \\cdot a}{d}\\right)$$\n\nDie Formel gilt für $a/d > 2{,}5$. Hier ist $a/d = 200\\ \\text{mm} / 2\\ \\text{mm} = 100$, sie darf also verwendet werden. Bei einer offenen Leitung ist Luft zwischen den Leitern, also $\\varepsilon_\\text{r} \\approx 1$. $\\ln$ ist der natürliche Logarithmus.\n\n## Lösungsweg\n\n**Schritt 1:** Beide Längen in dieselbe Einheit bringen, $a = 20\\ \\text{cm} = 200\\ \\text{mm}$:\n\n$$\\frac{2 \\cdot a}{d} = \\frac{2 \\cdot 200\\ \\text{mm}}{2\\ \\text{mm}} = 200$$\n\n**Schritt 2:** Wellenwiderstand:\n\n$$Z = \\frac{120\\ \\Omega}{\\sqrt{1}} \\cdot \\ln(200) \\approx 120\\ \\Omega \\cdot 5{,}30 \\approx 636\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 276 Ohm**: Hier wurde mit dem Zehnerlogarithmus statt dem natürlichen Logarithmus gerechnet: $120\\ \\Omega \\cdot \\log_{10}(200) \\approx 276\\ \\Omega$.\n- **ca. 820 Ohm**: Probe: Dafür müsste $\\ln(2a/d) = 820 / 120 \\approx 6{,}83$ sein, also $2a/d \\approx 930$. Bei 2 mm Draht entspräche das einem Leiterabstand von etwa 93 cm statt 20 cm.\n- **ca. 2,8 kOhm**: Probe: Dafür müsste $\\ln(2a/d) = 2800 / 120 \\approx 23{,}3$ sein, also $2a/d$ größer als $10^{10}$. Mit 2 mm Draht und 20 cm Abstand ist das unmöglich.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.612,
+     0.2149,
+     0.0105
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Symmetrische Zweidrahtleitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG306": {
+  "geprueft_von": [],
+  "hash": "ffb9f31406974a45",
+  "md": "**Richtige Antwort: ca. 97 Ohm**\n\nDer Wellenwiderstand eines Koaxialkabels hängt vom Verhältnis des Innendurchmessers $D$ des Außenleiters zum Durchmesser $d$ des Innenleiters und vom Dielektrikum ab:\n\n$$Z = \\frac{60\\ \\Omega}{\\sqrt{\\varepsilon_\\text{r}}} \\cdot \\ln\\left(\\frac{D}{d}\\right)$$\n\nDas Kabel ist luftisoliert, also ist $\\varepsilon_\\text{r} \\approx 1$. $\\ln$ ist der natürliche Logarithmus.\n\n## Lösungsweg\n\n$$Z = \\frac{60\\ \\Omega}{\\sqrt{1}} \\cdot \\ln\\left(\\frac{5\\ \\text{mm}}{1\\ \\text{mm}}\\right) = 60\\ \\Omega \\cdot \\ln(5) \\approx 60\\ \\Omega \\cdot 1{,}61 \\approx 97\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 60 Ohm**: Probe: Dafür müsste $\\ln(D/d) = 1$ sein, also $D/d \\approx 2{,}7$ statt 5.\n- **ca. 50 Ohm**: Probe: Dafür müsste $\\ln(D/d) = 50 / 60 \\approx 0{,}83$ sein, also $D/d \\approx 2{,}3$ statt 5.\n- **ca. 123 Ohm**: Probe: Dafür müsste $\\ln(D/d) = 123 / 60 \\approx 2{,}05$ sein, also $D/d \\approx 7{,}8$ statt 5.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.6802,
+     0.1177,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Koaxiale Leitungen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.68
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG307": {
+  "geprueft_von": [],
+  "hash": "39f9807ec713255e",
+  "md": "**Richtige Antwort: ca. 75 Ohm**\n\nDer Wellenwiderstand einer Koaxleitung hängt vom Verhältnis der beiden Durchmesser und vom Dielektrikum ab. Maßgeblich sind der Durchmesser des Innenleiters und der Innendurchmesser des Außenleiters. Der Schirm liegt direkt auf der Isolierung, sein Innendurchmesser ist also 4,4 mm. Der Außendurchmesser des ganzen Kabels (7,4 mm) spielt keine Rolle.\n\n## Lösungsweg\n\n**Schritt 1:** Werte zusammenstellen. $D = 4{,}4$ mm (Innendurchmesser Außenleiter), $d = 0{,}7$ mm (Innenleiter), Polyethylen (Voll-PE) hat laut Hilfsmitteln $\\varepsilon_\\text{r} = 2{,}29$.\n\n**Schritt 2:** Formel für koaxiale Leitungen:\n\n$$Z = \\frac{60\\ \\Omega}{\\sqrt{\\varepsilon_\\text{r}}} \\cdot \\ln\\left(\\frac{D}{d}\\right) = \\frac{60\\ \\Omega}{\\sqrt{2{,}29}} \\cdot \\ln\\left(\\frac{4{,}4\\ \\text{mm}}{0{,}7\\ \\text{mm}}\\right) \\approx 39{,}6\\ \\Omega \\cdot 1{,}84 \\approx 72{,}9\\ \\Omega$$\n\nDas sind ungefähr 75 Ω. Weil die Antworten nur ungefähre Werte („ca.“) nennen und weit auseinanderliegen, gilt hier eine Toleranz von 5 %.\n\n## Warum die anderen Antworten falsch sind\n\n- **ca. 95 Ohm**: Das ergibt sich, wenn man für $D$ den Außendurchmesser des ganzen Kabels nimmt: $39{,}6\\ \\Omega \\cdot \\ln(7{,}4 / 0{,}7) \\approx 93{,}5\\ \\Omega$. In die Formel gehört aber der Innendurchmesser des Außenleiters.\n- **ca. 50 Ohm**: Das ergibt sich, wenn man durch $\\varepsilon_\\text{r}$ statt durch $\\sqrt{\\varepsilon_\\text{r}}$ teilt: $\\frac{60\\ \\Omega}{2{,}29} \\cdot 1{,}84 \\approx 48{,}2\\ \\Omega$.\n- **ca. 20 Ohm**: Probe: Mit $D = 7{,}4$ mm und $d = 4{,}4$ mm, also den beiden äußeren Maßen, ergäbe sich $39{,}6\\ \\Omega \\cdot \\ln(7{,}4 / 4{,}4) \\approx 20{,}6\\ \\Omega$. Diese Maße beschreiben aber den Kabelmantel, nicht die Leitung.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.6802,
+     0.1177,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Koaxiale Leitungen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.68
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG315": {
+  "geprueft_von": [],
+  "hash": "cd510f6c60faaee1",
+  "md": "**Richtige Antwort: 0,66.**\n\nIm Kabel breitet sich die Welle langsamer aus als im Freiraum. Wie viel langsamer, hängt nur vom Dielektrikum ab: $k_\\text{v} = \\dfrac{1}{\\sqrt{\\varepsilon_\\text{r}}}$.\n\n## Lösungsweg\n\nMassives Polyethylen (Voll-PE) hat laut Hilfsmitteln $\\varepsilon_\\text{r} = 2{,}29$:\n\n$$k_\\text{v} = \\frac{1}{\\sqrt{\\varepsilon_\\text{r}}} = \\frac{1}{\\sqrt{2{,}29}} \\approx \\frac{1}{1{,}513} \\approx 0{,}66$$\n\n## Warum die anderen Antworten falsch sind\n\n- **0,8.**: Das passt zu Schaum-PE mit $\\varepsilon_\\text{r} = 1{,}5$: $1 / \\sqrt{1{,}5} \\approx 0{,}82$. Gefragt ist aber massives Polyethylen.\n- **1,0.**: Ein Verkürzungsfaktor von 1 gilt für den Freiraum bzw. Luft $(\\varepsilon_\\text{r} \\approx 1)$. Mit einem festen Dielektrikum ist er immer kleiner als 1.\n- **0,1.**: Probe: Dafür bräuchte das Dielektrikum $\\varepsilon_\\text{r} = 1 / 0{,}1^2 = 100$. Polyethylen hat 2,29.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG316": {
+  "geprueft_von": [],
+  "hash": "9688ff4c79e86104",
+  "md": "**Richtige Antwort: 1,37 m**\n\nAuf dem Kabel ist eine Wellenlänge kürzer als im Freiraum, und zwar um den Verkürzungsfaktor. Die mechanische Länge ist also die Freiraum-Wellenlänge mal $k_\\text{v}$.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge im Freiraum:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{145 \\cdot 10^6\\ \\text{Hz}} \\approx 2{,}07\\ \\text{m}$$\n\n**Schritt 2:** Mechanische Länge mit $k_\\text{v} = \\dfrac{l_\\text{G}}{l_\\text{E}}$:\n\n$$l_\\text{G} = k_\\text{v} \\cdot l_\\text{E} = 0{,}66 \\cdot 2{,}07\\ \\text{m} \\approx 1{,}37\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **2,07 m**: Das ist die Wellenlänge im Freiraum. Hier fehlt der Verkürzungsfaktor.\n- **0,68 m**: Das ist die Länge für eine halbe Wellenlänge auf dem Kabel $(1{,}37\\ \\text{m} / 2)$. Gefragt ist eine ganze Wellenlänge.\n- **2,72 m**: Probe: Das sind rund zwei Wellenlängen auf dem Kabel $(2 \\cdot 1{,}37\\ \\text{m} \\approx 2{,}73\\ \\text{m})$, nicht eine.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG317": {
+  "geprueft_von": [],
+  "hash": "e93fee83ea081cbb",
+  "md": "**Richtige Antwort: 34,2 cm**\n\nElektrisch $\\lambda/4$ lang heißt: Auf dem Kabel passt eine Viertelwelle hinein. Weil die Welle im Kabel langsamer ist, ist das Kabel mechanisch um den Verkürzungsfaktor kürzer als ein Viertel der Freiraum-Wellenlänge.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge im Freiraum und elektrische Länge:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{145 \\cdot 10^6\\ \\text{Hz}} \\approx 2{,}069\\ \\text{m}, \\qquad l_\\text{E} = \\frac{\\lambda}{4} \\approx 0{,}517\\ \\text{m}$$\n\n**Schritt 2:** Verkürzungsfaktor für Vollpolyethylen $(\\varepsilon_\\text{r} = 2{,}29)$:\n\n$$k_\\text{v} = \\frac{1}{\\sqrt{2{,}29}} \\approx 0{,}661$$\n\n**Schritt 3:** Mechanische Länge:\n\n$$l_\\text{G} = k_\\text{v} \\cdot l_\\text{E} \\approx 0{,}661 \\cdot 0{,}517\\ \\text{m} \\approx 0{,}342\\ \\text{m} = 34{,}2\\ \\text{cm}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **51,7 cm**: Das ist die elektrische Länge $\\lambda/4$ im Freiraum. Hier fehlt der Verkürzungsfaktor.\n- **103 cm**: Das ist eine halbe Wellenlänge im Freiraum $(2{,}069\\ \\text{m} / 2)$, ohne Verkürzungsfaktor.\n- **17,1 cm**: Das ist nur die Hälfte des richtigen Werts, also eine Achtelwelle auf dem Kabel.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG401": {
+  "geprueft_von": [],
+  "hash": "20b19d7e589318fb",
+  "md": "**Richtige Antwort: 50 Ohm**\n\nLeistungsanpassung bedeutet: Die Last bekommt die größtmögliche Leistung. Das ist der Fall, wenn der Lastwiderstand gleich dem Innenwiderstand (der Ausgangsimpedanz) der Quelle ist, hier also 50 Ω.\n\nWarum das so ist: Innenwiderstand und Last liegen in Reihe. Die Leistung an der Last ist $P_\\text{L} = I^2 \\cdot R_\\text{L}$ mit $I = \\dfrac{U_0}{R_\\text{i} + R_\\text{L}}$. Ist die Last sehr klein, fließt zwar viel Strom, aber an der Last fällt kaum Spannung ab. Ist sie sehr groß, liegt fast die ganze Spannung an der Last, aber es fließt kaum Strom. Dazwischen liegt ein Maximum, und zwar genau bei $R_\\text{L} = R_\\text{i}$. Dann gilt $P_\\text{max} = \\dfrac{U_0^2}{4 \\cdot R_\\text{i}}$, und je die Hälfte der Leistung wird in der Quelle und in der Last umgesetzt (Wirkungsgrad 50 %).\n\n## Warum die anderen Antworten falsch sind\n\n- **1/50 Ohm**: 0,02 Ω sind fast ein Kurzschluss. Es fließt viel Strom, aber an der Last fällt kaum Spannung ab, sie bekommt fast keine Leistung.\n- **100 Ohm**: Die Last ist größer als der Innenwiderstand. Es fließt weniger Strom, die Last bekommt weniger Leistung als bei 50 Ω.\n- **200 Ohm**: Noch größer, noch weniger Strom und noch weniger Leistung.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Leistungsanpassung, Abschnitt Ohmsche Widerstände",
+    "url": "https://de.wikipedia.org/wiki/Leistungsanpassung#Ohmsche_Widerstände"
+   },
+   {
+    "box": [
+     0.1185,
+     0.0912,
+     0.2032,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Widerstände in Reihenschaltung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AG405": {
   "geprueft_von": [],
   "hash": "3d03eecaf4806136",
@@ -1456,6 +4301,93 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AG412": {
+  "geprueft_von": [],
+  "hash": "633661400f473612",
+  "md": "**Richtige Antwort: 50 Ohm**\n\nEine Leitung, die genau eine halbe Wellenlänge lang ist (elektrisch), transformiert nicht: Am Eingang erscheint derselbe Widerstand wie am Ende. Das gilt unabhängig vom Wellenwiderstand der Leitung. Deshalb ist er in der Frage auch nicht angegeben.\n\n## Lösungsweg\n\nFür eine verlustlose Leitung mit Wellenwiderstand $Z$, Abschluss $Z_2$ und Länge $l$ gilt\n\n$$Z_1 = Z \\cdot \\frac{Z_2 + \\text{j}\\,Z \\tan(\\beta l)}{Z + \\text{j}\\,Z_2 \\tan(\\beta l)}, \\qquad \\beta = \\frac{2\\pi}{\\lambda}$$\n\nBei $l = \\lambda/2$ ist $\\beta l = \\pi$ und $\\tan(\\pi) = 0$. Damit bleibt\n\n$$Z_1 = Z \\cdot \\frac{Z_2}{Z} = Z_2 = 50\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **25 Ohm**, **100 Ohm**: Halbieren oder Verdoppeln ist keine Eigenschaft der $\\lambda/2$-Leitung. Eine Umsetzung von 50 Ω auf 100 Ω schafft eine $\\lambda/4$-Leitung mit $Z = \\sqrt{50\\ \\Omega \\cdot 100\\ \\Omega} \\approx 70{,}7\\ \\Omega$, auf 25 Ω eine mit $Z \\approx 35{,}4\\ \\Omega$.\n- **200 Ohm**: Auch das wäre eine Transformation, hier um den Faktor 4. Das leistet eine $\\lambda/4$-Leitung mit $Z = \\sqrt{50\\ \\Omega \\cdot 200\\ \\Omega} = 100\\ \\Omega$, eine $\\lambda/2$-Leitung transformiert dagegen 1 : 1.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Leitungstheorie, Abschnitt λ/2-Leitung",
+    "url": "https://de.wikipedia.org/wiki/Leitungstheorie#%CE%BB/2-Leitung"
+   },
+   {
+    "box": [
+     0.5234,
+     0.6984,
+     0.173,
+     0.0077
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Viertelwellentransformator",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.7
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG416": {
+  "geprueft_von": [],
+  "hash": "141cbc9e9e68d000",
+  "md": "**Richtige Antwort: 70 Ohm.**\n\nEine elektrisch $\\lambda/2$ lange Leitung transformiert nicht: Am Eingang erscheint derselbe Widerstand wie am Ende, ganz gleich, welchen Wellenwiderstand die Leitung hat. Die 300 Ω des Flachbandkabels spielen deshalb keine Rolle.\n\n## Lösungsweg\n\nFür eine verlustlose Leitung mit Wellenwiderstand $Z$, Abschluss $Z_2$ und Länge $l$ gilt\n\n$$Z_1 = Z \\cdot \\frac{Z_2 + \\text{j}\\,Z \\tan(\\beta l)}{Z + \\text{j}\\,Z_2 \\tan(\\beta l)}, \\qquad \\beta = \\frac{2\\pi}{\\lambda}$$\n\nBei $l = \\lambda/2$ ist $\\beta l = \\pi$ und $\\tan(\\pi) = 0$:\n\n$$Z_1 = 300\\ \\Omega \\cdot \\frac{70\\ \\Omega}{300\\ \\Omega} = 70\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **300 Ohm.**: Das ist der Wellenwiderstand des Kabels. Ihn misst man am Eingang nur, wenn die Leitung auch mit 300 Ω abgeschlossen ist. Hier hängen aber 70 Ω am Ende.\n- **185 Ohm.**: Das ist der Mittelwert aus 70 Ω und 300 Ω. Einen solchen Mittelwert bildet die Leitung nicht.\n- **370 Ohm.**: Das ist die Summe aus 70 Ω und 300 Ω. Antenne und Leitung liegen aber nicht wie zwei Widerstände in Reihe.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Leitungstheorie, Abschnitt λ/2-Leitung",
+    "url": "https://de.wikipedia.org/wiki/Leitungstheorie#%CE%BB/2-Leitung"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG417": {
+  "geprueft_von": [],
+  "hash": "2653a2df281217ca",
+  "md": "**Richtige Antwort: 120 Ohm**\n\nEine $\\lambda/4$-Leitung setzt einen Widerstand in einen anderen um. Ihr Wellenwiderstand muss das geometrische Mittel der beiden Widerstände sein, die sie verbinden soll.\n\n## Lösungsweg\n\n$$Z = \\sqrt{Z_\\text{E} \\cdot Z_\\text{A}} = \\sqrt{60\\ \\Omega \\cdot 240\\ \\Omega} = \\sqrt{14\\,400\\ \\Omega^2} = 120\\ \\Omega$$\n\n**Probe:** Die Leitung setzt den Abschluss $Z_\\text{A}$ um in $Z_\\text{E} = \\dfrac{Z^2}{Z_\\text{A}}$. Mit 120 Ω wird aus den 60 Ω des Dipols $\\dfrac{(120\\ \\Omega)^2}{60\\ \\Omega} = 240\\ \\Omega$, passend zum Flachbandkabel.\n\n## Warum die anderen Antworten falsch sind\n\n- **150 Ohm**: Das ist das arithmetische Mittel $(60\\ \\Omega + 240\\ \\Omega) / 2$. Gebraucht wird das geometrische Mittel. Probe: $(150\\ \\Omega)^2 / 60\\ \\Omega = 375\\ \\Omega$ statt 240 Ω.\n- **300 Ohm**: Das ist die Summe $60\\ \\Omega + 240\\ \\Omega$. Probe: $(300\\ \\Omega)^2 / 60\\ \\Omega = 1500\\ \\Omega$ statt 240 Ω.\n- **232 Ohm**: Probe: $(232\\ \\Omega)^2 / 60\\ \\Omega \\approx 897\\ \\Omega$ statt 240 Ω.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.6984,
+     0.173,
+     0.0077
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Viertelwellentransformator",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.7
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AG418": {
+  "geprueft_von": [],
+  "hash": "4b49db6a1c9e5e4b",
+  "md": "**Richtige Antwort: 380 Ohm**\n\nEine $\\lambda/4$-Leitung setzt einen Widerstand in einen anderen um. Ihr Wellenwiderstand muss das geometrische Mittel der beiden Widerstände sein, die sie verbinden soll.\n\n## Lösungsweg\n\n$$Z = \\sqrt{Z_\\text{E} \\cdot Z_\\text{A}} = \\sqrt{600\\ \\Omega \\cdot 240\\ \\Omega} = \\sqrt{144\\,000\\ \\Omega^2} \\approx 379{,}5\\ \\Omega \\approx 380\\ \\Omega$$\n\n**Probe:** Die Leitung setzt den Abschluss $Z_\\text{A}$ um in $Z_\\text{E} = \\dfrac{Z^2}{Z_\\text{A}}$. Mit 380 Ω wird aus den 240 Ω des Faltdipols $\\dfrac{(380\\ \\Omega)^2}{240\\ \\Omega} \\approx 602\\ \\Omega$, passend zur 600-Ω-Hühnerleiter.\n\n## Warum die anderen Antworten falsch sind\n\n- **420 Ohm**: Das ist das arithmetische Mittel $(240\\ \\Omega + 600\\ \\Omega) / 2$. Gebraucht wird das geometrische Mittel. Probe: $(420\\ \\Omega)^2 / 240\\ \\Omega = 735\\ \\Omega$ statt 600 Ω.\n- **840 Ohm**: Das ist die Summe $240\\ \\Omega + 600\\ \\Omega$. Probe: $(840\\ \\Omega)^2 / 240\\ \\Omega = 2940\\ \\Omega$ statt 600 Ω.\n- **240 Ohm**: Das ist der Fußpunktwiderstand selbst. Eine $\\lambda/4$-Leitung mit 240 Ω würde 240 Ω wieder in $(240\\ \\Omega)^2 / 240\\ \\Omega = 240\\ \\Omega$ umsetzen, also gar nicht anpassen.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.6984,
+     0.173,
+     0.0077
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Viertelwellentransformator",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.7
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AG426": {
   "geprueft_von": [],
   "hash": "a1c81f541984974a",
@@ -1472,6 +4404,131 @@
    {
     "text": "Wikipedia: Mantelwellenfilter",
     "url": "https://de.wikipedia.org/wiki/Mantelwellenfilter"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG503": {
+  "geprueft_von": [],
+  "hash": "9562a393c2fc23c2",
+  "md": "**Richtige Antwort: 0,5 W**\n\nDie ERP bezieht sich auf den Halbwellendipol. Ein „Verlust von 20 dBd“ heißt: Die Antenne strahlt 20 dB weniger ab als ein Dipol, ihr Gewinn ist $g_\\text{d} = -20$ dB. Das kurze Koaxkabel wird als verlustfrei angenommen $(a = 0\\ \\text{dB})$.\n\n## Lösungsweg\n\n$$P_\\text{ERP} = P_\\text{S} \\cdot 10^{\\frac{g_\\text{d} - a}{10\\ \\text{dB}}} = 50\\ \\text{W} \\cdot 10^{\\frac{-20\\ \\text{dB} - 0\\ \\text{dB}}{10\\ \\text{dB}}} = 50\\ \\text{W} \\cdot 0{,}01 = 0{,}5\\ \\text{W}$$\n\nLaut Pegeltabelle entsprechen −20 dB einem Leistungsverhältnis von 0,01.\n\n## Warum die anderen Antworten falsch sind\n\n- **5,0 W**: Das ergibt sich, wenn man das Spannungsverhältnis für −20 dB (0,1) statt des Leistungsverhältnisses (0,01) nimmt. ERP ist eine Leistung.\n- **2,5 W**: Das ist $50\\ \\text{W} / 20$. Dezibel sind aber kein Teiler, sondern ein logarithmisches Maß.\n- **50 W**: Das wäre die ERP einer Antenne mit 0 dBd, also eines verlustfreien Dipols. Die 20 dB Verlust sind hier nicht berücksichtigt.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4723,
+     0.0242,
+     0.0074
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: ERP",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AH103": {
+  "geprueft_von": [],
+  "hash": "c8d9fc201dcc6f44",
+  "md": "**Richtige Antwort: 50 bis 90 km Höhe.**\n\nDie D-Region ist die unterste Region der Ionosphäre und liegt etwa 50 bis 90 km hoch. Sie entsteht nur am Tag und löst sich nach Sonnenuntergang fast ganz auf. Für die Fernausbreitung ist sie vor allem wegen ihrer Dämpfung wichtig: Tagsüber schluckt sie die Raumwelle auf den unteren Kurzwellenbändern (z. B. 160 m und 80 m). Die genaue Untergrenze schwankt je nach Quelle, Wikipedia nennt 70 bis 90 km.\n\n## Warum die anderen Antworten falsch sind\n\n- **9 bis 130 km Höhe.**: 9 km liegt weit unter der Ionosphäre, auch die D-Region beginnt erst bei etwa 50 km. Und oberhalb von 90 km liegt schon die E-Region (90 bis 130 km).\n- **130 bis 200 km Höhe.**: Dort liegt tagsüber die F1-Region.\n- **250 bis 450 km Höhe.**: Dort liegt die F2-Region.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   },
+   {
+    "text": "12db.de, Lexikon: Ionosphäre",
+    "url": "https://www.12db.de/lexikon/ionosphaere/"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre, Abschnitt D-Schicht",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re#D-Schicht"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH104": {
+  "geprueft_von": [],
+  "hash": "3eaab479ba279642",
+  "md": "**Richtige Antwort: 90 bis 130 km Höhe.**\n\nDie E-Region schließt direkt an die D-Region an und liegt in etwa 90 bis 130 km Höhe. Sie bildet sich am Tag und verschwindet nach Sonnenuntergang weitgehend. Mit einem Sprung an der E-Region kommt man etwas mehr als 2000 km weit. In ihr entsteht im Sommer auch die sporadische E-Schicht.\n\n## Warum die anderen Antworten falsch sind\n\n- **50 bis 90 km Höhe.**: Das ist die D-Region, die unter der E-Region liegt.\n- **130 bis 200 km Höhe.**: Dort liegt tagsüber die F1-Region.\n- **250 bis 450 km Höhe.**: Dort liegt die F2-Region.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre, Abschnitt E-Schicht",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re#E-Schicht"
+   },
+   {
+    "text": "12db.de, Lexikon: Ionosphäre",
+    "url": "https://www.12db.de/lexikon/ionosphaere/"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH105": {
+  "geprueft_von": [],
+  "hash": "b67c29346e0463b0",
+  "md": "**Richtige Antwort: 130 bis 200 km Höhe.**\n\nTagsüber spaltet sich die F-Region in zwei Teile auf: die tiefere F1-Region und die höhere F2-Region. Die F1-Region liegt in etwa 130 bis 200 km Höhe, also direkt über der E-Region. Nachts verschmilzt sie mit der F2-Region zu einer F-Region.\n\n## Warum die anderen Antworten falsch sind\n\n- **90 bis 130 km Höhe.**: Das ist die E-Region.\n- **50 bis 90 km Höhe.**: Das ist die D-Region.\n- **200 bis 450 km Höhe.**: Das ist ungefähr der Bereich der F2-Region, die über der F1-Region liegt.\n",
+  "quellen": [
+   {
+    "text": "12db.de, Lexikon: Ionosphäre",
+    "url": "https://www.12db.de/lexikon/ionosphaere/"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis",
+  "unsicher": "Untergrenze 130 km nur aus einer Lernseite (12db.de), Wikipedia nennt nur die Obergrenze 200 km"
+ },
+ "2024_AH106": {
+  "geprueft_von": [],
+  "hash": "67d1eb262c25407f",
+  "md": "**Richtige Antwort: 250 bis 450 km Höhe.**\n\nDie F2-Region ist die oberste und am stärksten ionisierte Region. Sie liegt in etwa 250 bis 450 km Höhe, im Sommer höher als im Winter. Sie ist Tag und Nacht vorhanden und für die Kurzwellen-Fernausbreitung am wichtigsten: Wegen ihrer großen Höhe reicht ein Sprung bis etwa 4000 km.\n\n## Warum die anderen Antworten falsch sind\n\n- **130 bis 200 km Höhe.**: Dort liegt tagsüber die F1-Region, unter der F2-Region.\n- **90 bis 130 km Höhe.**: Das ist die E-Region.\n- **50 bis 90 km Höhe.**: Das ist die D-Region.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   },
+   {
+    "text": "12db.de, Lexikon: Ionosphäre",
+    "url": "https://www.12db.de/lexikon/ionosphaere/"
    }
   ],
   "rechnung_geprueft": false,
@@ -1505,6 +4562,47 @@
   "status": "entwurf",
   "typ": "verstaendnis",
   "unsicher": "Entfernung Hamburg–München und Reflexionshöhe angenommen"
+ },
+ "2024_AH202": {
+  "geprueft_von": [],
+  "hash": "0ad0c18e9702c82a",
+  "md": "**Richtige Antwort: 14 MHz (20 m-Band)**\n\nWie hoch eine Frequenz noch von der Ionosphäre zurückgebrochen wird, hängt von der Dichte der freien Elektronen ab, und die hängt von der Sonnenstrahlung ab. Im Sonnenfleckenminimum ist die Ionisation schwach. Bänder mit höherer Frequenz als das 20-m-Band (z. B. 10 m) sind dann meist nicht nutzbar. Die unteren Bänder dämpft tagsüber die D-Region. Das 20-m-Band liegt dazwischen und wird im Minimum tagsüber für Weitverbindungen genutzt.\n\n## Warum die anderen Antworten falsch sind\n\n- **28 MHz (10 m-Band)**: Für 28 MHz braucht es starke Ionisation, wie im Sonnenfleckenmaximum. Im Minimum ist das 10-m-Band tagsüber kaum nutzbar.\n- **3,5 MHz (80 m-Band)**: Tagsüber dämpft die D-Region das 80-m-Band stark. Erst nach Sonnenuntergang wird es für weite Verbindungen brauchbar, am Tag nicht.\n- **1,8 MHz (160 m-Band)**: Die Dämpfung der D-Region nimmt mit der Wellenlänge zu. Das 160-m-Band ist tagsüber noch stärker betroffen als das 80-m-Band.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Ionosphäre III",
+    "url": "https://50ohm.de/A_ionosphaere_3.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre, Abschnitt D-Schicht",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re#D-Schicht"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH203": {
+  "geprueft_von": [],
+  "hash": "dddd331d02ea8aa6",
+  "md": "**Richtige Antwort: 160 m, 80 m und 40 m**\n\nNachts fehlt die Sonnenstrahlung. Zwei Dinge ändern sich dadurch:\n\n- Die D-Region löst sich nach Sonnenuntergang praktisch auf. Ihre Dämpfung, die tagsüber das 80- und 160-m-Band fast unbrauchbar macht, fällt weg. Diese Bänder und das 40-m-Band werden nachts über die hohe F-Region weit getragen.\n- Auch in der F-Region nimmt die Zahl der freien Elektronen ab. Damit sinkt die höchste Frequenz, die noch zurückgebrochen wird. Die oberen Bänder schließen deshalb als erste.\n\n## Warum die anderen Antworten falsch sind\n\n- **40 m, 20 m und 15 m**: Das 15-m-Band gehört zu den oberen Bändern, die nachts als erste schließen.\n- **40 m, 17 m und 6 m**: Das 17-m-Band ist nachts meist schon geschlossen. Das 6-m-Band liegt sogar oberhalb der Kurzwelle und ist selbst im Sonnenfleckenmaximum nur teilweise für DX nutzbar.\n- **30 m, 12 m und 10 m**: 12 m und 10 m brauchen starke Ionisation durch die Sonne und sind nachts für weltweite Verbindungen kaum offen.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Ionosphäre III",
+    "url": "https://50ohm.de/A_ionosphaere_3.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Ionosphäre II",
+    "url": "https://50ohm.de/NEA_ionosphaere_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis",
+  "unsicher": "Dass 17, 15, 12 und 10 m nachts geschlossen sind, ist aus „die oberen Bänder schließen als erste“ gefolgert"
  },
  "2024_AH205": {
   "geprueft_von": [],
@@ -1546,6 +4644,29 @@
   "status": "entwurf",
   "typ": "verstaendnis"
  },
+ "2024_AH213": {
+  "geprueft_von": [],
+  "hash": "f7ef1b3adccc1821",
+  "md": "**Richtige Antwort: Etwa 4000 km.**\n\nDie größte Sprungweite ergibt sich, wenn das Signal ganz flach abgestrahlt wird und flach wieder auf der Erde ankommt. Wie weit das reicht, hängt nur von der Höhe der brechenden Region ab. Die F2-Region liegt tagsüber in etwa 250 bis 450 km Höhe. Damit kommt ein Sprung auf rund 4000 km. Diesen Wert nennt auch die DARC-Lernplattform.\n\n## Lösungsweg\n\nVereinfachtes Modell wie bei der E-Region (Frage AH214): Die Brechung wird wie eine Spiegelung an einem Punkt in der Höhe $h$ behandelt. Der flach abgestrahlte Strahl berührt die Erdoberfläche (Radius $R \\approx 6371$ km) als Tangente. Für den Winkel $\\varphi$ am Erdmittelpunkt gilt mit der mittleren Höhe $h = 350$ km:\n\n$$\\cos\\varphi = \\frac{R}{R + h} = \\frac{6371\\ \\text{km}}{6721\\ \\text{km}} \\approx 0{,}948 \\quad\\Rightarrow\\quad \\varphi \\approx 18{,}6° \\approx 0{,}324\\ \\text{rad}$$\n\nDer Sprung reicht vom Sender bis unter den Umkehrpunkt und genauso weit wieder zurück zur Erde:\n\n$$d = 2 \\cdot R \\cdot \\varphi \\approx 2 \\cdot 6371\\ \\text{km} \\cdot 0{,}324 \\approx 4130\\ \\text{km}$$\n\nBei 250 km Höhe sind es etwa 3510 km, bei 450 km etwa 4650 km. Weil die Höhe schwankt, ist das Ergebnis nur ein Richtwert, deshalb gilt hier eine Toleranz von 5 %. „Etwa 4000 km“ passt.\n\n## Warum die anderen Antworten falsch sind\n\n- **Etwa 2000 km.**: Das ist etwa die größte Sprungweite an der viel tieferen E-Region. Mit rund 100 km Höhe ergibt das Modell oben etwa 2240 km (siehe AH214).\n- **Etwa 8000 km.**: Probe: Für einen einzigen Sprung über 8000 km müsste die brechende Region in rund 1500 km Höhe liegen, weit über der F2-Region. 8000 km schafft man mit zwei Sprüngen.\n- **Etwa 12000 km.**: Probe: Dafür bräuchte es eine Region in rund 4460 km Höhe. Solche Entfernungen erfordern drei oder mehr Sprünge.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Sprungdistanz II",
+    "url": "https://50ohm.de/A_sprungdistanz_2.html"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   },
+   {
+    "text": "Wikipedia: Erdradius",
+    "url": "https://de.wikipedia.org/wiki/Erdradius"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung",
+  "unsicher": "Ergebnis hängt von der angenommenen Höhe der F2-Region ab (Toleranz 5 %)"
+ },
  "2024_AH214": {
   "geprueft_von": [],
   "hash": "a3cce7e4458dcd22",
@@ -1565,6 +4686,34 @@
   "typ": "rechnung",
   "unsicher": "Ergebnis hängt stark von der angenommenen Schichthöhe ab (Toleranz 5 %)"
  },
+ "2024_AH217": {
+  "geprueft_von": [],
+  "hash": "8a4f31e7617a9988",
+  "md": "**Richtige Antwort: 218 °**\n\nKurzer und langer Weg liegen auf demselben Großkreis, nur in entgegengesetzten Richtungen. Ihre Richtungen unterscheiden sich daher um genau 180°.\n\n## Lösungsweg\n\n$$38° + 180° = 218°$$\n\n## Warum die anderen Antworten falsch sind\n\n- **322 °**: Das ist $360° - 38°$, die Richtung an der Nord-Süd-Achse gespiegelt. Probe: Die Gegenrichtung von 322° ist 142°, nicht 38°.\n- **122 °**: Probe: Die Gegenrichtung von 122° ist 302°, nicht 38°.\n- **308 °**: Probe: Die Gegenrichtung von 308° ist 128°, nicht 38°.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Langer und kurzer Weg II",
+    "url": "https://50ohm.de/A_langer_kurzer_weg_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AH218": {
+  "geprueft_von": [],
+  "hash": "f82936517bf0aad9",
+  "md": "**Richtige Antwort: 51 °**\n\nKurzer und langer Weg liegen auf demselben Großkreis, nur in entgegengesetzten Richtungen. Ihre Richtungen unterscheiden sich daher um genau 180°.\n\n## Lösungsweg\n\n$$231° - 180° = 51°$$\n\n(Bei Winkeln über 180° zieht man 180° ab, sonst addiert man sie, damit das Ergebnis zwischen 0° und 360° bleibt.)\n\n## Warum die anderen Antworten falsch sind\n\n- **129 °**: Das ist $360° - 231°$, die Richtung an der Nord-Süd-Achse gespiegelt. Probe: Die Gegenrichtung von 129° ist 309°, nicht 231°.\n- **321 °**: Das ist $231° + 90°$, also quer zum kurzen Weg statt entgegengesetzt. Die Gegenrichtung von 321° ist 141°.\n- **141 °**: Das ist $231° - 90°$, ebenfalls quer zum kurzen Weg. Die Gegenrichtung von 141° ist 321°.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Langer und kurzer Weg II",
+    "url": "https://50ohm.de/A_langer_kurzer_weg_2.html"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
  "2024_AH305": {
   "geprueft_von": [],
   "hash": "c3d0f2bbd926f47d",
@@ -1582,6 +4731,29 @@
   "rechnung_geprueft": false,
   "status": "entwurf",
   "typ": "verstaendnis"
+ },
+ "2024_AI103": {
+  "geprueft_von": [],
+  "hash": "719442bc03f460a0",
+  "md": "**Richtige Antwort: 9,75 % zu niedrig bestimmen.**\n\nDie Leistung ist das Produkt aus Spannung und Strom. Zeigen beide Geräte 5 % zu wenig an, multiplizieren sich die beiden Fehler: $0{,}95 \\cdot 0{,}95 = 0{,}9025$. Die Leistung erscheint also um 9,75 % zu niedrig, etwas weniger als 10 %.\n\n## Lösungsweg\n\n**Schritt 1:** Die Anzeigen 10 V und 10 A sind jeweils 95 % der wahren Werte. Die wahren Werte sind also\n\n$$U = \\frac{10\\ \\text{V}}{0{,}95} \\approx 10{,}53\\ \\text{V}, \\qquad I = \\frac{10\\ \\text{A}}{0{,}95} \\approx 10{,}53\\ \\text{A}$$\n\n**Schritt 2:** Wahre und bestimmte Leistung:\n\n$$P_\\text{wahr} = U \\cdot I \\approx 110{,}8\\ \\text{W}, \\qquad P_\\text{bestimmt} = 10\\ \\text{V} \\cdot 10\\ \\text{A} = 100\\ \\text{W}$$\n\n**Schritt 3:** Relativer Fehler:\n\n$$\\frac{P_\\text{bestimmt}}{P_\\text{wahr}} = 0{,}95 \\cdot 0{,}95 = 0{,}9025 \\quad\\Rightarrow\\quad 1 - 0{,}9025 = 0{,}0975 = 9{,}75\\ \\%\\ \\text{zu niedrig}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **5 % zu niedrig bestimmen.**: Das wäre der Fehler, wenn nur eines der beiden Geräte falsch anzeigt. Hier sind beide 5 % zu niedrig, die Fehler multiplizieren sich.\n- **10,25 % zu hoch bestimmen.**: Das ergäbe sich, wenn beide Geräte 5 % zu viel anzeigen würden: $1{,}05 \\cdot 1{,}05 = 1{,}1025$. Hier zeigen sie aber zu wenig an, die Leistung wird also zu niedrig bestimmt.\n- **5 % zu hoch bestimmen.**: Weder Richtung noch Betrag stimmen. Zu niedrige Anzeigen ergeben eine zu niedrige Leistung, und zwei Fehler von je 5 % ergeben fast 10 %.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
  },
  "2024_AI303": {
   "geprueft_von": [],
