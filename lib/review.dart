@@ -23,12 +23,16 @@ class ReviewEntry {
   final String qid;
   final String typ;
   final bool checked;
+
+  /// Von Lernenden bestätigt (status: bestaetigt), aber nicht von uns geprüft.
+  final bool confirmed;
   final String? unsicher;
 
   const ReviewEntry(
       {required this.qid,
       required this.typ,
       required this.checked,
+      this.confirmed = false,
       this.unsicher});
 }
 
@@ -51,6 +55,7 @@ class ReviewData {
         qid: qid,
         typ: typ,
         checked: e['status'] == 'geprueft',
+        confirmed: e['status'] == 'bestaetigt',
         unsicher: unsicher,
       ));
     });
@@ -68,6 +73,7 @@ class ReviewData {
   Iterable<ReviewEntry> get all => byType.values.expand((l) => l);
   int get explained => all.length;
   int get checked => all.where((r) => r.checked).length;
+  int get confirmed => all.where((r) => r.confirmed).length;
   int get uncertain => all.where((r) => !r.checked && r.unsicher != null).length;
 
   /// Bis zu [perType] zufällige ungeprüfte Erklärungen je Typ.
@@ -192,7 +198,8 @@ class _ReviewPageState extends State<ReviewPage> {
         ),
         const SizedBox(height: 8),
         Text(
-            '$c geprüft · ${e - c} Entwurf · ${data.uncertain} davon unsicher',
+            '$c geprüft · ${data.confirmed} von Lernenden bestätigt · '
+            '${e - c - data.confirmed} Entwurf · ${data.uncertain} unsicher',
             style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
       ]),
     );

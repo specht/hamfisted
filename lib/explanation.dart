@@ -29,10 +29,11 @@ String displayQid(String qid) {
   return s;
 }
 
-enum ExplanationState { checked, calculationChecked, draft }
+enum ExplanationState { checked, confirmed, calculationChecked, draft }
 
 ExplanationState explanationState(Map<String, dynamic> e) {
   if (e['status'] == 'geprueft') return ExplanationState.checked;
+  if (e['status'] == 'bestaetigt') return ExplanationState.confirmed;
   if (e['rechnung_geprueft'] == true) {
     return ExplanationState.calculationChecked;
   }
@@ -117,6 +118,11 @@ class ExplanationStatusChip extends StatelessWidget {
         final List names = explanation['geprueft_von'] ?? [];
         label = 'Geprüft von ${names.join(', ')}';
         icon = TablerIcons.rosette_discount_check;
+        color = GREEN;
+      case ExplanationState.confirmed:
+        label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt'
+            ' · noch nicht von uns geprüft';
+        icon = TablerIcons.users;
         color = GREEN;
       case ExplanationState.calculationChecked:
         label = 'Rechnung nachgerechnet · Text Entwurf';
@@ -270,6 +276,11 @@ String explanationOrigin(Map<String, dynamic> e) {
   switch (explanationState(e)) {
     case ExplanationState.checked:
       return 'Erklärung von einer KI entworfen und von Menschen geprüft.';
+    case ExplanationState.confirmed:
+      return 'Erklärung von einer KI entworfen. '
+          '${e['bestaetigt_stimmen']} Lernende haben sie nach richtiger Antwort '
+          'als stimmig bewertet, ohne offenen Einwand. Von uns ist sie noch '
+          'nicht geprüft.';
     case ExplanationState.calculationChecked:
       return 'Erklärung von einer KI entworfen. Die Rechnung ist automatisch '
           'nachgerechnet, der Text ist noch nicht von Menschen geprüft.';

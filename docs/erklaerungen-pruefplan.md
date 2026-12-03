@@ -11,13 +11,24 @@ Crowd nicht mehr; es bleibt nur „Fehler melden“.
 | Stufe | Wer | Woran erkennbar |
 |---|---|---|
 | Entwurf | KI | Datei in `explanations/2024/`, Prüfskript grün: Quellen zeigen auf echte Stellen, Rechnungen sind nachgerechnet (`typ: rechnung`) |
-| gemeldet | Crowd | mindestens eine Stimme „fehlerhaft“ zur aktuellen Fassung, noch nicht bearbeitet |
-| Crowd ok | Crowd | mindestens 5× „stimmt“ von Leuten, die die Frage vorher selbst richtig beantwortet hatten, keine offene Meldung |
+| gemeldet | Crowd | mindestens ein Einwand („fehlerhaft“) zur aktuellen Fassung, weder umgesetzt noch abgelehnt |
+| bestätigt | Crowd | `status: bestaetigt`: mindestens 10× „stimmt“ von verschiedenen Geräten, die die Frage vorher selbst richtig beantwortet hatten (höchstens 2 Geräte je Netz), kein offener Einwand. Die App zeigt „Von n Lernenden bestätigt · noch nicht von uns geprüft“ |
 | geprüft | wir | `status: geprueft`, `geprueft_von` mit Namen; nur ihr setzt das, nie Claude |
 
 Stimmen gelten immer für eine Fassung (Hash des Textes). Wird eine Erklärung
 geändert, zählen alte Stimmen nicht mehr. Wer abgestimmt hatte, sieht sie in
 der App unter „Deine Stimmen“ als „überarbeitet – bitte noch einmal prüfen“.
+
+## Vor jedem Build
+
+    python3 scripts/crowd_annahme.py --stimmen https://hamfisted.nhcham.org
+
+Das Skript holt die Stimmen, setzt `status: bestaetigt` (oder nimmt ihn
+zurück, wenn ein Einwand kommt oder der Text sich geändert hat), schreibt die
+offenen Einwände nach `build/einwaende.md` und exportiert
+`data/explanations.json`. Die Änderungen an den Erklärungen als eigenen Commit
+„Crowd-Stand vom …“ festhalten. `build/einwaende.md` bleibt außerhalb des
+Repositorys, weil die Texte von Nutzern stammen.
 
 Den Stand zeigt `scripts/fortschritt.py`:
 
@@ -37,14 +48,17 @@ durchgehen. Für jede gibt es drei Ausgänge:
    Fassung gehört.
 2. **Unberechtigt:** Oft zeigt auch eine falsche Meldung, dass der Text
    missverständlich ist; dann trotzdem umformulieren (wie 1.). Ist der Text
-   klar, die Meldung als abgelehnt markieren, damit sie nicht dauerhaft als
-   „gemeldet“ zählt.
+   klar, die Meldung in `explanations/einwaende_abgelehnt.json` eintragen
+   (`frage`, `hash`, `geraet` aus `build/einwaende.md`, dazu unsere
+   `begruendung` und das `datum`, aber nicht den Text der Meldung), damit sie
+   nicht dauerhaft als „gemeldet“ zählt.
 3. **Unklar:** Hat die Person Kontakt angegeben, nachfragen; sonst fachlich
    klären (Hilfsmittel, Gesetzestext, Fachbuch), bevor etwas geändert wird.
 
-Claude kann Meldungen vorsortieren: zu jeder eine Einschätzung und, wo
-berechtigt, einen Korrekturvorschlag mit nachgerechneter Probe. Die
-Entscheidung trefft ihr.
+Claude arbeitet die Liste ab: jede Meldung gegen die Quellen prüfen, bei
+Berechtigung die Erklärung korrigieren (neue Fassung, Stimmen beginnen von
+vorn), sonst mit Begründung ablehnen. Jede Entscheidung ist ein eigener
+Commit, den ihr seht.
 
 ## Reihenfolge der Prüfung
 
@@ -89,8 +103,9 @@ meist ein Satz, woran man das Richtige erkennt.
 
 1. **App:** Bei geprüften Erklärungen keine Abstimmung mehr, nur der Hinweis
    „von Menschen geprüft“ und „Fehler melden“.
-2. **Backend:** Meldungen als abgelehnt oder umgesetzt markieren können
-   (Admin-Aufruf); `fortschritt.py` berücksichtigt das.
+2. ~~**Backend:** Meldungen als abgelehnt markieren~~ erledigt über
+   `explanations/einwaende_abgelehnt.json`; `fortschritt.py` und
+   `crowd_annahme.py` berücksichtigen das.
 3. **Prüfskript:** `typ: nachschlagen` mit der kurzen Form.
 4. **Fortschritt im Blick:** `fortschritt.py` regelmäßig laufen lassen, zum
    Beispiel vor jedem Release, und die Zahlen in die Release-Notizen

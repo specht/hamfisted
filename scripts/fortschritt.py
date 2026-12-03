@@ -20,19 +20,10 @@ Nur Standardbibliothek.
 """
 import argparse
 import json
-import os
 import sys
-import urllib.request
 from collections import defaultdict
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DEV_API = 'http://192.168.106.2:8040'
-
-# Ab wie vielen „stimmt“ (von Leuten, die die Frage selbst richtig
-# beantwortet hatten) und ohne offene Meldung eine Erklärung als von der
-# Crowd bestätigt gilt. Siehe docs/erklaerungen-pruefplan.md.
-CROWD_MIN_OK = 5
+from stimmen import CROWD_MIN_OK, ROOT, bewerte, lade_abgelehnt, load_votes, short
 
 AREAS = [
     ('N', 'Technik N'),
@@ -43,41 +34,18 @@ AREAS = [
 ]
 
 
-def short(qid):
-    s = qid.replace('2024_', '')
-    return s[:-1] if s[-1] in 'EA' and len(s) > 5 else s
-
-
-def load_votes(source):
-    if source is None:
-        return None
-    if os.path.exists(source):
-        return json.loads(Path(source).read_text())
-    base = DEV_API if source == 'dev' else source.rstrip('/')
-    token = os.environ.get('HAMFISTED_ADMIN_TOKEN')
-    if not token and source == 'dev':
-        secrets = ROOT / 'backend' / 'data' / 'secrets' / 'secrets.json'
-        token = json.loads(secrets.read_text())['admin_token']
-    if not token:
-        sys.exit('Kein Token: HAMFISTED_ADMIN_TOKEN setzen')
-    req = urllib.request.Request(f'{base}/api/admin/votes',
-                                 headers={'Authorization': f'Bearer {token}'})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read())
-
-
-def state(e, votes):
+def state(e, votes, abgelehnt=frozenset()):
     """Stand einer Frage: ohne, entwurf, nachgerechnet, gemeldet,
-    crowd, geprueft."""
+    crowd, geprueft. „crowd“ nach derselben Regel wie crowd_annahme.py,
+    auch wenn der Status noch nicht in die Datei geschrieben ist."""
     if e is None:
         return 'ohne'
     if e.get('status') == 'geprueft':
         return 'geprueft'
-    current = [v for v in votes if v.get('current')]
-    if any(v['vote'] == 'falsch' for v in current):
+    ok, offen = bewerte(votes, e['hash'], abgelehnt)
+    if offen:
         return 'gemeldet'
-    ok = [v for v in current if v['vote'] == 'ok' and v.get('answered')]
-    if len(ok) >= CROWD_MIN_OK:
+    if ok >= CROWD_MIN_OK:
         return 'crowd'
     return 'nachgerechnet' if e.get('rechnung_geprueft') else 'entwurf'
 
@@ -130,6 +98,7 @@ def main():
               '– scripts/check_explanations.py --export ausführen.\n')
 
     all_votes = load_votes(args.stimmen)
+    abgelehnt = lade_abgelehnt()
     by_qid = defaultdict(list)
     for v in all_votes or []:
         by_qid[v['qid']].append(v)
@@ -145,7 +114,7 @@ def main():
     counts = defaultdict(lambda: defaultdict(int))
     for qid in catalog['questions']:
         e = explanations.get(qid)
-        st = state(e, by_qid.get(qid, []))
+        st = state(e, by_qid.get(qid, []), abgelehnt)
         code = short(qid)[:2]
         for key in (code[0], code, 'gesamt'):
             c = counts[key]
@@ -174,12 +143,13 @@ def main():
         devices = len({v['device'] for v in all_votes})
         print(f'\nStimmen: {len(current)} zur aktuellen Fassung, {stale} zu älteren, '
               f'von {devices} Geräten. Crowd ok = mindestens {CROWD_MIN_OK}× „stimmt“ '
-              'nach richtiger Antwort, keine offene Meldung.')
+              'nach richtiger Antwort, keine offene Meldung (scripts/crowd_annahme.py).')
 
     if args.meldungen:
         if not with_votes:
             sys.exit('--meldungen braucht --stimmen')
-        open_reports = [v for v in all_votes if v.get('current') and v['vote'] == 'falsch']
+        open_reports = [v for qid, e in explanations.items()
+                        for v in bewerte(by_qid.get(qid, []), e['hash'], abgelehnt)[1]]
         print(f'\nOffene Meldungen: {len(open_reports)}')
         for v in sorted(open_reports, key=lambda v: (v['qid'], v.get('ts') or 0)):
             who = v.get('name') or v.get('email') or f"Gerät {v['device']}"

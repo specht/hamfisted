@@ -35,7 +35,10 @@ HILFSMITTEL_INDEX_PATH = ROOT / 'data' / 'hilfsmittel_index.json'
 HILFSMITTEL_BILD_OFFSET = 2
 
 TYPEN = {'rechnung', 'verstaendnis', 'vorschrift'}
-STATUS = {'entwurf', 'geprueft'}
+STATUS = {'entwurf', 'bestaetigt', 'geprueft'}
+# Ab wie vielen „stimmt“ ohne offenen Einwand eine Erklärung als von
+# Lernenden bestätigt gilt (status: bestaetigt, gesetzt von crowd_annahme.py)
+CROWD_MIN_OK = 10
 # Wie viele Personen eine Erklärung abgezeichnet haben müssen,
 # damit sie als "geprueft" gelten darf.
 MIN_PRUEFER = 1
@@ -492,8 +495,18 @@ def pruefe_datei(path, katalog, abschnitte=None):
         raise Fehler('geprueft_von muss eine Liste sein')
     if status == 'geprueft' and len(pruefer) < MIN_PRUEFER:
         raise Fehler(f'status: geprueft braucht mindestens {MIN_PRUEFER} Eintrag in geprueft_von')
-    if status == 'entwurf' and pruefer:
-        raise Fehler('geprueft_von ist gesetzt, aber status ist noch entwurf')
+    if status in ('entwurf', 'bestaetigt') and pruefer:
+        raise Fehler(f'geprueft_von ist gesetzt, aber status ist {status}')
+    stimmen = meta.get('bestaetigt_stimmen')
+    if status == 'bestaetigt':
+        try:
+            stimmen = int(stimmen)
+        except (TypeError, ValueError):
+            raise Fehler('status: bestaetigt braucht bestaetigt_stimmen (Zahl)')
+        if stimmen < CROWD_MIN_OK:
+            raise Fehler(f'bestaetigt_stimmen: {stimmen} ist weniger als {CROWD_MIN_OK}')
+    elif stimmen is not None or meta.get('bestaetigt_hash') is not None:
+        raise Fehler('bestaetigt_stimmen/bestaetigt_hash nur bei status: bestaetigt')
     # Hinweis für unsere Prüfung: Was an dieser Erklärung unsicher ist
     unsicher = meta.get('unsicher')
     if unsicher is not None and (not isinstance(unsicher, str) or not unsicher.strip()):
@@ -511,6 +524,10 @@ def pruefe_datei(path, katalog, abschnitte=None):
 
     if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
         raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
+
+    if status == 'bestaetigt' and meta.get('bestaetigt_hash') != text_hash(anzeige):
+        raise Fehler('Text seit der Bestätigung geändert: status: entwurf setzen '
+                     'oder scripts/crowd_annahme.py laufen lassen')
 
     hinweise = []
     rechnung_geprueft = False
@@ -543,6 +560,8 @@ def pruefe_datei(path, katalog, abschnitte=None):
     }
     if unsicher:
         eintrag['unsicher'] = unsicher.strip()
+    if status == 'bestaetigt':
+        eintrag['bestaetigt_stimmen'] = stimmen
     return eintrag, hinweise
 
 

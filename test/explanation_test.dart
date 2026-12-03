@@ -55,6 +55,13 @@ void main() {
   test('Status wird richtig abgeleitet', () {
     expect(explanationState({'status': 'geprueft', 'rechnung_geprueft': false}),
         ExplanationState.checked);
+    expect(
+        explanationState({
+          'status': 'bestaetigt',
+          'bestaetigt_stimmen': 12,
+          'rechnung_geprueft': true
+        }),
+        ExplanationState.confirmed);
     expect(explanationState({'status': 'entwurf', 'rechnung_geprueft': true}),
         ExplanationState.calculationChecked);
     expect(explanationState({'status': 'entwurf', 'rechnung_geprueft': false}),

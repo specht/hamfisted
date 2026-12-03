@@ -17,7 +17,7 @@ Das Skript braucht nur die Python-Standardbibliothek. Die Tests dazu liegen in
 ---
 frage: AB205
 typ: rechnung            # rechnung | verstaendnis | vorschrift
-status: entwurf          # entwurf | geprueft
+status: entwurf          # entwurf | bestaetigt | geprueft
 geprueft_von: []         # Namen, wer den Text fachlich geprüft hat
 quellen:
   - "Hilfsmittel S. 11: Innenwiderstand"
@@ -50,7 +50,8 @@ falsch = {"c": ...}      # optional
 |----------------|---------|-----------|
 | `frage`        | ja      | Fragennummer, muss zum Dateinamen passen |
 | `typ`          | ja      | `rechnung` (maschinell nachgerechnet), `verstaendnis`, `vorschrift` |
-| `status`       | ja      | `entwurf` oder `geprueft` (Prüfung durch Menschen, siehe unten) |
+| `status`       | ja      | `entwurf`, `bestaetigt` (von Lernenden, setzt nur `scripts/crowd_annahme.py`) oder `geprueft` (von uns, siehe unten) |
+| `bestaetigt_stimmen`, `bestaetigt_hash` | bei `bestaetigt` | setzt `scripts/crowd_annahme.py`: Zahl der Stimmen und Hash der bestätigten Fassung. Wird der Text danach geändert, meldet das Prüfskript einen Fehler, bis das Skript erneut gelaufen ist |
 | `geprueft_von` | ja      | Liste der Prüfer; leer bei `entwurf`, mindestens ein Name bei `geprueft` |
 | `quellen`      | ja      | mindestens eine Quelle, Format siehe unten; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
 | `unsicher`     | nein    | kurzer Hinweis für unsere Prüfung, was an der Erklärung unsicher ist (Quelle schwach, eigene Schlussfolgerung …). Die Prüfseite der Dev-App zeigt diese zuerst. Vor `status: geprueft` entfernen |
@@ -138,9 +139,11 @@ Die App zeigt den Prüfstand an:
 
 | Anzeige in der App | Bedingung |
 |---|---|
-| **Geprüft** (mit Namen) | `status: geprueft`, d. h. von Menschen gegengelesen |
+| **Geprüft** (mit Namen) | `status: geprueft`, d. h. von uns gegengelesen |
+| **Von n Lernenden bestätigt** | `status: bestaetigt`: mindestens 10× „stimmt“ nach richtiger Antwort, kein offener Einwand (siehe docs/erklaerungen-pruefplan.md) |
 | **Rechnung nachgerechnet, Text Entwurf** | `typ: rechnung`, Prüfskript erfolgreich, `status: entwurf` |
 | **Entwurf** | alles andere |
 
 Das Prüfskript sichert nur die Zahlen ab. Ob der erklärende Text stimmt, kann nur
-ein Mensch beurteilen. Deshalb wird `status: geprueft` nie automatisch gesetzt.
+ein Mensch beurteilen. Deshalb wird `status: geprueft` nie automatisch gesetzt;
+`bestaetigt` stützt sich auf die Stimmen der Lernenden und ersetzt unsere Prüfung nicht.
