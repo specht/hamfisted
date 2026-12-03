@@ -129,7 +129,7 @@ class ExplanationStatusChip extends StatelessWidget {
       // Erklärung voraus; die App erwähnt es nicht eigens.
       case ExplanationState.calculationChecked:
       case ExplanationState.draft:
-        label = 'Entwurf · noch nicht geprüft';
+        label = 'Entwurf · noch nicht bestätigt';
         icon = AppIcons.pencil;
         color = const Color(0xffb07d00);
     }
