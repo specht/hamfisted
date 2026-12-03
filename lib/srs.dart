@@ -345,9 +345,16 @@ int recallSlot(double p) {
 /// wiederkommt (sonst erinnert man sich nur an die eben gesehene Antwort).
 const int MIN_QUESTIONS_BETWEEN = 5;
 
+/// Wie lange ein fälliger Lernschritt Vorrang hat. Lernschritte sind für
+/// dieselbe Lernsitzung gedacht (eine Frage nach 1 bzw. 10 Minuten noch
+/// einmal). Am nächsten Tag kämen sonst alle Fragen der letzten Sitzung in
+/// derselben Reihenfolge zuerst; danach zählt nur noch die Erinnerung.
+const Duration LEARNING_STEP_PRIORITY = Duration(hours: 1);
+
 /// Nächste Frage im Übungsmodus:
-/// 1. fällige Lernschritte (zuletzt falsch beantwortet, ein paar Minuten her),
-///    die am längsten fällige zuerst;
+/// 1. fällige Lernschritte aus dieser Sitzung (vor ein paar Minuten gesehen,
+///    höchstens [LEARNING_STEP_PRIORITY] überfällig), die am längsten
+///    fällige zuerst;
 /// 2. sonst zufällig aus der Stufe mit der geringsten Erinnerung
 ///    (neue Fragen zählen als nicht gewusst).
 /// [recent]: zuletzt gezeigte Fragen, neueste zuletzt. Die letzten
@@ -375,7 +382,8 @@ String pickNextQuestion(
     for (final q in pool)
       if (!cardFor(q).isNew &&
           cardFor(q).phase != Phase.review &&
-          cardFor(q).due <= now)
+          cardFor(q).due <= now &&
+          cardFor(q).due > now - LEARNING_STEP_PRIORITY.inMilliseconds)
         q
   ]..sort((a, b) => cardFor(a).due.compareTo(cardFor(b).due));
   if (learningDue.isNotEmpty) return learningDue.first;

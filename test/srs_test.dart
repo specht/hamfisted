@@ -206,6 +206,39 @@ void main() {
       expect(pickNextQuestion(['a', 'b'], (q) => m[q]!, scheduler, t0 + minutes(2), Random(1)), 'a');
     });
 
+    test('am nächsten Tag nicht dieselben Fragen in derselben Reihenfolge', () {
+      // Neue Fragen, richtig beantwortet, stehen im Lernschritt (in 10 Minuten
+      // fällig). Am nächsten Tag dürfen sie nicht alle vorgezogen werden.
+      final m = <String, SrsCard>{};
+      SrsCard c(String q) => m[q] ?? const SrsCard();
+      final all = [for (int i = 0; i < 200; i++) 'q$i'];
+      List<String> session(int start, int seed) {
+        final r = Random(seed);
+        final shown = <String>[];
+        for (int i = 0; i < 12; i++) {
+          final q = pickNextQuestion(all, c, scheduler, start + i * 20000, r, recent: shown);
+          shown.add(q);
+          m[q] = scheduler.review(c(q), Rating.good, start + i * 20000);
+        }
+        return shown;
+      }
+
+      final first = session(t0, 1);
+      final second = session(t0 + days(1), 2);
+      expect(second.where(first.contains).length, lessThan(4));
+    });
+
+    test('Lernschritt aus dieser Sitzung hat Vorrang, ein alter nicht mehr', () {
+      final c = scheduler.review(const SrsCard(), Rating.again, t0);
+      final m = {'a': c, 'b': const SrsCard(), 'x': const SrsCard()};
+      expect(pickNextQuestion(['a', 'b', 'x'], (q) => m[q]!, scheduler, t0 + minutes(30), Random(1)), 'a');
+      final picks = {
+        for (int i = 0; i < 50; i++)
+          pickNextQuestion(['a', 'b', 'x'], (q) => m[q]!, scheduler, t0 + days(1), Random(i))
+      };
+      expect(picks, containsAll(['b', 'x']));
+    });
+
     test('Stufen für den Fortschrittsbalken', () {
       expect(recallSlot(0.99), 0);
       expect(recallSlot(0.81), 0);
