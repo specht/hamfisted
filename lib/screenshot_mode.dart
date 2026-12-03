@@ -91,6 +91,10 @@ void runScreenshotScene() {
         nav.pushNamed('/quiz', arguments: hid);
       case 'exam':
         nav.pushNamed('/exam_overview');
+      case 'starred':
+        // ?open=AC108: diese Frage samt Erklärung aufgeklappt
+        nav.pushNamed('/starred',
+            arguments: _params['open'] == null ? null : '2024_${_params['open']}');
       case 'aid':
         // ?source=AC108/1: zweite Quelle der Erklärung zu AC108
         final List<String> s = (_params['source'] ?? 'AC108/1').split('/');

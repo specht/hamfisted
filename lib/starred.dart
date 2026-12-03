@@ -7,6 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'data.dart';
 import 'display_settings.dart';
+import 'explanation.dart';
 
 class Starred extends StatefulWidget {
   const Starred({super.key});
@@ -16,6 +17,22 @@ class Starred extends StatefulWidget {
 }
 
 class _StarredState extends State<Starred> {
+  /// Fragen, deren Erklärung aufgeklappt ist
+  final Set<String> _explanationOpen = {};
+
+  /// Frage, die beim Öffnen samt Erklärung aufgeklappt ist (Routenargument)
+  String? _initiallyOpen;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final Object? arg = ModalRoute.of(context)?.settings.arguments;
+    if (_initiallyOpen == null && arg is String) {
+      _initiallyOpen = arg;
+      _explanationOpen.add(arg);
+    }
+  }
+
   Future<void> showMyDialog(BuildContext context) async {
     return showDialog<void>(
       context: context,
@@ -179,7 +196,26 @@ class _StarredState extends State<Starred> {
           }),
         );
       }
+      if (explanationFor(qid) != null) {
+        columnChildren.add(Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 8),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: textColumnWidth),
+              child: ExplanationCard(
+                qid: qid,
+                answered: GlobalData.instance.answeredCorrectlyBefore(qid),
+                expanded: _explanationOpen.contains(qid),
+                onExpansionChanged: (v) => setState(() => v
+                    ? _explanationOpen.add(qid)
+                    : _explanationOpen.remove(qid)),
+              ),
+            ),
+          ),
+        ));
+      }
       Widget widget = ExpansionTile(
+        initiallyExpanded: qid == _initiallyOpen,
         shape: const Border(),
         title: getQuestionWidget(qid),
         tilePadding: EdgeInsets.zero,
