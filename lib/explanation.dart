@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -231,7 +232,7 @@ class SourceList extends StatelessWidget {
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
     } else if (q['url'] != null && lawTargetForUrl(q['url']) != null) {
       // Gesetz liegt in der App: dort öffnen, auch ohne Netz
-      icon = Icons.gavel;
+      icon = TablerIcons.section_sign;
       onTap = () => openLawUrl(context, q['url']);
     } else if (q['url'] != null) {
       icon = Icons.open_in_new;

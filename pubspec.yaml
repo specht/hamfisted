@@ -29,6 +29,7 @@ dependencies:
   markdown: ^7.3.1
   file_picker: ^11.0.3
   http: ^1.6.0
+  flutter_tabler_icons: ^1.43.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1

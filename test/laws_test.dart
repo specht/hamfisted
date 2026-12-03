@@ -83,5 +83,19 @@ void main() {
     expect(find.text('Anlage 1 AFuV'), findsOneWidget);
     expect(find.byType(LawTableView), findsOneWidget);
     expect(tester.takeException(), isNull);
+    // breite Tabelle: Scrollbereich über die ganze Breite, Anfang eingerückt
+    final Finder scroll = find.descendant(
+        of: find.byType(LawTableView),
+        matching: find.byType(SingleChildScrollView));
+    final Rect area = tester.getRect(scroll);
+    expect(area.left, 0);
+    expect(area.right, 412);
+    final Rect first = tester.getRect(find
+        .descendant(of: scroll, matching: find.byType(Container))
+        .first);
+    final Rect text = tester.getRect(
+        find.textContaining('Fundstelle', findRichText: true).first);
+    expect(text.left, greaterThan(0));
+    expect(first.left, text.left);
   });
 }

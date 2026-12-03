@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'aid_search.dart' show normalizeForSearch, foldAe;
@@ -244,7 +245,7 @@ const PopupMenuItem<String> lawsMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Gesetze'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(Icons.gavel),
+    leading: Icon(TablerIcons.section_sign),
   ),
 );
 
@@ -599,29 +600,36 @@ class _NormView extends StatelessWidget {
     final TextStyle grey =
         theme.bodySmall!.copyWith(color: Colors.grey[700], height: LINE_HEIGHT);
     final String section = law.sectionOf(norm);
+    // Ohne seitlichen Rand, damit breite Tabellen beim Scrollen die ganze
+    // Breite nutzen; Text und Tabellenanfang stehen trotzdem eingerückt
+    final double side = _side(context, 16);
+    Widget inset(Widget child) =>
+        Padding(padding: EdgeInsets.symmetric(horizontal: side), child: child);
     return ListView(
-      padding:
-          EdgeInsets.fromLTRB(_side(context, 16), 16, _side(context, 16), 32),
+      padding: const EdgeInsets.only(top: 16, bottom: 32),
       children: [
-        if (section.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Text(section, style: grey),
+        for (final w in [
+          if (section.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(section, style: grey),
+            ),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                  text: '${norm.bez}  ',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              ...highlighted(norm.title, highlight),
+            ]),
+            style: theme.titleMedium?.copyWith(color: PRIMARY, height: 1.25),
           ),
-        Text.rich(
-          TextSpan(children: [
-            TextSpan(
-                text: '${norm.bez}  ',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            ...highlighted(norm.title, highlight),
-          ]),
-          style: theme.titleMedium?.copyWith(color: PRIMARY, height: 1.25),
-        ),
+        ])
+          inset(w),
         const SizedBox(height: 12),
-        LawBlocks(norm.blocks, style: body, highlight: highlight),
+        LawBlocks(norm.blocks, style: body, highlight: highlight, inset: side),
         const SizedBox(height: 24),
-        Text('${law.abk} · ${law.stand.split(';').first}', style: grey),
-        _sourceLink(context, law.normUrl(norm), grey),
+        inset(Text('${law.abk} · ${law.stand.split(';').first}', style: grey)),
+        inset(_sourceLink(context, law.normUrl(norm), grey)),
       ],
     );
   }
@@ -649,8 +657,11 @@ class LawBlocks extends StatelessWidget {
   final List<LawBlock> blocks;
   final TextStyle style;
   final bool Function(String)? highlight;
+
+  /// Seitlicher Rand für Text. Tabellen nutzen beim Scrollen auch den Rand.
+  final double inset;
   const LawBlocks(this.blocks,
-      {super.key, required this.style, this.highlight});
+      {super.key, required this.style, this.highlight, this.inset = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -659,7 +670,8 @@ class LawBlocks extends StatelessWidget {
       children: [
         for (final (i, b) in blocks.indexed)
           Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+            padding: EdgeInsets.fromLTRB(b is LawTable ? 0 : inset,
+                i == 0 ? 0 : 8, b is LawTable ? 0 : inset, 0),
             child: _block(context, b),
           ),
       ],
@@ -685,7 +697,8 @@ class LawBlocks extends StatelessWidget {
                   child: LawBlocks(blocks, style: style, highlight: highlight)),
             ],
           ),
-        LawTable() => LawTableView(b, style: style.copyWith(fontSize: 13)),
+        LawTable() =>
+          LawTableView(b, style: style.copyWith(fontSize: 13), inset: inset),
       };
 }
 
@@ -693,7 +706,11 @@ class LawBlocks extends StatelessWidget {
 class LawTableView extends StatelessWidget {
   final LawTable table;
   final TextStyle style;
-  const LawTableView(this.table, {super.key, required this.style});
+
+  /// Rand links und rechts innerhalb des seitlichen Scrollbereichs.
+  final double inset;
+  const LawTableView(this.table,
+      {super.key, required this.style, this.inset = 0});
 
   static const double _pad = 6;
   static const double _maxColumn = 220;
@@ -779,12 +796,13 @@ class LawTableView extends StatelessWidget {
       children: [
         if (table.title != null)
           Padding(
-            padding: const EdgeInsets.only(bottom: 4),
+            padding: EdgeInsets.fromLTRB(inset, 0, inset, 4),
             child: Text(table.title!,
                 style: style.copyWith(fontWeight: FontWeight.bold)),
           ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: inset),
           child: Container(
             decoration: BoxDecoration(border: Border(top: side, left: side)),
             child: Column(
