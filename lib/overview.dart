@@ -11,6 +11,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'backup_ui.dart';
 import 'data.dart';
 import 'my_votes.dart';
+import 'review.dart';
 import 'question_search.dart';
 import 'laws.dart';
 import 'display_settings.dart';
@@ -1167,6 +1168,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               Navigator.of(context).pushNamed('/about');
             } else if (value == 'my_votes') {
               openMyVotes(context);
+            } else if (value == 'review_explanations') {
+              openReview(context);
             } else if (value == 'export_progress') {
               await exportProgress(context);
             } else if (value == 'import_progress') {
@@ -1186,6 +1189,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,
+              if (isDevBuild) reviewMenuItem,
               PopupMenuItem<String>(
                 enabled: solvedQuestionCount > 0,
                 value: "clear_progress",

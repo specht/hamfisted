@@ -398,7 +398,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Pluspol am langen Strich nur durch ein beschriftetes Bild belegt"
  },
  "2024_AC106": {
   "geprueft_von": [],
@@ -534,7 +535,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Quellen nennen verschiedene Faustwerte (−2 mV/K und −1,7 mV/K)"
  },
  "2024_AC408": {
   "geprueft_von": [],
@@ -856,7 +858,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Prozentwerte der falschen Antworten (A-/AB-Betrieb) nicht durch Quellen belegt"
  },
  "2024_AD420": {
   "geprueft_von": [],
@@ -874,7 +877,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "„Geringer Oberschwingungsanteil“ im B-Betrieb gilt nur mit Gegentakt oder Schwingkreis"
  },
  "2024_AD428": {
   "geprueft_von": [],
@@ -949,7 +953,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Name „Dreipunkt“ wird nicht hergeleitet"
  },
  "2024_AE201": {
   "geprueft_von": [],
@@ -994,7 +999,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Begründungen gegen die falschen Antworten sind eigene Schlussfolgerungen"
  },
  "2024_AE306": {
   "geprueft_von": [],
@@ -1025,7 +1031,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Begründungen gegen die falschen Antworten sind eigene Schlussfolgerungen"
  },
  "2024_AE308": {
   "geprueft_von": [],
@@ -1176,7 +1183,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Temperaturschwankung durch Kühlkörper und Lüfter ist eigene Begründung"
  },
  "2024_AF217": {
   "geprueft_von": [],
@@ -1307,7 +1315,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Gate-Spannung und MOSFET-Typ aus dem Schaltbild gelesen"
  },
  "2024_AF637": {
   "geprueft_von": [],
@@ -1417,7 +1426,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Endspeisung mit Harmonischen ohne eigene Quelle, aus dem Bild abgeleitet"
  },
  "2024_AG405": {
   "geprueft_von": [],
@@ -1493,7 +1503,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Entfernung Hamburg–München und Reflexionshöhe angenommen"
  },
  "2024_AH205": {
   "geprueft_von": [],
@@ -1551,7 +1562,8 @@
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "rechnung"
+  "typ": "rechnung",
+  "unsicher": "Ergebnis hängt stark von der angenommenen Schichthöhe ab (Toleranz 5 %)"
  },
  "2024_AH305": {
   "geprueft_von": [],
@@ -1814,7 +1826,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "„Mehr Leistung, mehr Störungen“ ohne eigene Quelle"
  },
  "2024_AJ103": {
   "geprueft_von": [],
@@ -1854,7 +1867,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Kein Beleg, dass Koax oder verdrillte Leitungen nicht ausreichen"
  },
  "2024_AJ223": {
   "geprueft_von": [],
@@ -1894,7 +1908,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "FM-Begründung gilt nur für die PA selbst, nicht für einen Oszillator am selben Netzteil"
  },
  "2024_AJ224": {
   "geprueft_von": [],
@@ -1949,7 +1964,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Katalogantwort nur durch „kein exklusives Recht auf eine Frequenz“ belegt"
  },
  "2024_BE116": {
   "geprueft_von": [],
@@ -2048,7 +2064,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Dass die Frequenzen freizuhalten sind, belegt nur Wikipedia"
  },
  "2024_BG110": {
   "geprueft_von": [],
@@ -2168,7 +2185,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Katalogantwort physikalisch ungenau; Erklärung über Wirbelströme und Skin-Effekt"
  },
  "2024_EB301": {
   "geprueft_von": [],
@@ -2245,7 +2263,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "„Metalloxidschicht induktionsarm, über 30 MHz“ nur auf 50ohm.de belegt"
  },
  "2024_EC520": {
   "geprueft_von": [],
@@ -2267,7 +2286,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Bildantworten in Worten beschrieben – in der App wiedererkennbar?"
  },
  "2024_EC610": {
   "geprueft_von": [],
@@ -2295,7 +2315,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Bildantworten über ihre Spannungswerte beschrieben – wiedererkennbar?"
  },
  "2024_ED304": {
   "geprueft_von": [],
@@ -2313,7 +2334,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Bildantworten in Worten beschrieben – in der App wiedererkennbar?"
  },
  "2024_EE205": {
   "geprueft_von": [],
@@ -2484,7 +2506,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "66 % über Voll-PE zugeordnet, nicht vom Skript nachgerechnet"
  },
  "2024_EG223": {
   "geprueft_von": [],
@@ -2656,7 +2679,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Begründung gegen „Abstrahlwinkel“ vorsichtig; Merkhilfe zur MUF nur grob belegt"
  },
  "2024_EI201": {
   "geprueft_von": [],
@@ -2774,7 +2798,8 @@
   ],
   "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "rechnung"
+  "typ": "rechnung",
+  "unsicher": "Einzige Quelle ist „Eigene Rechnung“ – reicht das?"
  },
  "2024_NC402": {
   "geprueft_von": [],
@@ -2792,7 +2817,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Schaltzeichen von Spule, Kondensator, Batterie nur aus der Wikipedia-Liste beschrieben"
  },
  "2024_NE203": {
   "geprueft_von": [],
@@ -2950,7 +2976,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Aussagen zu Antennenschalter und Netzteil ohne eigene Quelle"
  },
  "2024_NK303": {
   "geprueft_von": [],
@@ -2964,7 +2991,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "verstaendnis",
+  "unsicher": "Begründung stützt sich auf „Herzasthma“; fachlich gegenlesen"
  },
  "2024_VA304": {
   "geprueft_von": [],
@@ -2995,7 +3023,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "vorschrift"
+  "typ": "vorschrift",
+  "unsicher": "RR Nr. 25.5 nur über Sekundärquellen geprüft, Link zeigt auf die allgemeine RR-Seite"
  },
  "2024_VB107": {
   "geprueft_von": [],
@@ -3017,7 +3046,8 @@
   ],
   "rechnung_geprueft": false,
   "status": "entwurf",
-  "typ": "vorschrift"
+  "typ": "vorschrift",
+  "unsicher": "T/R 61-01 nur in einer Ausgabe von 2016–2023 geprüft, nicht in der vom 18.10.2024"
  },
  "2024_VC108": {
   "geprueft_von": [],

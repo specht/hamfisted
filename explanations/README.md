@@ -53,6 +53,7 @@ falsch = {"c": ...}      # optional
 | `status`       | ja      | `entwurf` oder `geprueft` (Prüfung durch Menschen, siehe unten) |
 | `geprueft_von` | ja      | Liste der Prüfer; leer bei `entwurf`, mindestens ein Name bei `geprueft` |
 | `quellen`      | ja      | mindestens eine Quelle, Format siehe unten; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
+| `unsicher`     | nein    | kurzer Hinweis für unsere Prüfung, was an der Erklärung unsicher ist (Quelle schwach, eigene Schlussfolgerung …). Die Prüfseite der Dev-App zeigt diese zuerst. Vor `status: geprueft` entfernen |
 | `toleranz`     | nein    | relative Toleranz für den Zahlenvergleich (Standard 0,02), nur mit Begründung im Text |
 
 ### Quellen

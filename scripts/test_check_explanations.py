@@ -299,6 +299,18 @@ Text
         eintrag, _ = pruefe(text.replace('"AFuV"', '"§ 16 AFuV"'))
         self.assertFalse(eintrag['rechnung_geprueft'])
 
+    def test_unsicher(self):
+        text = DATEI.replace('ERGEBNIS', '0.05').replace(
+            'geprueft_von: []\n', 'geprueft_von: []\nunsicher: "Quelle nur sekundär"\n')
+        eintrag, _ = pruefe(text)
+        self.assertEqual(eintrag['unsicher'], 'Quelle nur sekundär')
+        self.assertNotIn('unsicher', pruefe(DATEI.replace('ERGEBNIS', '0.05'))[0])
+        with self.assertRaisesRegex(ce.Fehler, 'unsicher'):
+            pruefe(text.replace('status: entwurf', 'status: geprueft').replace(
+                'geprueft_von: []', 'geprueft_von: [Test]'))
+        with self.assertRaisesRegex(ce.Fehler, 'unsicher'):
+            pruefe(text.replace('"Quelle nur sekundär"', '""'))
+
     def test_dateiname_muss_passen(self):
         with self.assertRaisesRegex(ce.Fehler, 'Dateinamen'):
             pruefe(DATEI.replace('frage: XX101', 'frage: XX102'))

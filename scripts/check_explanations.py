@@ -494,6 +494,12 @@ def pruefe_datei(path, katalog, abschnitte=None):
         raise Fehler(f'status: geprueft braucht mindestens {MIN_PRUEFER} Eintrag in geprueft_von')
     if status == 'entwurf' and pruefer:
         raise Fehler('geprueft_von ist gesetzt, aber status ist noch entwurf')
+    # Hinweis für unsere Prüfung: Was an dieser Erklärung unsicher ist
+    unsicher = meta.get('unsicher')
+    if unsicher is not None and (not isinstance(unsicher, str) or not unsicher.strip()):
+        raise Fehler('unsicher muss ein kurzer Text sein')
+    if unsicher and status == 'geprueft':
+        raise Fehler('unsicher ist gesetzt, aber status ist geprueft: Hinweis nach der Prüfung entfernen')
     quellen = meta.get('quellen', [])
     if not isinstance(quellen, list) or not quellen:
         raise Fehler('quellen fehlt oder ist leer')
@@ -535,6 +541,8 @@ def pruefe_datei(path, katalog, abschnitte=None):
         # Stimmen nur für die aktuelle Fassung.
         'hash': text_hash(anzeige),
     }
+    if unsicher:
+        eintrag['unsicher'] = unsicher.strip()
     return eintrag, hinweise
 
 
