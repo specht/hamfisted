@@ -330,6 +330,13 @@ class TestRechnung(unittest.TestCase):
 
 
 class TestRegeln(unittest.TestCase):
+    def test_kein_antwortbuchstabe(self):
+        text = DATEI.replace('ERGEBNIS', '0.05')
+        pruefe(text)
+        with self.assertRaisesRegex(ce.Fehler, 'Antwortbuchstaben'):
+            pruefe(text.replace('---\n\n', '---\n\nIn der Prüfung zählt Antwort A.\n\n', 1)
+                   if '---\n\n' in text else text + '\nIn der Prüfung zählt Antwort A.\n')
+
     def test_geprueft_braucht_hash_der_fassung(self):
         text = DATEI.replace('ERGEBNIS', '0.05').replace('status: entwurf', 'status: geprueft')
         with self.assertRaisesRegex(ce.Fehler, 'geprueft_hash'):

@@ -635,6 +635,10 @@ def pruefe_datei(path, katalog, abschnitte=None):
     if not re.search(r'^## Warum die anderen Antworten falsch sind', anzeige, re.M):
         raise Fehler('Abschnitt "## Warum die anderen Antworten falsch sind" fehlt')
     pruefe_formeln(anzeige)
+    # Die App mischt die Antworten: Buchstaben zeigen auf eine zufällige Antwort
+    if m := re.search(r'\b(Antwort|Option) [A-D]\b', anzeige):
+        raise Fehler(f'Verweis auf Antwortbuchstaben „{m.group(0)}“: '
+                     'Antworten werden in der App gemischt, Inhalt nennen')
 
     if status == 'bestaetigt' and meta.get('bestaetigt_hash') != text_hash(anzeige):
         raise Fehler('Text seit der Bestätigung geändert: status: entwurf setzen '
