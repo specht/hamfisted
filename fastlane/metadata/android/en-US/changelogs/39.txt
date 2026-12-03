@@ -1,0 +1,3 @@
+New: explanations for all 1750 exam questions, with worked calculations and sources. They were drafted by an AI, so you can report a mistake under every explanation. If you know the subject, you can help confirm them under "Erklärungen prüfen" in the menu.
+
+Also: questions as crisp text, search, laws and lists to look up, FSRS spaced repetition, dark mode, printing the reference sheets, backup and restore. Now also in your browser: hamfisted.nhcham.org
