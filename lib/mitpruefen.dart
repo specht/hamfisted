@@ -7,15 +7,21 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'app_menu.dart';
+import 'crowd.dart';
 import 'data.dart';
 import 'explanation.dart' hide displayQid;
 import 'icons.dart';
 import 'question_text.dart';
-import 'vote_panel.dart' show flushTextButton;
+import 'question_search.dart' show QuestionSearchIndex;
+import 'vote_panel.dart' show defaultCrowdClient;
 import 'srs.dart';
 
-/// Schon im Prüfmodus gezeigte Fragen; sie kommen dort nicht wieder.
-const String _SEEN_KEY = 'mitpruefen_gesehen';
+/// Vom Nutzer gewählte Fachgebiete (Kapitel-IDs), oben in der Übersicht.
+const String _AREAS_KEY = 'mitpruefen_fachgebiete';
+
+/// Wie CROWD_MIN_OK in scripts/check_explanations.py: so viele gültige
+/// „stimmt“ ohne offenen Einwand, dann wird die Erklärung bestätigt.
+const int CROWD_MIN_OK = 5;
 
 /// Hinweis auf den Prüfmodus gezeigt und weggetippt: nie wieder zeigen.
 const String _INVITE_KEY = 'mitpruefen_eingeladen';
@@ -105,61 +111,490 @@ class CheckInvitationCard extends StatelessWidget {
   }
 }
 
-/// Prüfungsteile in der Reihenfolge der Prüfung (Buchstabe der Fragennummer).
-const List<(String, String)> examParts = [
-  ('N', 'Technik N'),
-  ('E', 'Technik E'),
-  ('A', 'Technik A'),
-  ('B', 'Betrieb'),
-  ('V', 'Vorschriften'),
-];
+// ---------------------------------------------------------------------------
+// Stand der Erklärungen
 
-String partOf(String qid) => qid.substring(5, 6);
+/// Stand einer Erklärung aus Sicht der Prüfenden.
+enum ReviewStatus {
+  open('Noch zu prüfen'),
+  disputed('Einwand offen'),
+  enough('Genug Bestätigungen'),
+  confirmed('Bestätigt'),
+  mineOk('Von dir bestätigt'),
+  mineWrong('Von dir gemeldet');
+
+  final String label;
+  const ReviewStatus(this.label);
+
+  /// Lohnt einen (weiteren) Blick: noch nicht genug Stimmen oder umstritten,
+  /// und man hat selbst noch nicht abgestimmt.
+  bool get needsReview => this == open || this == disputed;
+  bool get mine => this == mineOk || this == mineWrong;
+}
+
+/// Stimmen vom Server: je Frage gültige „stimmt“ und Einwände zur aktuellen
+/// Fassung, dazu die eigenen. [online] false: Server nicht erreichbar, dann
+/// zählt nur der Stand dieser App-Version.
+class ReviewData {
+  final Map<String, ({int ok, int falsch})> summary;
+  final Map<String, Vote> mine;
+  final bool online;
+  const ReviewData(this.summary, this.mine, {this.online = true});
+  static const ReviewData offline = ReviewData({}, {}, online: false);
+
+  static Future<ReviewData> load([CrowdClient? client]) async {
+    final CrowdClient c = client ?? defaultCrowdClient;
+    try {
+      final summary = await c.summary();
+      final List<MyVote> votes = await c.myVotes();
+      return ReviewData(summary, {
+        for (final v in votes)
+          if (v.current) v.qid: v.vote
+      });
+    } catch (_) {
+      return offline;
+    }
+  }
+
+  ReviewStatus statusOf(String qid) {
+    switch (mine[qid]) {
+      case Vote.ok:
+        return ReviewStatus.mineOk;
+      case Vote.falsch:
+        return ReviewStatus.mineWrong;
+      case null:
+    }
+    final Map<String, dynamic>? e = explanationFor(qid);
+    if (e != null && !_isOpen(e)) return ReviewStatus.confirmed;
+    final s = summary[qid];
+    if (s != null && s.falsch > 0) return ReviewStatus.disputed;
+    if (s != null && s.ok >= CROWD_MIN_OK) return ReviewStatus.enough;
+    return ReviewStatus.open;
+  }
+
+  /// Zum Prüfen: was noch Stimmen braucht, umstrittene zuerst, dann solche
+  /// mit internem Unsicher-Hinweis (dort lohnt ein kundiger Blick am meisten).
+  List<String> toReview(Iterable<String> qids) {
+    int rank(String q) =>
+        (statusOf(q) == ReviewStatus.disputed ? 0 : 2) +
+        (explanationFor(q)?['unsicher'] != null ? 0 : 1);
+    return [
+      for (final q in qids)
+        if (statusOf(q).needsReview) q
+    ]..sort((a, b) => rank(a).compareTo(rank(b)));
+  }
+}
 
 bool _isOpen(Map<String, dynamic> e) =>
     e['status'] != 'bestaetigt' && e['status'] != 'geprueft';
 
-/// Alle Fragen mit Erklärung, die noch nicht bestätigt ist, in Katalogfolge.
-List<String> openExplanations() => [
-      for (final qid in GlobalData.questions!['questions'].keys)
-        if (explanationFor(qid as String) case final e? when _isOpen(e)) qid
+class _StatusLabel extends StatelessWidget {
+  final ReviewStatus status;
+  const _StatusLabel(this.status);
+
+  @override
+  Widget build(BuildContext context) {
+    final (IconData icon, Color color) = switch (status) {
+      ReviewStatus.open => (AppIcons.pencil, context.accent),
+      ReviewStatus.disputed => (
+          AppIcons.alert_triangle,
+          const Color(0xffb07d00)
+        ),
+      ReviewStatus.enough => (AppIcons.users, context.mutedText),
+      ReviewStatus.confirmed => (AppIcons.users, context.green),
+      ReviewStatus.mineOk => (AppIcons.check, context.green),
+      ReviewStatus.mineWrong => (AppIcons.flag, context.red),
+    };
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      Icon(icon, size: 16, color: color),
+      const SizedBox(width: 4),
+      Text(status.label, style: TextStyle(fontSize: 13, color: color)),
+    ]);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Themen
+
+/// Bereiche zum Prüfen. Technik als ein Baum über alle Klassen (Kapitel der
+/// Klasse A enthalten die Fragen von N und E).
+const List<(String, String)> reviewAreas = [
+  ('2024/TA', 'Technik'),
+  ('2024/1', 'Betrieb'),
+  ('2024/2', 'Vorschriften'),
+];
+
+List<String> _children(String hid) =>
+    List<String>.from(GlobalData.questions!['children'][hid] ?? const []);
+
+String _heading(String hid) =>
+    (GlobalData.questions!['headings'][hid] ?? '') as String;
+
+/// Fragen eines Kapitels, zu denen es eine Erklärung gibt.
+List<String> _questionsOf(String hid) => [
+      for (final q
+          in GlobalData.questions!['questions_for_hid'][hid] ?? const [])
+        if (explanationFor(q as String) != null) q
     ];
 
-class CheckExplanationsPage extends StatefulWidget {
-  /// Nur für Bildschirmfotos: diese Antwort gleich antippen.
-  final int? screenshotAnswer;
+List<String> get _myAreas =>
+    List<String>.from(GlobalData.configBox.get(_AREAS_KEY) ?? const []);
 
-  /// Mit dieser Frage beginnen (aus der Liste der offenen Erklärungen).
-  final String? startQid;
-  const CheckExplanationsPage(
-      {super.key, this.screenshotAnswer, this.startQid});
+Future<void> _setMyArea(String hid, bool on) => GlobalData.configBox
+    .put(_AREAS_KEY, [..._myAreas.where((h) => h != hid), if (on) hid]);
+
+String _countLine(ReviewData data, List<String> qids) {
+  final int todo = qids.where((q) => data.statusOf(q).needsReview).length;
+  final int mine = qids.where((q) => data.statusOf(q).mine).length;
+  return [
+    todo == 0 ? 'nichts mehr zu prüfen' : '$todo noch zu prüfen',
+    if (mine > 0) '$mine von dir',
+  ].join(' · ');
+}
+
+Widget _hint(BuildContext context, String text) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Text(text,
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium!
+              .copyWith(color: context.mutedText, height: LINE_HEIGHT)),
+    );
+
+Widget _sectionTitle(BuildContext context, String text) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Text(text,
+          style: Theme.of(context)
+              .textTheme
+              .titleSmall
+              ?.copyWith(color: context.accent, fontWeight: FontWeight.bold)),
+    );
+
+Widget _column(Widget child) => Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: textColumnWidth),
+        child: child,
+      ),
+    );
+
+/// Übersicht: Suche, eigene Fachgebiete, alle Themen mit ihrem Stand.
+class CheckExplanationsPage extends StatefulWidget {
+  final CrowdClient? client;
+  const CheckExplanationsPage({super.key, this.client});
 
   @override
   State<CheckExplanationsPage> createState() => _CheckExplanationsPageState();
 }
 
 class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
-  final Random _random = Random();
-  final ScrollController _scroll = ScrollController();
-  String? _qid;
-  List<int> _order = [0, 1, 2, 3];
-  int? _tapped;
-  bool _explanationOpen = true;
-
-  /// Nur Erklärungen aus diesem Prüfungsteil (N, E, A, B, V); null = alle.
-  String? _part;
+  ReviewData? _data;
+  final TextEditingController _search = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    if (widget.startQid != null) {
-      _show(widget.startQid);
+    _reload();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _reload() async {
+    final ReviewData d = await ReviewData.load(widget.client);
+    if (mounted) setState(() => _data = d);
+  }
+
+  Future<void> _open(Widget page) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    _reload();
+  }
+
+  void _runSearch(String term) {
+    final String t = term.trim();
+    if (t.isEmpty) return;
+    final List<String> hits = [
+      for (final h in QuestionSearchIndex.instance.search(t))
+        if (explanationFor(h.qid) != null) h.qid
+    ];
+    _open(TopicPage(title: '„$t“', qids: hits, client: widget.client));
+  }
+
+  Widget _topicTile(ReviewData data, String hid, {bool dense = false}) {
+    final List<String> qids = _questionsOf(hid);
+    return ListTile(
+      dense: dense,
+      title: Text(_heading(hid)),
+      subtitle: Text(_countLine(data, qids)),
+      trailing: const Icon(AppIcons.chevron_right),
+      onTap: () => _open(TopicPage(
+          title: _heading(hid), qids: qids, hid: hid, client: widget.client)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ReviewData? data = _data;
+    final List<Widget> children = [
+      _hint(
+          context,
+          'Such dir Themen aus, in denen du dich auskennst. Zu jeder '
+          'Erklärung beantwortest du erst die Frage und sagst dann, ob die '
+          'Erklärung stimmt. Ein begründetes „Nein“ hilft genauso viel wie '
+          'ein „Ja“.'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onSubmitted: _runSearch,
+          decoration: InputDecoration(
+            hintText: 'Begriff suchen, z. B. Dipol, SWR, Rufzeichen',
+            prefixIcon: const Icon(AppIcons.search),
+            filled: true,
+            fillColor: context.cardColor,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          ),
+        ),
+      ),
+    ];
+    if (data == null) {
+      children.add(const Padding(
+        padding: EdgeInsets.all(32),
+        child: Center(child: CircularProgressIndicator()),
+      ));
     } else {
-      _next();
+      if (!data.online) {
+        children.add(_hint(
+            context,
+            'Die Stimmen sind gerade nicht abrufbar. Du siehst den Stand '
+            'dieser App-Version; abstimmen geht wieder mit Verbindung.'));
+      }
+      final List<String> mine = _myAreas;
+      if (mine.isNotEmpty) {
+        children.add(_sectionTitle(context, 'Deine Fachgebiete'));
+        for (final hid in mine) {
+          children.add(_topicTile(data, hid));
+        }
+      }
+      for (final (root, name) in reviewAreas) {
+        children.add(_sectionTitle(context, name));
+        for (final chapter in _children(root)) {
+          final List<String> subs = _children(chapter);
+          if (subs.isEmpty) {
+            children.add(_topicTile(data, chapter));
+            continue;
+          }
+          children.add(ExpansionTile(
+            title: Text(_heading(chapter)),
+            subtitle: Text(_countLine(data, _questionsOf(chapter))),
+            shape: const Border(),
+            children: [
+              for (final sub in subs)
+                Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: _topicTile(data, sub, dense: true),
+                ),
+            ],
+          ));
+        }
+      }
     }
-    if (widget.screenshotAnswer != null) {
-      _tapped = widget.screenshotAnswer;
+    return Scaffold(
+      backgroundColor: context.tint(PRIMARY, 0.9),
+      appBar: AppBar(
+        title: const Text('Erklärungen prüfen'),
+        backgroundColor: PRIMARY,
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: contentPadding(context, safeBottom: true),
+        children: [for (final c in children) _column(c)],
+      ),
+    );
+  }
+}
+
+/// Ein Thema (oder Suchergebnis): jede Erklärung mit ihrem Stand, was noch
+/// Stimmen braucht zuerst.
+class TopicPage extends StatefulWidget {
+  final String title;
+  final List<String> qids;
+
+  /// Kapitel, wenn es ein Thema ist (dann als Fachgebiet wählbar).
+  final String? hid;
+  final CrowdClient? client;
+
+  const TopicPage(
+      {super.key,
+      required this.title,
+      required this.qids,
+      this.hid,
+      this.client});
+
+  @override
+  State<TopicPage> createState() => _TopicPageState();
+}
+
+class _TopicPageState extends State<TopicPage> {
+  /// Längere Suchergebnisse kürzen: niemand prüft 300 Einträge am Stück
+  static const int maxEntries = 60;
+  ReviewData? _data;
+
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  Future<void> _reload() async {
+    final ReviewData d = await ReviewData.load(widget.client);
+    if (mounted) setState(() => _data = d);
+  }
+
+  Future<void> _review(List<String> queue) async {
+    await Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => ReviewFlowPage(queue: queue, title: widget.title)));
+    _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ReviewData? data = _data;
+    final TextTheme theme = Theme.of(context).textTheme;
+    final List<Widget> children = [];
+    if (widget.hid != null) {
+      final bool on = _myAreas.contains(widget.hid);
+      children.add(SwitchListTile(
+        value: on,
+        title: const Text('Mein Fachgebiet'),
+        subtitle: const Text('Steht dann oben in der Übersicht'),
+        onChanged: (v) async {
+          await _setMyArea(widget.hid!, v);
+          setState(() {});
+        },
+      ));
     }
+    if (data == null) {
+      children.add(const Padding(
+        padding: EdgeInsets.all(32),
+        child: Center(child: CircularProgressIndicator()),
+      ));
+    } else if (widget.qids.isEmpty) {
+      children.add(_hint(context, 'Keine Erklärungen gefunden.'));
+    } else {
+      final List<String> todo = data.toReview(widget.qids);
+      final List<String> rest = [
+        for (final q in widget.qids)
+          if (!data.statusOf(q).needsReview) q
+      ];
+      if (!data.online) {
+        children.add(_hint(
+            context,
+            'Die Stimmen sind gerade nicht abrufbar. Du siehst den Stand '
+            'dieser App-Version.'));
+      }
+      children.add(Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        child: Row(children: [
+          Expanded(
+              child:
+                  Text(_countLine(data, widget.qids), style: theme.bodyMedium)),
+          if (todo.isNotEmpty)
+            FilledButton(
+              onPressed: () => _review(todo),
+              child: Text('Prüfen (${todo.length})'),
+            ),
+        ]),
+      ));
+      final List<String> shown = [...todo, ...rest];
+      for (final qid in shown.take(maxEntries)) {
+        children.add(InkWell(
+          onTap: () => _review([qid]),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                QuestionText(
+                  GlobalData.questions!['questions'][qid]['question']
+                          as String? ??
+                      '',
+                  style: theme.bodyMedium!.copyWith(height: LINE_HEIGHT),
+                  lead: TextSpan(
+                      text: '${displayQid(qid)}   ',
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(height: 4),
+                _StatusLabel(data.statusOf(qid)),
+              ],
+            ),
+          ),
+        ));
+        children.add(const Divider(height: 1, indent: 16, endIndent: 16));
+      }
+      if (shown.length > maxEntries) {
+        children.add(_hint(
+            context,
+            '${shown.length - maxEntries} weitere Treffer. Such genauer, '
+            'oder prüf erst diese.'));
+      }
+    }
+    return Scaffold(
+      backgroundColor: context.tint(PRIMARY, 0.9),
+      appBar: AppBar(
+        title: Text(widget.title),
+        backgroundColor: PRIMARY,
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: contentPadding(context, safeBottom: true),
+        children: [for (final c in children) _column(c)],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Prüfen: Frage beantworten, Erklärung lesen, abstimmen
+
+class ReviewFlowPage extends StatefulWidget {
+  final List<String> queue;
+  final String title;
+
+  /// Nur für Bildschirmfotos: diese Antwort gleich antippen.
+  final int? screenshotAnswer;
+
+  const ReviewFlowPage(
+      {super.key,
+      required this.queue,
+      required this.title,
+      this.screenshotAnswer});
+
+  @override
+  State<ReviewFlowPage> createState() => _ReviewFlowPageState();
+}
+
+class _ReviewFlowPageState extends State<ReviewFlowPage> {
+  final Random _random = Random();
+  final ScrollController _scroll = ScrollController();
+  int _index = 0;
+  List<int> _order = [0, 1, 2, 3];
+  int? _tapped;
+  bool _explanationOpen = true;
+
+  String? get _qid =>
+      _index < widget.queue.length ? widget.queue[_index] : null;
+
+  @override
+  void initState() {
+    super.initState();
+    _order.shuffle(_random);
+    _tapped = widget.screenshotAnswer;
   }
 
   @override
@@ -168,35 +603,9 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
     super.dispose();
   }
 
-  List<String> get _seen =>
-      List<String>.from(GlobalData.configBox.get(_SEEN_KEY) ?? const []);
-
-  /// Noch nicht bestätigte Erklärungen, die hier noch nicht dran waren.
-  /// Solche mit einem Hinweis, was unsicher ist, kommen bevorzugt: Dort lohnt
-  /// sich ein kundiger Blick am meisten.
   void _next() {
-    // Nur beantwortete Fragen gelten als gesehen; übersprungene kommen wieder
-    if (_qid != null && _tapped != null) {
-      GlobalData.configBox.put(_SEEN_KEY, [..._seen, _qid!]);
-    }
-    final Set<String> seen = _seen.toSet();
-    final List<String> open = [];
-    final List<String> uncertain = [];
-    for (final qid in openExplanations()) {
-      if (seen.contains(qid) || qid == _qid) continue;
-      if (_part != null && partOf(qid) != _part) continue;
-      (explanationFor(qid)!['unsicher'] != null ? uncertain : open).add(qid);
-    }
-    final List<String> pool =
-        uncertain.isNotEmpty && (open.isEmpty || _random.nextBool())
-            ? uncertain
-            : open;
-    _show(pool.isEmpty ? null : pool[_random.nextInt(pool.length)]);
-  }
-
-  void _show(String? qid) {
     setState(() {
-      _qid = qid;
+      _index++;
       _order = [0, 1, 2, 3]..shuffle(_random);
       _tapped = null;
       _explanationOpen = true;
@@ -218,37 +627,29 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
     final String? qid = _qid;
     final bool answered = _tapped != null;
     final bool correct = _tapped == 0;
-    final TextStyle hint = theme.bodyMedium!
-        .copyWith(color: context.mutedText, height: LINE_HEIGHT);
+    final int n = widget.queue.length;
+    final List<Widget> children = [];
 
-    final List<Widget> children = [
-      _column(Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-        child: Text(
-          'Hier kommen Erklärungen, die noch niemand bestätigt hat. '
-          'Beantworte die Frage, lies die Erklärung genau und sag, ob sie '
-          'stimmt. Ein begründetes „Nein“ hilft genauso viel wie ein „Ja“; '
-          'bestätige nur, was du selbst nachvollzogen hast.',
-          style: hint,
-        ),
-      )),
-      _column(_StatusHeader(
-        part: _part,
-        onPart: (p) {
-          _part = p;
-          _next();
-        },
-      )),
-      const Divider(),
-    ];
     if (qid == null) {
       children.add(_column(Padding(
-        padding: const EdgeInsets.all(8),
-        child: Text(
-            'Du hast alle offenen Erklärungen gesehen. Danke fürs Prüfen!',
-            style: theme.bodyLarge),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(n == 1 ? 'Danke fürs Prüfen!' : 'Alle $n durchgesehen. Danke!',
+                style: theme.titleMedium),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Zurück zum Thema'),
+            ),
+          ],
+        ),
       )));
     } else {
+      if (n > 1) {
+        children.add(_column(_hint(context, '${_index + 1} von $n')));
+      }
       children.add(getQuestionWidget(qid));
       children.add(const Divider());
       for (int k = 0; k < 4; k++) {
@@ -269,14 +670,11 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
       }
       if (answered) {
         if (!correct) {
-          children.add(_column(Padding(
-            padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-            child: Text(
-                'Das war nicht die richtige Antwort. Du kannst trotzdem '
-                'abstimmen; für die Bestätigung zählen aber nur Stimmen nach '
-                'einer richtigen Antwort.',
-                style: hint),
-          )));
+          children.add(_column(_hint(
+              context,
+              'Das war nicht die richtige Antwort. Du kannst trotzdem '
+              'abstimmen; für die Bestätigung zählen aber nur Stimmen nach '
+              'einer richtigen Antwort.')));
         }
         children.add(Padding(
           padding: const EdgeInsets.only(top: 8),
@@ -290,19 +688,20 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
           )),
         ));
       }
+      final bool last = _index == n - 1;
       children.add(_column(Padding(
         padding: const EdgeInsets.only(top: 12),
         child: Align(
           alignment: Alignment.centerRight,
           child: answered
               ? FilledButton.icon(
-                  onPressed: _next,
+                  onPressed: last ? () => Navigator.of(context).pop() : _next,
                   iconAlignment: IconAlignment.end,
-                  icon: const Icon(AppIcons.chevron_right),
-                  label: const Text('Nächste Erklärung'),
+                  icon: Icon(last ? AppIcons.check : AppIcons.chevron_right),
+                  label: Text(last ? 'Fertig' : 'Nächste Erklärung'),
                 )
               : TextButton(
-                  onPressed: _next,
+                  onPressed: last ? () => Navigator.of(context).pop() : _next,
                   child: const Text('Überspringen'),
                 ),
         ),
@@ -312,7 +711,7 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
     return Scaffold(
       backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
-        title: const Text('Erklärungen prüfen'),
+        title: Text(widget.title),
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
       ),
@@ -323,13 +722,6 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
       ),
     );
   }
-
-  Widget _column(Widget child) => Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: textColumnWidth),
-          child: child,
-        ),
-      );
 }
 
 enum _Choice { open, correct, wrong, other }
@@ -405,131 +797,5 @@ class _ChoiceCard extends StatelessWidget {
         ),
       );
     });
-  }
-}
-
-/// Stand der Erklärungen (laut dieser App-Version) und Auswahl, aus welchem
-/// Prüfungsteil die nächsten kommen.
-class _StatusHeader extends StatelessWidget {
-  final String? part;
-  final ValueChanged<String?> onPart;
-  const _StatusHeader({required this.part, required this.onPart});
-
-  @override
-  Widget build(BuildContext context) {
-    final TextTheme theme = Theme.of(context).textTheme;
-    final List<String> open = openExplanations();
-    final int total = GlobalData.explanations.length;
-    final Map<String, int> openPerPart = {};
-    for (final qid in open) {
-      openPerPart[partOf(qid)] = (openPerPart[partOf(qid)] ?? 0) + 1;
-    }
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Bestätigt: ${total - open.length} von $total Erklärungen',
-              style: theme.titleSmall),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: LinearProgressIndicator(
-              value: total == 0 ? 0 : (total - open.length) / total,
-              minHeight: 6,
-              color: context.green,
-              backgroundColor: context.isDark ? Colors.white12 : Colors.black12,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text('Noch offen, zum Prüfen auswählen:', style: theme.bodySmall),
-          const SizedBox(height: 4),
-          Wrap(spacing: 6, runSpacing: 0, children: [
-            ChoiceChip(
-              label: Text('Alle (${open.length})'),
-              selected: part == null,
-              onSelected: (_) => onPart(null),
-            ),
-            for (final (p, name) in examParts)
-              if ((openPerPart[p] ?? 0) > 0)
-                ChoiceChip(
-                  label: Text('$name (${openPerPart[p]})'),
-                  selected: part == p,
-                  onSelected: (_) => onPart(p),
-                ),
-          ]),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: flushTextButton(
-                'Liste der offenen Erklärungen',
-                () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => OpenExplanationsList(part: part))),
-                icon: AppIcons.list_details),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Alle noch nicht bestätigten Erklärungen, nach Prüfungsteil; Antippen
-/// prüft genau diese.
-class OpenExplanationsList extends StatelessWidget {
-  final String? part;
-  const OpenExplanationsList({super.key, this.part});
-
-  @override
-  Widget build(BuildContext context) {
-    final TextTheme theme = Theme.of(context).textTheme;
-    final List<String> open = openExplanations();
-    final Map questions = GlobalData.questions!['questions'];
-    final List<Widget> children = [];
-    for (final (p, name) in examParts) {
-      if (part != null && p != part) continue;
-      final List<String> here = [
-        for (final q in open)
-          if (partOf(q) == p) q
-      ];
-      if (here.isEmpty) continue;
-      children.add(Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-        child: Text('$name · ${here.length} offen',
-            style: theme.titleSmall?.copyWith(color: context.accent)),
-      ));
-      for (final qid in here) {
-        children.add(InkWell(
-          onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(
-              builder: (_) => CheckExplanationsPage(startQid: qid))),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: QuestionText(
-              questions[qid]['question'] as String? ?? '',
-              style: theme.bodyMedium!.copyWith(height: LINE_HEIGHT),
-              lead: TextSpan(
-                  text: '${displayQid(qid)}   ',
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
-            ),
-          ),
-        ));
-      }
-    }
-    return Scaffold(
-      backgroundColor: context.tint(PRIMARY, 0.9),
-      appBar: AppBar(
-        title: const Text('Offene Erklärungen'),
-        backgroundColor: PRIMARY,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: textColumnWidth),
-          child: ListView(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewPadding.bottom + 16),
-            children: children,
-          ),
-        ),
-      ),
-    );
   }
 }

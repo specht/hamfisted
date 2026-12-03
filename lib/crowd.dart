@@ -217,6 +217,21 @@ class CrowdClient {
       VoteState.fromJson(await _withDevice((h) =>
           client.delete(_uri('/api/explanation/$qid/vote'), headers: h)));
 
+  /// Stand aller Erklärungen mit Stimmen zur aktuellen Fassung: je Frage
+  /// gültige „stimmt“ (Annahmeregel des Servers) und Einwände.
+  Future<Map<String, ({int ok, int falsch})>> summary() async {
+    final Map<String, dynamic> j = await _withDevice((h) =>
+        client.get(_uri('/api/explanations/summary'), headers: h));
+    return {
+      for (final MapEntry(:key, :value)
+          in ((j['summary'] ?? const {}) as Map).entries)
+        key as String: (
+          ok: ((value as Map)['ok'] ?? 0) as int,
+          falsch: (value['falsch'] ?? 0) as int,
+        )
+    };
+  }
+
   /// Speichert Name und E-Mail für dieses Gerät; leere Angaben löschen sie.
   /// Alle Stimmen dieses Geräts, neueste zuerst.
   Future<List<MyVote>> myVotes() async {

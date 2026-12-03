@@ -35,8 +35,7 @@ String? get screenshotQid {
 bool get screenshotReveal => _params.containsKey('reveal');
 
 /// Erklärung oben an den Bildschirm scrollen (?scroll=explanation).
-bool get screenshotScrollToExplanation =>
-    _params['scroll'] == 'explanation';
+bool get screenshotScrollToExplanation => _params['scroll'] == 'explanation';
 
 /// Vor runApp: Einführung überspringen und einen Lernstand anlegen, wie ihn
 /// jemand nach einigen Wochen Üben hat. Immer derselbe (fester Zufallswert).
@@ -79,7 +78,9 @@ Future<void> prepareScreenshotMode() async {
   // ?scene=invite: Antwortprotokoll, das die Einladung zum Mitprüfen auslöst
   if (_params['scene'] == 'invite') {
     final List<String> qids =
-        List<String>.from(GlobalData.questions!['questions'].keys).take(60).toList();
+        List<String>.from(GlobalData.questions!['questions'].keys)
+            .take(60)
+            .toList();
     for (int i = 0; i < qids.length; i++) {
       await GlobalData.reviewLog?.add([
         qids[i],
@@ -109,7 +110,8 @@ void runScreenshotScene() {
       case 'starred':
         // ?open=AC108: diese Frage samt Erklärung aufgeklappt
         nav.pushNamed('/starred',
-            arguments: _params['open'] == null ? null : '2024_${_params['open']}');
+            arguments:
+                _params['open'] == null ? null : '2024_${_params['open']}');
       case 'aid':
         // ?source=AC108/1: zweite Quelle der Erklärung zu AC108
         final List<String> s = (_params['source'] ?? 'AC108/1').split('/');
@@ -126,9 +128,26 @@ void runScreenshotScene() {
             builder: (_) =>
                 QuestionSearchPage(initialQuery: _params['q'] ?? '')));
       case 'mitpruefen':
-        // ?reveal: gleich richtig beantwortet, Erklärung offen
+        nav.push(
+            MaterialPageRoute(builder: (_) => const CheckExplanationsPage()));
+      case 'mitpruefen_thema':
+        // ?topic=2024/TA/6/0: ein Thema mit dem Stand seiner Erklärungen
+        final String topic = _params['topic'] ?? '2024/TA/6/0';
         nav.push(MaterialPageRoute(
-            builder: (_) => CheckExplanationsPage(
+            builder: (_) => TopicPage(
+                title: GlobalData.questions!['headings'][topic],
+                qids: [
+                  for (final q in GlobalData.questions!['questions_for_hid']
+                      [topic])
+                    q as String
+                ],
+                hid: topic)));
+      case 'mitpruefen_frage':
+        // ?qid=AH203&reveal: Frage im Prüfmodus, gleich richtig beantwortet
+        nav.push(MaterialPageRoute(
+            builder: (_) => ReviewFlowPage(
+                queue: [screenshotQid ?? '2024_AH203'],
+                title: 'Erklärungen prüfen',
                 screenshotAnswer: screenshotReveal ? 0 : null)));
       case 'list':
         openList(nav.context, _params['slug'] ?? 'q-gruppen',
