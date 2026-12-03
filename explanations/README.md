@@ -161,8 +161,7 @@ Die App zeigt den Prüfstand an:
 |---|---|
 | **Geprüft** | `status: geprueft`: von uns gelesen und auf einem Prüfgerät mit „stimmt“ bewertet |
 | **Von n Lernenden bestätigt** | `status: bestaetigt`: mindestens 10× „stimmt“ nach richtiger Antwort, kein offener Einwand (siehe docs/erklaerungen-pruefplan.md) |
-| **Rechnung nachgerechnet, Text Entwurf** | `typ: rechnung`, Prüfskript erfolgreich, `status: entwurf` |
-| **Entwurf** | alles andere |
+| **Entwurf · noch nicht geprüft** | alles andere (auch nachgerechnete Rechnungen: Dass die Zahlen stimmen, setzt man bei einer Erklärung voraus) |
 
 Das Prüfskript sichert nur die Zahlen ab. Ob der erklärende Text stimmt, kann nur
 ein Mensch beurteilen. Deshalb kommen `geprueft` und `bestaetigt` nur aus

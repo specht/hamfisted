@@ -125,10 +125,9 @@ class ExplanationStatusChip extends StatelessWidget {
         label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt';
         icon = TablerIcons.users;
         color = GREEN;
+      // Dass die Rechnung maschinell geprüft ist, setzt man bei einer
+      // Erklärung voraus; die App erwähnt es nicht eigens.
       case ExplanationState.calculationChecked:
-        label = 'Rechnung nachgerechnet';
-        icon = TablerIcons.calculator;
-        color = const Color(0xffb07d00);
       case ExplanationState.draft:
         label = 'Entwurf · noch nicht geprüft';
         icon = TablerIcons.pencil;
@@ -291,8 +290,6 @@ String explanationOrigin(Map<String, dynamic> e) {
           '${e['bestaetigt_stimmen']} Lernende haben sie nach richtiger Antwort '
           'als stimmig bewertet, ohne offenen Einwand.';
     case ExplanationState.calculationChecked:
-      return 'Erklärung von einer KI entworfen. Die Rechnung ist automatisch '
-          'nachgerechnet, der Text ist noch nicht von Menschen geprüft.';
     case ExplanationState.draft:
       return 'Erklärung von einer KI entworfen und noch nicht von Menschen '
           'geprüft. '

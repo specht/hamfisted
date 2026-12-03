@@ -64,7 +64,7 @@ const SCENES = [
   {
     query: 'scene=quiz&hid=2024/TA&qid=AC108&reveal&scroll=explanation',
     title: 'Rechenwege\nSchritt für Schritt',
-    text: 'Jede Rechnung ist automatisch nachgeprüft.',
+    text: 'Mit allen Zwischenschritten und den Formeln aus den Hilfsmitteln.',
   },
   {
     query: 'scene=aid&source=AC108/1&width=1',
