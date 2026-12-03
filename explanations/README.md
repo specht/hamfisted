@@ -50,7 +50,7 @@ falsch = {"c": ...}      # optional
 |----------------|---------|-----------|
 | `frage`        | ja      | Fragennummer, muss zum Dateinamen passen |
 | `typ`          | ja      | `rechnung` (maschinell nachgerechnet), `verstaendnis`, `vorschrift` |
-| `status`       | ja      | `entwurf`, `bestaetigt` (von Lernenden) oder `geprueft` (von uns mit einem Prüfgerät); beides setzt nur `scripts/crowd_annahme.py`, siehe docs/erklaerungen-pruefplan.md |
+| `status`       | ja      | `entwurf`, `bestaetigt` (von Lernenden) oder `geprueft` (vorerst ausgesetzt); beides setzt nur `scripts/crowd_annahme.py`, siehe docs/erklaerungen-pruefplan.md |
 | `bestaetigt_stimmen`, `bestaetigt_hash` | bei `bestaetigt` | setzt `scripts/crowd_annahme.py`: Zahl der Stimmen und Hash der bestätigten Fassung. Wird der Text danach geändert, meldet das Prüfskript einen Fehler, bis das Skript erneut gelaufen ist |
 | `geprueft_hash` | bei `geprueft` | setzt `scripts/crowd_annahme.py`: Hash der geprüften Fassung. Wird der Text danach geändert, meldet das Prüfskript einen Fehler, bis das Skript erneut gelaufen ist (dann zurück auf `entwurf`) |
 | `geprueft_von` | ja      | Liste der Prüfer, darf leer bleiben; nur bei `geprueft` mit Namen |
@@ -165,11 +165,10 @@ Die App zeigt den Prüfstand an:
 
 | Anzeige in der App | Bedingung |
 |---|---|
-| **Geprüft** | `status: geprueft`: von uns gelesen und auf einem Prüfgerät mit „stimmt“ bewertet |
-| **Von n Lernenden bestätigt** | `status: bestaetigt`: mindestens 10× „stimmt“ nach richtiger Antwort, kein offener Einwand (siehe docs/erklaerungen-pruefplan.md) |
-| **Entwurf · noch nicht geprüft** | alles andere (auch nachgerechnete Rechnungen: Dass die Zahlen stimmen, setzt man bei einer Erklärung voraus) |
+| **Von n Lernenden bestätigt** | `status: bestaetigt`: mindestens 5× „stimmt“ nach richtiger Antwort, kein offener Einwand (siehe docs/erklaerungen-pruefplan.md) |
+| **Entwurf · noch nicht bestätigt** | alles andere (auch nachgerechnete Rechnungen: Dass die Zahlen stimmen, setzt man bei einer Erklärung voraus) |
 
 Das Prüfskript sichert nur die Zahlen ab. Ob der erklärende Text stimmt, kann nur
-ein Mensch beurteilen. Deshalb kommen `geprueft` und `bestaetigt` nur aus
-Stimmen: `geprueft` aus unserer eigenen auf einem Prüfgerät, `bestaetigt` aus
-denen der Lernenden. Beide gelten als fertig.
+ein Mensch beurteilen. Deshalb kommt `bestaetigt` nur aus den Stimmen der
+Lernenden. Die Stufe `geprueft` (Fachleute) ist vorerst ausgesetzt, bis
+festgelegt ist, wer als Prüfer gilt; Technik und Feld bleiben für später.

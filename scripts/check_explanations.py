@@ -38,7 +38,7 @@ TYPEN = {'rechnung', 'verstaendnis', 'vorschrift'}
 STATUS = {'entwurf', 'bestaetigt', 'geprueft'}
 # Ab wie vielen „stimmt“ ohne offenen Einwand eine Erklärung als von
 # Lernenden bestätigt gilt (status: bestaetigt, gesetzt von crowd_annahme.py)
-CROWD_MIN_OK = 10
+CROWD_MIN_OK = 5
 # Standard-Toleranz beim Vergleich von Rechenergebnis und Antwortoption
 # (relativ). Zusätzlich gilt immer die halbe letzte angezeigte Stelle.
 DEFAULT_RTOL = 0.02
