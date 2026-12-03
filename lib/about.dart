@@ -1,11 +1,13 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data.dart';
+
+/// Link auf der Seite, der statt einer Adresse die Lizenzübersicht öffnet
+const String _LICENSES_LINK = 'app:lizenzen';
 
 class About extends StatefulWidget {
   const About({super.key});
@@ -29,6 +31,14 @@ class _AboutState extends State<About> {
     getVersionInfo();
   }
 
+  /// Wo man die App bewerten kann; im Web beide Stores
+  String get _store {
+    if (kIsWeb) return 'Play Store oder App Store';
+    return defaultTargetPlatform == TargetPlatform.iOS
+        ? 'App Store'
+        : 'Play Store';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,18 +48,97 @@ class _AboutState extends State<About> {
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
       ),
-      body: Html(
-        data: "<h2>Hamfisted</h2>"
-            "<p>App zur Vorbereitung auf die Amateurfunkprüfung</p>"
-            "Die Fragen und Hilfsmittel stammen von der Bundesnetzagentur (3. Auflage, März 2024). Grafiken stammen von <a href='https://freepik.com'>freepik.com</a>. Implementiert von Michael Specht, inhaltliche Beratung von Lars DO5VL.</p>"
-            "<p><b>Version:</b> ${version}</p>"
-            "<p><b>Quelltext:</b> <a href='https://github.com/specht/hamfisted'>https://github.com/specht/hamfisted</a></p>"
-            "<p><b>Kontakt:</b> <a href='mailto:specht@gymnasiumsteglitz.de'>specht@gymnasiumsteglitz.de</a></p>"
-            "<p>Falls du deine Prüfung mit Hilfe der App bestanden hast, würde ich mich über eine Nachricht oder eine Bewertung im ${Platform.isAndroid ? 'Play Store' : 'App Store'} freuen!</p>",
-        style: {'body': Style(lineHeight: const LineHeight(LINE_HEIGHT))},
-        onLinkTap: (url, attributes, element) {
-          launchUrl(Uri.parse(url!));
-        },
+      body: SingleChildScrollView(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: textColumnWidth),
+            child: Html(
+              data: "<h2>Hamfisted</h2>"
+                  "<p>App zur Vorbereitung auf die Amateurfunkprüfung. "
+                  "Implementiert von Michael Specht, inhaltliche Beratung von "
+                  "Lars DO5VL.</p>"
+                  "<h3>Fragen und Hilfsmittel</h3>"
+                  "<p>Die Prüfungsfragen (3. Auflage, März 2024) und die "
+                  "Hilfsmittel für die Prüfung (Stand 12.06.2024) stammen von der "
+                  "<a href='https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/Amateurfunk/start.html'>Bundesnetzagentur</a>. "
+                  "In der Prüfung gilt allein der amtliche Fragenkatalog.</p>"
+                  "<h3>Erklärungen</h3>"
+                  "<p>Zu jeder Frage gibt es eine Erklärung: warum die richtige "
+                  "Antwort stimmt und warum die anderen nicht. Wer versteht, "
+                  "warum eine Antwort richtig ist, muss weniger auswendig lernen "
+                  "und erkennt die Frage auch in anderer Form wieder.</p>"
+                  "<p>Die Erklärungen hat eine KI (Claude von Anthropic) "
+                  "entworfen, für jede Frage einzeln und mit Quellen, die unter "
+                  "jeder Erklärung stehen: vor allem die Hilfsmittel, die "
+                  "Gesetzestexte und Nachschlagewerke wie Wikipedia. Einiges "
+                  "wird dabei maschinell abgesichert:</p>"
+                  "<ul>"
+                  "<li>Jeder Rechenweg wird von einem Programm nachgerechnet und "
+                  "muss die richtige Antwort ergeben.</li>"
+                  "<li>Verweise auf Gesetze und Hilfsmittel müssen auf eine "
+                  "vorhandene Stelle zeigen, alle Links werden abgerufen.</li>"
+                  "<li>Texte aus Lehrgängen oder Lernseiten werden nicht "
+                  "übernommen.</li>"
+                  "</ul>"
+                  "<p>Trotzdem kann eine Erklärung Fehler enthalten. Deshalb "
+                  "zeigt jede Erklärung, wie weit sie geprüft ist:</p>"
+                  "<ul>"
+                  "<li><b>Entwurf · noch nicht geprüft:</b> von der KI "
+                  "entworfen, noch von keinem Menschen bestätigt. Bitte "
+                  "kritisch lesen.</li>"
+                  "<li><b>Von Lernenden bestätigt:</b> mindestens zehn "
+                  "Lernende, die die Frage richtig beantwortet haben, fanden "
+                  "die Erklärung stimmig, und es gibt keinen offenen "
+                  "Einwand.</li>"
+                  "<li><b>Geprüft:</b> von Menschen mit Fachkenntnis "
+                  "durchgesehen.</li>"
+                  "</ul>"
+                  "<p>Du kannst helfen: Unter jeder Erklärung fragt die App "
+                  "„Stimmt diese Erklärung?“. Jeder Einwand wird gelesen und an "
+                  "den Quellen geprüft. Ist er berechtigt, wird die Erklärung "
+                  "korrigiert, und die Abstimmung beginnt für die neue Fassung "
+                  "von vorn. Im Zweifel gilt der Fragenkatalog.</p>"
+                  "<h3>Weitere Inhalte</h3>"
+                  "<ul>"
+                  "<li><b>Gesetze und Verordnungen</b> (AFuG, AFuV, BEMFV, EMVG, "
+                  "FuAG, TKG, TDDDG): amtliche Texte von "
+                  "<a href='https://www.gesetze-im-internet.de'>gesetze-im-internet.de</a> "
+                  "(Bundesministerium der Justiz), Stand jeweils beim Gesetz "
+                  "angegeben.</li>"
+                  "<li><b>Q-Gruppen, Betriebsabkürzungen, Buchstabieralphabet "
+                  "und Landeskenner:</b> eigene Zusammenstellung nach den "
+                  "Radio Regulations der ITU und der Empfehlung ITU-R M.1172, "
+                  "deutsche Übersetzungen von uns. Kein amtliches Hilfsmittel "
+                  "der Prüfung.</li>"
+                  "<li><b>Grafiken:</b> <a href='https://freepik.com'>freepik.com</a></li>"
+                  "<li><b>Schriften und Programmbibliotheken:</b> "
+                  "<a href='$_LICENSES_LINK'>Lizenzen anzeigen</a></li>"
+                  "</ul>"
+                  "<h3>Kontakt</h3>"
+                  "<p><b>Version:</b> $version<br>"
+                  "<b>Quelltext:</b> <a href='https://github.com/specht/hamfisted'>github.com/specht/hamfisted</a><br>"
+                  "<b>E-Mail:</b> <a href='mailto:specht@gymnasiumsteglitz.de'>specht@gymnasiumsteglitz.de</a></p>"
+                  "<p>Falls du deine Prüfung mit Hilfe der App bestanden hast, "
+                  "würde ich mich über eine Nachricht oder eine Bewertung im "
+                  "$_store freuen!</p>",
+              style: {
+                'body': Style(lineHeight: const LineHeight(LINE_HEIGHT)),
+                'h3': Style(color: context.accent),
+                'li': Style(margin: Margins.only(bottom: 4)),
+              },
+              onLinkTap: (url, attributes, element) {
+                if (url == _LICENSES_LINK) {
+                  showLicensePage(
+                      context: context,
+                      applicationName: 'Hamfisted',
+                      applicationVersion: version);
+                  return;
+                }
+                launchUrl(Uri.parse(url!));
+              },
+            ),
+          ),
+        ),
       ),
     );
   }
