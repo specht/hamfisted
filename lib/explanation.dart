@@ -312,6 +312,9 @@ class ExplanationCard extends StatelessWidget {
   /// Siehe [VotePanel.linkToAllVotes].
   final bool linkToAllVotes;
 
+  /// Siehe [VotePanel.confirm]: volle Abstimmung statt nur „Fehler gefunden?“.
+  final bool confirm;
+
   const ExplanationCard({
     super.key,
     required this.qid,
@@ -319,6 +322,7 @@ class ExplanationCard extends StatelessWidget {
     required this.onExpansionChanged,
     this.answered = false,
     this.linkToAllVotes = true,
+    this.confirm = false,
     this.voteClient,
     this.contactStore,
   });
@@ -387,6 +391,7 @@ class ExplanationCard extends StatelessWidget {
                   hash: e['hash'],
                   answered: answered,
                   linkToAllVotes: linkToAllVotes,
+                  confirm: confirm,
                   client: voteClient,
                   contactStore: contactStore)
             else

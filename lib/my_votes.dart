@@ -96,7 +96,10 @@ class _MyVotesPageState extends State<MyVotesPage> {
   Future<void> _open(String qid) async {
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (context) => QuestionDetailPage(
-          qid: qid, client: widget.client, contactStore: widget.contactStore),
+          qid: qid,
+          client: widget.client,
+          contactStore: widget.contactStore,
+          confirm: true),
     ));
     // Stimme kann sich geändert haben
     _load();

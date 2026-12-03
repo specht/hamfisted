@@ -10,12 +10,14 @@ import 'app_menu.dart';
 import 'data.dart';
 import 'explanation.dart' hide displayQid;
 import 'icons.dart';
+import 'question_text.dart';
+import 'vote_panel.dart' show flushTextButton;
 import 'srs.dart';
 
 /// Schon im Prüfmodus gezeigte Fragen; sie kommen dort nicht wieder.
 const String _SEEN_KEY = 'mitpruefen_gesehen';
 
-/// Einladung gezeigt und beantwortet (ja oder nein): nie wieder zeigen.
+/// Hinweis auf den Prüfmodus gezeigt und weggetippt: nie wieder zeigen.
 const String _INVITE_KEY = 'mitpruefen_eingeladen';
 
 /// Ab so vielen Fragen und diesem Anteil auf Anhieb richtig gilt jemand als
@@ -49,8 +51,8 @@ final PopupMenuItem<String> checkMenuItem =
 void openCheckExplanations(BuildContext context) => Navigator.of(context)
     .push(MaterialPageRoute(builder: (_) => const CheckExplanationsPage()));
 
-/// Einmalige Einladung oben in der Übersicht für alle, die viele Fragen auf
-/// Anhieb wissen. [onClose] baut die Übersicht neu.
+/// Einmaliger Hinweis oben in der Übersicht für alle, die viele Fragen auf
+/// Anhieb wissen: Es gibt jetzt „Erklärungen prüfen“ im Menü. [onClose] baut die Übersicht neu.
 class CheckInvitationCard extends StatelessWidget {
   final VoidCallback onClose;
   const CheckInvitationCard({super.key, required this.onClose});
@@ -80,28 +82,19 @@ class CheckInvitationCard extends StatelessWidget {
             Text(
               '$known von $seen Fragen hast du auf Anhieb gewusst. Die '
               'Erklärungen in der App sind KI-Entwürfe, und gerade Leute, '
-              'die sich auskennen, finden ihre Fehler. Hilfst du mit, sie '
-              'zu prüfen?',
+              'die sich auskennen, finden ihre Fehler. Dafür gibt es im Menü '
+              'jetzt „Erklärungen prüfen“.',
               style: theme.bodyMedium?.copyWith(height: LINE_HEIGHT),
             ),
-            const SizedBox(height: 4),
             SizedBox(
               width: double.infinity,
-              child: Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
+              child: Wrap(alignment: WrapAlignment.end, children: [
                 TextButton(
                   onPressed: () async {
                     await _inviteAnswered();
                     onClose();
                   },
-                  child: const Text('Nein, danke'),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    await _inviteAnswered();
-                    onClose();
-                    if (context.mounted) openCheckExplanations(context);
-                  },
-                  child: const Text('Erklärungen prüfen'),
+                  child: const Text('OK'),
                 ),
               ]),
             ),
@@ -112,10 +105,34 @@ class CheckInvitationCard extends StatelessWidget {
   }
 }
 
+/// Prüfungsteile in der Reihenfolge der Prüfung (Buchstabe der Fragennummer).
+const List<(String, String)> examParts = [
+  ('N', 'Technik N'),
+  ('E', 'Technik E'),
+  ('A', 'Technik A'),
+  ('B', 'Betrieb'),
+  ('V', 'Vorschriften'),
+];
+
+String partOf(String qid) => qid.substring(5, 6);
+
+bool _isOpen(Map<String, dynamic> e) =>
+    e['status'] != 'bestaetigt' && e['status'] != 'geprueft';
+
+/// Alle Fragen mit Erklärung, die noch nicht bestätigt ist, in Katalogfolge.
+List<String> openExplanations() => [
+      for (final qid in GlobalData.questions!['questions'].keys)
+        if (explanationFor(qid as String) case final e? when _isOpen(e)) qid
+    ];
+
 class CheckExplanationsPage extends StatefulWidget {
   /// Nur für Bildschirmfotos: diese Antwort gleich antippen.
   final int? screenshotAnswer;
-  const CheckExplanationsPage({super.key, this.screenshotAnswer});
+
+  /// Mit dieser Frage beginnen (aus der Liste der offenen Erklärungen).
+  final String? startQid;
+  const CheckExplanationsPage(
+      {super.key, this.screenshotAnswer, this.startQid});
 
   @override
   State<CheckExplanationsPage> createState() => _CheckExplanationsPageState();
@@ -129,10 +146,17 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
   int? _tapped;
   bool _explanationOpen = true;
 
+  /// Nur Erklärungen aus diesem Prüfungsteil (N, E, A, B, V); null = alle.
+  String? _part;
+
   @override
   void initState() {
     super.initState();
-    _next();
+    if (widget.startQid != null) {
+      _show(widget.startQid);
+    } else {
+      _next();
+    }
     if (widget.screenshotAnswer != null) {
       _tapped = widget.screenshotAnswer;
     }
@@ -151,25 +175,28 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
   /// Solche mit einem Hinweis, was unsicher ist, kommen bevorzugt: Dort lohnt
   /// sich ein kundiger Blick am meisten.
   void _next() {
-    if (_qid != null) {
+    // Nur beantwortete Fragen gelten als gesehen; übersprungene kommen wieder
+    if (_qid != null && _tapped != null) {
       GlobalData.configBox.put(_SEEN_KEY, [..._seen, _qid!]);
     }
     final Set<String> seen = _seen.toSet();
     final List<String> open = [];
     final List<String> uncertain = [];
-    final Map questions = GlobalData.questions!['questions'];
-    for (final qid in questions.keys) {
-      final Map<String, dynamic>? e = explanationFor(qid as String);
-      if (e == null || seen.contains(qid)) continue;
-      if (e['status'] == 'bestaetigt' || e['status'] == 'geprueft') continue;
-      (e['unsicher'] != null ? uncertain : open).add(qid);
+    for (final qid in openExplanations()) {
+      if (seen.contains(qid) || qid == _qid) continue;
+      if (_part != null && partOf(qid) != _part) continue;
+      (explanationFor(qid)!['unsicher'] != null ? uncertain : open).add(qid);
     }
     final List<String> pool =
         uncertain.isNotEmpty && (open.isEmpty || _random.nextBool())
             ? uncertain
             : open;
+    _show(pool.isEmpty ? null : pool[_random.nextInt(pool.length)]);
+  }
+
+  void _show(String? qid) {
     setState(() {
-      _qid = pool.isEmpty ? null : pool[_random.nextInt(pool.length)];
+      _qid = qid;
       _order = [0, 1, 2, 3]..shuffle(_random);
       _tapped = null;
       _explanationOpen = true;
@@ -205,6 +232,14 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
           style: hint,
         ),
       )),
+      _column(_StatusHeader(
+        part: _part,
+        onPart: (p) {
+          _part = p;
+          _next();
+        },
+      )),
+      const Divider(),
     ];
     if (qid == null) {
       children.add(_column(Padding(
@@ -250,6 +285,7 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
             answered: correct,
             expanded: _explanationOpen,
             linkToAllVotes: false,
+            confirm: true,
             onExpansionChanged: (v) => setState(() => _explanationOpen = v),
           )),
         ));
@@ -325,15 +361,20 @@ class _ChoiceCard extends StatelessWidget {
     return LayoutBuilder(builder: (context, constraints) {
       final double width = min(constraints.maxWidth, textColumnWidth);
       final double r = answerBadgeRadius(context);
+      // Wie im Quiz: Fläche ungefärbt, nur Rand und Kreis zeigen das Ergebnis
       return Center(
         child: SizedBox(
           width: width,
           child: Card(
             elevation: 1,
-            color: base == null ? null : context.tint(base, 0.5),
             surfaceTintColor: Colors.transparent,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+                side: BorderSide(
+                    color: base == null
+                        ? Colors.transparent
+                        : context.tint(base, 0.5),
+                    width: 1.5),
+                borderRadius: BorderRadius.circular(8)),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: state == _Choice.open ? onTap : null,
@@ -342,20 +383,16 @@ class _ChoiceCard extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(7),
-                    child: CircleAvatar(
-                      radius: r,
-                      backgroundColor: base == null
-                          ? context.tint(PRIMARY, 0.9)
-                          : context.tint(base, 0.7),
-                      child: switch (state) {
-                        _Choice.correct => Icon(AppIcons.check,
-                            color: context.green, size: r * 1.1),
-                        _Choice.wrong =>
-                          Icon(AppIcons.x, color: context.red, size: r * 1.1),
-                        _ => Text(letter,
-                            style: TextStyle(color: context.textColor)),
-                      },
-                    ),
+                    child: base != null
+                        ? answerMark(context, correct: state == _Choice.correct)
+                        : CircleAvatar(
+                            radius: r,
+                            backgroundColor: context.tint(PRIMARY, 0.9),
+                            child: Text(letter,
+                                style: TextStyle(
+                                    fontSize: answerBadgeFontSize(context),
+                                    color: context.textColor)),
+                          ),
                   ),
                   SizedBox(
                     width: answerTextWidth(context, width),
@@ -368,5 +405,131 @@ class _ChoiceCard extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+/// Stand der Erklärungen (laut dieser App-Version) und Auswahl, aus welchem
+/// Prüfungsteil die nächsten kommen.
+class _StatusHeader extends StatelessWidget {
+  final String? part;
+  final ValueChanged<String?> onPart;
+  const _StatusHeader({required this.part, required this.onPart});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme theme = Theme.of(context).textTheme;
+    final List<String> open = openExplanations();
+    final int total = GlobalData.explanations.length;
+    final Map<String, int> openPerPart = {};
+    for (final qid in open) {
+      openPerPart[partOf(qid)] = (openPerPart[partOf(qid)] ?? 0) + 1;
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Bestätigt: ${total - open.length} von $total Erklärungen',
+              style: theme.titleSmall),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: LinearProgressIndicator(
+              value: total == 0 ? 0 : (total - open.length) / total,
+              minHeight: 6,
+              color: context.green,
+              backgroundColor: context.isDark ? Colors.white12 : Colors.black12,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text('Noch offen, zum Prüfen auswählen:', style: theme.bodySmall),
+          const SizedBox(height: 4),
+          Wrap(spacing: 6, runSpacing: 0, children: [
+            ChoiceChip(
+              label: Text('Alle (${open.length})'),
+              selected: part == null,
+              onSelected: (_) => onPart(null),
+            ),
+            for (final (p, name) in examParts)
+              if ((openPerPart[p] ?? 0) > 0)
+                ChoiceChip(
+                  label: Text('$name (${openPerPart[p]})'),
+                  selected: part == p,
+                  onSelected: (_) => onPart(p),
+                ),
+          ]),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: flushTextButton(
+                'Liste der offenen Erklärungen',
+                () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => OpenExplanationsList(part: part))),
+                icon: AppIcons.list_details),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Alle noch nicht bestätigten Erklärungen, nach Prüfungsteil; Antippen
+/// prüft genau diese.
+class OpenExplanationsList extends StatelessWidget {
+  final String? part;
+  const OpenExplanationsList({super.key, this.part});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme theme = Theme.of(context).textTheme;
+    final List<String> open = openExplanations();
+    final Map questions = GlobalData.questions!['questions'];
+    final List<Widget> children = [];
+    for (final (p, name) in examParts) {
+      if (part != null && p != part) continue;
+      final List<String> here = [
+        for (final q in open)
+          if (partOf(q) == p) q
+      ];
+      if (here.isEmpty) continue;
+      children.add(Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Text('$name · ${here.length} offen',
+            style: theme.titleSmall?.copyWith(color: context.accent)),
+      ));
+      for (final qid in here) {
+        children.add(InkWell(
+          onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(
+              builder: (_) => CheckExplanationsPage(startQid: qid))),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: QuestionText(
+              questions[qid]['question'] as String? ?? '',
+              style: theme.bodyMedium!.copyWith(height: LINE_HEIGHT),
+              lead: TextSpan(
+                  text: '${displayQid(qid)}   ',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ));
+      }
+    }
+    return Scaffold(
+      backgroundColor: context.tint(PRIMARY, 0.9),
+      appBar: AppBar(
+        title: const Text('Offene Erklärungen'),
+        backgroundColor: PRIMARY,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: textColumnWidth),
+          child: ListView(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewPadding.bottom + 16),
+            children: children,
+          ),
+        ),
+      ),
+    );
   }
 }

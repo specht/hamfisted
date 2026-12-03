@@ -121,12 +121,19 @@ class VotePanel extends StatefulWidget {
   /// Übersicht selbst).
   final bool linkToAllVotes;
 
+  /// Volle Abstimmung („Ja, stimmt“ / „Nein, Fehler gefunden“), nur im
+  /// Prüfmodus und bei den eigenen Stimmen. Sonst (beim Lernen) nur ein
+  /// Link „Fehler gefunden?“: Bestätigen soll man bewusst, Fehler melden
+  /// überall.
+  final bool confirm;
+
   const VotePanel(
       {super.key,
       required this.qid,
       required this.hash,
       this.answered = false,
       this.linkToAllVotes = true,
+      this.confirm = true,
       this.client,
       this.contactStore});
 
@@ -223,7 +230,20 @@ class _VotePanelState extends State<VotePanel> {
     // Noch kein Stand vom Server (lädt oder nicht erreichbar): nichts zeigen.
     // Ohne Server gibt es nichts abzustimmen, eine Fehlermeldung hilft dann
     // niemandem.
-    if (s == null) return const SizedBox.shrink();
+    // Beim Lernen bleibt dann wenigstens der Weg per E-Mail.
+    if (s == null) {
+      if (widget.confirm || _busy) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        child: flushTextButton('Fehler gefunden?',
+            () => reportExplanationError(context, widget.qid),
+            icon: AppIcons.flag),
+      );
+    }
+    final bool full = widget.confirm;
+    // Eigene Stimme hier zeigen: im Prüfmodus jede, beim Lernen nur eine
+    // Fehlermeldung
+    final bool showMine = s.mine != null && (full || s.mine == Vote.falsch);
 
     // Kein eigener Kasten: durch eine Linie abgesetzt, bündig mit der
     // Erklärung darüber
@@ -232,18 +252,22 @@ class _VotePanelState extends State<VotePanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Divider(height: 24),
-          const Text('Stimmt diese Erklärung?',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(height: 2),
-          Text(
-              'Die Erklärungen hat eine KI entworfen. Damit sie '
-              'verlässlich werden, prüfen wir sie gemeinsam mit allen, die '
-              'die App nutzen: Lies sie kritisch und sag uns, ob sie stimmt. '
-              '${contact.isEmpty ? 'Deine Stimme ist anonym.' : 'Deine Stimme wird mit deinen Angaben gespeichert.'}',
-              style: small),
-          const SizedBox(height: 8),
-          if (showButtons)
+          Divider(height: full ? 24 : 12),
+          if (full) ...[
+            const Text('Stimmt diese Erklärung?',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            const SizedBox(height: 2),
+            Text(
+                'Die Erklärungen hat eine KI entworfen. Damit sie '
+                'verlässlich werden, prüfen wir sie gemeinsam mit allen, die '
+                'die App nutzen: Lies sie kritisch und sag uns, ob sie stimmt. '
+                '${contact.isEmpty ? 'Deine Stimme ist anonym.' : 'Deine Stimme wird mit deinen Angaben gespeichert.'}',
+                style: small),
+            const SizedBox(height: 8),
+          ] else if (canVote && !showMine && !_writingReason)
+            flushTextButton('Fehler gefunden?', _startWrong,
+                icon: AppIcons.flag),
+          if (full && showButtons)
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -295,7 +319,7 @@ class _VotePanelState extends State<VotePanel> {
               ),
             ]),
           ],
-          if (s.mine != null && !_changing && !_writingReason) ...[
+          if (showMine && !_changing && !_writingReason) ...[
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Padding(
                 padding: const EdgeInsets.only(right: 8),
@@ -314,8 +338,13 @@ class _VotePanelState extends State<VotePanel> {
               ),
             ]),
             Wrap(spacing: 20, children: [
-              flushTextButton('Ändern',
-                  _busy ? null : () => setState(() => _changing = true)),
+              flushTextButton(
+                  'Ändern',
+                  _busy
+                      ? null
+                      : full
+                          ? () => setState(() => _changing = true)
+                          : _startWrong),
               flushTextButton(
                   'Zurücknehmen',
                   _busy
@@ -330,7 +359,7 @@ class _VotePanelState extends State<VotePanel> {
                             contactStore: widget.contactStore)))),
             ]),
           ],
-          if (s.mine != null && !_changing) ...[
+          if (showMine && !_changing) ...[
             const Divider(height: 12),
             if (contact.isEmpty)
               flushTextButton(

@@ -123,7 +123,7 @@ class FakeServer {
 
 void main() {
   Future<void> pump(WidgetTester tester, CrowdClient client,
-      {String hash = 'abc', ContactStore? contacts}) async {
+      {String hash = 'abc', ContactStore? contacts, bool confirm = true}) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SingleChildScrollView(
@@ -131,6 +131,7 @@ void main() {
               qid: '2024_AB101',
               hash: hash,
               client: client,
+              confirm: confirm,
               contactStore: contacts ?? MemoryContactStore()),
         ),
       ),
@@ -324,6 +325,35 @@ void main() {
         base: 'http://test');
     await pump(tester, client);
     expect(find.text('Stimmt diese Erklärung?'), findsNothing);
+    expect(find.textContaining('nicht möglich'), findsNothing);
+  });
+
+  testWidgets('beim Lernen nur „Fehler gefunden?“, Meldung mit Begründung',
+      (tester) async {
+    final server = FakeServer();
+    final client = CrowdClient(server.client, MemoryStore(), base: 'http://test');
+    await pump(tester, client, confirm: false);
+    expect(find.text('Stimmt diese Erklärung?'), findsNothing);
+    expect(find.text('Ja, stimmt'), findsNothing);
+    await tester.tap(find.text('Fehler gefunden?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Die Formel stimmt nicht.');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Senden'));
+    await tester.pumpAndSettle();
+    expect(server.votes.values.single['vote'], 'falsch');
+    expect(find.textContaining('fehlerhaft', findRichText: true), findsOneWidget);
+    expect(find.text('Fehler gefunden?'), findsNothing);
+  });
+
+  testWidgets('beim Lernen ohne Server: Fehler per E-Mail melden',
+      (tester) async {
+    final client = CrowdClient(
+        MockClient((_) async => throw http.ClientException('offline')),
+        MemoryStore(),
+        base: 'http://test');
+    await pump(tester, client, confirm: false);
+    expect(find.text('Fehler gefunden?'), findsOneWidget);
     expect(find.textContaining('nicht möglich'), findsNothing);
   });
 }
