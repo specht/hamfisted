@@ -417,13 +417,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: CircleAvatar(
-                            radius: 16,
-                            backgroundColor: examPassed
-                                ? context.tint(GREEN, 0.7)
-                                : context.tint(RED, 0.7),
-                            child: Icon(examPassed ? AppIcons.check : AppIcons.x,
-                                color: examPassed ? context.green : context.red, size: 20)),
+                        child: answerMark(context, correct: examPassed),
                       ),
                       Expanded(
                         child: Padding(

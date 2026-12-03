@@ -11,6 +11,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'backup.dart';
 import 'display_settings.dart';
+import 'icons.dart';
 import 'question_text.dart';
 import 'srs.dart';
 
@@ -111,6 +112,12 @@ extension AppColors on BuildContext {
   Color get green => isDark ? Color.lerp(GREEN, Colors.white, 0.35)! : GREEN;
   Color get red => isDark ? Color.lerp(RED, Colors.white, 0.5)! : RED;
 
+  /// Gefüllter Kreis für richtig/falsch (weißes Symbol darauf); im Dunkeln
+  /// etwas heller, damit er sich vom dunklen Grund abhebt.
+  Color get markGreen =>
+      isDark ? Color.lerp(GREEN, Colors.white, 0.1)! : GREEN;
+  Color get markRed => isDark ? Color.lerp(RED, Colors.white, 0.2)! : RED;
+
   Color progressColor(int k) => isDark
       ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
       : PROGRESS_COLORS[k];
@@ -121,6 +128,19 @@ extension AppColors on BuildContext {
 /// wie der Buchstabe darin.
 double answerBadgeRadius(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(16);
+
+/// Richtig oder falsch an einer Antwort: kräftig gefüllter Kreis mit weißem
+/// Haken bzw. Kreuz, so groß wie der Buchstabenkreis. Die Antwortfläche
+/// selbst bleibt ungefärbt.
+Widget answerMark(BuildContext context, {required bool correct}) {
+  final double r = answerBadgeRadius(context);
+  return CircleAvatar(
+    radius: r,
+    backgroundColor: correct ? context.markGreen : context.markRed,
+    child: Icon(correct ? AppIcons.check : AppIcons.x,
+        color: Colors.white, size: r * 1.15),
+  );
+}
 
 /// CircleAvatar schaltet die Textskalierung für seinen Inhalt ab, deshalb
 /// wächst der Buchstabe hier ausdrücklich mit.

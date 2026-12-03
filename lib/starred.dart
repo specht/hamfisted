@@ -160,30 +160,32 @@ class _StarredState extends State<Starred> {
                         Padding(
                           padding: const EdgeInsets.all(7.0),
                           child: Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: i == 0
-                                      ? context.tint(GREEN, 0.5)
-                                      : Colors.transparent, // Border color
-                                  width: 1.5, // Border width
-                                ),
-                              ),
-                              child: CircleAvatar(
-                                backgroundColor: i == 0
-                                    ? context.tint(GREEN, 0.7)
-                                    : context.tint(PRIMARY, 0.8),
-                                radius: answerBadgeRadius(context),
-                                child: Text(
-                                  String.fromCharCode(65 + i),
-                                  style: GoogleFonts.alegreyaSans(
-                                      fontSize: answerBadgeFontSize(context),
-                                      color: context.textColor,
-                                      fontWeight: FontWeight.normal),
-                                ),
-                              ),
-                            ),
+                            child: i == 0
+                                ? Padding(
+                                    padding: const EdgeInsets.all(1.5),
+                                    child: answerMark(context, correct: true),
+                                  )
+                                : Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                          color: Colors.transparent,
+                                          width: 1.5),
+                                    ),
+                                    child: CircleAvatar(
+                                      backgroundColor:
+                                          context.tint(PRIMARY, 0.8),
+                                      radius: answerBadgeRadius(context),
+                                      child: Text(
+                                        String.fromCharCode(65 + i),
+                                        style: GoogleFonts.alegreyaSans(
+                                            fontSize:
+                                                answerBadgeFontSize(context),
+                                            color: context.textColor,
+                                            fontWeight: FontWeight.normal),
+                                      ),
+                                    ),
+                                  ),
                           ),
                         ),
                         SizedBox(

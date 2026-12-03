@@ -16,8 +16,16 @@ class QuestionDetailPage extends StatefulWidget {
   final CrowdClient? client;
   final ContactStore? contactStore;
 
+  /// Volle Abstimmung (aus „Deine Stimmen“, dort ändert man seine Stimme);
+  /// aus der Suche nur „Fehler gefunden?“.
+  final bool confirm;
+
   const QuestionDetailPage(
-      {super.key, required this.qid, this.client, this.contactStore});
+      {super.key,
+      required this.qid,
+      this.client,
+      this.contactStore,
+      this.confirm = false});
 
   @override
   State<QuestionDetailPage> createState() => _QuestionDetailPageState();
@@ -72,6 +80,7 @@ class _QuestionDetailPageState extends State<QuestionDetailPage> {
                                 .answeredCorrectlyBefore(qid),
                             expanded: _expanded,
                             linkToAllVotes: false,
+                            confirm: widget.confirm,
                             voteClient: widget.client,
                             contactStore: widget.contactStore,
                             onExpansionChanged: (v) =>
@@ -116,12 +125,7 @@ class _CorrectAnswer extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.all(7.0),
-                  child: CircleAvatar(
-                    backgroundColor: context.tint(GREEN, 0.7),
-                    radius: answerBadgeRadius(context),
-                    child: Icon(AppIcons.check,
-                        color: context.green, size: answerBadgeRadius(context) * 1.1),
-                  ),
+                  child: answerMark(context, correct: true),
                 ),
                 SizedBox(
                   width: answerTextWidth(context, cwidth),

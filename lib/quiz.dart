@@ -447,48 +447,35 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                   Padding(
                     padding: const EdgeInsets.all(7.0),
                     child: Center(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: context.tint(color, 0.5), // Border color
-                            width: 1.5, // Border width
-                          ),
-                        ),
-                        child: CircleAvatar(
-                          backgroundColor:
-                              // Colors.transparent,
-                              color == Colors.transparent
-                                  ? context.tint(PRIMARY, 0.9)
-                                  : context.tint(color, 0.7),
-                          radius: answerBadgeRadius(context),
-                          child: color == GREEN
-                              ? Icon(
-                                  AppIcons.check,
-                                  color: context.green,
-                                  size: answerBadgeRadius(context) * 1.1,
-                                )
-                              : color == RED
-                                  ? Icon(
-                                      AppIcons.x,
-                                      color: context.red,
-                                      size: answerBadgeRadius(context) * 1.1,
-                                    )
-                                  : Text(
-                                      String.fromCharCode(65 + ti),
-                                      style: GoogleFonts.alegreyaSans(
-                                          fontSize:
-                                              answerBadgeFontSize(context),
-                                          color: color == Colors.transparent
-                                              ? context.textColor
-                                              : Colors.white,
-                                          fontWeight:
-                                              color == Colors.transparent
-                                                  ? FontWeight.normal
-                                                  : FontWeight.bold),
-                                    ),
-                        ),
-                      ),
+                      child: color == GREEN || color == RED
+                          ? Padding(
+                              // gleich groß wie der Kreis mit Rand
+                              padding: const EdgeInsets.all(1.5),
+                              child: answerMark(context,
+                                  correct: color == GREEN),
+                            )
+                          : Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: context.tint(color, 0.5),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: CircleAvatar(
+                                backgroundColor: color == Colors.transparent
+                                    ? context.tint(PRIMARY, 0.9)
+                                    : context.tint(color, 0.7),
+                                radius: answerBadgeRadius(context),
+                                child: Text(
+                                  String.fromCharCode(65 + ti),
+                                  style: GoogleFonts.alegreyaSans(
+                                      fontSize: answerBadgeFontSize(context),
+                                      color: context.textColor,
+                                      fontWeight: FontWeight.normal),
+                                ),
+                              ),
+                            ),
                     ),
                   ),
                   Container(
