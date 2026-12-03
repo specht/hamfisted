@@ -105,6 +105,16 @@ double answerBadgeFontSize(BuildContext context) =>
 
 const double BOTTOM_MENU_MAX_TEXT_SCALE = 1.3;
 
+/// Innenrand der Menüeinträge über und unter Symbol und Beschriftung.
+const double BOTTOM_MENU_ITEM_PADDING = 12;
+
+/// Abstand unter den Menüleisten für Gestenleiste bzw. Home-Indikator. Der
+/// untere Innenrand der Einträge zählt zum Sicherheitsbereich; beides
+/// zusammen ließ die Leiste auf Geräten mit Gestenleiste zu hoch wirken.
+/// Die Beschriftungen bleiben ganz über dem Sicherheitsbereich.
+double bottomMenuInset(BuildContext context) => max(0.0,
+    MediaQuery.of(context).viewPadding.bottom - BOTTOM_MENU_ITEM_PADDING);
+
 /// Breite des Antworttexts neben dem Buchstaben in einer Zeile der Breite
 /// [cwidth].
 double answerTextWidth(BuildContext context, double cwidth) =>

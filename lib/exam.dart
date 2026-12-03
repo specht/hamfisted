@@ -687,8 +687,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
         maxScaleFactor: BOTTOM_MENU_MAX_TEXT_SCALE,
         child: Container(
           // Platz für die Gestenleiste bzw. Navigationstasten des Systems
-          padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewPadding.bottom),
+          padding: EdgeInsets.only(bottom: bottomMenuInset(context)),
           // gleiche Farbe wie das Menü, sonst bleibt unter der
           // Gestenleiste ein weißer Streifen
           decoration: BoxDecoration(
@@ -709,7 +708,9 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                       onTap: () => widget.exam.showPopConfirmationDialog(),
                       child: const Padding(
                         padding:
-                            EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                            EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -737,7 +738,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                     child: InkWell(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 8, vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -804,7 +805,9 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                       },
                       child: const Padding(
                         padding:
-                            EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                            EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
