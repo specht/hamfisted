@@ -59,4 +59,6 @@ auf deinem Gerät. Details: https://hamfisted.nhcham.org/datenschutz.html
   App-Aktivität (Bewertungen, Begründungen) und eine zufällige Geräte-ID
   (Zweck: App-Funktionen, Schutz vor Missbrauch); verschlüsselt übertragen,
   nicht weitergegeben, Löschung auf Anfrage bzw. in der App.
-- Die Web-App läuft seit 3.12.2026 unter hamfisted.nhcham.org.
+- hamfisted.nhcham.org liefert nur API, Impressum und Datenschutzerklärung aus
+  (backend/site); die Flutter-Web-App ist noch nicht fürs Web ausgearbeitet.
+  Die alte Adresse nhcham.org/dse_hamfisted.html leitet auf die neue weiter.

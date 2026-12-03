@@ -1,3 +1,3 @@
 Neu: Erklärungen zu allen 1750 Prüfungsfragen, mit Rechenwegen und Quellen. Eine KI hat sie entworfen, deshalb kannst du unter jeder Erklärung Fehler melden. Wer sich auskennt, kann im Menü unter „Erklärungen prüfen“ helfen, sie zu bestätigen.
 
-Außerdem: Fragen als scharfer Text, Suche, Gesetze und Listen zum Nachschlagen, Wiederholen nach FSRS, dunkler Modus, Hilfsmittel drucken, Fortschritt sichern und laden. Neu auch im Browser: hamfisted.nhcham.org
+Außerdem: Fragen als scharfer Text, Suche in Fragen und Hilfsmitteln, Gesetze und Listen zum Nachschlagen, Wiederholen nach FSRS, dunkler Modus, Tablet-Ansicht, Hilfsmittel drucken, Fortschritt sichern und laden.

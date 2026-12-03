@@ -109,10 +109,11 @@ nginx_config = <<~eos
             include /etc/nginx/ruby_proxy.conf;
         }
 
-        # Flutter-Web-App
+        # Statische Seiten: in Produktion backend/site (Startseite, Impressum,
+        # Datenschutz), in der Entwicklung die Flutter-Web-App aus build/web
         location / {
             root /usr/share/nginx/html;
-            try_files $uri $uri/ /index.html;
+            try_files $uri $uri/ =404;
             # Code und Daten tragen keinen Hash im Namen: immer nachfragen
             # (ETag, meist nur 304), damit nach einem Update nicht alter und
             # neuer Code gemischt laufen.

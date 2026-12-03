@@ -119,7 +119,8 @@ class _AboutState extends State<About> {
                   "<p><b>Version:</b> $version<br>"
                   "<b>Quelltext:</b> <a href='https://github.com/specht/hamfisted'>github.com/specht/hamfisted</a><br>"
                   "<b>E-Mail:</b> <a href='mailto:specht@gymnasiumsteglitz.de'>specht@gymnasiumsteglitz.de</a><br>"
-                  "<b>Datenschutz:</b> <a href='https://hamfisted.nhcham.org/datenschutz.html'>hamfisted.nhcham.org/datenschutz.html</a></p>"
+                  "<a href='https://hamfisted.nhcham.org/impressum.html'>Impressum</a> · "
+                  "<a href='https://hamfisted.nhcham.org/datenschutz.html'>Datenschutzerklärung</a></p>"
                   "<p>Falls du deine Prüfung mit Hilfe der App bestanden hast, "
                   "würde ich mich über eine Nachricht oder eine Bewertung im "
                   "$_store freuen!</p>",

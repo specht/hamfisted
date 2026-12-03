@@ -1,9 +1,12 @@
 #!/bin/sh
-# Bringt Web-App, Backend und Erklärungen auf den Produktionsserver und
-# startet die Dienste neu, wenn sich etwas geändert hat.
+# Bringt Backend, Erklärungen und die statische Website (backend/site:
+# Startseite, Impressum, Datenschutzerklärung) auf den Produktionsserver und
+# startet die Dienste neu.
 #
-#   backend/deploy.sh             Web-App bauen, alles übertragen, starten
-#   backend/deploy.sh --no-build  vorhandenes build/web übertragen
+#   backend/deploy.sh
+#
+# Die Flutter-Web-App wird bewusst nicht ausgeliefert (noch nicht fürs Web
+# ausgearbeitet); nginx liefert unter / nur backend/site aus.
 #
 # Einmalig auf dem Server: im Zielverzeichnis backend/env.rb aus
 # env.template.rb anlegen (DEVELOPMENT = false, LETSENCRYPT_EMAIL,
@@ -17,12 +20,6 @@ DIR=${HAMFISTED_DIR:-services/hamfisted}
 
 cd "$(dirname "$0")/.."
 
-if [ "${1:-}" != "--no-build" ]; then
-    # Ohne CDN: sonst lädt der Browser CanvasKit und Schriften von Google
-    # (gstatic.com), also mit Weitergabe der IP-Adresse.
-    flutter build web --release --no-web-resources-cdn
-fi
-
 ssh "$HOST" "mkdir -p $DIR/backend $DIR/build/web $DIR/data"
 
 # Ohne Daten, Logs, env.rb und erzeugte Dateien; --delete lässt
@@ -34,7 +31,8 @@ rsync -az --delete \
     --exclude '/docker/nginx/default*.conf' \
     --exclude '/docker/nginx/ruby_proxy.conf' \
     backend/ "$HOST:$DIR/backend/"
-rsync -az --delete build/web/ "$HOST:$DIR/build/web/"
+# Ziel heißt aus historischen Gründen build/web (WEB_BUILD_PATH in env.rb)
+rsync -az --delete backend/site/ "$HOST:$DIR/build/web/"
 # Das Backend liest die Datei neu ein, sobald sie sich ändert.
 # Der Ruby-Code ist nur eingebunden (src/ruby:/app): ohne Neustart liefe der
 # alte weiter, deshalb unten immer „restart ruby“.

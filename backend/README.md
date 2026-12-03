@@ -1,8 +1,10 @@
 # Hamfisted-Backend
 
 Sammelt Stimmen von App-Nutzerinnen und -Nutzern, ob eine Erklärung zu einer
-Prüfungsfrage stimmt. Liefert außerdem die statische Web-App aus
-(`flutter build web`), sodass App und API unter derselben Adresse laufen.
+Prüfungsfrage stimmt. Liefert außerdem unter hamfisted.nhcham.org die
+statischen Seiten aus `backend/site/` aus: Startseite, Impressum und
+Datenschutzerklärung (auf die die Stores verweisen). In der Entwicklung steht
+dort stattdessen die Flutter-Web-App (`build/web`).
 
 Aufbau wie beim Dashboard: `config.rb` erzeugt aus `env.rb` die
 `docker-compose.yaml` und die nginx-Konfiguration und reicht Argumente an
@@ -39,10 +41,14 @@ Einmalig auf dem Server unter `~/hamfisted/backend/` eine `env.rb` aus
 backend/deploy.sh
 ```
 
-Das baut die Web-App, überträgt Backend, `build/web` und
-`data/explanations.json` und startet die Dienste. Neue Erklärungen reichen
-mit `backend/deploy.sh --no-build` (oder nur die JSON-Datei kopieren): Das
-Backend liest sie ein, sobald sie sich ändert.
+Das überträgt Backend, `backend/site/` und `data/explanations.json` und
+startet die Dienste. Für neue Erklärungen reicht es auch, nur die JSON-Datei
+zu kopieren: Das Backend liest sie ein, sobald sie sich ändert.
+
+Was die Datenschutzerklärung zusagt, hängt an dieser Konfiguration: nginx
+protokolliert nur gekürzte IP-Adressen und nur kritische Fehler, die App
+meldet ein Gerät erst beim Mitmachen an. Wer neue Daten erhebt oder die
+Protokollierung ändert, passt `backend/site/datenschutz.html` mit an.
 
 Nur nginx hängt im Netz von nginx-proxy und bekommt `VIRTUAL_HOST`,
 `LETSENCRYPT_HOST` und `LETSENCRYPT_EMAIL`; ruby und neo4j sind nur im
