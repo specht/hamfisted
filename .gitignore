@@ -53,3 +53,6 @@ app.*.map.json
 
 # Lokale Arbeitsdateien (Einwände mit Nutzertexten, ITU-Originale)
 /.lokal/
+
+# Zwischenstände von convert-to-si.rb (LaTeX, SVG), nicht ins Repository
+scripts/cache/
