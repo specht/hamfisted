@@ -202,15 +202,48 @@ def pruefe_gesetzeslink(text, url):
         raise Fehler(f'Quelle {text!r}: {m.group(2)} gibt es in {m.group(1)} nicht')
 
 
+LISTE_RE = re.compile(r'^Liste:\s*([^:]+?)(?::\s*(.+))?$')
+LISTEN_PATH = ROOT / 'data' / 'listen'
+
+
+@functools.lru_cache(maxsize=None)
+def lade_listen():
+    """{Titel: Liste} aus data/listen/ (erzeugt von scripts/listen.py)."""
+    index = json.loads((LISTEN_PATH / 'index.json').read_text(encoding='utf-8'))
+    return {e['titel']: json.loads((LISTEN_PATH / f'{e["slug"]}.json').read_text(
+        encoding='utf-8')) for e in index}
+
+
+def parse_liste(text, titel, zeile):
+    listen = lade_listen()
+    if titel not in listen:
+        raise Fehler(f'Quelle {text!r}: Liste {titel!r} gibt es nicht. '
+                     f'Bekannt: {", ".join(listen)}')
+    liste = listen[titel]
+    quelle = {'text': f'Liste: {titel}', 'liste': liste['slug']}
+    if zeile is not None:
+        if not any(z[0] == zeile for z in liste['zeilen']):
+            raise Fehler(f'Quelle {text!r}: Zeile {zeile!r} gibt es in der Liste nicht')
+        quelle['text'] += f': {zeile}'
+        quelle['zeile'] = zeile
+    return quelle
+
+
 def parse_quelle(text, abschnitte):
     """Zerlegt eine Quellenangabe in ein Objekt für die App.
 
     - `Hilfsmittel S. 13: Kapazitiver Blindwiderstand` muss einen Abschnitt aus
       explanations/hilfsmittel_abschnitte.json nennen und wird zu einem Sprung
       an genau diese Stelle der Hilfsmittel.
+    - `Liste: Landeskenner` (optional `Liste: Landeskenner: HB`) muss eine Liste
+      aus data/listen/ nennen (und eine Zeile, deren erste Spalte so lautet) und
+      öffnet sie in der App.
     - `Beliebiger Text <https://...>` wird zu einem Link.
     - Alles andere bleibt reiner Text.
     """
+    m = LISTE_RE.match(text)
+    if m:
+        return parse_liste(text, m.group(1).strip(), (m.group(2) or '').strip() or None)
     m = HILFSMITTEL_RE.match(text)
     if m:
         seite, titel = m.group(1), m.group(2).strip()

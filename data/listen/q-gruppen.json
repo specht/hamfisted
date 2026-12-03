@@ -1,0 +1,86 @@
+{
+ "slug": "q-gruppen",
+ "titel": "Q-Gruppen",
+ "kurz": "Die Q-Gruppen aus der Prüfung, deutsch übersetzt",
+ "hinweis": "Eigene Zusammenstellung – kein amtliches Hilfsmittel der Prüfung. Deutsche Übersetzung von uns.",
+ "quelle": {
+  "text": "Empfehlung ITU-R M.1172 (1995), Abschnitt I",
+  "url": "https://www.itu.int/rec/R-REC-M.1172-0-199510-I/en"
+ },
+ "spalten": [
+  "Q-Gruppe",
+  "Frage (mit ?)",
+  "Antwort oder Aufforderung"
+ ],
+ "zeilen": [
+  [
+   "QRM",
+   "Wird meine Aussendung gestört?",
+   "Ihre Aussendung wird gestört."
+  ],
+  [
+   "QRN",
+   "Haben Sie atmosphärische Störungen?",
+   "Ich habe atmosphärische Störungen."
+  ],
+  [
+   "QRO",
+   "Soll ich die Sendeleistung erhöhen?",
+   "Erhöhen Sie die Sendeleistung."
+  ],
+  [
+   "QRP",
+   "Soll ich die Sendeleistung verringern?",
+   "Verringern Sie die Sendeleistung."
+  ],
+  [
+   "QRT",
+   "Soll ich die Übermittlung einstellen?",
+   "Stellen Sie die Übermittlung ein."
+  ],
+  [
+   "QRV",
+   "Sind Sie bereit?",
+   "Ich bin bereit."
+  ],
+  [
+   "QRX",
+   "Wann werden Sie mich wieder rufen?",
+   "Ich werde Sie um … Uhr auf … kHz (oder MHz) wieder rufen."
+  ],
+  [
+   "QRZ",
+   "Von wem werde ich gerufen?",
+   "Sie werden von … gerufen (auf … kHz oder MHz)."
+  ],
+  [
+   "QSB",
+   "Schwankt die Stärke meiner Zeichen?",
+   "Die Stärke Ihrer Zeichen schwankt."
+  ],
+  [
+   "QSL",
+   "Können Sie den Empfang bestätigen?",
+   "Ich bestätige den Empfang."
+  ],
+  [
+   "QSO",
+   "Können Sie mit … direkt (oder über Vermittlung) verkehren?",
+   "Ich kann mit … direkt (oder über Vermittlung durch …) verkehren."
+  ],
+  [
+   "QSY",
+   "Soll ich zum Senden auf eine andere Frequenz wechseln?",
+   "Wechseln Sie zum Senden auf eine andere Frequenz (oder auf … kHz oder MHz)."
+  ],
+  [
+   "QTH",
+   "Wie ist Ihr Standort (Breite und Länge oder andere Angabe)?",
+   "Mein Standort ist …"
+  ]
+ ],
+ "anmerkungen": [
+  "Mit Fragezeichen ist eine Q-Gruppe eine Frage (QRV? = Sind Sie bereit?), ohne Fragezeichen eine Antwort oder Aufforderung (QRV = Ich bin bereit).",
+  "QRM: Der Prüfungsfragenkatalog übersetzt sinngemäß aus Sicht der empfangenden Station: QRM? = „Werden Sie gestört?“, QRM = „Ich werde gestört.“"
+ ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "slug": "buchstabieralphabet",
+  "titel": "Buchstabieralphabet",
+  "kurz": "Codewörter für die Buchstaben A bis Z"
+ },
+ {
+  "slug": "q-gruppen",
+  "titel": "Q-Gruppen",
+  "kurz": "Die Q-Gruppen aus der Prüfung, deutsch übersetzt"
+ },
+ {
+  "slug": "abkuerzungen",
+  "titel": "Betriebsabkürzungen",
+  "kurz": "BK, CQ, DE, K, PSE, R"
+ },
+ {
+  "slug": "landeskenner",
+  "titel": "Landeskenner",
+  "kurz": "Rufzeichenanfänge der Länder aus der Prüfung"
+ }
+]

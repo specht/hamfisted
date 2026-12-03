@@ -8,6 +8,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'aid_search.dart';
 import 'data.dart';
+import 'lists.dart';
 import 'laws.dart';
 
 /// Ziel für einen Sprung in die Hilfsmittel, z. B. aus einer Quellenangabe.
@@ -330,6 +331,8 @@ class _AidState extends State<Aid>
                 _goToPage(page);
               } else if (value == 'show_laws') {
                 openLaws(context);
+              } else if (value == 'show_lists') {
+                openLists(context);
               } else if (value == "save_pdf") {
                 launchUrl(Uri.parse(
                   "https://www.bundesnetzagentur.de/SharedDocs/Downloads/DE/Sachgebiete/Telekommunikation/Unternehmen_Institutionen/Frequenzen/Amateurfunk/AntraegeFormulare/Hilfsmittel_12062024.pdf",
@@ -348,6 +351,7 @@ class _AidState extends State<Aid>
                     )),
                 const PopupMenuDivider(),
                 lawsMenuItem,
+                listsMenuItem,
                 const PopupMenuItem<String>(
                   value: "save_pdf",
                   child: ListTile(

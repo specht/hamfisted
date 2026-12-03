@@ -1,0 +1,43 @@
+{
+ "slug": "abkuerzungen",
+ "titel": "Betriebsabkürzungen",
+ "kurz": "BK, CQ, DE, K, PSE, R",
+ "hinweis": "Eigene Zusammenstellung – kein amtliches Hilfsmittel der Prüfung. Deutsche Übersetzung von uns.",
+ "quelle": {
+  "text": "Empfehlung ITU-R M.1172 (1995), Abschnitt II",
+  "url": "https://www.itu.int/rec/R-REC-M.1172-0-199510-I/en"
+ },
+ "spalten": [
+  "Abkürzung",
+  "Bedeutung"
+ ],
+ "zeilen": [
+  [
+   "BK",
+   "Signal zur Unterbrechung einer laufenden Übermittlung"
+  ],
+  [
+   "CQ",
+   "Allgemeiner Anruf an alle Stationen"
+  ],
+  [
+   "DE",
+   "„Von …“ (vor dem Namen oder Rufzeichen der rufenden Station)"
+  ],
+  [
+   "K",
+   "Aufforderung zum Senden"
+  ],
+  [
+   "PSE",
+   "Bitte"
+  ],
+  [
+   "R",
+   "Empfangen"
+  ]
+ ],
+ "anmerkungen": [
+  "Weitere im Amateurfunk übliche Abkürzungen wie DX, TX, RX oder TRX stehen nicht in M.1172 und deshalb nicht hier."
+ ]
+}

@@ -11,6 +11,7 @@ import 'data.dart';
 import 'my_votes.dart';
 import 'display_settings.dart';
 import 'explanation.dart';
+import 'lists.dart';
 import 'laws.dart';
 import 'srs.dart';
 
@@ -649,6 +650,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
               Navigator.of(context).pushNamed('/aid');
             } else if (value == 'show_laws') {
               openLaws(context);
+            } else if (value == 'show_lists') {
+              openLists(context);
             } else if (value == 'display_settings') {
               showDisplaySettings(context);
             } else if (value == 'clear_progress') {
@@ -667,6 +670,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 ),
               ),
               lawsMenuItem,
+              listsMenuItem,
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
               if (hasMyVotes) myVotesMenuItem,
               // const PopupMenuDivider(),

@@ -13,6 +13,7 @@ import 'data.dart';
 import 'my_votes.dart';
 import 'review.dart';
 import 'question_search.dart';
+import 'lists.dart';
 import 'laws.dart';
 import 'display_settings.dart';
 import 'srs.dart';
@@ -1153,6 +1154,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               Navigator.of(context).pushNamed('/aid');
             } else if (value == 'show_laws') {
               openLaws(context);
+            } else if (value == 'show_lists') {
+              openLists(context);
             } else if (value == 'display_settings') {
               showDisplaySettings(context);
             } else if (value == 'clear_progress') {
@@ -1186,6 +1189,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 ),
               ),
               lawsMenuItem,
+              listsMenuItem,
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,

@@ -43,6 +43,7 @@ flutter:
     - data/
     - data/2024/
     - data/gesetze/
+    - data/listen/
     - assets/
     - assets/google_fonts/
     - fonts/

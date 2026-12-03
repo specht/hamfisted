@@ -64,7 +64,8 @@ Eine Quelle pro Eintrag. In der App lassen sich Quellen antippen:
 | Form | Beispiel | In der App |
 |---|---|---|
 | `Hilfsmittel S. <Seite>: <Abschnitt>` | `Hilfsmittel S. 13: Kapazitiver Blindwiderstand` | springt in den Hilfsmitteln an genau diese Stelle |
-| `<Text> <https://…>` | `§ 16 AFuV <https://www.gesetze-im-internet.de/afuv_2005/__16.html>` | öffnet den Link |
+| `Liste: <Titel>[: <Zeile>]` | `Liste: Landeskenner: HB` | öffnet unsere Liste (Buchstabieralphabet, Q-Gruppen, Betriebsabkürzungen, Landeskenner) und hebt die Zeile hervor |
+| `<Text> <https://…>` | `§ 16 AFuV <https://www.gesetze-im-internet.de/afuv_2005/__16.html>` | öffnet den Link (Gesetze aus `data/gesetze/` in der App) |
 | freier Text | `IARU Region 1, Technische Empfehlung R.1` | nur Text |
 
 Seite ist die **gedruckte** Seitenzahl der BNetzA-Hilfsmittel. Der Abschnitt muss in
@@ -75,6 +76,12 @@ Position (Anteil von Seitenbreite/-höhe der Überschrift) ergänzen und danach
 auch im Suchindex der App (`data/hilfsmittel_index.json`). Ob die Positionen zu den
 Überschriften passen, prüft `python3 scripts/hilfsmittel_index.py --pruefen` per
 Texterkennung (braucht tesseract mit deutschen Sprachdaten).
+
+Die Listen erzeugt `python3 scripts/listen.py` nach `data/listen/`. Es sind eigene
+Zusammenstellungen nach den ITU-Originalen (Radio Regulations Anhang 14 und 42,
+Empfehlung ITU-R M.1172); das Skript prüft jede Zeile gegen den Originaltext. Wer
+eine Liste zitiert, nennt am besten auch das Original als Link, denn die Liste
+ist kein amtliches Hilfsmittel.
 
 Jede Sachaussage im Text, die nicht nachgerechnet wird (Definitionen, Normen,
 Bandpläne, Vorschriften), braucht eine Quelle, die genau diese Aussage enthält.

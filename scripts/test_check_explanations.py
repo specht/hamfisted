@@ -216,6 +216,17 @@ class TestQuellen(unittest.TestCase):
         ce.parse_quelle('§ 1 FreqV <https://www.gesetze-im-internet.de/freqv/__1.html>',
                         self.abschnitte)
 
+    def test_liste(self):
+        self.assertEqual(ce.parse_quelle('Liste: Landeskenner', {}),
+                         {'text': 'Liste: Landeskenner', 'liste': 'landeskenner'})
+        self.assertEqual(ce.parse_quelle('Liste: Landeskenner: HB', {}),
+                         {'text': 'Liste: Landeskenner: HB', 'liste': 'landeskenner',
+                          'zeile': 'HB'})
+        with self.assertRaisesRegex(ce.Fehler, 'gibt es nicht'):
+            ce.parse_quelle('Liste: Rufzeichen', {})
+        with self.assertRaisesRegex(ce.Fehler, 'Zeile'):
+            ce.parse_quelle('Liste: Landeskenner: HB9', {})
+
     def test_text(self):
         self.assertEqual(ce.parse_quelle('IARU R.1', self.abschnitte), {'text': 'IARU R.1'})
 

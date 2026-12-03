@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'aid.dart';
 import 'crowd.dart';
 import 'data.dart';
+import 'lists.dart';
 import 'laws.dart';
 import 'math_text.dart';
 import 'vote_panel.dart';
@@ -236,6 +237,9 @@ class SourceList extends StatelessWidget {
               Rect.fromLTWH(_d(box[0]), _d(box[1]), _d(box[2]), _d(box[3]))
           ]);
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
+    } else if (q['liste'] != null) {
+      icon = TablerIcons.table;
+      onTap = () => openList(context, q['liste'], row: q['zeile']);
     } else if (q['url'] != null && lawTargetForUrl(q['url']) != null) {
       // Gesetz liegt in der App: dort öffnen, auch ohne Netz
       icon = TablerIcons.section_sign;
