@@ -33,8 +33,8 @@ class _ExamOverviewState extends State<ExamOverview> {
   Widget _examCard(String exam) {
     final TextTheme theme = Theme.of(context).textTheme;
     final int percent = (examSuccessProbability[exam]! * 100).round();
-    final int count =
-        GlobalData.questions!['questions_for_hid'][questionCountKey[exam]].length;
+    final int count = GlobalData
+        .questions!['questions_for_hid'][questionCountKey[exam]].length;
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       surfaceTintColor: Colors.transparent,
@@ -54,8 +54,7 @@ class _ExamOverviewState extends State<ExamOverview> {
                         style: theme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 2),
-                    Text(
-                        '25 Fragen aus $count · ${EXAM_MINUTES[exam]} Minuten',
+                    Text('25 Fragen aus $count · ${EXAM_MINUTES[exam]} Minuten',
                         style: theme.bodyMedium
                             ?.copyWith(color: context.mutedText)),
                     const SizedBox(height: 10),
@@ -67,15 +66,19 @@ class _ExamOverviewState extends State<ExamOverview> {
               Semantics(
                 label: 'Geschätzte Chance zu bestehen: $percent Prozent',
                 excludeSemantics: true,
-                child: Column(
-                  children: [
-                    Text('$percent %',
-                        style: theme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.bold)),
-                    Text('Chance',
-                        style: theme.bodySmall
-                            ?.copyWith(color: context.mutedText)),
-                  ],
+                // feste Breite, damit alle Balken gleich lang sind
+                child: SizedBox(
+                  width: 76,
+                  child: Column(
+                    children: [
+                      Text('$percent %',
+                          style: theme.headlineSmall
+                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      Text('Chance',
+                          style: theme.bodySmall
+                              ?.copyWith(color: context.mutedText)),
+                    ],
+                  ),
                 ),
               ),
               Icon(AppIcons.chevron_right, color: context.faint),

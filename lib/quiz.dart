@@ -234,15 +234,16 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     }
     final String? shot = _screenshotDone ? null : screenshotQid;
     _screenshotDone = true;
-    final String next = shot ?? pickNextQuestion(
-      candidates,
-      (q) => cards[q]!,
-      GlobalData.scheduler,
-      now,
-      Random(),
-      recent: recentQuestions,
-      session: sessionQuestions,
-    );
+    final String next = shot ??
+        pickNextQuestion(
+          candidates,
+          (q) => cards[q]!,
+          GlobalData.scheduler,
+          now,
+          Random(),
+          recent: recentQuestions,
+          session: sessionQuestions,
+        );
     recentQuestions.add(next);
     if (recentQuestions.length > 20) recentQuestions.removeAt(0);
     setState(() {
@@ -453,8 +454,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                           ? Padding(
                               // gleich groß wie der Kreis mit Rand
                               padding: const EdgeInsets.all(1.5),
-                              child: answerMark(context,
-                                  correct: color == GREEN),
+                              child:
+                                  answerMark(context, correct: color == GREEN),
                             )
                           : Container(
                               decoration: BoxDecoration(
@@ -510,8 +511,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         appBar: AppBar(
           backgroundColor: PRIMARY,
           foregroundColor: Colors.white,
-          title: Text(
-              shortHeading(hid!)),
+          title: Text(shortHeading(hid!)),
         ),
         body: const Center(
           child: Padding(
@@ -630,7 +630,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     Switch unsureSwitch = Switch(
       value: unsure,
       // Unsicher sein gehört zum Lernen: Bernstein statt Fehler-Rot
-      activeThumbColor: context.warn,
+      activeThumbColor: UNSURE_COLOR,
       onChanged: (value) {
         if (!unsure) {
           setState(() => unsure = value);
@@ -643,20 +643,21 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
-        title: Text(
-            shortHeading(hid!)),
+        title: Text(shortHeading(hid!)),
         actions: [
           PopupMenuButton(
-              icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
-            handleCommonMenuEntry(context, value);
-          }, itemBuilder: (itemBuilder) {
-            return <PopupMenuEntry<String>>[
-              ...referenceMenuItems(),
-              const PopupMenuDivider(),
-              if (hasMyVotes) myVotesMenuItem,
-              displaySettingsMenuItem,
-            ];
-          })
+              icon: const Icon(AppIcons.dots_vertical),
+              onSelected: (value) async {
+                handleCommonMenuEntry(context, value);
+              },
+              itemBuilder: (itemBuilder) {
+                return <PopupMenuEntry<String>>[
+                  ...referenceMenuItems(),
+                  const PopupMenuDivider(),
+                  if (hasMyVotes) myVotesMenuItem,
+                  displaySettingsMenuItem,
+                ];
+              })
         ],
       ),
       body: Padding(
@@ -881,11 +882,15 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
       required String label,
       bool highlight = false}) {
     final bool enabled = onTap != null;
+    // Hervorgehoben: getönte Fläche, 4 px eingerückt; der Inhalt rückt
+    // dafür innen um 4 px zusammen, damit die Leiste nicht höher wird
+    const double inset = 4;
     final Widget content = Opacity(
       opacity: enabled ? 1.0 : 0.35,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: 4, vertical: BOTTOM_MENU_ITEM_PADDING),
+        padding: EdgeInsets.symmetric(
+            horizontal: highlight ? 0 : 4,
+            vertical: BOTTOM_MENU_ITEM_PADDING - (highlight ? inset : 0)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -913,7 +918,7 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
       child: highlight
           // getönte Fläche hinter dem nächsten Schritt
           ? Padding(
-              padding: const EdgeInsets.all(4),
+              padding: const EdgeInsets.all(inset),
               child: Material(
                 color: context.tint(PRIMARY, 0.85),
                 borderRadius: BorderRadius.circular(12),

@@ -156,6 +156,9 @@ const double BOTTOM_MENU_MAX_TEXT_SCALE = 1.3;
 /// Innenrand der Menüeinträge über und unter Symbol und Beschriftung.
 const double BOTTOM_MENU_ITEM_PADDING = 12;
 
+/// Schalter „Ich bin mir unsicher“: kräftiges Bernstein statt Fehler-Rot.
+const Color UNSURE_COLOR = Color(0xffe69500);
+
 /// Abstand unter den Menüleisten für Gestenleiste bzw. Home-Indikator. Der
 /// untere Innenrand der Einträge zählt zum Sicherheitsbereich; beides
 /// zusammen ließ die Leiste auf Geräten mit Gestenleiste zu hoch wirken.
@@ -427,9 +430,9 @@ Widget getQuestionWidget(String qid) {
     if (q['challenge_svg'] != null) {
       final double aspect =
           q['challenge_svg_width'] / q['challenge_svg_height'];
-      // Höchstens 40 % der Bildschirmhöhe, damit unter hohen Bildern die
+      // Höchstens 30 % der Bildschirmhöhe, damit unter hohen Bildern die
       // Antworten noch zu sehen sind; schmaler statt verzerrt
-      final double maxHeight = MediaQuery.sizeOf(context).height * 0.4;
+      final double maxHeight = MediaQuery.sizeOf(context).height * 0.3;
       final double width = min(
           cwidth * min(q['challenge_svg_width'] as num, 250) / 250,
           maxHeight * aspect);
@@ -454,7 +457,7 @@ Widget getQuestionWidget(String qid) {
               borderRadius: BorderRadius.circular(4)),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+                maxHeight: MediaQuery.sizeOf(context).height * 0.3),
             child: Image(
                 image: AssetImage("data/2024/${q['challenge_png']}"),
                 fit: BoxFit.contain),

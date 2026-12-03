@@ -441,7 +441,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                       onSkip: () {},
                                       feelingUnsureWidget: Switch(
                                         value: false,
-                                        activeThumbColor: context.warn,
+                                        activeThumbColor: UNSURE_COLOR,
                                         onChanged: (value) {},
                                       ),
                                     ),
