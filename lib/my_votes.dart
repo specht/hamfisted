@@ -68,6 +68,7 @@ class _MyVotesPageState extends State<MyVotesPage> {
   String? _error;
 
   CrowdClient get _client => widget.client ?? defaultCrowdClient;
+  ContactStore get _contacts => widget.contactStore ?? HiveContactStore();
 
   @override
   void initState() {
@@ -79,11 +80,16 @@ class _MyVotesPageState extends State<MyVotesPage> {
     setState(() => _error = null);
     try {
       final List<MyVote> votes = await _client.myVotes();
+      // Keine Stimmen mehr (z. B. auf dem Server entfernt): Eintrag im Menü
+      // verschwindet wieder
+      if (votes.isEmpty) await _contacts.forgetVoted();
       if (mounted) setState(() => _votes = votes);
-    } on CrowdException catch (e) {
-      if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted) setState(() => _error = const CrowdException('').message);
+      // Ohne Server keine Liste; ruhig sagen, nicht als Fehler
+      if (mounted) {
+        setState(() => _error = 'Deine Stimmen liegen auf dem Server, und '
+            'der ist gerade nicht erreichbar. Bitte später noch einmal.');
+      }
     }
   }
 
@@ -109,7 +115,8 @@ class _MyVotesPageState extends State<MyVotesPage> {
       ));
     } else if (votes == null) {
       children.addAll([
-        Text(_error!, style: theme.bodyMedium?.copyWith(color: context.red)),
+        Text(_error!,
+            style: theme.bodyMedium?.copyWith(color: context.mutedText)),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(

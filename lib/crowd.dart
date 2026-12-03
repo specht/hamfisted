@@ -127,6 +127,12 @@ class CrowdException implements Exception {
   String toString() => 'CrowdException($code)';
 }
 
+/// Ob [message] eine Eingabe betrifft, die man selbst korrigieren kann. Nur
+/// das wird rot angezeigt; Server oder Netz nicht erreichbar bleibt ruhig grau.
+bool isInputProblem(String message) =>
+    const ['begruendung_fehlt', 'email_ungueltig', 'name_zu_lang']
+        .any((c) => CrowdException(c).message == message);
+
 /// Speichert die anonyme Geräte-ID (z. B. in Hive).
 abstract class DeviceStore {
   String? get deviceId;

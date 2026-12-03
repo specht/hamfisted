@@ -37,6 +37,9 @@ abstract class ContactStore {
   /// Menü die Übersicht „Deine Stimmen“).
   bool get hasVoted;
   Future<void> rememberVoted();
+
+  /// Server kennt keine Stimme dieses Geräts (mehr): Menüeintrag ausblenden.
+  Future<void> forgetVoted();
 }
 
 class HiveContactStore implements ContactStore {
@@ -60,6 +63,11 @@ class HiveContactStore implements ContactStore {
   @override
   Future<void> rememberVoted() async {
     if (!hasVoted) await GlobalData.configBox.put('crowd_voted', true);
+  }
+
+  @override
+  Future<void> forgetVoted() async {
+    if (hasVoted) await GlobalData.configBox.delete('crowd_voted');
   }
 }
 
@@ -345,7 +353,11 @@ class _VotePanelState extends State<VotePanel> {
               ]),
           ],
           if (_error != null) ...[
-            Text(_error!, style: small.copyWith(color: context.red)),
+            Text(_error!,
+                style: small.copyWith(
+                    color: isInputProblem(_error!)
+                        ? context.red
+                        : context.mutedText)),
             Wrap(spacing: 20, children: [
               flushTextButton('Fehler anders melden',
                   () => reportExplanationError(context, widget.qid)),
@@ -470,7 +482,11 @@ class _ContactDialogState extends State<ContactDialog> {
                   'unter „Danke“ stehen.'),
             ),
             if (_error != null)
-              Text(_error!, style: small.copyWith(color: context.red)),
+              Text(_error!,
+                  style: small.copyWith(
+                      color: isInputProblem(_error!)
+                          ? context.red
+                          : context.mutedText)),
           ],
         ),
       ),

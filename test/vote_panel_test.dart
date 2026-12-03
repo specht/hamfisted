@@ -39,6 +39,9 @@ class MemoryContactStore implements ContactStore {
 
   @override
   Future<void> rememberVoted() async => hasVoted = true;
+
+  @override
+  Future<void> forgetVoted() async => hasVoted = false;
 }
 
 /// Nachgebautes Backend mit denselben Regeln wie backend/src/ruby/main.rb.
