@@ -10,6 +10,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'mitpruefen.dart';
 import 'data.dart';
 import 'explanation.dart';
 import 'lists.dart';
@@ -75,6 +76,18 @@ Future<void> prepareScreenshotMode() async {
   for (final String qid in ['2024_NG108', '2024_AC108', '2024_BE203']) {
     GlobalData.instance.starQuestion(qid);
   }
+  // ?scene=invite: Antwortprotokoll, das die Einladung zum Mitprüfen auslöst
+  if (_params['scene'] == 'invite') {
+    final List<String> qids =
+        List<String>.from(GlobalData.questions!['questions'].keys).take(60).toList();
+    for (int i = 0; i < qids.length; i++) {
+      await GlobalData.reviewLog?.add([
+        qids[i],
+        now - day + i,
+        (i % 15 == 0 ? Rating.again : Rating.good).value,
+      ]);
+    }
+  }
 }
 
 /// Nach dem ersten Bild: die Seiten der Szene öffnen und Bescheid geben,
@@ -112,6 +125,11 @@ void runScreenshotScene() {
         nav.push(MaterialPageRoute(
             builder: (_) =>
                 QuestionSearchPage(initialQuery: _params['q'] ?? '')));
+      case 'mitpruefen':
+        // ?reveal: gleich richtig beantwortet, Erklärung offen
+        nav.push(MaterialPageRoute(
+            builder: (_) => CheckExplanationsPage(
+                screenshotAnswer: screenshotReveal ? 0 : null)));
       case 'list':
         openList(nav.context, _params['slug'] ?? 'q-gruppen',
             row: _params['row']);

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'app_menu.dart';
+import 'mitpruefen.dart';
 import 'icons.dart';
 
 import 'backup_ui.dart';
@@ -1084,6 +1085,10 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     }
 
     var cards = getChapterCards(hid: hid);
+    // Einmalige Einladung zum Mitprüfen für alle, die viel auf Anhieb wissen
+    if (hid == ROOT_HID && shouldInviteToCheck) {
+      cards.insert(0, CheckInvitationCard(onClose: () => setState(() {})));
+    }
 
     Future<void> showMyDialog(BuildContext context) async {
       return showDialog<void>(
@@ -1162,9 +1167,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               // Nachschlagen
               ...referenceMenuItems(),
               const PopupMenuDivider(),
-              // Deine Daten; Löschen zuletzt
+              // Mitmachen bei den Erklärungen
+              checkMenuItem,
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,
+              const PopupMenuDivider(),
+              // Dein Lernstand; Löschen zuletzt
               menuEntry('export_progress', AppIcons.download,
                   'Fortschritt sichern'),
               menuEntry('import_progress', AppIcons.upload,

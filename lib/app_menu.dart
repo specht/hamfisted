@@ -4,6 +4,7 @@ import 'display_settings.dart';
 import 'icons.dart';
 import 'laws.dart';
 import 'lists.dart';
+import 'mitpruefen.dart';
 import 'my_votes.dart';
 
 /// Eintrag im Menü oben rechts, überall gleich gesetzt.
@@ -40,6 +41,8 @@ bool handleCommonMenuEntry(BuildContext context, String value) {
       showDisplaySettings(context);
     case 'my_votes':
       openMyVotes(context);
+    case 'mitpruefen':
+      openCheckExplanations(context);
     default:
       return false;
   }

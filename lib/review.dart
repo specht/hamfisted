@@ -94,7 +94,7 @@ class ReviewData {
 const reviewMenuItem = PopupMenuItem<String>(
   value: 'review_explanations',
   child: ListTile(
-    title: Text('Erklärungen prüfen'),
+    title: Text('Prüfstand (Entwicklung)'),
     visualDensity: VisualDensity.compact,
     leading: Icon(AppIcons.clipboard_check),
   ),
