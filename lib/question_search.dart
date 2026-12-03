@@ -117,8 +117,13 @@ class QuestionSearchIndex {
         QuestionSearchHit(e.qid, onlyInExplanation: !inText),
       ));
     }
-    scored.sort((a, b) =>
-        b.$1 != a.$1 ? b.$1.compareTo(a.$1) : a.$2.qid.compareTo(b.$2.qid));
+    // Treffer nur in der Erklärung immer hinter Treffern in Frage/Antworten
+    scored.sort((a, b) {
+      if (a.$2.onlyInExplanation != b.$2.onlyInExplanation) {
+        return a.$2.onlyInExplanation ? 1 : -1;
+      }
+      return b.$1 != a.$1 ? b.$1.compareTo(a.$1) : a.$2.qid.compareTo(b.$2.qid);
+    });
     return [for (final s in scored) s.$2];
   }
 
