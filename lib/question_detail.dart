@@ -66,7 +66,10 @@ class _QuestionDetailPageState extends State<QuestionDetailPage> {
                               BoxConstraints(maxWidth: textColumnWidth),
                           child: ExplanationCard(
                             qid: qid,
-                            answered: true,
+                            // Für die Crowd zählt „stimmt“ nur, wenn die
+                            // Frage schon einmal richtig beantwortet wurde
+                            answered: GlobalData.instance
+                                .answeredCorrectlyBefore(qid),
                             expanded: _expanded,
                             linkToAllVotes: false,
                             voteClient: widget.client,

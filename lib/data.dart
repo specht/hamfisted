@@ -221,6 +221,11 @@ class GlobalData with ChangeNotifier {
     GlobalData.reviewLog?.add([qid, now, rating.value]);
   }
 
+  /// Wurde die Frage auf diesem Gerät schon einmal richtig beantwortet?
+  /// (t/ hält die letzte richtige Antwort fest, auch aus dem alten Verfahren.)
+  bool answeredCorrectlyBefore(String qid) =>
+      ((GlobalData.box?.get("t/$qid", defaultValue: 0) ?? 0) as num) > 0;
+
   void questionAnsweredCorrectly(String qid) =>
       reviewQuestion(qid, Rating.good);
 
