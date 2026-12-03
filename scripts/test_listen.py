@@ -1,5 +1,5 @@
 """Tests für listen.py. Die Prüfung gegen die ITU-Originale läuft nur, wenn
-die Texte unter build/itu-quellen/ liegen (sonst übersprungen)."""
+die Texte unter .lokal/itu-quellen/ liegen (sonst übersprungen)."""
 import json
 import unittest
 from unittest import mock

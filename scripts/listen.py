@@ -17,7 +17,7 @@ Zeile wird gegen den Originaltext geprüft:
 
 Die Originale lädt das Skript beim ersten Lauf von itu.int und wandelt sie
 mit pdftotext (poppler-utils) in Text um; sie liegen dann unter
-build/itu-quellen/ und kommen nicht ins Repository.
+.lokal/itu-quellen/ und kommen nicht ins Repository.
 """
 import argparse
 import io
@@ -30,7 +30,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QUELLEN = ROOT / 'build' / 'itu-quellen'
+QUELLEN = ROOT / '.lokal' / 'itu-quellen'
 OUT = ROOT / 'data' / 'listen'
 
 RR_ZIP = 'https://www.itu.int/dms_pub/itu-r/opb/reg/R-REG-RR-2024-ZPF-E.zip'
