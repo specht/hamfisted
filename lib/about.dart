@@ -124,6 +124,8 @@ class _AboutState extends State<About> {
               style: {
                 'body': Style(lineHeight: const LineHeight(LINE_HEIGHT)),
                 'h3': Style(color: context.accent),
+                // Listen nur leicht eingerückt, Punkt bündig unter dem Text
+                'ul': Style(padding: HtmlPaddings.only(left: 14)),
                 'li': Style(margin: Margins.only(bottom: 4)),
               },
               onLinkTap: (url, attributes, element) {
