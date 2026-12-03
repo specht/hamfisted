@@ -315,15 +315,8 @@ Widget _hint(BuildContext context, String text) => Container(
               .copyWith(color: context.mutedText, height: LINE_HEIGHT)),
     );
 
-Widget _sectionTitle(BuildContext context, String text) => Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-      child: Text(text,
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(color: context.accent, fontWeight: FontWeight.bold)),
-    );
+Widget _sectionTitle(BuildContext context, String text) =>
+    sectionTitle(context, text);
 
 /// Eine Zeile der Textspalte: mittig, aber immer so breit wie die Spalte,
 /// sonst rücken kurze Einträge (EC109) zur Mitte.

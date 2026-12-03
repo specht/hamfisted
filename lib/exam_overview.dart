@@ -1,5 +1,6 @@
 import 'data.dart';
 import 'icons.dart';
+import 'lernziel.dart';
 import 'srs.dart';
 import 'package:flutter/material.dart';
 
@@ -92,6 +93,8 @@ class _ExamOverviewState extends State<ExamOverview> {
   @override
   Widget build(BuildContext context) {
     recalculateProbabilities();
+    const List<String> allExams = ['N', 'E', 'A', 'B', 'V'];
+    final Lernziel? goal = Lernziel.current;
     final TextStyle? muted = Theme.of(context)
         .textTheme
         .bodyMedium
@@ -106,7 +109,16 @@ class _ExamOverviewState extends State<ExamOverview> {
       body: ListView(
         padding: contentPadding(context, safeBottom: true),
         children: [
-          for (String exam in ['N', 'E', 'A', 'B', 'V']) _examCard(exam),
+          // mit Ziel: die fehlenden Teile zuerst
+          if (goal == null)
+            for (String exam in allExams) _examCard(exam)
+          else ...[
+            sectionTitle(context, 'Für dein Ziel: ${goal.title}'),
+            for (String exam in goal.exams) _examCard(exam),
+            sectionTitle(context, 'Weitere Prüfungsteile'),
+            for (String exam in allExams)
+              if (!goal.exams.contains(exam)) _examCard(exam),
+          ],
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Text(

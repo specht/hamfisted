@@ -18,6 +18,7 @@ import 'question_search.dart';
 import 'display_settings.dart';
 import 'srs.dart';
 import 'quiz.dart';
+import 'lernziel.dart';
 
 double calculateIntroBottom(BoxConstraints constraints, double dpr) {
   if (constraints.maxWidth < 600) {
@@ -169,9 +170,63 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     ];
   }
 
+  /// Gruppen der obersten Ebene ohne Ziel: Die Technikteile überlappen sich
+  /// (E und N enthält N), darum mit Zwischenüberschriften.
+  static const List<(String, List<String>)> rootGroups = [
+    ('Technik', ['2024/TN', '2024/TE', '2024/TA']),
+    ('Nur die neuen Fragen einer Klasse', ['2024/TE_only', '2024/TA_only']),
+    ('Betrieb und Vorschriften', ['2024/1', '2024/2']),
+  ];
+
+  /// Oberste Ebene: mit Ziel vorn die fehlenden Prüfungsteile und alles
+  /// andere zugeklappt; ohne Ziel alle Teile in Gruppen.
+  List<Widget> rootCards() {
+    void changed() => setState(() {});
+    final List<String> all = [
+      for (final h in GlobalData.questions!['children'][ROOT_HID] ?? []) h as String
+    ];
+    final Lernziel? goal = Lernziel.current;
+    if (goal != null) {
+      final List<String> rest = [
+        for (final h in all)
+          if (!goal.hids.contains(h)) h
+      ];
+      return [
+        GoalSummaryCard(goal: goal, onChanged: changed),
+        sectionTitle(context, 'Für dein Ziel'),
+        // benannt wie die Prüfungsteile auf der Zielseite und der Prüfungsseite
+        for (final e in goal.exams)
+          topicCard(questionCountKey[e]!, label: examTitle[e]),
+        if (rest.isNotEmpty)
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              title: Text('Weitere Fragen aus dem Katalog',
+                  style: TextStyle(color: context.accent)),
+              tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+              childrenPadding: EdgeInsets.zero,
+              children: [for (final h in rest) topicCard(h)],
+            ),
+          ),
+      ];
+    }
+    final Set<String> grouped = {for (final g in rootGroups) ...g.$2};
+    return [
+      if (shouldAskForGoal) GoalInvitationCard(onChanged: changed),
+      for (final (String title, List<String> hids) in rootGroups) ...[
+        sectionTitle(context, title),
+        for (final h in hids)
+          if (all.contains(h)) topicCard(h),
+      ],
+      // falls der Katalog einmal weitere Teile hat
+      for (final h in all)
+        if (!grouped.contains(h)) topicCard(h),
+    ];
+  }
+
   /// Karte für einen Abschnitt: Name, sichere von allen Fragen, Fortschritt.
-  Widget topicCard(String subhid, {bool demo = false}) {
-    final String label = GlobalData.questions!['headings'][subhid] ?? subhid;
+  Widget topicCard(String subhid, {bool demo = false, String? label}) {
+    label ??= GlobalData.questions!['headings'][subhid] ?? subhid;
     final List qids = GlobalData.questions!['questions_for_hid'][subhid] ?? [];
     final int sure = demo
         ? 0
@@ -203,7 +258,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(label)),
+              Expanded(child: Text(label!)),
               Padding(
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Tooltip(
@@ -1077,7 +1132,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
       }
     }
 
-    var cards = getChapterCards(hid: hid);
+    var cards = hid == ROOT_HID ? rootCards() : getChapterCards(hid: hid);
     // Einmalige Einladung zum Mitprüfen für alle, die viel auf Anhieb wissen
     if (hid == ROOT_HID && shouldInviteToCheck) {
       cards.insert(0, CheckInvitationCard(onClose: () => setState(() {})));
@@ -1146,6 +1201,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               setState(() {
                 resetIntro();
               });
+            } else if (value == 'lernziel') {
+              openLernziel(context, () => setState(() {}));
             } else if (value == 'about') {
               Navigator.of(context).pushNamed('/about');
             } else if (value == 'review_explanations') {
@@ -1174,6 +1231,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   enabled: solvedQuestionCount > 0),
               const PopupMenuDivider(),
               // App
+              menuEntry('lernziel', AppIcons.flag, 'Lernziel'),
               displaySettingsMenuItem,
               menuEntry('show_intro', AppIcons.refresh,
                   'Einführung wiederholen'),
@@ -1197,7 +1255,9 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           children: [...cards, const ProgressLegend()],
         ),
       ),
-      bottomNavigationBar: const OverviewBottomMenu(),
+      // neu aufbauen, wenn sich das Ziel ändert (Zahl und Abschnitt beim Üben)
+      bottomNavigationBar:
+          OverviewBottomMenu(key: ValueKey(Lernziel.current?.title)),
     );
   }
 }
@@ -1216,6 +1276,11 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
     if (ModalRoute.of(context) != null) {
       hid = (ModalRoute.of(context)!.settings.arguments ?? ROOT_HID).toString();
     }
+    // Mit Ziel übt die oberste Ebene nur die Fragen der fehlenden Teile
+    final String practiceHid =
+        hid == ROOT_HID && Lernziel.current != null ? GOAL_HID : hid;
+    final int practiceCount =
+        (GlobalData.questions!['questions_for_hid'][practiceHid] ?? []).length;
 
     // Beschriftungen wachsen mit der Systemschrift nur begrenzt mit (wie
     // Materials NavigationBar), sonst passen sie nicht mehr unter die Symbole
@@ -1243,7 +1308,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                     child: InkWell(
                       onTap: () {
                         Navigator.of(context)
-                            .pushNamed('/quiz', arguments: hid)
+                            .pushNamed('/quiz', arguments: practiceHid)
                             .then((value) {
                           setState(() {});
                         });
@@ -1264,7 +1329,9 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                             FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: Text(
-                                  "Alle ${(GlobalData.questions!['questions_for_hid'][hid] ?? []).length} Fragen\nüben",
+                                  practiceHid == GOAL_HID
+                                      ? "Meine $practiceCount Fragen\nüben"
+                                      : "Alle $practiceCount Fragen\nüben",
                                   style: TextStyle(height: LINE_HEIGHT),
                                   textAlign: TextAlign.center,
                                 )),

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'mitpruefen.dart';
 import 'data.dart';
 import 'explanation.dart';
+import 'lernziel.dart';
 import 'lists.dart';
 import 'question_detail.dart';
 import 'question_search.dart';
@@ -76,6 +77,15 @@ Future<void> prepareScreenshotMode() async {
     if (lastGood > 0) entries['t/$qid'] = lastGood;
   }
   await GlobalData.box.putAll(entries);
+  // ?ziel=E/N: Lernziel (Ziel/vorhanden); ?ziel=frage: Einladung zeigen;
+  // sonst weder Ziel noch Einladung, wie in den bisherigen Store-Bildern
+  final String? ziel = _params['ziel'];
+  if (ziel != null && ziel.contains('/')) {
+    final List<String> p = ziel.split('/');
+    await Lernziel.save(Lernziel(p[0], p[1]));
+  } else if (ziel != 'frage') {
+    await postponeGoalQuestion();
+  }
   for (final String qid in ['2024_NG108', '2024_AC108', '2024_BE203']) {
     GlobalData.instance.starQuestion(qid);
   }
@@ -111,6 +121,8 @@ void runScreenshotScene() {
         nav.pushNamed('/exam_overview');
       case 'about':
         nav.pushNamed('/about');
+      case 'lernziel':
+        nav.push(MaterialPageRoute(builder: (_) => const LernzielPage()));
       case 'starred':
         // ?open=AC108: diese Frage samt Erklärung aufgeklappt
         nav.pushNamed('/starred',

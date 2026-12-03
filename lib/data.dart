@@ -12,6 +12,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'backup.dart';
 import 'display_settings.dart';
 import 'icons.dart';
+import 'lernziel.dart';
 import 'question_text.dart';
 import 'srs.dart';
 
@@ -297,6 +298,8 @@ class GlobalData with ChangeNotifier {
     reviewLog = await Hive.openBox('reviews');
 
     questions = jsonDecode(await rootBundle.loadString("data/questions.json"));
+    // Abschnitt „Mein Ziel“ eintragen, falls eins gewählt ist
+    Lernziel.apply();
     try {
       explanations =
           jsonDecode(await rootBundle.loadString("data/explanations.json"));
@@ -564,6 +567,17 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
     ]);
   }
 }
+
+/// Zwischenüberschrift in Listen (App-Blau, fett).
+Widget sectionTitle(BuildContext context, String text) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Text(text,
+          style: Theme.of(context)
+              .textTheme
+              .titleSmall
+              ?.copyWith(color: context.accent, fontWeight: FontWeight.bold)),
+    );
 
 /// Erklärt die Farben von [ProgressBarForHid] und die Zahl auf den Karten.
 class ProgressLegend extends StatelessWidget {
