@@ -318,10 +318,12 @@ Widget _sectionTitle(BuildContext context, String text) => Container(
               ?.copyWith(color: context.accent, fontWeight: FontWeight.bold)),
     );
 
+/// Eine Zeile der Textspalte: mittig, aber immer so breit wie die Spalte,
+/// sonst rücken kurze Einträge (EC109) zur Mitte.
 Widget _column(Widget child) => Center(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: textColumnWidth),
-        child: child,
+        child: SizedBox(width: double.infinity, child: child),
       ),
     );
 

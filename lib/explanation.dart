@@ -291,9 +291,8 @@ String explanationOrigin(Map<String, dynamic> e) {
           'als stimmig bewertet, ohne offenen Einwand.';
     case ExplanationState.calculationChecked:
     case ExplanationState.draft:
-      return 'Erklärung von einer KI entworfen und noch nicht von Menschen '
-          'geprüft. '
-          'Bitte kritisch lesen.';
+      return 'Erklärung von einer KI entworfen und noch nicht von Lernenden '
+          'bestätigt. Bitte kritisch lesen.';
   }
 }
 
