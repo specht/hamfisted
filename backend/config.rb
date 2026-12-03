@@ -87,6 +87,9 @@ nginx_config = <<~eos
         charset utf-8;
 
         access_log /var/log/nginx/access.log custom;
+        # Fehlermeldungen nennen die volle Client-Adresse (z. B. bei
+        # limit_req); deshalb nur kritische Fehler protokollieren
+        error_log /var/log/nginx/error.log crit;
 
         gzip on;
         gzip_vary on;
