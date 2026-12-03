@@ -434,19 +434,27 @@ def pruefe_datei(path, katalog, abschnitte=None):
 
 def pruefe_links(export):
     """Ruft jede verlinkte Quelle einmal ab. Liefert die Anzahl der Fehler."""
+    import urllib.parse
     import urllib.request
     urls = sorted({q['url'].split('#')[0] for e in export.values()
                    for q in e['quellen'] if 'url' in q})
     fehler = 0
     for url in urls:
-        try:
-            req = urllib.request.Request(url, method='HEAD',
-                                         headers={'User-Agent': 'hamfisted-check'})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                ok = r.status < 400
-        except Exception as e:
-            ok = False
-            print(f'  FEHLER Link {url}: {e}')
+        # Umlaute im Pfad kodieren; bei Zeitüberschreitung ein zweiter Versuch
+        abruf = urllib.parse.quote(url, safe=':/?#[]@!$&\'()*+,;=%~')
+        for versuch in range(2):
+            try:
+                req = urllib.request.Request(
+                    abruf, method='HEAD', headers={'User-Agent': 'hamfisted-check'})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    ok = r.status < 400
+                    grund = f'HTTP {r.status}'
+                break
+            except Exception as e:
+                ok = False
+                grund = e
+        if not ok:
+            print(f'  FEHLER Link {url}: {grund}')
         if ok:
             print(f'  ok    Link {url}')
         else:
