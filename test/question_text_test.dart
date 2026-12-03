@@ -273,39 +273,4 @@ void main() {
     final Rect text = tester.getRect(find.byType(RichText).first);
     expect(text.left - card.left, lessThanOrEqualTo(24));
   });
-
-  test('Kapitelkürzel wie in den Fragennummern', () {
-    GlobalData.questions =
-        jsonDecode(File('data/questions.json').readAsStringSync());
-    expect(chapterCode('2024/TA_only/2'), 'C');
-    expect(chapterCode('2024/TA_only/2/1'), 'C1');
-    expect(chapterCode('2024/TN/2'), 'C');
-    // „Klassen A, E und N“ fasst AC, EC und NC zusammen: dasselbe Kürzel
-    expect(chapterCode('2024/TA/2'), 'C');
-    expect(chapterCode('2024/1/1/1'), 'B2');
-    expect(chapterCode('2024/1'), isNull);
-    expect(chapterCode('2024/TN'), isNull);
-    expect(chapterCode('2024'), isNull);
-    // Abschnitt, in den gemischten Katalogen je Klasse anders nummeriert
-    // (AA1, EA1, NA2): kein Kürzel statt nur „A“
-    expect(chapterCode('2024/TA/0/1'), isNull);
-    // Jedes Kapitel hat seinen Buchstaben, in allen Katalogen
-    final Map qfh = GlobalData.questions!['questions_for_hid'];
-    for (final String hid in qfh.keys) {
-      if (!RegExp(r'^2024/\w+/\d+$').hasMatch(hid)) continue;
-      if ((qfh[hid] as List).isEmpty) continue;
-      expect(chapterCode(hid), hasLength(1), reason: hid);
-    }
-    // In den Bäumen einer einzelnen Klasse hat jeder Abschnitt mit Fragen
-    // Buchstabe und Ziffer
-    for (final String hid in qfh.keys) {
-      final bool single =
-          RegExp(r'^2024/(TN|TE_only|TA_only|1|2)/').hasMatch(hid);
-      if (!single || (qfh[hid] as List).isEmpty) continue;
-      if (GlobalData.questions!['children'][hid] != null) continue;
-      if (hid.split('/').length < 4) continue; // Kapitel ohne Abschnitte
-      expect(chapterCode(hid), hasLength(2), reason: hid);
-    }
-    GlobalData.questions = null;
-  });
 }

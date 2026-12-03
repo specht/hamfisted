@@ -164,10 +164,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
 
   List<Widget> getChapterCards({String hid = '', bool demo = false}) {
     List<Widget> cards = [];
-    final double codeWidth = MediaQuery.textScalerOf(context).scale(38);
     for (var subhid in (GlobalData.questions!['children'][hid] ?? [])) {
       String label = GlobalData.questions!['headings'][subhid] ?? subhid;
-      final String? code = chapterCode(subhid);
       cards.add(
         InkWell(
           child: Card(
@@ -180,14 +178,6 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Kürzel wie am Anfang der Fragennummern (AC108 steht
-                  // in AC), damit man Fragen im Katalog wiederfindet
-                  if (code != null)
-                    SizedBox(
-                      width: codeWidth,
-                      child:
-                          Text(code, style: TextStyle(color: context.mutedText)),
-                    ),
                   Expanded(
                     child: Text(
                       label,
@@ -1283,8 +1273,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
         maxScaleFactor: BOTTOM_MENU_MAX_TEXT_SCALE,
         child: Container(
           // Platz für die Gestenleiste bzw. Navigationstasten des Systems
-          padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewPadding.bottom),
+          padding: EdgeInsets.only(bottom: bottomMenuInset(context)),
           // gleiche Farbe wie das Menü, sonst bleibt unter der
           // Gestenleiste ein weißer Streifen
           decoration: BoxDecoration(
@@ -1311,7 +1300,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 8, vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -1348,7 +1337,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                             },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 8, vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Opacity(
                           opacity: GlobalData.starBox.length == 0 ? 0.5 : 1.0,
                           child: Column(
@@ -1386,7 +1375,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                       },
                       child: const Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 8, vertical: BOTTOM_MENU_ITEM_PADDING),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -1459,7 +1448,7 @@ class IntroMenuHighlight extends AnimatedWidget {
   Widget build(BuildContext context) {
     final double v = visibility.value;
     if (v == 0) return const SizedBox.shrink();
-    final double bottom = MediaQuery.of(context).viewPadding.bottom;
+    final double bottom = bottomMenuInset(context);
     return LayoutBuilder(builder: (context, constraints) {
       final double w = constraints.maxWidth / 4;
       final double p = position.value;

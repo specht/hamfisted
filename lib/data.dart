@@ -325,45 +325,6 @@ TextStyle questionTextStyle(BuildContext context) {
 TextStyle answerTextStyle(BuildContext context) =>
     questionTextStyle(context).copyWith(fontSize: ANSWER_FONT_SIZE);
 
-/// Kürzel eines Kapitels aus den Fragennummern ohne den ersten Buchstaben
-/// (Prüfungsteil N, E, A, B oder V): „C“ für das Kapitel der Fragen AC…,
-/// EC… und NC…, „C1“ für einen Abschnitt darin. So haben die gemischten
-/// Kataloge (Klassen E und N, …) dieselben Kapitelkürzel wie die einzelnen.
-/// Null für die oberen Ebenen, die mehrere Kapitel umfassen.
-String? chapterCode(String hid) {
-  final List qids =
-      GlobalData.questions?['questions_for_hid']?[hid] ?? const [];
-  String? prefix;
-  for (final q in qids) {
-    final String c = displayQid(q as String);
-    final String code = c.length >= 3 ? c.substring(1, 3) : '';
-    if (prefix == null) {
-      prefix = code;
-    } else {
-      int n = 0;
-      while (n < prefix.length && n < code.length && prefix[n] == code[n]) {
-        n++;
-      }
-      prefix = prefix.substring(0, n);
-    }
-    if (prefix.isEmpty) return null;
-  }
-  // Kapitel (2024/<Teil>/<Nr>): nur der Buchstabe, auch wenn alle Fragen
-  // aus einem Abschnitt kommen
-  if (prefix != null && hid.split('/').length == 3) {
-    prefix = prefix.substring(0, 1);
-  }
-  // Gemischte Kataloge: Die Abschnitte sind je Klasse anders nummeriert
-  // (Größen und Einheiten: AA1, EA1, NA2). Bleibt nur der Buchstabe des
-  // Kapitels, sagt das Kürzel nichts Neues und entfällt.
-  final String? parent = GlobalData.questions?['parents']?[hid];
-  if (prefix != null && parent != null && parent.isNotEmpty &&
-      chapterCode(parent) == prefix) {
-    return null;
-  }
-  return prefix;
-}
-
 Widget getQuestionWidget(String qid) {
   final Map<String, dynamic> q = _question(qid);
   return LayoutBuilder(builder: (context, constraints) {
