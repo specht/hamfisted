@@ -29,11 +29,29 @@ Tests laufen in einem eigenen Stack mit eigener Datenbank (`data-test/`):
 
 ## Produktion
 
-In `env.rb`: `DEVELOPMENT = false`, `LETSENCRYPT_EMAIL` setzen und
-`DOCKER_NETWORK_NAME` auf das Netzwerk von nginx-proxy (mit
-`DOCKER_NETWORK_EXTERNAL = true`). nginx bekommt dann `VIRTUAL_HOST`,
-`LETSENCRYPT_HOST` und `LETSENCRYPT_EMAIL` und ist nur über den Proxy
-erreichbar. Vorher im Hauptverzeichnis `flutter build web` ausführen.
+Läuft auf het2 (hamfisted.nhcham.org) hinter nginx-proxy mit acme-companion.
+Einmalig auf dem Server unter `~/hamfisted/backend/` eine `env.rb` aus
+`env.template.rb` anlegen: `DEVELOPMENT = false`, `LETSENCRYPT_EMAIL` setzen,
+`DOCKER_NETWORK_NAME` auf das Netzwerk von nginx-proxy und
+`DOCKER_NETWORK_EXTERNAL = true`. Dann vom Entwicklungsrechner aus:
+
+```sh
+backend/deploy.sh
+```
+
+Das baut die Web-App, überträgt Backend, `build/web` und
+`data/explanations.json` und startet die Dienste. Neue Erklärungen reichen
+mit `backend/deploy.sh --no-build` (oder nur die JSON-Datei kopieren): Das
+Backend liest sie ein, sobald sie sich ändert.
+
+Nur nginx hängt im Netz von nginx-proxy und bekommt `VIRTUAL_HOST`,
+`LETSENCRYPT_HOST` und `LETSENCRYPT_EMAIL`; ruby und neo4j sind nur im
+projekteigenen Netz erreichbar, damit gleichnamige Dienste anderer Projekte
+nicht verwechselt werden.
+
+Die Stimmen liegen in `data/neo4j`, Schlüssel und Admin-Token in
+`data/secrets/secrets.json`. Beides sichern; geht der HMAC-Schlüssel
+verloren, sind alle Geräte-Tokens ungültig.
 
 ## API
 

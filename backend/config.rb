@@ -116,7 +116,7 @@ nginx_config = <<~eos
 eos
 File.write(NGINX_CONFIG_PATH, nginx_config)
 File.write(File.join(File.dirname(NGINX_CONFIG_PATH), 'ruby_proxy.conf'), <<~eos)
-    proxy_pass http://ruby:3000;
+    proxy_pass http://hamfisted-ruby:3000;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_http_version 1.1;
@@ -157,12 +157,20 @@ else
     docker_compose[:services].each_value { |s| s[:restart] = :always }
 end
 
+# Die Dienste sprechen über das projekteigene Netz miteinander. Ins Netz von
+# nginx-proxy (in Produktion geteilt mit anderen Projekten) kommt nur nginx,
+# sonst könnten Namen wie „ruby“ oder „neo4j“ auf fremde Container zeigen.
+# Deshalb auch der eindeutige Name hamfisted-ruby für den Proxy.
 docker_compose[:services].each_pair do |name, service|
-    service[:networks] = { DOCKER_NETWORK_NAME => { :aliases => [name] } }
+    aliases = [name.to_s]
+    aliases << 'hamfisted-ruby' if name == :ruby
+    service[:networks] = { 'default' => { :aliases => aliases } }
 end
-docker_compose[:networks] = {
-    DOCKER_NETWORK_NAME => (DOCKER_NETWORK_EXTERNAL ? { :external => true } : {}),
-}
+docker_compose[:networks] = { 'default' => {} }
+if DOCKER_NETWORK_EXTERNAL
+    docker_compose[:services][:nginx][:networks][DOCKER_NETWORK_NAME] = {}
+    docker_compose[:networks][DOCKER_NETWORK_NAME] = { :external => true }
+end
 
 File.write(COMPOSE_FILE_PATH, JSON.parse(docker_compose.to_json).to_yaml)
 
