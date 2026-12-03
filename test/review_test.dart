@@ -34,20 +34,27 @@ void main() {
       '2024_AA104': {'typ': 'rechnung', 'status': 'geprueft'},
       '2024_AA109': {'typ': 'rechnung', 'status': 'entwurf', 'unsicher': 'x'},
       '2024_AA110': {'typ': 'rechnung', 'status': 'entwurf'},
+      '2024_AA103': {'typ': 'rechnung', 'status': 'bestaetigt'},
+      '2024_AA102': {'typ': 'rechnung', 'status': 'bestaetigt', 'unsicher': 'y'},
     };
     final d = ReviewData.from(catalog['questions'], e);
     expect([for (final r in d.byType['rechnung']!) r.qid],
-        ['2024_AA109', '2024_AA105', '2024_AA110', '2024_AA104']);
+        ['2024_AA109', '2024_AA105', '2024_AA110', '2024_AA102', '2024_AA103',
+         '2024_AA104']);
     expect(d.checked, 1);
+    expect(d.confirmed, 2);
+    // bestätigte zählen als erledigt, auch mit altem Hinweis
     expect(d.uncertain, 1);
+    expect(d.sample(Random(1)).map((r) => r.qid).toSet(),
+        {'2024_AA105', '2024_AA109', '2024_AA110'});
   });
 
-  test('Stichprobe: nur ungeprüfte, höchstens 5 je Typ, zufällig', () {
+  test('Stichprobe: nur offene, höchstens 5 je Typ, zufällig', () {
     final s1 = data.sample(Random(1));
     final s2 = data.sample(Random(2));
-    expect(s1.every((r) => !r.checked), isTrue);
+    expect(s1.every((r) => !r.done), isTrue);
     for (final (typ, _) in reviewTypes) {
-      final int n = data.byType[typ]!.where((r) => !r.checked).length;
+      final int n = data.byType[typ]!.where((r) => !r.done).length;
       expect(s1.where((r) => r.typ == typ).length, min(5, n));
     }
     expect(s1.map((r) => r.qid).toSet().length, s1.length);

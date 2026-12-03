@@ -22,9 +22,14 @@ Regel für `status: bestaetigt`:
   wir begründet abgelehnt haben, stehen in explanations/einwaende_abgelehnt.json
   und zählen nicht mehr.
 
-Erklärungen mit `status: geprueft` bleiben unberührt. Eine bestätigte
-Erklärung fällt auf `entwurf` zurück, sobald die Regel nicht mehr erfüllt ist
-(neuer Einwand, geänderter Text, zurückgezogene Stimmen).
+Eigene Prüfung: Ein „stimmt“ von einem Gerät aus explanations/pruefgeraete.json
+zur aktuellen Fassung setzt `status: geprueft` (ohne Namen, mit dem Hash der
+geprüften Fassung). Das eigene Gerät findet man mit --geraete: kurz vorher in
+der App bei einer Erklärung abstimmen und die gekürzte Geräte-ID eintragen.
+
+Eine bestätigte Erklärung fällt auf `entwurf` zurück, sobald die Regel nicht
+mehr erfüllt ist (neuer Einwand, geänderter Text, zurückgezogene Stimmen); eine
+geprüfte nur, wenn sich ihr Text geändert hat.
 
 Offene Einwände mit Begründung schreibt das Skript nach .lokal/einwaende.md
 (nicht im Repository: die Texte stammen von Nutzern). Danach exportiert es
@@ -37,7 +42,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 import check_explanations as ce
-from stimmen import CROWD_MIN_OK, bewerte, lade_abgelehnt, load_votes, short
+from stimmen import (CROWD_MIN_OK, bewerte, lade_abgelehnt, lade_pruefgeraete, load_votes,
+                     short, von_pruefgeraet)
 
 ROOT = ce.ROOT
 ERKLAERUNGEN = ROOT / 'explanations' / '2024'
@@ -46,24 +52,38 @@ EINWAENDE_PATH = ROOT / '.lokal' / 'einwaende.md'
 EXPORT_PATH = ROOT / 'data' / 'explanations.json'
 
 
+STATUSFELDER = ('bestaetigt_stimmen:', 'bestaetigt_hash:', 'geprueft_hash:')
+
+
 def setze_status(text, status, stimmen=None, text_hash=None):
-    """Ändert status und die bestaetigt_*-Felder im Frontmatter."""
+    """Ändert status und die zugehörigen Felder im Frontmatter. Bei
+    `geprueft` fällt ein `unsicher:`-Hinweis weg: Die Prüfung hat ihn erledigt."""
     kopf, rest = text.split('\n---\n', 1)
-    zeilen = [z for z in kopf.split('\n')
-              if not z.startswith(('bestaetigt_stimmen:', 'bestaetigt_hash:'))]
+    weg = STATUSFELDER + (('unsicher:',) if status == 'geprueft' else ())
     out = []
-    for z in zeilen:
+    for z in kopf.split('\n'):
+        if z.startswith(weg):
+            continue
         if z.startswith('status:'):
             z = f'status: {status}'
+        if z.startswith('geprueft_von:') and status != 'geprueft':
+            z = 'geprueft_von: []'
         out.append(z)
         if z.startswith('status:') and status == 'bestaetigt':
             out.append(f'bestaetigt_stimmen: {stimmen}')
             out.append(f'bestaetigt_hash: {text_hash}')
+        if z.startswith('status:') and status == 'geprueft':
+            out.append(f'geprueft_hash: {text_hash}')
     return '\n'.join(out) + '\n---\n' + rest
 
 
-def auswerten(dateien, votes, abgelehnt):
-    """Liefert (Änderungen [(pfad, neuer_text, beschreibung)], offene Einwände)."""
+def auswerten(dateien, votes, abgelehnt, pruefgeraete=frozenset()):
+    """Liefert (Änderungen [(pfad, neuer_text, beschreibung)], offene Einwände).
+
+    Reihenfolge: Ein „stimmt“ von einem Prüfgerät zur aktuellen Fassung macht
+    die Erklärung zu `geprueft`. Sonst gilt die Crowd-Regel für `bestaetigt`.
+    Eine geprüfte oder bestätigte Erklärung, deren Text sich geändert hat,
+    fällt auf `entwurf` zurück. Einwände landen in jedem Fall in der Liste."""
     by_qid = defaultdict(list)
     for v in votes:
         by_qid[v['qid']].append(v)
@@ -71,27 +91,53 @@ def auswerten(dateien, votes, abgelehnt):
     for path in dateien:
         meta, anzeige, _ = ce.lade_erklaerung(path)
         status = meta.get('status')
-        if status == 'geprueft':
-            continue
         qid = f'2024_{path.stem}'
         h = ce.text_hash(anzeige)
-        ok, offen = bewerte(by_qid.get(qid, []), h, abgelehnt)
+        votes_q = by_qid.get(qid, [])
+        ok, offen = bewerte(votes_q, h, abgelehnt)
         einwaende += offen
         text = path.read_text(encoding='utf-8')
-        bestaetigt = ok >= CROWD_MIN_OK and not offen
-        if bestaetigt:
+
+        if status == 'geprueft' and meta.get('geprueft_hash') == h:
+            continue
+        if von_pruefgeraet(votes_q, h, pruefgeraete):
+            aenderungen.append((path, setze_status(text, 'geprueft', text_hash=h),
+                                f'{path.stem}: geprüft'))
+            continue
+        if ok >= CROWD_MIN_OK and not offen:
             alt = meta.get('bestaetigt_stimmen')
             if status != 'bestaetigt' or str(alt) != str(ok) \
                     or meta.get('bestaetigt_hash') != h:
                 neu = setze_status(text, 'bestaetigt', ok, h)
                 was = 'bestätigt' if status != 'bestaetigt' else f'Stimmen {alt} → {ok}'
                 aenderungen.append((path, neu, f'{path.stem}: {was} ({ok}× stimmt)'))
+        elif status == 'geprueft':
+            aenderungen.append((path, setze_status(text, 'entwurf'),
+                                f'{path.stem}: zurück auf entwurf (Text seit der Prüfung geändert)'))
         elif status == 'bestaetigt':
             grund = (f'{len(offen)} Einwand/Einwände' if offen
                      else f'nur noch {ok}× stimmt zur aktuellen Fassung')
             aenderungen.append((path, setze_status(text, 'entwurf'),
                                 f'{path.stem}: zurück auf entwurf ({grund})'))
     return aenderungen, einwaende
+
+
+def geraete_liste(votes, pruefgeraete=frozenset()):
+    """Geräte mit ihren letzten Stimmen, um das eigene Gerät zu finden."""
+    je = defaultdict(list)
+    for v in votes:
+        je[v['device']].append(v)
+    zeilen = []
+    for geraet, vs in sorted(je.items(), key=lambda kv: -max(v.get('ts') or 0 for v in kv[1])):
+        vs.sort(key=lambda v: -(v.get('ts') or 0))
+        letzte = ', '.join(f"{short(v['qid'])} {'stimmt' if v['vote'] == 'ok' else 'Einwand'}"
+                           for v in vs[:3])
+        wann = vs[0].get('ts')
+        datum = datetime.fromtimestamp(wann, timezone.utc).strftime('%Y-%m-%d %H:%M') if wann else '?'
+        merk = ' [Prüfgerät]' if geraet in pruefgeraete else ''
+        name = f" ({v_name})" if (v_name := vs[0].get('name')) else ''
+        zeilen.append(f'{geraet}{merk}{name}: {len(vs)} {'Stimme' if len(vs) == 1 else 'Stimmen'}, zuletzt {datum} UTC: {letzte}')
+    return zeilen
 
 
 def einwaende_md(einwaende):
@@ -113,13 +159,17 @@ def einwaende_md(einwaende):
 
 def commit_nachricht(aenderungen, datum=None):
     datum = datum or datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    geprueft = sum(1 for *_, was in aenderungen if was.endswith(': geprüft'))
     neu = sum(1 for *_, was in aenderungen if ': bestätigt' in was)
     zurueck = sum(1 for *_, was in aenderungen if 'zurück auf entwurf' in was)
-    teile = [f'{neu} bestätigt'] if neu else []
+    teile = [f'{geprueft} geprüft'] if geprueft else []
+    if neu:
+        teile.append(f'{neu} bestätigt')
     if zurueck:
         teile.append(f'{zurueck} zurück auf Entwurf')
-    if len(aenderungen) > neu + zurueck:
-        teile.append(f'{len(aenderungen) - neu - zurueck} mit neuer Stimmenzahl')
+    rest = len(aenderungen) - geprueft - neu - zurueck
+    if rest:
+        teile.append(f'{rest} mit neuer Stimmenzahl')
     kopf = f'Crowd-Stand vom {datum}: ' + ', '.join(teile)
     return kopf + '\n\n' + '\n'.join(f'- {was}' for *_, was in aenderungen) + '\n'
 
@@ -139,6 +189,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--stimmen', required=True, help="'dev', URL des Backends oder JSON-Datei")
     ap.add_argument('--probe', action='store_true', help='nur anzeigen, nichts schreiben')
+    ap.add_argument('--geraete', action='store_true',
+                    help='Geräte mit ihren letzten Stimmen auflisten (eigenes Gerät finden)')
     ap.add_argument('--commit', action='store_true',
                     help='geänderte Erklärungen und den Export als eigenen Commit festhalten')
     args = ap.parse_args(argv)
@@ -149,8 +201,12 @@ def main(argv=None):
                      + '\n  '.join(offen))
 
     votes = load_votes(args.stimmen)
+    pruefgeraete = lade_pruefgeraete()
+    if args.geraete:
+        print('\n'.join(geraete_liste(votes, pruefgeraete)) or 'Keine Stimmen.')
+        return 0
     dateien = sorted(ERKLAERUNGEN.glob('*.md'))
-    aenderungen, einwaende = auswerten(dateien, votes, lade_abgelehnt())
+    aenderungen, einwaende = auswerten(dateien, votes, lade_abgelehnt(), pruefgeraete)
 
     for _, _, was in aenderungen:
         print(was)

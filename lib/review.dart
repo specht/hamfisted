@@ -24,9 +24,12 @@ class ReviewEntry {
   final String typ;
   final bool checked;
 
-  /// Von Lernenden bestätigt (status: bestaetigt), aber nicht von uns geprüft.
+  /// Von Lernenden bestätigt (status: bestaetigt). Gilt wie geprüft als
+  /// erledigt.
   final bool confirmed;
   final String? unsicher;
+
+  bool get done => checked || confirmed;
 
   const ReviewEntry(
       {required this.qid,
@@ -59,8 +62,8 @@ class ReviewData {
         unsicher: unsicher,
       ));
     });
-    // Ungeprüfte vor geprüften, darin unsichere zuerst, sonst nach Nummer
-    int rank(ReviewEntry r) => r.checked ? 2 : (r.unsicher != null ? 0 : 1);
+    // Offene vor erledigten, darin unsichere zuerst, sonst nach Nummer
+    int rank(ReviewEntry r) => r.done ? 2 : (r.unsicher != null ? 0 : 1);
     for (final list in byType.values) {
       list.sort((a, b) {
         final int c = rank(a).compareTo(rank(b));
@@ -74,13 +77,14 @@ class ReviewData {
   int get explained => all.length;
   int get checked => all.where((r) => r.checked).length;
   int get confirmed => all.where((r) => r.confirmed).length;
-  int get uncertain => all.where((r) => !r.checked && r.unsicher != null).length;
+  int get uncertain => all.where((r) => !r.done && r.unsicher != null).length;
 
-  /// Bis zu [perType] zufällige ungeprüfte Erklärungen je Typ.
+  /// Bis zu [perType] zufällige offene (weder geprüfte noch bestätigte)
+  /// Erklärungen je Typ.
   List<ReviewEntry> sample(Random rng, {int perType = 5}) => [
         for (final (typ, _) in reviewTypes)
           ...((byType[typ] ?? const <ReviewEntry>[])
-                  .where((r) => !r.checked)
+                  .where((r) => !r.done)
                   .toList()
                 ..shuffle(rng))
               .take(perType),
@@ -172,6 +176,7 @@ class _ReviewPageState extends State<ReviewPage> {
     final int n = data.questionCount;
     final int e = data.explained;
     final int c = data.checked;
+    final int b = data.confirmed;
     final String percent = n == 0 ? '0' : (100 * e / n).toStringAsFixed(1).replaceAll('.', ',');
     return Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 4),
@@ -189,7 +194,7 @@ class _ReviewPageState extends State<ReviewPage> {
               backgroundColor: Colors.grey[300],
             ),
             LinearProgressIndicator(
-              value: n == 0 ? 0 : c / n,
+              value: n == 0 ? 0 : (c + b) / n,
               minHeight: 8,
               color: GREEN,
               backgroundColor: Colors.transparent,
@@ -198,8 +203,8 @@ class _ReviewPageState extends State<ReviewPage> {
         ),
         const SizedBox(height: 8),
         Text(
-            '$c geprüft · ${data.confirmed} von Lernenden bestätigt · '
-            '${e - c - data.confirmed} Entwurf · ${data.uncertain} unsicher',
+            '$c geprüft · $b von Lernenden bestätigt · '
+            '${e - c - b} Entwurf · ${data.uncertain} unsicher',
             style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
       ]),
     );
@@ -252,7 +257,7 @@ class _ReviewTile extends StatelessWidget {
                   text: '${displayQid(entry.qid)}   ',
                   style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
-            if (entry.checked || entry.unsicher != null || showType)
+            if (entry.done || entry.unsicher != null || showType)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Row(
@@ -263,11 +268,13 @@ class _ReviewTile extends StatelessWidget {
                         child: Icon(
                             entry.checked
                                 ? TablerIcons.rosette_discount_check
-                                : entry.unsicher != null
+                                : entry.confirmed
+                                    ? TablerIcons.users
+                                    : entry.unsicher != null
                                     ? TablerIcons.alert_triangle
                                     : TablerIcons.file_text,
                             size: 16,
-                            color: entry.checked
+                            color: entry.done
                                 ? GREEN
                                 : entry.unsicher != null
                                     ? Colors.orange[800]
@@ -278,7 +285,8 @@ class _ReviewTile extends StatelessWidget {
                             [
                               if (showType) type,
                               if (entry.checked) 'geprüft',
-                              if (!entry.checked && entry.unsicher != null)
+                              if (entry.confirmed) 'von Lernenden bestätigt',
+                              if (!entry.done && entry.unsicher != null)
                                 entry.unsicher!,
                             ].join(' · '),
                             style: small),

@@ -11,6 +11,9 @@ from check_explanations import CROWD_MIN_OK, ROOT  # noqa: F401 (wird weitergere
 
 DEV_API = 'http://192.168.106.2:8040'
 ABGELEHNT_PATH = ROOT / 'explanations' / 'einwaende_abgelehnt.json'
+# Geräte, deren „stimmt“ als unsere eigene Prüfung zählt (gekürzte Geräte-IDs,
+# wie /api/admin/votes sie liefert; ohne Namen)
+PRUEFGERAETE_PATH = ROOT / 'explanations' / 'pruefgeraete.json'
 # Je Netz (IP-Hash bei der Geräteanmeldung) zählen höchstens so viele Geräte
 MAX_JE_NETZ = 2
 
@@ -43,6 +46,18 @@ def lade_abgelehnt(path=ABGELEHNT_PATH):
     if not path.exists():
         return set()
     return {(e['frage'], e['hash'], e['geraet']) for e in json.loads(path.read_text())}
+
+
+def lade_pruefgeraete(path=PRUEFGERAETE_PATH):
+    if not path.exists():
+        return frozenset()
+    return frozenset(json.loads(path.read_text()))
+
+
+def von_pruefgeraet(votes, text_hash, pruefgeraete):
+    """Hat ein Prüfgerät der Fassung `text_hash` zugestimmt?"""
+    return any(v['vote'] == 'ok' and v.get('hash') == text_hash
+               and v['device'] in pruefgeraete for v in votes)
 
 
 def bewerte(votes, text_hash, abgelehnt=frozenset()):

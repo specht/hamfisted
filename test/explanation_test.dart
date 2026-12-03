@@ -68,6 +68,18 @@ void main() {
         ExplanationState.draft);
   });
 
+  testWidgets('Statuszeile: geprüft ohne Namen, bestätigt ohne Zusatz',
+      (tester) async {
+    Future<void> chip(Map<String, dynamic> e) => tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: ExplanationStatusChip(e))));
+    await chip({'status': 'geprueft', 'geprueft_von': []});
+    expect(find.text('Geprüft'), findsOneWidget);
+    await chip({'status': 'geprueft', 'geprueft_von': ['A', 'B']});
+    expect(find.text('Geprüft von A, B'), findsOneWidget);
+    await chip({'status': 'bestaetigt', 'bestaetigt_stimmen': 12});
+    expect(find.text('Von 12 Lernenden bestätigt'), findsOneWidget);
+  });
+
   final offline = CrowdClient(
       MockClient((_) async => throw http.ClientException('offline')),
       _MemoryDeviceStore(),

@@ -280,17 +280,18 @@ class TestRechnung(unittest.TestCase):
 
 
 class TestRegeln(unittest.TestCase):
-    def test_geprueft_braucht_pruefer(self):
+    def test_geprueft_braucht_hash_der_fassung(self):
         text = DATEI.replace('ERGEBNIS', '0.05').replace('status: entwurf', 'status: geprueft')
-        with self.assertRaisesRegex(ce.Fehler, 'geprueft_von'):
+        with self.assertRaisesRegex(ce.Fehler, 'geprueft_hash'):
             pruefe(text)
-
-    def test_geprueft_mit_pruefer(self):
-        text = (DATEI.replace('ERGEBNIS', '0.05')
-                .replace('status: entwurf', 'status: geprueft')
-                .replace('geprueft_von: []', 'geprueft_von: [Anna]'))
-        eintrag, _ = pruefe(text)
-        self.assertEqual(eintrag['geprueft_von'], ['Anna'])
+        h = pruefe(DATEI.replace('ERGEBNIS', '0.05'))[0]['hash']
+        eintrag, _ = pruefe(text.replace('geprueft_von: []',
+                                         f'geprueft_von: []\ngeprueft_hash: {h}'))
+        self.assertEqual(eintrag['status'], 'geprueft')
+        # geänderter Text fällt auf
+        with self.assertRaisesRegex(ce.Fehler, 'geprueft_hash'):
+            pruefe(text.replace('geprueft_von: []', f'geprueft_von: []\ngeprueft_hash: {h}')
+                   .replace('falsch.', 'falsch, anders.'))
 
     def test_vorschrift_braucht_paragraph(self):
         text = """---
@@ -318,7 +319,7 @@ Text
         self.assertNotIn('unsicher', pruefe(DATEI.replace('ERGEBNIS', '0.05'))[0])
         with self.assertRaisesRegex(ce.Fehler, 'unsicher'):
             pruefe(text.replace('status: entwurf', 'status: geprueft').replace(
-                'geprueft_von: []', 'geprueft_von: [Test]'))
+                'geprueft_von: []', 'geprueft_von: []\ngeprueft_hash: x'))
         with self.assertRaisesRegex(ce.Fehler, 'unsicher'):
             pruefe(text.replace('"Quelle nur sekundär"', '""'))
 

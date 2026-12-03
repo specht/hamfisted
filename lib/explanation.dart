@@ -117,12 +117,11 @@ class ExplanationStatusChip extends StatelessWidget {
     switch (explanationState(explanation)) {
       case ExplanationState.checked:
         final List names = explanation['geprueft_von'] ?? [];
-        label = 'Geprüft von ${names.join(', ')}';
+        label = names.isEmpty ? 'Geprüft' : 'Geprüft von ${names.join(', ')}';
         icon = TablerIcons.rosette_discount_check;
         color = GREEN;
       case ExplanationState.confirmed:
-        label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt'
-            ' · noch nicht von uns geprüft';
+        label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt';
         icon = TablerIcons.users;
         color = GREEN;
       case ExplanationState.calculationChecked:
@@ -283,8 +282,7 @@ String explanationOrigin(Map<String, dynamic> e) {
     case ExplanationState.confirmed:
       return 'Erklärung von einer KI entworfen. '
           '${e['bestaetigt_stimmen']} Lernende haben sie nach richtiger Antwort '
-          'als stimmig bewertet, ohne offenen Einwand. Von uns ist sie noch '
-          'nicht geprüft.';
+          'als stimmig bewertet, ohne offenen Einwand.';
     case ExplanationState.calculationChecked:
       return 'Erklärung von einer KI entworfen. Die Rechnung ist automatisch '
           'nachgerechnet, der Text ist noch nicht von Menschen geprüft.';

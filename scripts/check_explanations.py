@@ -39,9 +39,6 @@ STATUS = {'entwurf', 'bestaetigt', 'geprueft'}
 # Ab wie vielen „stimmt“ ohne offenen Einwand eine Erklärung als von
 # Lernenden bestätigt gilt (status: bestaetigt, gesetzt von crowd_annahme.py)
 CROWD_MIN_OK = 10
-# Wie viele Personen eine Erklärung abgezeichnet haben müssen,
-# damit sie als "geprueft" gelten darf.
-MIN_PRUEFER = 1
 # Standard-Toleranz beim Vergleich von Rechenergebnis und Antwortoption
 # (relativ). Zusätzlich gilt immer die halbe letzte angezeigte Stelle.
 DEFAULT_RTOL = 0.02
@@ -526,8 +523,6 @@ def pruefe_datei(path, katalog, abschnitte=None):
     pruefer = meta.get('geprueft_von', [])
     if not isinstance(pruefer, list):
         raise Fehler('geprueft_von muss eine Liste sein')
-    if status == 'geprueft' and len(pruefer) < MIN_PRUEFER:
-        raise Fehler(f'status: geprueft braucht mindestens {MIN_PRUEFER} Eintrag in geprueft_von')
     if status in ('entwurf', 'bestaetigt') and pruefer:
         raise Fehler(f'geprueft_von ist gesetzt, aber status ist {status}')
     stimmen = meta.get('bestaetigt_stimmen')
@@ -561,6 +556,12 @@ def pruefe_datei(path, katalog, abschnitte=None):
     if status == 'bestaetigt' and meta.get('bestaetigt_hash') != text_hash(anzeige):
         raise Fehler('Text seit der Bestätigung geändert: status: entwurf setzen '
                      'oder scripts/crowd_annahme.py laufen lassen')
+    if status == 'geprueft' and meta.get('geprueft_hash') != text_hash(anzeige):
+        raise Fehler('status: geprueft braucht geprueft_hash der geprüften Fassung; '
+                     'Text geändert? status: entwurf setzen oder scripts/crowd_annahme.py '
+                     'laufen lassen')
+    if status != 'geprueft' and meta.get('geprueft_hash') is not None:
+        raise Fehler('geprueft_hash nur bei status: geprueft')
 
     hinweise = []
     rechnung_geprueft = False

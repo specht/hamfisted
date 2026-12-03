@@ -18,7 +18,7 @@ Das Skript braucht nur die Python-Standardbibliothek. Die Tests dazu liegen in
 frage: AB205
 typ: rechnung            # rechnung | verstaendnis | vorschrift
 status: entwurf          # entwurf | bestaetigt | geprueft
-geprueft_von: []         # Namen, wer den Text fachlich geprüft hat
+geprueft_von: []         # optional: Namen, wer den Text geprüft hat
 quellen:
   - "Hilfsmittel S. 11: Innenwiderstand"
 ---
@@ -50,11 +50,12 @@ falsch = {"c": ...}      # optional
 |----------------|---------|-----------|
 | `frage`        | ja      | Fragennummer, muss zum Dateinamen passen |
 | `typ`          | ja      | `rechnung` (maschinell nachgerechnet), `verstaendnis`, `vorschrift` |
-| `status`       | ja      | `entwurf`, `bestaetigt` (von Lernenden, setzt nur `scripts/crowd_annahme.py`) oder `geprueft` (von uns, siehe unten) |
+| `status`       | ja      | `entwurf`, `bestaetigt` (von Lernenden) oder `geprueft` (von uns mit einem Prüfgerät); beides setzt nur `scripts/crowd_annahme.py`, siehe docs/erklaerungen-pruefplan.md |
 | `bestaetigt_stimmen`, `bestaetigt_hash` | bei `bestaetigt` | setzt `scripts/crowd_annahme.py`: Zahl der Stimmen und Hash der bestätigten Fassung. Wird der Text danach geändert, meldet das Prüfskript einen Fehler, bis das Skript erneut gelaufen ist |
-| `geprueft_von` | ja      | Liste der Prüfer; leer bei `entwurf`, mindestens ein Name bei `geprueft` |
+| `geprueft_hash` | bei `geprueft` | setzt `scripts/crowd_annahme.py`: Hash der geprüften Fassung. Wird der Text danach geändert, meldet das Prüfskript einen Fehler, bis das Skript erneut gelaufen ist (dann zurück auf `entwurf`) |
+| `geprueft_von` | ja      | Liste der Prüfer, darf leer bleiben; nur bei `geprueft` mit Namen |
 | `quellen`      | ja      | mindestens eine Quelle, Format siehe unten; bei `typ: vorschrift` mit §-Angabe (AFuG/AFuV/BEMFV) |
-| `unsicher`     | nein    | kurzer Hinweis für unsere Prüfung, was an der Erklärung unsicher ist (Quelle schwach, eigene Schlussfolgerung …). Die Prüfseite der Dev-App zeigt diese zuerst. Vor `status: geprueft` entfernen |
+| `unsicher`     | nein    | kurzer Hinweis für unsere Prüfung, was an der Erklärung unsicher ist (Quelle schwach, eigene Schlussfolgerung …). Die Prüfseite der Dev-App zeigt diese zuerst. Fällt bei `status: geprueft` automatisch weg |
 | `toleranz`     | nein    | relative Toleranz für den Zahlenvergleich (Standard 0,02), nur mit Begründung im Text |
 
 ### Quellen
@@ -146,11 +147,12 @@ Die App zeigt den Prüfstand an:
 
 | Anzeige in der App | Bedingung |
 |---|---|
-| **Geprüft** (mit Namen) | `status: geprueft`, d. h. von uns gegengelesen |
+| **Geprüft** | `status: geprueft`: von uns gelesen und auf einem Prüfgerät mit „stimmt“ bewertet |
 | **Von n Lernenden bestätigt** | `status: bestaetigt`: mindestens 10× „stimmt“ nach richtiger Antwort, kein offener Einwand (siehe docs/erklaerungen-pruefplan.md) |
 | **Rechnung nachgerechnet, Text Entwurf** | `typ: rechnung`, Prüfskript erfolgreich, `status: entwurf` |
 | **Entwurf** | alles andere |
 
 Das Prüfskript sichert nur die Zahlen ab. Ob der erklärende Text stimmt, kann nur
-ein Mensch beurteilen. Deshalb wird `status: geprueft` nie automatisch gesetzt;
-`bestaetigt` stützt sich auf die Stimmen der Lernenden und ersetzt unsere Prüfung nicht.
+ein Mensch beurteilen. Deshalb kommen `geprueft` und `bestaetigt` nur aus
+Stimmen: `geprueft` aus unserer eigenen auf einem Prüfgerät, `bestaetigt` aus
+denen der Lernenden. Beide gelten als fertig.

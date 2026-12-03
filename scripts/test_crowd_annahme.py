@@ -87,13 +87,65 @@ class AnnahmeTest(unittest.TestCase):
         # flutter clean löscht build/; Arbeitsdateien liegen deshalb woanders
         self.assertNotIn('build', ca.EINWAENDE_PATH.relative_to(ce.ROOT).parts)
 
-    def test_geprueft_bleibt(self):
-        text = self.path.read_text(encoding='utf-8').replace(
-            'status: entwurf', 'status: geprueft').replace(
-            'geprueft_von: []', 'geprueft_von: [Test]')
-        self.path.write_text(text, encoding='utf-8')
-        self.assertEqual(self.anwenden([vote('falsch', 'k', self.h)])[0], [])
+    def anwenden_mit(self, votes, pruefgeraete):
+        aenderungen, einwaende = ca.auswerten([self.path], votes, frozenset(), pruefgeraete)
+        for path, neu, _ in aenderungen:
+            path.write_text(neu, encoding='utf-8')
+        return aenderungen, einwaende
 
+    def test_pruefgeraet_setzt_geprueft(self):
+        text = self.path.read_text(encoding='utf-8').replace(
+            'status: entwurf', 'status: entwurf\nunsicher: Test')
+        self.path.write_text(text, encoding='utf-8')
+        self.anwenden(self.oks(12))
+        self.assertEqual(self.status(), 'bestaetigt')
+        # Einwand eines anderen Geräts: Die eigene Prüfung geht vor, der
+        # Einwand bleibt aber in der Liste
+        votes = self.oks(12) + [vote('falsch', 'k', self.h), vote('ok', 'ich', self.h)]
+        aenderungen, einwaende = self.anwenden_mit(votes, frozenset({'ich'}))
+        self.assertEqual(aenderungen[0][2], 'AC108: geprüft')
+        self.assertEqual(len(einwaende), 1)
+        meta, _, _ = ce.lade_erklaerung(self.path)
+        self.assertEqual(meta['status'], 'geprueft')
+        self.assertEqual(meta['geprueft_hash'], self.h)
+        for feld in ('bestaetigt_stimmen', 'bestaetigt_hash', 'unsicher'):
+            self.assertNotIn(feld, meta)
+        ce.pruefe_datei(self.path, self.katalog)
+        # bleibt, auch ohne weitere Stimmen; Einwände werden weiter gesammelt
+        aenderungen, einwaende = self.anwenden([vote('falsch', 'k', self.h)])
+        self.assertEqual(aenderungen, [])
+        self.assertEqual(len(einwaende), 1)
+
+    def test_pruefgeraet_nur_fuer_aktuelle_fassung(self):
+        self.anwenden_mit([vote('ok', 'ich', 'alt')], frozenset({'ich'}))
+        self.assertEqual(self.status(), 'entwurf')
+        self.anwenden_mit([vote('ok', 'du', self.h)], frozenset({'ich'}))
+        self.assertEqual(self.status(), 'entwurf')
+
+    def test_geprueft_faellt_bei_neuem_text_zurueck(self):
+        self.anwenden_mit([vote('ok', 'ich', self.h)], frozenset({'ich'}))
+        self.assertEqual(self.status(), 'geprueft')
+        text = self.path.read_text(encoding='utf-8').replace(
+            'Beide Messwerte sind Effektivwerte.', 'Beide Messwerte sind Effektivwerte!'
+        ).replace('geprueft_von: []', 'geprueft_von: [Test]')
+        self.path.write_text(text, encoding='utf-8')
+        aenderungen, _ = self.anwenden_mit([vote('ok', 'ich', self.h)], frozenset({'ich'}))
+        self.assertIn('Text seit der Prüfung geändert', aenderungen[0][2])
+        self.assertEqual(self.status(), 'entwurf')
+        ce.pruefe_datei(self.path, self.katalog)
+
+    def test_geraete_liste(self):
+        zeilen = ca.geraete_liste([vote('ok', 'ich', self.h), vote('falsch', 'du', self.h)],
+                                  frozenset({'ich'}))
+        self.assertEqual(len(zeilen), 2)
+        self.assertTrue(any(z.startswith('ich [Prüfgerät]: 1 Stimme,') for z in zeilen))
+        self.assertTrue(any('AC108 Einwand' in z for z in zeilen))
+
+    def test_commit_nachricht_zaehlt_geprueft(self):
+        n = ca.commit_nachricht([(None, '', 'AC108: geprüft'),
+                                 (None, '', 'AC109: bestätigt (10× stimmt)')], '2026-12-03')
+        self.assertIn('1 geprüft', n.split('\n')[0])
+        self.assertIn('1 bestätigt', n.split('\n')[0])
 
 if __name__ == '__main__':
     unittest.main()
