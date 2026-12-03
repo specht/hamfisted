@@ -84,6 +84,7 @@
 {"bild":19,"text":"Verkürzungsfaktor von HF-Leitungen","x":0.52,"y":0.12,"box":[0.5234,0.1183,0.2331,0.01]},
 {"bild":19,"text":"Stehwellenverhältnis","x":0.12,"y":0.33,"box":[0.1198,0.3287,0.1319,0.0094]},
 {"bild":19,"text":"Rücklaufende Leistung","x":0.52,"y":0.33,"box":[0.525,0.3287,0.1427,0.01]},
+{"bild":19,"text":"An R2 abgegebene Leistung","x":0.52,"y":0.39,"box":[0.5629,0.388,0.1314,0.0097]},
 {"bild":19,"text":"Reflexionsfaktor","x":0.12,"y":0.47,"box":[0.1202,0.4718,0.1032,0.0077]},
 {"bild":19,"text":"Wellenwiderstand von HF-Leitungen","x":0.12,"y":0.58,"box":[0.1194,0.5784,0.1387,0.0433]},
 {"bild":19,"text":"Symmetrische Zweidrahtleitungen","x":0.52,"y":0.61,"box":[0.5246,0.612,0.2149,0.0105]},
@@ -96,7 +97,8 @@
 {"bild":20,"text":"Datenübertragungs-/Symbolrate","x":0.12,"y":0.57,"box":[0.1202,0.5696,0.2052,0.0103]},
 {"bild":21,"text":"Formelzeichen, Konstanten und Tabellen","x":0.12,"y":0.09,"box":[0.121,0.0835,0.4278,0.0154]},
 {"bild":23,"text":"Spezifischer Widerstand","x":0.12,"y":0.09,"box":[0.1198,0.0835,0.1838,0.0137]},
-{"bild":23,"text":"Relative Dielektrizitätszahl","x":0.12,"y":0.27,"box":[0.1206,0.2722,0.2056,0.0094]}
+{"bild":23,"text":"Relative Dielektrizitätszahl","x":0.12,"y":0.27,"box":[0.1206,0.2722,0.2056,0.0094]},
+{"bild":24,"text":"Kabeldämpfungsdiagramm Koaxialkabel","x":0.13,"y":0.08,"w":0.78,"box":[0.1335,0.0841,0.421,0.0165]}
 ],
 "zeilen":[
 {"bild":1,"text":"FR Bundesnetzagentur Außenstelle Dortmund","x":0.2669,"y":0.1696,"w":0.4879,"h":0.0311,"ws":[[0.2669,0.044],[0.3427,0.1585],[0.5403,0.1133],[0.6613,0.0935]]},

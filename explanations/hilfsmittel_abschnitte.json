@@ -9,7 +9,8 @@
     "7": {"Klubstationsrufzeichen für Notfunk": "Klubstationsrufzeichen für Angehörige"},
     "11": {"Zehnerpotenzen": "Zehnerpotenz", "Farbcode von Widerständen": "Farbe Wert Multiplikator"},
     "15": {"Pegeltabelle": "Leistungsverhältnis Spannungsverhältnis"},
-    "16": {"AM-Bandbreite": "Bandbreite"}
+    "16": {"AM-Bandbreite": "Bandbreite"},
+    "17": {"An R2 abgegebene Leistung": "abgegebene Leistung"}
   },
   "seiten": {
     "1": {
@@ -130,6 +131,7 @@
       "Stehwellenverhältnis": [0.12, 0.33],
       "Reflexionsfaktor": [0.12, 0.47],
       "Rücklaufende Leistung": [0.52, 0.33],
+      "An R2 abgegebene Leistung": [0.52, 0.39],
       "Wellenwiderstand von HF-Leitungen": [0.12, 0.58],
       "Koaxiale Leitungen": [0.12, 0.68],
       "Symmetrische Zweidrahtleitungen": [0.52, 0.61],
@@ -148,6 +150,9 @@
     "21": {
       "Spezifischer Widerstand": [0.12, 0.09],
       "Relative Dielektrizitätszahl": [0.12, 0.27]
+    },
+    "22": {
+      "Kabeldämpfungsdiagramm Koaxialkabel": [0.13, 0.08, 0.78]
     }
   }
 }
