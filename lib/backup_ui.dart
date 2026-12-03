@@ -29,11 +29,10 @@ Future<void> exportProgress(BuildContext context) async {
   );
   final Uint8List bytes = utf8.encode(jsonEncode(backup));
   try {
-    final String? path = await FilePicker.saveFile(
+    final Uri? path = await FilePicker.saveFile(
       dialogTitle: 'Fortschritt sichern',
       fileName: _backupFileName(now),
-      type: FileType.custom,
-      allowedExtensions: const ['json'],
+      mimeType: 'application/json',
       bytes: bytes,
     );
     if (!context.mounted) return;
@@ -48,13 +47,17 @@ Future<void> exportProgress(BuildContext context) async {
 
 /// Gibt true zurück, wenn etwas übernommen wurde.
 Future<bool> importProgress(BuildContext context) async {
-  final FilePickerResult? result = await FilePicker.pickFiles(
+  final PlatformFile? file = await FilePicker.pickFile(
     dialogTitle: 'Fortschritt laden',
-    type: FileType.any,
-    withData: true,
   );
-  final Uint8List? bytes = result?.files.single.bytes;
-  if (bytes == null) return false;
+  if (file == null) return false;
+  final Uint8List bytes;
+  try {
+    bytes = await file.readAsBytes();
+  } catch (e) {
+    if (context.mounted) _snack(context, 'Laden fehlgeschlagen: $e');
+    return false;
+  }
 
   final BackupMerge merge;
   try {
