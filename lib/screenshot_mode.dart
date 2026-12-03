@@ -91,6 +91,8 @@ void runScreenshotScene() {
         nav.pushNamed('/quiz', arguments: hid);
       case 'exam':
         nav.pushNamed('/exam_overview');
+      case 'about':
+        nav.pushNamed('/about');
       case 'starred':
         // ?open=AC108: diese Frage samt Erklärung aufgeklappt
         nav.pushNamed('/starred',
