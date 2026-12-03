@@ -5,6 +5,7 @@
 
 import tempfile
 import unittest
+from math import sqrt
 from pathlib import Path
 
 import check_explanations as ce
@@ -95,6 +96,36 @@ class TestOptionen(unittest.TestCase):
         self.assertAlmostEqual(ce.rundungstoleranz('89'), 0.5)
         # Vorsatz wird mit umgerechnet
         self.assertAlmostEqual(ce.option_werte('15,9 kHz', 'Hz')[0][1], 50)
+
+
+class TestZahlenformen(unittest.TestCase):
+    def werte(self, text, ziel):
+        return [(round(w.wert, 9), w.einheit) for w in ce.option_werte(text, ziel)]
+
+    def test_verhaeltnis(self):
+        self.assertEqual(self.werte('3:1 verwendet werden.', ''), [(3, '')])
+        self.assertEqual(self.werte('1:7 aufweisen.', ''), [(round(1 / 7, 9), '')])
+        # 1:7 ist √50 gerundet, 1:49 trifft es nicht
+        self.assertTrue(ce.passt([(1 / sqrt(50), '')], ce.option_werte('1:7', ''), 0.02)[0])
+
+    def test_potenz(self):
+        self.assertEqual(self.werte('$10^2$ W.', 'W'), [(100, 'W')])
+        self.assertEqual(self.werte('$10^{0{,}5}$ W.', 'W'), [(round(10 ** 0.5, 9), 'W')])
+        self.assertEqual(self.werte('$10^{20}$ W.', 'W'), [(1e20, 'W')])
+        self.assertEqual(self.werte('$2\\cdot 10^{3} \\Omega$.', 'Ohm'), [(2000, 'Ohm')])
+        self.assertEqual(self.werte('$20\\cdot 10^{-3}$ kOhm', 'Ohm'), [(20, 'Ohm')])
+
+    def test_bruch(self):
+        self.assertEqual(self.werte('1/50 Ohm', 'Ohm'), [(0.02, 'Ohm')])
+        self.assertEqual(self.werte('5/8 $\\lambda$', 'lambda'), [(0.625, 'lambda')])
+        self.assertEqual(self.werte('muss eine Länge von $3/4 \\lambda$ haben.', 'lambda'),
+                         [(0.75, 'lambda')])
+
+    def test_s_meter(self):
+        self.assertEqual(self.werte('S9+4 dB', 'S'), [(round(9 + 4 / 6, 9), 'S')])
+        self.assertEqual(self.werte('S9', 'S'), [(9, 'S')])
+        # ohne einheit "S" bleibt es bei dB über S9
+        self.assertEqual(self.werte('S9+20 dB', 'dB'), [(20, 'dB')])
 
 
 class TestMehrereWerte(unittest.TestCase):

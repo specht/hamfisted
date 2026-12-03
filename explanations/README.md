@@ -116,6 +116,11 @@ Ein Codeblock ` ```python pruefung `. Er wird in der App nicht angezeigt. Er mus
 - Bereiche in Antworten (`"ca. 3,2 bis 4"`, `"10 – 12 kHz"`) zählen als ein Wert. Eine
   Zahl als Ergebnis trifft, wenn sie im Bereich liegt; `ergebnis = bereich(3.2, 4)`
   trifft nur, wenn beide Grenzen stimmen.
+- Weitere Zahlenformen zählen als ein Wert: Verhältnisse `"3:1"` → 3, `"1:7"` → 1/7
+  (Wörter dahinter sind keine Einheit), Potenzen `"$10^{0{,}5}$ W"`, `"$2\cdot 10^{3}\ \Omega$"`,
+  Brüche `"1/50 Ohm"`, `"5/8 λ"` (Einheit `"lambda"`). S-Meter-Werte (`"S8"`,
+  `"S9+4 dB"`) liest das Skript nur mit `einheit = "S"`, als S-Stufen mit 6 dB je
+  Stufe: `"S9+4 dB"` → 9 + 4/6.
 - optional `stichwort = "geringer"` (oder Liste): Nur Antworten, die das Wort enthalten,
   kommen in Frage. Für Antworten mit gleicher Zahl, die sich nur im Wortlaut
   unterscheiden („um 3 dB geringeres“ / „um 3 dB höheres“). Das Skript prüft damit nur

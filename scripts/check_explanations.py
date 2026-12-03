@@ -281,6 +281,9 @@ def normalisiere_text(s):
     s = s.replace('\\mOhm', 'mOhm')
     s = s.replace('\\mu ', 'u').replace('\\mu', 'u')
     s = s.replace('μ', 'u').replace('µ', 'u')
+    s = s.replace('\\lambda', 'lambda').replace('λ', 'lambda')
+    s = s.replace('{,}', ',')
+    s = re.sub(r'\\cdot|·|×', '*', s)
     s = s.replace('\\approx', '').replace('\\,', ' ').replace('~', ' ')
     s = s.replace('\u00a0', ' ')
     return s
@@ -292,6 +295,15 @@ ZAHL_RE = re.compile(rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?')
 # "3,2 bis 4", "10 kHz bis 12 kHz", "10 – 12 kHz"
 BEREICH_RE = re.compile(
     rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?\s*(?:bis|–)\s*({ZAHL})(?:\s*({EINHEIT}))?')
+# Zahlenformen, die als ein Wert zählen (nach normalisiere_text):
+# "2 * 10^{3} Ohm", "10^{0,5} W", "1/50 Ohm", "3:1" (ohne Einheit dahinter)
+POTENZ_RE = re.compile(
+    rf'(?<![\w,.])(?:({ZAHL})\s*\*\s*)?10\s*\^\s*\{{?\s*({ZAHL})\s*\}}?(?:\s*({EINHEIT}))?')
+BRUCH_RE = re.compile(rf'(?<![\w,.])(\d+)\s*/\s*(\d+)(?![\d,])(?:\s*({EINHEIT}))?')
+VERHAELTNIS_RE = re.compile(rf'(?<![\w,.:])({ZAHL})\s*:\s*({ZAHL})(?![\d,:])')
+# S-Meter: "S8", "S9+20 dB"; nur mit einheit "S" (Wert in S-Stufen, 6 dB je Stufe)
+S_RE = re.compile(rf'(?<!\w)S\s?(\d)(?:\s*\+\s*({ZAHL})\s*dB)?')
+DB_JE_S_STUFE = 6
 
 
 class Wert(typing.NamedTuple):
@@ -354,7 +366,45 @@ def option_werte(text, ziel):
     s = normalisiere_text(text)
     funde = []
     belegt = []
+
+    def frei(m):
+        return not any(a < m.end() and m.start() < b for a, b in belegt)
+
+    def merke(m, wert):
+        funde.append((m.start(), wert))
+        belegt.append(m.span())
+
+    if 'S' in ziele:
+        for m in S_RE.finditer(s):
+            db = m.group(2)
+            wert = int(m.group(1)) + (_zahl(db) / DB_JE_S_STUFE if db else 0)
+            rund = rundungstoleranz(db) / DB_JE_S_STUFE if db else 0.5
+            merke(m, Wert(wert, rund, 'S'))
+    for m in POTENZ_RE.finditer(s):
+        if not frei(m):
+            continue
+        mantisse = m.group(1) or '1'
+        faktor = 10 ** _zahl(m.group(2))
+        wert, rund, z = _umrechnen(mantisse, m.group(3), ziele, text)
+        merke(m, Wert(wert * faktor, rund * faktor if m.group(1) else 0.0, z))
+    for m in BRUCH_RE.finditer(s):
+        if not frei(m) or int(m.group(2)) == 0:
+            continue
+        wert, _, z = _umrechnen(m.group(1), m.group(3), ziele, text)
+        merke(m, Wert(wert / int(m.group(2)), 0.0, z))
+    for m in VERHAELTNIS_RE.finditer(s):
+        if not frei(m):
+            continue
+        a, b = _zahl(m.group(1)), _zahl(m.group(2))
+        if b == 0 or '' not in ziele:
+            continue
+        # Rundung: relativ die der größeren Zahl ("1:7" ist sqrt(50) gerundet)
+        groesser = m.group(1) if a >= b else m.group(2)
+        rund = rundungstoleranz(groesser) / max(a, b) * (a / b)
+        merke(m, Wert(a / b, rund, ''))
     for m in BEREICH_RE.finditer(s):
+        if not frei(m):
+            continue
         # Einheit nur hinten ("10 – 12 kHz") gilt für beide Grenzen
         e1, e2 = m.group(2), m.group(4)
         lo, rund_lo, z1 = _umrechnen(m.group(1), e1 or e2, ziele, text)
@@ -365,6 +415,8 @@ def option_werte(text, ziel):
         belegt.append(m.span())
     for m in ZAHL_RE.finditer(s):
         if any(a <= m.start() < b for a, b in belegt):
+            continue
+        if m.group(2) == 'S' and 'S' in ziele:
             continue
         wert, rund, z = _umrechnen(m.group(1), m.group(2), ziele, text)
         funde.append((m.start(), Wert(wert, rund, z)))

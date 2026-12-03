@@ -2919,9 +2919,9 @@
     "y": 0.25
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AF104": {
   "geprueft_von": [],
