@@ -23,7 +23,8 @@ dependencies:
   path_provider: ^2.1.1
   url_launcher: ^6.1.14
   vector_graphics_compiler: ^1.1.11+1
-  flutter_markdown_plus: ^1.0.12
+  flutter_markdown_plus:
+    path: third_party/flutter_markdown_plus
   flutter_math_fork:
     path: third_party/flutter_math_fork
   markdown: ^7.3.1
