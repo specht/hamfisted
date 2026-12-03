@@ -84,7 +84,7 @@ class TestOptionen(unittest.TestCase):
 
     def test_mehrere_werte(self):
         werte = ce.option_werte('1 mW, 2 mW, 100 mW', 'W')
-        self.assertEqual([round(w, 6) for w, _ in werte], [0.001, 0.002, 0.1])
+        self.assertEqual([round(w.wert, 6) for w in werte], [0.001, 0.002, 0.1])
 
     def test_falsche_einheit(self):
         with self.assertRaises(ce.Fehler):
@@ -95,6 +95,89 @@ class TestOptionen(unittest.TestCase):
         self.assertAlmostEqual(ce.rundungstoleranz('89'), 0.5)
         # Vorsatz wird mit umgerechnet
         self.assertAlmostEqual(ce.option_werte('15,9 kHz', 'Hz')[0][1], 50)
+
+
+class TestMehrereWerte(unittest.TestCase):
+    """Gemischte Einheiten, Bereiche, nahe Optionen, Stichwörter."""
+
+    def frage(self, *antworten):
+        return dict(FRAGE, **{f'answer_{o}': t for o, t in zip('abcd', antworten)})
+
+    def rechne(self, frage, block):
+        text = DATEI.replace('ergebnis = ERGEBNIS\neinheit = "Ohm"\n', block)
+        return pruefe(text, frage)
+
+    def test_gemischte_einheiten(self):
+        frage = self.frage('3 V; 100 Hz', '3 V; 50 Hz',
+                           '13,5 V ±1,5 V; 50 Hz', '13,5 V ±1,5 V; 100 Hz')
+        eintrag, _ = self.rechne(frage, 'ergebnis = [3, 100]\neinheit = ["V", "Hz"]\n'
+                                 'falsch = {"b": [3, 50]}\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+        with self.assertRaisesRegex(ce.Fehler, 'richtige Antwort'):
+            self.rechne(frage, 'ergebnis = [3, 50]\neinheit = ["V", "Hz"]\n')
+
+    def test_einheiten_mit_vorsatz_gemischt(self):
+        frage = self.frage('zirka 40 m, zirka 3,65 MHz', 'zirka 80 m, zirka 3,65 MHz',
+                           'zirka 40 m, zirka 1,85 MHz', 'zirka 80 m, zirka 1,85 MHz')
+        eintrag, _ = self.rechne(frage, 'ergebnis = [41, 3.65e6]\n'
+                                 'einheit = ["m", "Hz"]\ntoleranz = 0.05\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+
+    def test_einheitenliste_muss_passen(self):
+        frage = self.frage('3 V; 100 Hz', '3 V; 50 Hz', '4 V; 50 Hz', '4 V; 100 Hz')
+        with self.assertRaisesRegex(ce.Fehler, 'gleich lang'):
+            self.rechne(frage, 'ergebnis = [3, 100]\neinheit = ["V"]\n')
+        with self.assertRaisesRegex(ce.Fehler, 'passt nicht'):
+            self.rechne(frage, 'ergebnis = [3, 100]\neinheit = ["V", "W"]\n')
+
+    def test_bereich_in_option(self):
+        werte = ce.option_werte('ca. 3,2 bis 4', '')
+        self.assertEqual(len(werte), 1)
+        self.assertEqual((werte[0].wert, werte[0].bis), (3.2, 4))
+        werte = ce.option_werte('10 kHz bis 12 kHz', 'Hz')
+        self.assertEqual((werte[0].wert, werte[0].bis), (10e3, 12e3))
+        werte = ce.option_werte('10 – 12 kHz', 'Hz')
+        self.assertEqual((werte[0].wert, werte[0].bis), (10e3, 12e3))
+
+    def test_bereich_trifft(self):
+        frage = self.frage('ca. 3,2 bis 4', '0,3', 'ca. 1,5 bis 2', '5,7')
+        eintrag, _ = self.rechne(frage, 'ergebnis = 300 / 75\neinheit = ""\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+        eintrag, _ = self.rechne(frage, 'ergebnis = bereich(240 / 75, 300 / 75)\n'
+                                 'einheit = ""\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+        with self.assertRaisesRegex(ce.Fehler, 'richtige Antwort'):
+            self.rechne(frage, 'ergebnis = 5\neinheit = ""\n')
+        # Bereich als Ergebnis muss die Grenzen treffen, nicht nur hineinfallen
+        with self.assertRaisesRegex(ce.Fehler, 'richtige Antwort'):
+            self.rechne(frage, 'ergebnis = bereich(3.5, 4)\neinheit = ""\n')
+
+    def test_nahe_optionen(self):
+        # 2,5 lag früher in der Rundungstoleranz (0,5) von "2" und "3"
+        frage = self.frage('2,5 kHz', '1,5 kHz', '3 kHz', '2 kHz')
+        eintrag, _ = self.rechne(frage, 'ergebnis = 2.5e3\neinheit = "Hz"\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+        frage = self.frage('3 kHz', '1,5 kHz', '2,5 kHz', '2 kHz')
+        with self.assertRaisesRegex(ce.Fehler, 'richtige Antwort'):
+            self.rechne(frage, 'ergebnis = 2.6e3\neinheit = "Hz"\n')
+
+    def test_relative_toleranz_bleibt(self):
+        # Optionen innerhalb der relativen Toleranz bleiben mehrdeutig
+        frage = self.frage('0,05 Ohm', '0,051 Ohm', '8,2 Ohm', '0,25 Ohm')
+        with self.assertRaisesRegex(ce.Fehler, 'auch falsche'):
+            self.rechne(frage, 'ergebnis = 0.05\neinheit = "Ohm"\n')
+
+    def test_stichwort(self):
+        frage = self.frage('um 3 dB geringeres SNR', 'um 3 dB höheres SNR',
+                           'um 6 dB geringeres SNR', 'um 6 dB höheres SNR')
+        with self.assertRaisesRegex(ce.Fehler, 'auch falsche'):
+            self.rechne(frage, 'ergebnis = 10 * log10(2)\neinheit = "dB"\n')
+        eintrag, _ = self.rechne(frage, 'ergebnis = 10 * log10(2)\neinheit = "dB"\n'
+                                 'stichwort = "geringer"\nfalsch = {"c": 6}\n')
+        self.assertTrue(eintrag['rechnung_geprueft'])
+        with self.assertRaisesRegex(ce.Fehler, 'richtige Antwort'):
+            self.rechne(frage, 'ergebnis = 10 * log10(2)\neinheit = "dB"\n'
+                        'stichwort = "höher"\n')
 
 
 class TestQuellen(unittest.TestCase):

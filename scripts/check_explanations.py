@@ -21,6 +21,7 @@ import json
 import math
 import re
 import sys
+import typing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -252,7 +253,28 @@ def normalisiere_text(s):
     return s
 
 
-ZAHL_RE = re.compile(r'(?<![\w,.])([-+−]?\d+(?:,\d+)?)(?:\s*([A-Za-z%°][A-Za-z/%°]*))?')
+EINHEIT = r'(?!bis\b)[A-Za-z%°][A-Za-z/%°]*'
+ZAHL = r'[-+−]?\d+(?:,\d+)?'
+ZAHL_RE = re.compile(rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?')
+# "3,2 bis 4", "10 kHz bis 12 kHz", "10 – 12 kHz"
+BEREICH_RE = re.compile(
+    rf'(?<![\w,.])({ZAHL})(?:\s*({EINHEIT}))?\s*(?:bis|–)\s*({ZAHL})(?:\s*({EINHEIT}))?')
+
+
+class Wert(typing.NamedTuple):
+    """Ein Zahlenwert einer Antwortoption in Zieleinheit. Bei Bereichen ist
+    `wert` die untere und `bis` die obere Grenze."""
+    wert: float
+    rund: float
+    einheit: str = ''
+    bis: float | None = None
+    rund_bis: float = 0.0
+
+
+class Bereich(typing.NamedTuple):
+    """Ergebnis eines Prüfblocks, das einen Bereich angibt: bereich(lo, hi)."""
+    lo: float
+    hi: float
 
 
 def in_einheit(wert, einheit, ziel):
@@ -273,37 +295,113 @@ def rundungstoleranz(zahl_text):
     return 0.5
 
 
+def _zahl(text):
+    return float(text.replace(',', '.').replace('−', '-'))
+
+
+def _umrechnen(zahl_text, einheit, ziele, option):
+    """(Wert, Rundungstoleranz, Zieleinheit) oder Fehler."""
+    zahl = _zahl(zahl_text)
+    einheit = (einheit or '').rstrip('.')
+    for ziel in ziele:
+        wert = in_einheit(zahl, einheit, ziel)
+        if wert is not None:
+            faktor = wert / zahl if zahl else 1.0
+            return wert, rundungstoleranz(zahl_text) * abs(faktor), ziel
+    raise Fehler(f'Option {option!r}: Einheit {einheit!r} passt nicht zu '
+                 + ' / '.join(repr(z) for z in ziele))
+
+
 def option_werte(text, ziel):
     """Alle Zahlen einer Option in Zieleinheit, mit Rundungstoleranz.
+    `ziel` ist eine Einheit oder eine Liste erlaubter Einheiten. Bereiche
+    ("3,2 bis 4") ergeben einen Wert mit Ober­grenze `bis`.
     Wirft Fehler, wenn eine Zahl eine unpassende Einheit hat."""
+    ziele = list(dict.fromkeys(ziel)) if isinstance(ziel, (list, tuple)) else [ziel]
     s = normalisiere_text(text)
-    out = []
+    funde = []
+    belegt = []
+    for m in BEREICH_RE.finditer(s):
+        # Einheit nur hinten ("10 – 12 kHz") gilt für beide Grenzen
+        e1, e2 = m.group(2), m.group(4)
+        lo, rund_lo, z1 = _umrechnen(m.group(1), e1 or e2, ziele, text)
+        hi, rund_hi, z2 = _umrechnen(m.group(3), e2 or e1, ziele, text)
+        if z1 != z2:
+            raise Fehler(f'Option {text!r}: Bereich mit verschiedenen Einheiten')
+        funde.append((m.start(), Wert(lo, rund_lo, z1, hi, rund_hi)))
+        belegt.append(m.span())
     for m in ZAHL_RE.finditer(s):
-        zahl = float(m.group(1).replace(',', '.').replace('−', '-'))
-        einheit = (m.group(2) or '').rstrip('.')
-        wert = in_einheit(zahl, einheit, ziel)
-        if wert is None:
-            raise Fehler(f'Option {text!r}: Einheit {einheit!r} passt nicht zu {ziel!r}')
-        faktor = wert / zahl if zahl else 1.0
-        out.append((wert, rundungstoleranz(m.group(1)) * abs(faktor)))
-    if not out:
+        if any(a <= m.start() < b for a, b in belegt):
+            continue
+        wert, rund, z = _umrechnen(m.group(1), m.group(2), ziele, text)
+        funde.append((m.start(), Wert(wert, rund, z)))
+    if not funde:
         raise Fehler(f'Option {text!r}: keine Zahl gefunden')
+    return [w for _, w in sorted(funde, key=lambda f: f[0])]
+
+
+def ergebnis_liste(ergebnis, einheit):
+    """Normalisiert ein Ergebnis zu [(Wert oder Bereich, Einheit), …]."""
+    erg = list(ergebnis) if isinstance(ergebnis, list) else [ergebnis]
+    if isinstance(einheit, (list, tuple)):
+        if len(einheit) != len(erg):
+            raise Fehler(f'`einheit` {list(einheit)!r} und `ergebnis` müssen gleich lang sein')
+        return list(zip(erg, einheit))
+    return [(e, einheit) for e in erg]
+
+
+def nachbar_abstaende(werte):
+    """Für jede Option und Position: halber Abstand zum nächsten anderen Wert
+    an derselben Stelle einer gleich langen Option. Begrenzt die Rundungs­
+    toleranz, damit z. B. 2,5 nicht zugleich "2" und "3" trifft."""
+    out = {}
+    for o, ws in werte.items():
+        grenzen = []
+        for i, w in enumerate(ws):
+            abst = [abs(w.wert - v[i].wert) for p, v in werte.items()
+                    if p != o and len(v) == len(ws) and v[i].einheit == w.einheit
+                    and v[i].bis is None and w.bis is None and v[i].wert != w.wert]
+            grenzen.append(min(abst) / 2 if abst else math.inf)
+        out[o] = grenzen
     return out
 
 
-def passt(ergebnis, werte, rtol):
-    """Vergleicht ein Ergebnis (Zahl oder Liste) mit den Werten einer Option."""
-    erg = list(ergebnis) if isinstance(ergebnis, (list, tuple)) else [ergebnis]
-    if len(erg) != len(werte):
+def passt(ergebnis, werte, rtol, grenzen=None):
+    """Vergleicht ein normalisiertes Ergebnis (siehe ergebnis_liste) mit den
+    Werten einer Option. Liefert (passt, größte relative Abweichung)."""
+    if len(ergebnis) != len(werte):
         return False, None
     max_abw = 0.0
-    for e, (w, rund) in zip(erg, werte):
-        tol = max(rund, rtol * abs(w))
-        if abs(e - w) > tol:
+    for i, ((e, einheit), w) in enumerate(zip(ergebnis, werte)):
+        if einheit != w.einheit:
             return False, None
-        if w != 0:
-            max_abw = max(max_abw, abs(e - w) / abs(w))
+        rund = min(w.rund, grenzen[i]) if grenzen else w.rund
+
+        def tol(r, ziel):
+            return max(r, rtol * abs(ziel))
+
+        def nah(x, ziel, r=rund):
+            return abs(x - ziel) <= tol(r, ziel)
+
+        if w.bis is not None:
+            if isinstance(e, Bereich):
+                if not (nah(e.lo, w.wert) and nah(e.hi, w.bis, w.rund_bis)):
+                    return False, None
+            elif not (w.wert - tol(rund, w.wert) <= e
+                      <= w.bis + tol(w.rund_bis, w.bis)):
+                return False, None
+            continue
+        if isinstance(e, Bereich) or not nah(e, w.wert):
+            return False, None
+        if w.wert != 0:
+            max_abw = max(max_abw, abs(e - w.wert) / abs(w.wert))
     return True, max_abw
+
+
+def hat_stichwort(text, stichwort):
+    woerter = [stichwort] if isinstance(stichwort, str) else list(stichwort)
+    t = normalisiere_text(text).lower()
+    return all(w.lower() in t for w in woerter)
 
 
 # ---------------------------------------------------------------------------
@@ -314,6 +412,7 @@ def fuehre_pruefblock_aus(code):
     ns = {'__builtins__': __builtins__}
     exec('from math import *', ns)
     ns.update(KONSTANTEN)
+    ns['bereich'] = Bereich
     exec(compile(code, '<pruefung>', 'exec'), ns)
     return ns
 
@@ -326,23 +425,29 @@ def pruefe_rechnung(frage, code, rtol):
         raise Fehler('Prüfblock setzt keine Variable `ergebnis`')
     if 'einheit' not in ns:
         raise Fehler('Prüfblock setzt keine Variable `einheit` ("" für einheitenlos)')
-    ergebnis = ns['ergebnis']
     einheit = ns['einheit']
+    ergebnis = ergebnis_liste(ns['ergebnis'], einheit)
     rtol = ns.get('toleranz', rtol)
+    stichwort = ns.get('stichwort')
     hinweise = []
 
-    werte = {o: option_werte(frage['answer_' + o], einheit) for o in OPTIONEN}
+    ziele = list(einheit) if isinstance(einheit, (list, tuple)) else einheit
+    werte = {o: option_werte(frage['answer_' + o], ziele) for o in OPTIONEN}
+    grenzen = nachbar_abstaende(werte)
     treffer = {}
     for o in OPTIONEN:
-        ok, abw = passt(ergebnis, werte[o], rtol)
+        if stichwort is not None and not hat_stichwort(frage['answer_' + o], stichwort):
+            continue
+        ok, abw = passt(ergebnis, werte[o], rtol, grenzen[o])
         if ok:
             treffer[o] = abw
+    zeige = f'{ns["ergebnis"]!r} {einheit}'
     if 'a' not in treffer:
-        raise Fehler(f'Ergebnis {ergebnis!r} {einheit} trifft die richtige Antwort '
+        raise Fehler(f'Ergebnis {zeige} trifft die richtige Antwort '
                      f'{frage["answer_a"]!r} nicht')
     falsche_treffer = [o for o in treffer if o != 'a']
     if falsche_treffer:
-        raise Fehler(f'Ergebnis {ergebnis!r} {einheit} trifft auch falsche Option(en): '
+        raise Fehler(f'Ergebnis {zeige} trifft auch falsche Option(en): '
                      + ', '.join(f'{o}) {frage["answer_" + o]!r}' for o in falsche_treffer))
     if treffer['a'] > 0.005:
         hinweise.append(f'Abweichung zur richtigen Antwort {treffer["a"] * 100:.1f} %')
@@ -354,11 +459,12 @@ def pruefe_rechnung(frage, code, rtol):
     for o, wert in falsch.items():
         if o not in ('b', 'c', 'd'):
             raise Fehler(f'`falsch`: unbekannte Option {o!r}')
-        ok, _ = passt(wert, werte[o], rtol)
+        wert_n = ergebnis_liste(wert, einheit)
+        ok, _ = passt(wert_n, werte[o], rtol, grenzen[o])
         if not ok:
             raise Fehler(f'`falsch[{o!r}]` = {wert!r} {einheit} ergibt nicht die Option '
                          f'{frage["answer_" + o]!r}')
-        ok_a, _ = passt(wert, werte['a'], rtol)
+        ok_a, _ = passt(wert_n, werte['a'], rtol, grenzen['a'])
         if ok_a:
             raise Fehler(f'`falsch[{o!r}]` trifft auch die richtige Antwort')
     return hinweise, sorted(falsch.keys())

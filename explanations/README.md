@@ -100,6 +100,16 @@ Ein Codeblock ` ```python pruefung `. Er wird in der App nicht angezeigt. Er mus
 - `einheit`: die Einheit ohne Vorsatz, so wie sie in den Antworten steht
   (`"Ohm"`, `"W"`, `"Hz"`, `"dB"`, `"dBm"`, `"%"`, `""` für reine Zahlen, …).
   Vorsätze (`m`, `k`, `M`, `u` …) in den Antworten rechnet das Skript selbst um.
+  Enthält die Antwort Zahlen mit verschiedenen Einheiten, ist `einheit` eine Liste,
+  eine Einheit je Zahl in der Reihenfolge der Antwort: `"3 V; 100 Hz"` →
+  `ergebnis = [3, 100]`, `einheit = ["V", "Hz"]`.
+- Bereiche in Antworten (`"ca. 3,2 bis 4"`, `"10 – 12 kHz"`) zählen als ein Wert. Eine
+  Zahl als Ergebnis trifft, wenn sie im Bereich liegt; `ergebnis = bereich(3.2, 4)`
+  trifft nur, wenn beide Grenzen stimmen.
+- optional `stichwort = "geringer"` (oder Liste): Nur Antworten, die das Wort enthalten,
+  kommen in Frage. Für Antworten mit gleicher Zahl, die sich nur im Wortlaut
+  unterscheiden („um 3 dB geringeres“ / „um 3 dB höheres“). Das Skript prüft damit nur
+  die Zahl; dass das Wort stimmt, muss der Text mit Quelle begründen.
 - optional `falsch = {"b": wert, ...}`: Rechnungen mit typischen Fehlern. Das Skript
   prüft, dass jede davon genau die genannte falsche Option ergibt. Damit ist auch die
   Begründung „warum falsch“ nachgerechnet. Buchstaben beziehen sich hier auf
@@ -115,7 +125,9 @@ Verfügbar sind alle Funktionen aus `math` und die Konstanten der Hilfsmittel:
 Das Skript verlangt:
 
 1. Das Ergebnis trifft die richtige Antwort (`answer_a`) innerhalb der Toleranz
-   (größere von: 2 % relativ oder halbe letzte angezeigte Stelle).
+   (größere von: 2 % relativ oder halbe letzte angezeigte Stelle). Die halbe letzte
+   Stelle gilt höchstens bis zur Mitte zwischen zwei Antworten: Bei „2 kHz“, „2,5 kHz“
+   und „3 kHz“ trifft 2,5 kHz nur „2,5 kHz“.
 2. Das Ergebnis trifft **keine** der falschen Antworten.
 3. Jeder Eintrag in `falsch` trifft seine Option und nicht die richtige.
 

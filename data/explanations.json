@@ -796,9 +796,9 @@
     "url": "https://de.wikipedia.org/wiki/Brummspannung"
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AD322": {
   "geprueft_von": [],
@@ -1096,9 +1096,9 @@
     "y": 0.73
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AE410": {
   "geprueft_von": [],
@@ -1228,9 +1228,9 @@
     "y": 0.12
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AF231": {
   "geprueft_von": [],
@@ -1363,9 +1363,9 @@
     "y": 0.25
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AG123": {
   "geprueft_von": [],
@@ -1442,9 +1442,9 @@
     "y": 0.33
    }
   ],
-  "rechnung_geprueft": false,
+  "rechnung_geprueft": true,
   "status": "entwurf",
-  "typ": "verstaendnis"
+  "typ": "rechnung"
  },
  "2024_AG426": {
   "geprueft_von": [],
