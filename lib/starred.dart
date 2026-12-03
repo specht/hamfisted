@@ -53,13 +53,13 @@ class _StarredState extends State<Starred> {
   @override
   Widget build(BuildContext context) {
     List<Widget> cards = [];
-    cards.add(const Padding(
-      padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 8.0),
+    cards.add(Padding(
+      padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 8.0),
       child: Text(
         "Anmerkung: Bei den hier angezeigten Fragen ist immer Antwort A die korrekte Antwort.",
         style: TextStyle(
           fontSize: 14,
-          color: Colors.black,
+          color: context.textColor,
           fontWeight: FontWeight.normal,
           fontStyle: FontStyle.italic,
           fontFamily: "Alegreya Sans",
@@ -107,7 +107,7 @@ class _StarredState extends State<Starred> {
               s,
               style: TextStyle(
                   fontSize: 16,
-                  color: Colors.black,
+                  color: context.textColor,
                   fontWeight: i == 2 ? FontWeight.bold : FontWeight.normal),
             ),
           ));
@@ -241,7 +241,7 @@ class _StarredState extends State<Starred> {
                   leading: Icon(TablerIcons.book),
                 ),
               ),
-              if (showTextWidthSetting(context)) displaySettingsMenuItem,
+              displaySettingsMenuItem,
               const PopupMenuItem<String>(
                 value: "clear_all_stars",
                 child: ListTile(

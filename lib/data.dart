@@ -43,6 +43,15 @@ Future<void> setColumnWidth(double columnWidth) async {
   displaySettingsChanged.value++;
 }
 
+/// Fragenbilder im dunklen Modus: Die Zeichnungen des Katalogs sind reine
+/// Graustufen (schwarze Linien), invertiert werden sie weiß auf dunkel.
+const ColorFilter invertColors = ColorFilter.matrix([
+  -1, 0, 0, 0, 255, //
+  0, -1, 0, 0, 255, //
+  0, 0, -1, 0, 255, //
+  0, 0, 0, 1, 0,
+]);
+
 /// Hell, dunkel oder wie das System (Einstellung).
 ThemeMode get themeMode => switch (GlobalData.configBox?.get('theme_mode')) {
       'light' => ThemeMode.light,
@@ -79,10 +88,6 @@ extension AppColors on BuildContext {
   Color get faint => isDark ? Colors.white54 : Colors.black45;
 }
 
-/// Textbreite lässt sich nur auf Bildschirmen wählen, die breiter als die
-/// schmalste Spalte sind (Tablets, Querformat).
-bool showTextWidthSetting(BuildContext context) =>
-    MediaQuery.sizeOf(context).width > COLUMN_WIDTHS.first;
 
 /// Kreis mit dem Antwortbuchstaben; wächst mit der Schriftgröße des Systems
 /// wie der Buchstabe darin.
@@ -371,6 +376,7 @@ Widget getQuestionWidget(String qid) {
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
         child: SvgPicture.asset(
           "data/2024/${q['challenge_svg']}",
+          colorFilter: context.isDark ? invertColors : null,
           width: width,
           height: width / aspect,
         ),
@@ -380,7 +386,13 @@ Widget getQuestionWidget(String qid) {
     if (q['challenge_png'] != null) {
       parts.add(Padding(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
-        child: Image(image: AssetImage("data/2024/${q['challenge_png']}")),
+        // Fotos und farbige Bilder: im dunklen Modus auf hellem Grund
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+              color: context.isDark ? Colors.white : null,
+              borderRadius: BorderRadius.circular(4)),
+          child: Image(image: AssetImage("data/2024/${q['challenge_png']}")),
+        ),
       ));
     }
 
@@ -406,6 +418,7 @@ Widget getAnswerWidget(String qid, int i) {
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: SvgPicture.asset(
           "data/2024/${q['answers_svg'][i]}",
+          colorFilter: context.isDark ? invertColors : null,
           width: constraints.maxWidth * 0.95,
         ),
       );
@@ -465,7 +478,9 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
           Flexible(
             flex: countForDuration[k],
             child: LinearProgressIndicator(
-              backgroundColor: const Color(0x10000000),
+              backgroundColor: context.isDark
+              ? const Color(0x18ffffff)
+              : const Color(0x10000000),
               color: PROGRESS_COLORS[k],
               value: 1.0,
             ),

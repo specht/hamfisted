@@ -1,4 +1,5 @@
-// Textbreite: Breite der Inhaltsspalte auf Tablets und im Querformat.
+// Darstellung: hell/dunkel und Breite der Inhaltsspalte auf Tablets und im
+// Querformat.
 // Die Schriftgröße kommt aus den Einstellungen des Systems.
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -18,9 +19,9 @@ class DisplaySettingsScope extends InheritedNotifier<ValueNotifier<int>> {
 const PopupMenuItem<String> displaySettingsMenuItem = PopupMenuItem<String>(
   value: 'display_settings',
   child: ListTile(
-    title: Text('Textbreite'),
+    title: Text('Darstellung'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(TablerIcons.arrows_horizontal),
+    leading: Icon(TablerIcons.sun_moon),
   ),
 );
 
@@ -70,6 +71,28 @@ class _DisplaySettingsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Text('Farben', style: theme.titleMedium),
+            const SizedBox(height: 8),
+            SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                    value: ThemeMode.light,
+                    icon: Icon(TablerIcons.sun),
+                    label: Text('Hell')),
+                ButtonSegment(
+                    value: ThemeMode.dark,
+                    icon: Icon(TablerIcons.moon),
+                    label: Text('Dunkel')),
+                ButtonSegment(
+                    value: ThemeMode.system,
+                    icon: Icon(TablerIcons.device_mobile),
+                    label: Text('Wie Gerät')),
+              ],
+              selected: {themeMode},
+              onSelectionChanged: (s) => setThemeMode(s.first),
+            ),
+            const SizedBox(height: 20),
             if (widths.length > 1) ...[
               Text('Textbreite', style: theme.titleMedium),
               const SizedBox(height: 8),
@@ -92,13 +115,14 @@ class _DisplaySettingsSheet extends StatelessWidget {
                 'Geräts.',
                 style: theme.bodySmall?.copyWith(color: context.mutedText)),
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => setColumnWidth(CONTENT_MAX_WIDTH),
-                child: const Text('Zurücksetzen'),
+            if (widths.length > 1)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () => setColumnWidth(CONTENT_MAX_WIDTH),
+                  child: const Text('Breite zurücksetzen'),
+                ),
               ),
-            ),
           ],
         ),
       ),

@@ -263,10 +263,10 @@ class _VotePanelState extends State<VotePanel> {
               maxLength: REASON_MAX,
               textCapitalization: TextCapitalization.sentences,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: context.cardColor,
                 counterText: '',
               ),
             ),
@@ -284,7 +284,7 @@ class _VotePanelState extends State<VotePanel> {
               ),
             ]),
           ],
-          if (s != null && s.mine != null && !_changing && !_writingReason) ...[
+          if (s.mine != null && !_changing && !_writingReason) ...[
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Padding(
                 padding: const EdgeInsets.only(right: 8),
@@ -319,7 +319,7 @@ class _VotePanelState extends State<VotePanel> {
                             contactStore: widget.contactStore)))),
             ]),
           ],
-          if (s != null && s.mine != null && !_changing) ...[
+          if (s.mine != null && !_changing) ...[
             const Divider(height: 12),
             if (contact.isEmpty)
               flushTextButton(

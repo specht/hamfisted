@@ -699,7 +699,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
               ),
               lawsMenuItem,
               listsMenuItem,
-              if (showTextWidthSetting(context)) displaySettingsMenuItem,
+              displaySettingsMenuItem,
               if (hasMyVotes) myVotesMenuItem,
               // const PopupMenuDivider(),
               // PopupMenuItem<String>(

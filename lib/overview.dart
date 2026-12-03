@@ -753,7 +753,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                       ),
                     ),
                     Container(
-                      color: Colors.white,
+                      color: context.cardColor,
                       height: introBottom + headingHeight,
                       child: Padding(
                         padding: EdgeInsets.only(bottom: introBottom),
@@ -1189,7 +1189,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               ),
               lawsMenuItem,
               listsMenuItem,
-              if (showTextWidthSetting(context)) displaySettingsMenuItem,
+              displaySettingsMenuItem,
               // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
               if (hasMyVotes) myVotesMenuItem,
               if (isDevBuild) reviewMenuItem,
