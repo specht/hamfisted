@@ -8,6 +8,9 @@
 //   --dark            dunkler Modus, Ausgabe nach build/store_screenshots_dark/
 //   --raw             zusätzlich die reinen App-Bilder ablegen
 //                     (build/store_screenshots_raw/)
+//   --query <q> --out <datei.png>
+//                     nur das App-Bild einer beliebigen Adresse (z. B.
+//                     'scene=detail&qid=EA104'), ohne Rahmen; zum Nachsehen
 //
 // Ablauf: Die Web-App wird mit --dart-define=SCREENSHOTS=true gebaut
 // (lib/screenshot_mode.dart: fester Lernstand, Szene aus der Adresse).
@@ -96,8 +99,10 @@ const opt = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const devices = DEVICES.filter((d) => !opt('--device') || d.name === opt('--device'));
-const scenes = SCENES.map((s, i) => ({ ...s, n: i + 1 }))
-  .filter((s) => !opt('--scene') || s.n === Number(opt('--scene')));
+const scenes = opt('--query')
+  ? [{ query: opt('--query'), title: '', text: '', n: 0, out: resolve(opt('--out') ?? 'shot.png') }]
+  : SCENES.map((s, i) => ({ ...s, n: i + 1 }))
+    .filter((s) => !opt('--scene') || s.n === Number(opt('--scene')));
 if (!devices.length || !scenes.length) {
   console.error('Unbekanntes Gerät oder unbekannte Szene.');
   process.exit(1);
@@ -218,6 +223,11 @@ async function shoot(d, scene) {
   await sleep(500);
   const raw = (await app.send('Page.captureScreenshot', { format: 'png' })).data;
   await app.close();
+  if (scene.out) {
+    writeFileSync(scene.out, Buffer.from(raw, 'base64'));
+    console.log(scene.out);
+    return;
+  }
 
   const frame = await openPage(d.w, d.h, 1);
   const loaded = waitForConsole(frame.sessionId, 'FRAME_LOADED', 20000);
