@@ -68,6 +68,27 @@ class ApiTest < Minitest::Test
         assert_equal [], body['votes']
     end
 
+    def test_uebersicht
+        # Drei Geräte aus einem Netz, eines aus einem anderen: je Netz zählen
+        # höchstens zwei; „stimmt“ ohne richtige Antwort zählt nicht.
+        3.times { new_device; vote('ok', answered: true) }
+        new_device('198.51.100.9'); vote('ok', answered: true)
+        new_device('198.51.100.10'); vote('ok', answered: false)
+        new_device('198.51.100.11'); vote('falsch', 'Die Einheit im letzten Schritt fehlt.')
+        get '/api/explanations/summary'
+        assert_equal 200, last_response.status, last_response.body
+        assert_equal({ QID => { 'ok' => 3, 'falsch' => 1 } }, body['summary'])
+        # Stimmen zu einer alten Fassung zählen nicht
+        neo4j_query("MATCH ()-[v:VOTED]->() SET v.hash = 'alt'")
+        get '/api/explanations/summary'
+        assert_equal({}, body['summary'])
+    end
+
+    def test_uebersicht_braucht_geraet
+        get '/api/explanations/summary'
+        assert_equal 401, last_response.status
+    end
+
     def test_eigene_stimmen_braucht_geraet
         get '/api/device/votes'
         assert_equal 401, last_response.status

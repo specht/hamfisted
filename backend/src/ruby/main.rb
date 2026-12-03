@@ -10,6 +10,7 @@ require 'json'
 require 'neo4j_bolt'
 require 'openssl'
 require 'securerandom'
+require 'set'
 require 'sinatra/base'
 
 Neo4jBolt.bolt_host = ENV['NEO4J_HOST'] || 'neo4j'
@@ -88,7 +89,11 @@ class Main < Sinatra::Base
         :device_per_ip_day => [20, 86400],
         :vote_per_device_hour => [120, 3600],
         :vote_per_ip_hour => [600, 3600],
+        :summary_per_device_hour => [60, 3600],
     }
+
+    # Wie scripts/stimmen.py: je Netz zählen höchstens so viele Geräte
+    MAX_PER_NETWORK = 2
 
     configure do
         set :show_exceptions, false
@@ -257,6 +262,38 @@ class Main < Sinatra::Base
             DELETE v
         END_OF_QUERY
         json({ :hash => current, :counts => counts(qid, current), :mine => nil })
+    end
+
+    # Stand aller Erklärungen zur aktuellen Fassung, für die Prüfübersicht in
+    # der App. ok: gültige „stimmt“ nach der Annahmeregel von
+    # scripts/stimmen.py (nur nach richtiger Antwort, höchstens
+    # MAX_PER_NETWORK Geräte je Netz), falsch: Einwände. Nur Fragen mit
+    # Stimmen; ohne Geräte-IDs.
+    get '/api/explanations/summary' do
+        device = require_device!
+        limit!(:summary_per_device_hour, device)
+        rows = neo4j_query(<<~END_OF_QUERY)
+            MATCH (d:Device)-[v:VOTED]->(q:Question)
+            RETURN q.qid AS qid, v.hash AS hash, v.vote AS vote,
+                   v.answered AS answered, d.id AS device, d.ip_hash AS ip_hash
+        END_OF_QUERY
+        current = settings.explanations.hashes
+        networks = Hash.new { |h, k| h[k] = Hash.new { |h2, k2| h2[k2] = Set.new } }
+        falsch = Hash.new(0)
+        rows.each do |r|
+            next unless current[r['qid']] == r['hash']
+            if r['vote'] == 'ok' && r['answered'] == true
+                networks[r['qid']][r['ip_hash'] || r['device']] << r['device']
+            elsif r['vote'] == 'falsch'
+                falsch[r['qid']] += 1
+            end
+        end
+        summary = {}
+        (networks.keys | falsch.keys).each do |qid|
+            ok = networks[qid].values.sum { |devices| [devices.size, MAX_PER_NETWORK].min }
+            summary[qid] = { :ok => ok, :falsch => falsch[qid] }
+        end
+        json({ :summary => summary })
     end
 
     # Alle Stimmen dieses Geräts, neueste zuerst, damit man sie in der App
