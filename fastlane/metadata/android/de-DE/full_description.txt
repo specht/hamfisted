@@ -1,1 +1,24 @@
-Mit dieser App kannst du dich auf die Amateurfunkprüfung für die Klassen N, E und A vorbereiten. Übe alle Fragen der offiziellen Fragenkataloge der Bundesnetzagentur für die Teile "Technik Klasse N", "Technik Klasse E", "Technik Klasse A", "Betriebstechnik" sowie "Vorschriften" und behalte den Überblick über deinen Fortschritt. Nutze die Möglichkeit, eine Prüfung zu simulieren und dich so auf die echte Prüfung vorzubereiten. Die App ist kostenlos, offline nutzbar und enthält keine Werbung.
+Mit Hamfisted lernst du für die Amateurfunkprüfung der Klassen N, E und A. Die App enthält alle 1750 Fragen des aktuellen Fragenkatalogs der Bundesnetzagentur (3. Auflage, März 2024). Sie ist kostenlos, ohne Werbung und funktioniert auch offline.
+
+Üben mit System
+Die App merkt sich, welche Fragen du schon kannst, und fragt jede wieder ab, kurz bevor du sie vergessen würdest (Spaced Repetition nach FSRS). Du übst nach Themen, nach Prüfungsteil oder alles gemischt.
+
+Erklärungen zu jeder Frage
+Warum die richtige Antwort stimmt und warum die anderen nicht, mit Rechenweg und Quellen zum Nachlesen. Die Erklärungen hat eine KI entworfen; jeder Rechenweg wird von einem Programm nachgerechnet. Findest du trotzdem einen Fehler, kannst du ihn direkt unter der Erklärung melden. Wer sich auskennt, kann im Bereich „Erklärungen prüfen“ helfen, sie zu bestätigen.
+
+Prüfung simulieren
+Mit Zeitlimit und Bewertung wie in der echten Prüfung, dazu deine geschätzte Chance, mit deinem Lernstand zu bestehen.
+
+Zum Nachschlagen
+• die Hilfsmittel der Bundesnetzagentur, durchsuchbar und druckbar
+• Gesetze und Verordnungen (AFuG, AFuV, BEMFV, EMVG und weitere)
+• Q-Gruppen, Betriebsabkürzungen, Buchstabieralphabet und Landeskenner
+
+Außerdem
+• Suche in allen Fragen, Antworten und Erklärungen
+• gemerkte Fragen, dunkler Modus, Tablet-Ansicht
+• Lernstand als Datei sichern und auf einem anderen Gerät laden
+
+Kein Konto, kein Tracking: Dein Lernstand bleibt auf deinem Gerät. In der Prüfung gilt allein der amtliche Fragenkatalog.
+
+Der Quelltext ist offen: github.com/specht/hamfisted

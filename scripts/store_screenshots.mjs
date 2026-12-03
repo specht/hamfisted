@@ -8,6 +8,8 @@
 //   --dark            dunkler Modus, Ausgabe nach build/store_screenshots_dark/
 //   --raw             zusätzlich die reinen App-Bilder ablegen
 //                     (build/store_screenshots_raw/)
+//   --feature         nur die Vorstellungsgrafik für Google Play (1024×500,
+//                     craft/feature.png): Name, Satz und zwei App-Bilder
 //   --query <q> --out <datei.png>
 //                     nur das App-Bild einer beliebigen Adresse (z. B.
 //                     'scene=detail&qid=EA104'), ohne Rahmen; zum Nachsehen
@@ -121,6 +123,14 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
   '.css': 'text/css' };
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path === '/__feature.html') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(featureHtml());
+  }
+  if (path === '/__icon.png') {
+    res.writeHead(200, { 'content-type': 'image/png' });
+    return res.end(readFileSync(join(ROOT, 'assets/icon.png')));
+  }
   if (path === '/__frame.html') {
     res.writeHead(200, { 'content-type': 'text/html' });
     return res.end(frameHtml());
@@ -253,9 +263,48 @@ async function shoot(d, scene) {
   console.log(`${d.dir}/${name}.png  ${scene.title}`);
 }
 
+// Vorstellungsgrafik (Google Play „Feature graphic“): 1024×500, Text links,
+// rechts zwei App-Bilder, unten angeschnitten wie ein Telefon im Bild.
+const FEATURE_SHOTS = ['scene=detail&qid=NE205', 'scene=overview'];
+async function feature() {
+  const css = 392, dpr = 2, cssH = 760;
+  const raws = [];
+  for (const q of FEATURE_SHOTS) {
+    const app = await openPage(css, cssH, dpr);
+    const ready = waitForConsole(app.sessionId, 'SCREENSHOT_READY', 120000);
+    await app.send('Page.navigate', { url: `${origin}/?${q}` });
+    await ready;
+    await sleep(500);
+    raws.push((await app.send('Page.captureScreenshot', { format: 'png' })).data);
+    await app.close();
+  }
+  const page = await openPage(1024, 500, 2);
+  const loaded = waitForConsole(page.sessionId, 'FRAME_LOADED', 20000);
+  await page.send('Page.navigate', { url: `${origin}/__feature.html` });
+  await loaded;
+  const done = waitForConsole(page.sessionId, 'FRAME_READY', 20000);
+  await page.send('Runtime.evaluate', {
+    expression: `setup(${JSON.stringify(raws.map((r) => `data:image/png;base64,${r}`))})`,
+  });
+  await done;
+  const out = (await page.send('Page.captureScreenshot', { format: 'png' })).data;
+  await page.close();
+  // Google Play will genau 1024×500: halb so groß rechnen wie aufgenommen
+  const big = join(tmpdir(), `feature-${process.pid}.png`);
+  writeFileSync(big, Buffer.from(out, 'base64'));
+  const target = join(ROOT, 'craft/feature.png');
+  const r = spawnSync('convert', [big, '-resize', '1024x500!', '-strip', target], { stdio: 'inherit' });
+  rmSync(big, { force: true });
+  if (r.status !== 0) throw new Error('convert fehlgeschlagen');
+  console.log('craft/feature.png');
+}
+
 let failed = 0;
 try {
-  for (const d of devices) {
+  if (args.includes('--feature')) {
+    try { await feature(); } catch (e) { failed++; console.error(`Vorstellungsgrafik: ${e.message}`); }
+  }
+  for (const d of (args.includes('--feature') ? [] : devices)) {
     for (const s of scenes) {
       try { await shoot(d, s); }
       catch (e) { failed++; console.error(`${d.name} Szene ${s.n}: ${e.message}`); }
@@ -324,5 +373,51 @@ async function setup(o) {
   console.log('FRAME_READY');
 }
 document.fonts.load('700 10px "Alegreya Sans"').then(() => console.log('FRAME_LOADED'));
+</script></body></html>`;
+}
+
+// Vorlage der Vorstellungsgrafik, in CSS-Pixeln 1024×500 (aufgenommen mit
+// doppelter Auflösung). Wichtiges bleibt weg vom Rand: Google Play legt je
+// nach Ansicht Schaltflächen darüber oder schneidet an.
+function featureHtml() {
+  return `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; src: url('/__fonts/AlegreyaSans-Regular.ttf'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; src: url('/__fonts/AlegreyaSans-Bold.ttf'); }
+html, body { margin: 0; padding: 0; overflow: hidden; width: 1024px; height: 500px; }
+body { font-family: 'Alegreya Sans', sans-serif; color: #fff; position: relative;
+  background: linear-gradient(165deg, #2a6a96 0%, #1d5479 45%, #123a56 100%); }
+#waves { position: absolute; left: -170px; top: -170px; width: 640px; height: 640px; opacity: 0.09; }
+#text { position: absolute; left: 72px; top: 0; bottom: 0; width: 440px;
+  display: flex; flex-direction: column; justify-content: center; }
+#name { display: flex; align-items: center; gap: 18px; }
+#name img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+h1 { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { margin: 26px 0 0; font-size: 36px; font-weight: 700; line-height: 1.1; }
+p { margin: 14px 0 0; font-size: 23px; line-height: 1.3; color: rgba(255,255,255,0.86); text-wrap: balance; }
+.shot { position: absolute; width: 230px; border-radius: 22px;
+  box-shadow: 0 8px 36px rgba(0,0,0,0.4); }
+#s0 { left: 742px; top: 58px; z-index: 2; }
+#s1 { left: 556px; top: 104px; z-index: 1; }
+</style></head><body>
+<svg id="waves" viewBox="0 0 100 100" fill="none" stroke="#fff">
+${[10, 22, 34, 46, 58, 70, 82, 94].map((q) => `<circle cx="50" cy="50" r="${q / 2}" stroke-width="0.8"/>`).join('')}
+</svg>
+<div id="text">
+  <div id="name"><img src="/__icon.png"><h1>Hamfisted</h1></div>
+  <h2>Lernen für die<br>Amateurfunkprüfung</h2>
+  <p>Alle 1750 Prüfungsfragen für die Klassen N,&nbsp;E und&nbsp;A, mit&nbsp;Erklärungen.</p>
+</div>
+<img class="shot" id="s0"><img class="shot" id="s1">
+<script>
+async function setup(imgs) {
+  const els = [document.getElementById('s0'), document.getElementById('s1')];
+  els.forEach((el, i) => { el.src = imgs[i]; });
+  await Promise.all(els.map((el) => el.decode()));
+  await document.fonts.ready;
+  console.log('FRAME_READY');
+}
+Promise.all([document.fonts.load('700 10px "Alegreya Sans"'),
+  document.querySelector('#name img').decode()]).then(() => console.log('FRAME_LOADED'));
 </script></body></html>`;
 }

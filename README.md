@@ -1,7 +1,7 @@
 # Hamfisted
 
 <p align='center'>
- <img src='craft/header.png' width='100%'/>
+ <img src='craft/feature.png' width='100%'/>
 </p>
 
 [![Neueste Version](https://img.shields.io/github/v/tag/specht/hamfisted?label=Version&style=flat-square)](https://github.com/specht/hamfisted/tags)
@@ -107,7 +107,8 @@ Die wichtigsten Werkzeuge:
 ```sh
 python3 scripts/check_explanations.py --export   # Erklärungen prüfen, data/explanations.json schreiben
 python3 scripts/icon_font.py                     # Symbolschrift aus den Tabler Icons neu bauen
-node --experimental-websocket scripts/store_screenshots.mjs   # Store-Bilder erzeugen
+node --experimental-websocket scripts/store_screenshots.mjs             # Store-Bilder erzeugen
+node --experimental-websocket scripts/store_screenshots.mjs --feature   # Vorstellungsgrafik (craft/feature.png)
 ```
 
 ## Quellen und Lizenzen

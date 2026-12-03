@@ -1,1 +1,24 @@
-With this app, you can prepare for the amateur radio exam for classes N, E, and A. Practice all questions from the official question catalogs of the Federal Network Agency for the parts "Technology Class N", "Technology Class E", "Technology Class A", "Operating Technology", and "Regulations" and keep track of your progress. Use the option to simulate an exam and prepare for the real exam. The app is free, can be used offline, and contains no ads.
+Hamfisted helps you prepare for the German amateur radio exam (classes N, E and A). It contains all 1750 questions of the current official question catalogue of the Bundesnetzagentur (3rd edition, March 2024). The app itself is in German. It is free, has no ads and works offline.
+
+Practice with a system
+The app keeps track of which questions you already know and asks each one again just before you would forget it (spaced repetition with FSRS). Practice by topic, by exam part or everything mixed.
+
+An explanation for every question
+Why the correct answer is right and why the others are wrong, with worked calculations and sources. The explanations were drafted by an AI; every calculation is checked by a program. If you still find a mistake, you can report it right below the explanation. If you know the subject, you can help confirm explanations in the "Erklärungen prüfen" section.
+
+Exam simulation
+With the same time limit and scoring as the real exam, plus your estimated chance of passing.
+
+Reference
+• the official reference sheets of the Bundesnetzagentur, searchable and printable
+• laws and regulations (AFuG, AFuV, BEMFV, EMVG and more)
+• Q codes, operating abbreviations, spelling alphabet and country prefixes
+
+Also
+• search across all questions, answers and explanations
+• bookmarked questions, dark mode, tablet layout
+• back up your progress to a file and restore it on another device
+
+No account, no tracking: your progress stays on your device. In the exam, only the official question catalogue counts.
+
+Open source: github.com/specht/hamfisted
