@@ -692,17 +692,19 @@ def pruefe_links(export):
     for url in urls:
         # Umlaute im Pfad kodieren; bei Zeitüberschreitung ein zweiter Versuch
         abruf = urllib.parse.quote(url, safe=':/?#[]@!$&\'()*+,;=%~')
-        for versuch in range(2):
+        # Erst HEAD; manche Server (bfs.de) beantworten nur GET richtig
+        for methode in ('HEAD', 'HEAD', 'GET'):
             try:
                 req = urllib.request.Request(
-                    abruf, method='HEAD', headers={'User-Agent': 'hamfisted-check'})
+                    abruf, method=methode, headers={'User-Agent': 'hamfisted-check'})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     ok = r.status < 400
                     grund = f'HTTP {r.status}'
-                break
             except Exception as e:
                 ok = False
                 grund = e
+            if ok:
+                break
         if not ok:
             print(f'  FEHLER Link {url}: {grund}')
         if ok:
