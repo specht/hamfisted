@@ -164,6 +164,14 @@ class _VotePanelState extends State<VotePanel> {
   @override
   void initState() {
     super.initState();
+    if (!widget.confirm && !_client.hasDevice) {
+      // Nur „Fehler gefunden?“ und noch nie abgestimmt: Es gibt keine eigene
+      // Meldung zu zeigen, also den Server gar nicht erst fragen. So meldet
+      // sich ein Gerät erst an, wenn jemand wirklich mitmacht.
+      _state = VoteState(hash: widget.hash, ok: 0, falsch: 0);
+      _busy = false;
+      return;
+    }
     _run(() => _client.state(widget.qid));
   }
 

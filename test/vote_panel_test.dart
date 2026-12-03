@@ -346,6 +346,22 @@ void main() {
     expect(find.text('Fehler gefunden?'), findsNothing);
   });
 
+  testWidgets('beim Lernen ohne Gerät: kein Kontakt zum Server bis zur Meldung',
+      (tester) async {
+    int requests = 0;
+    final server = FakeServer();
+    final client = CrowdClient(
+        MockClient((r) {
+          requests++;
+          return server.client.send(r).then(http.Response.fromStream);
+        }),
+        MemoryStore(),
+        base: 'http://test');
+    await pump(tester, client, confirm: false);
+    expect(find.text('Fehler gefunden?'), findsOneWidget);
+    expect(requests, 0);
+  });
+
   testWidgets('beim Lernen ohne Server: Fehler per E-Mail melden',
       (tester) async {
     final client = CrowdClient(

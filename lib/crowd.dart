@@ -162,6 +162,10 @@ class CrowdClient {
     return body;
   }
 
+  /// Ob dieses Gerät schon beim Server angemeldet ist (erst beim ersten
+  /// Abstimmen, Melden oder in „Erklärungen prüfen“).
+  bool get hasDevice => store.deviceId != null && store.deviceToken != null;
+
   Future<Map<String, String>> _headers() async {
     if (store.deviceId == null || store.deviceToken == null) {
       final r = await client

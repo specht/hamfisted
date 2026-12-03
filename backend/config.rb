@@ -59,7 +59,15 @@ end
 # Die echte Client-Adresse kommt nur von Docker-internen Proxys (nginx-proxy)
 # im X-Forwarded-For an; davon nimmt nginx den letzten Eintrag.
 nginx_config = <<~eos
-    log_format custom '$remote_addr - [$time_local] "$request" $status '
+    # Im Protokoll nur gekürzte Adressen (IPv4 ohne letztes Byte, IPv6 nur
+    # die ersten 48 Bit), siehe Datenschutzerklärung. Die Begrenzung pro
+    # Adresse unten arbeitet im Speicher mit der vollen Adresse.
+    map $remote_addr $ip_gekuerzt {
+        ~^(?<a>\\d+\\.\\d+\\.\\d+)\\.\\d+$ $a.0;
+        ~^(?<a>[0-9a-fA-F]*:[0-9a-fA-F]*:[0-9a-fA-F]*): $a::;
+        default -;
+    }
+    log_format custom '$ip_gekuerzt - [$time_local] "$request" $status '
                       '$body_bytes_sent "$http_user_agent" "$request_time"';
 
     set_real_ip_from 172.16.0.0/12;
