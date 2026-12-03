@@ -32,7 +32,7 @@ class _QuestionDetailPageState extends State<QuestionDetailPage> {
     final bool known = GlobalData.questions?['questions']?[qid] != null;
     final bool starred = GlobalData.starBox?.get(qid) ?? false;
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
@@ -108,7 +108,7 @@ class _CorrectAnswer extends StatelessWidget {
           child: Card(
             elevation: 1,
             shape: RoundedRectangleBorder(
-                side: BorderSide(color: Color.lerp(GREEN, Colors.white, 0.5)!),
+                side: BorderSide(color: context.tint(GREEN, 0.5)),
                 borderRadius: BorderRadius.circular(8)),
             surfaceTintColor: Colors.transparent,
             child: Row(
@@ -117,7 +117,7 @@ class _CorrectAnswer extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(7.0),
                   child: CircleAvatar(
-                    backgroundColor: Color.lerp(GREEN, Colors.white, 0.7),
+                    backgroundColor: context.tint(GREEN, 0.7),
                     radius: answerBadgeRadius(context),
                     child: Icon(TablerIcons.check,
                         color: GREEN, size: answerBadgeRadius(context) * 1.1),

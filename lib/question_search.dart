@@ -171,7 +171,7 @@ class _QuestionSearchPageState extends State<QuestionSearchPage> {
         max(8, (MediaQuery.sizeOf(context).width - textColumnWidth) / 2);
 
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
@@ -224,7 +224,7 @@ class _QuestionSearchPageState extends State<QuestionSearchPage> {
                         'Suche nach Wörtern aus Frage, Antworten oder '
                         'Erklärung oder nach einer Fragennummer wie AC108.',
                         style: theme.bodyMedium
-                            ?.copyWith(color: Colors.grey[700])),
+                            ?.copyWith(color: context.mutedText)),
                   )
                 : ListView.builder(
                     padding: EdgeInsets.fromLTRB(side, 8, side, 24),
@@ -240,7 +240,7 @@ class _QuestionSearchPageState extends State<QuestionSearchPage> {
                                     ? '1 Frage'
                                     : '${hits.length} Fragen',
                             style: theme.bodySmall
-                                ?.copyWith(color: Colors.grey[700]),
+                                ?.copyWith(color: context.mutedText),
                           ),
                         );
                       }
@@ -267,7 +267,7 @@ class _HitTile extends StatelessWidget {
     final TextStyle body =
         theme.bodyMedium!.copyWith(height: LINE_HEIGHT, fontSize: 15);
     final TextStyle small = theme.bodySmall!
-        .copyWith(height: LINE_HEIGHT, color: Colors.grey[800], fontSize: 13);
+        .copyWith(height: LINE_HEIGHT, color: context.softText, fontSize: 13);
     return Card(
       elevation: 1,
       margin: const EdgeInsets.only(top: 8),

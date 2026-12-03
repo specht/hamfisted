@@ -46,23 +46,16 @@ class Hamfisted extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return MaterialApp(
+    // Neu bauen, wenn sich Hell/Dunkel in den Einstellungen ändert
+    return ValueListenableBuilder<int>(
+      valueListenable: displaySettingsChanged,
+      builder: (context, _, __) => MaterialApp(
       title: 'Amateurfunkprüfung',
       debugShowCheckedModeBanner: false,
       navigatorKey: kScreenshotMode ? screenshotNavigator : null,
-      // showPerformanceOverlay: true,
-      themeMode: ThemeMode.system,
-      theme: ThemeData(
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(seedColor: PRIMARY, brightness: Brightness.light),
-        textTheme: _withLineHeight(GoogleFonts.alegreyaSansTextTheme(textTheme)),
-        // Tabler-Icons auch dort, wo Flutter selbst Symbole setzt
-        actionIconTheme: ActionIconThemeData(
-          backButtonIconBuilder: (context) =>
-              const Icon(TablerIcons.arrow_left),
-          closeButtonIconBuilder: (context) => const Icon(TablerIcons.x),
-        ),
-      ),
+      themeMode: kScreenshotMode ? _screenshotTheme : themeMode,
+      theme: _theme(Brightness.light, textTheme),
+      darkTheme: _theme(Brightness.dark, textTheme),
       builder: (context, child) => DisplaySettingsScope(child: child!),
       home: const Overview(),
       routes: {
@@ -74,8 +67,38 @@ class Hamfisted extends StatelessWidget {
         '/about': (context) => const About(),
         '/aid': (context) => const Aid(),
       },
+    ),
     );
   }
+}
+
+/// Bildschirmfotos: ?theme=dark
+ThemeMode get _screenshotTheme =>
+    Uri.base.queryParameters['theme'] == 'dark' ? ThemeMode.dark : ThemeMode.light;
+
+ThemeData _theme(Brightness b, TextTheme base) {
+  final bool dark = b == Brightness.dark;
+  final ColorScheme scheme =
+      ColorScheme.fromSeed(seedColor: PRIMARY, brightness: b).copyWith(
+    surface: dark ? DARK_BASE : null,
+    // Karten, Menüs, Blätter
+    surfaceContainerLow: dark ? const Color(0xff1d252d) : null,
+    surfaceContainer: dark ? const Color(0xff1f2830) : null,
+    surfaceContainerHigh: dark ? const Color(0xff232d36) : null,
+  );
+  return ThemeData(
+    brightness: b,
+    colorScheme: scheme,
+    scaffoldBackgroundColor:
+        Color.lerp(PRIMARY, dark ? DARK_BASE : Colors.white, 0.9),
+    textTheme: _withLineHeight(GoogleFonts.alegreyaSansTextTheme(
+        dark ? ThemeData(brightness: b).textTheme : base)),
+    // Tabler-Icons auch dort, wo Flutter selbst Symbole setzt
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (context) => const Icon(TablerIcons.arrow_left),
+      closeButtonIconBuilder: (context) => const Icon(TablerIcons.x),
+    ),
+  );
 }
 
 /// Fließtext überall mit demselben Zeilenabstand ([LINE_HEIGHT]).

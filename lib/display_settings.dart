@@ -90,7 +90,7 @@ class _DisplaySettingsSheet extends StatelessWidget {
             Text(
                 'Die Schriftgröße richtet sich nach den Einstellungen deines '
                 'Geräts.',
-                style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
+                style: theme.bodySmall?.copyWith(color: context.mutedText)),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerRight,

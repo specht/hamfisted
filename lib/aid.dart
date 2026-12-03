@@ -306,7 +306,7 @@ class _AidState extends State<Aid>
     super.build(context);
 
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         title: const Text("Hilfsmittel"),
         backgroundColor: PRIMARY,

@@ -43,6 +43,42 @@ Future<void> setColumnWidth(double columnWidth) async {
   displaySettingsChanged.value++;
 }
 
+/// Hell, dunkel oder wie das System (Einstellung).
+ThemeMode get themeMode => switch (GlobalData.configBox?.get('theme_mode')) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+
+Future<void> setThemeMode(ThemeMode mode) async {
+  await GlobalData.configBox.put('theme_mode', mode.name);
+  displaySettingsChanged.value++;
+}
+
+/// Hintergrund im dunklen Modus; die hellen Töne der App (Mischungen mit
+/// Weiß) mischen dort mit dieser Farbe.
+const Color DARK_BASE = Color(0xff11161b);
+
+/// Farben, die vom hellen oder dunklen Modus abhängen.
+extension AppColors on BuildContext {
+  bool get isDark => Theme.of(this).brightness == Brightness.dark;
+
+  /// Farbe [c] zu [t] aufgehellt (hell: mit Weiß, dunkel: mit [DARK_BASE]
+  /// gemischt). tint(PRIMARY, 0.9) ist der Seitenhintergrund.
+  Color tint(Color c, double t) =>
+      Color.lerp(c, isDark ? DARK_BASE : Colors.white, t)!;
+
+  /// Fläche von Karten und Kästen
+  Color get cardColor => isDark ? const Color(0xff1d252d) : Colors.white;
+
+  /// Haupttext, Nebentext (grau), schwacher Text und Symbole
+  Color get textColor =>
+      isDark ? Colors.white.withValues(alpha: 0.9) : Colors.black87;
+  Color get mutedText => isDark ? Colors.grey[400]! : Colors.grey[700]!;
+  Color get softText => isDark ? Colors.grey[300]! : Colors.grey[800]!;
+  Color get faint => isDark ? Colors.white54 : Colors.black45;
+}
+
 /// Textbreite lässt sich nur auf Bildschirmen wählen, die breiter als die
 /// schmalste Spalte sind (Tablets, Querformat).
 bool showTextWidthSetting(BuildContext context) =>
@@ -274,7 +310,7 @@ TextStyle questionTextStyle(BuildContext context) {
   return Theme.of(context).textTheme.bodyLarge!.copyWith(
       fontSize: QUESTION_FONT_SIZE,
       height: LINE_HEIGHT,
-      color: Colors.black.withValues(alpha: 0.87));
+      color: context.textColor);
 }
 
 TextStyle answerTextStyle(BuildContext context) =>

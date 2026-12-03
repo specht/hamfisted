@@ -400,7 +400,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
             border: Border.all(
               color: color == Colors.transparent
                   ? Colors.transparent
-                  : Color.lerp(color, Colors.white, 0.5)!,
+                  : context.tint(color, 0.5),
               width: 1.5,
             ),
             borderRadius: BorderRadius.circular(4),
@@ -420,8 +420,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Color.lerp(
-                                color, Colors.white, 0.5)!, // Border color
+                            color: context.tint(color, 0.5), // Border color
                             width: 1.5, // Border width
                           ),
                         ),
@@ -429,8 +428,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                           backgroundColor:
                               // Colors.transparent,
                               color == Colors.transparent
-                                  ? Color.lerp(PRIMARY, Colors.white, 0.9)
-                                  : Color.lerp(color, Colors.white, 0.7),
+                                  ? context.tint(PRIMARY, 0.9)
+                                  : context.tint(color, 0.7),
                           radius: answerBadgeRadius(context),
                           child: color == GREEN
                               ? Icon(
@@ -450,7 +449,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                                           fontSize:
                                               answerBadgeFontSize(context),
                                           color: color == Colors.transparent
-                                              ? Colors.black87
+                                              ? context.textColor
                                               : Colors.white,
                                           fontWeight:
                                               color == Colors.transparent
@@ -666,7 +665,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     );
 
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
@@ -843,13 +842,13 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 0, 0),
             child: Row(children: [
-              const Icon(TablerIcons.history, size: 20, color: Colors.black54),
+              Icon(TablerIcons.history, size: 20, color: context.faint),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   (page == 1 ? 'Vorherige Frage' : 'Vor $page Fragen') +
                       (past.foundCorrect ? '' : ' · übersprungen'),
-                  style: theme.bodyMedium?.copyWith(color: Colors.black54),
+                  style: theme.bodyMedium?.copyWith(color: context.faint),
                 ),
               ),
               TextButton.icon(

@@ -306,7 +306,7 @@ class _SearchHint extends StatelessWidget {
             : 'Durchsucht werden Überschriften, Text und Tabellen der '
                 'Hilfsmittel, z. B. „Bandplan“, „Rufzeichen“, '
                 '„Dämpfung“ oder „144,8“.',
-        style: TextStyle(color: Colors.grey[700]),
+        style: TextStyle(color: context.mutedText),
       ),
     );
   }

@@ -120,14 +120,14 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
         requiredTime = DateTime.now().difference(examStartTime!);
       }
       const List<String> stateLabel = ['Korrekt', 'Falsch', 'Nicht'];
-      const List<Icon> stateIcon = [
+      List<Icon> stateIcon = [
         Icon(TablerIcons.check, color: GREEN, size: 20),
         Icon(TablerIcons.x, color: RED, size: 20),
-        Icon(TablerIcons.help_circle, color: Colors.black54, size: 20),
+        Icon(TablerIcons.help_circle, color: context.faint, size: 20),
       ];
 
       return Scaffold(
-        backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+        backgroundColor: context.tint(PRIMARY, 0.9),
         appBar: AppBar(
           backgroundColor: PRIMARY,
           foregroundColor: Colors.white,
@@ -368,8 +368,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                           ],
                                         ),
                                         child: CircleAvatar(
-                                          backgroundColor: Color.lerp(
-                                              PRIMARY, Colors.white, 0.9),
+                                          backgroundColor: context.tint(PRIMARY, 0.9),
                                           child: IconButton(
                                             color:
                                                 (GlobalData.starBox.get(qid) ??
@@ -421,8 +420,8 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                         child: CircleAvatar(
                             radius: 16,
                             backgroundColor: examPassed
-                                ? Color.lerp(GREEN, Colors.white, 0.7)
-                                : Color.lerp(RED, Colors.white, 0.7),
+                                ? context.tint(GREEN, 0.7)
+                                : context.tint(RED, 0.7),
                             child: Icon(examPassed ? TablerIcons.check : TablerIcons.x,
                                 color: examPassed ? GREEN : RED, size: 20)),
                       ),
@@ -461,13 +460,13 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.all(8.0),
                         child: CircleAvatar(
                           backgroundColor: Colors.transparent,
                           radius: 16,
                           child: Icon(TablerIcons.alarm,
-                              size: 20, color: Colors.black87),
+                              size: 20, color: context.textColor),
                         ),
                       ),
                       Expanded(
@@ -548,15 +547,14 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                               child: CircleAvatar(
                                 backgroundColor:
                                     selectedAnswerForQuestion[qid] == i
-                                        ? Color.lerp(PRIMARY, Colors.white, 0.7)
-                                        : Color.lerp(
-                                            PRIMARY, Colors.white, 0.8),
+                                        ? context.tint(PRIMARY, 0.7)
+                                        : context.tint(PRIMARY, 0.8),
                                 radius: answerBadgeRadius(context),
                                 child: Text(
                                   String.fromCharCode(65 + ti),
                                   style: GoogleFonts.alegreyaSans(
                                       fontSize: answerBadgeFontSize(context),
-                                      color: Colors.black87,
+                                      color: context.textColor,
                                       fontWeight:
                                           selectedAnswerForQuestion[qid] == i
                                               ? FontWeight.bold
@@ -587,7 +585,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
       onPopInvokedWithResult: (didPop, result) =>
           {if (!didPop) showPopConfirmationDialog()},
       child: Scaffold(
-        backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+        backgroundColor: context.tint(PRIMARY, 0.9),
         appBar: AppBar(
           backgroundColor: PRIMARY,
           foregroundColor: Colors.white,

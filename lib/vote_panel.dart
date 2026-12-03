@@ -203,7 +203,7 @@ class _VotePanelState extends State<VotePanel> {
   @override
   Widget build(BuildContext context) {
     final TextStyle small =
-        TextStyle(fontSize: 13, color: Colors.grey[700], height: LINE_HEIGHT);
+        TextStyle(fontSize: 13, color: context.mutedText, height: LINE_HEIGHT);
     final VoteState? s = _state;
     final bool canVote = s != null && s.hash == widget.hash && !_busy;
     final bool showButtons =
@@ -408,7 +408,7 @@ class _ContactDialogState extends State<ContactDialog> {
   @override
   Widget build(BuildContext context) {
     final TextStyle small =
-        TextStyle(fontSize: 13, color: Colors.grey[700], height: LINE_HEIGHT);
+        TextStyle(fontSize: 13, color: context.mutedText, height: LINE_HEIGHT);
     final bool hasName = _name.text.trim().isNotEmpty;
     final Contact c = Contact(
       name: _name.text.trim(),

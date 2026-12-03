@@ -249,7 +249,7 @@ const PopupMenuItem<String> lawsMenuItem = PopupMenuItem<String>(
   ),
 );
 
-Color get _background => Color.lerp(PRIMARY, Colors.white, 0.9)!;
+Color _background(BuildContext context) => context.tint(PRIMARY, 0.9);
 
 double _side(BuildContext context, [double min = 8]) =>
     max(min, (MediaQuery.sizeOf(context).width - textColumnWidth) / 2);
@@ -272,9 +272,9 @@ class LawsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme theme = Theme.of(context).textTheme;
     final TextStyle grey =
-        theme.bodySmall!.copyWith(color: Colors.grey[700], height: LINE_HEIGHT);
+        theme.bodySmall!.copyWith(color: context.mutedText, height: LINE_HEIGHT);
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: _background(context),
       appBar: _appBar('Gesetze und Verordnungen', actions: [
         IconButton(
           tooltip: 'In den Gesetzen suchen',
@@ -314,8 +314,8 @@ class LawsPage extends StatelessWidget {
                       mode: LaunchMode.externalApplication),
                   title: abk,
                   subtitle: title,
-                  trailing: const Icon(TablerIcons.external_link,
-                      size: 18, color: Colors.black45),
+                  trailing: Icon(TablerIcons.external_link,
+                      size: 18, color: context.faint),
                 ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
@@ -366,12 +366,12 @@ Widget _card(BuildContext context,
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(small,
                         style:
-                            theme.bodySmall?.copyWith(color: Colors.grey[700])),
+                            theme.bodySmall?.copyWith(color: context.mutedText)),
                   ),
               ],
             ),
           ),
-          trailing ?? const Icon(TablerIcons.chevron_right, color: Colors.black38),
+          trailing ?? Icon(TablerIcons.chevron_right, color: context.faint),
         ]),
       ),
     ),
@@ -409,14 +409,14 @@ class LawTocPage extends StatelessWidget {
         final Law? law = snapshot.data;
         if (law == null) {
           return Scaffold(
-              backgroundColor: _background,
+              backgroundColor: _background(context),
               appBar: _appBar(''),
               body: const Center(child: CircularProgressIndicator()));
         }
         final TextTheme theme = Theme.of(context).textTheme;
         final List<LawEntry> norms = law.norms;
         return Scaffold(
-          backgroundColor: _background,
+          backgroundColor: _background(context),
           appBar: _appBar(law.abk, actions: [
             IconButton(
               tooltip: 'In den Gesetzen suchen',
@@ -487,7 +487,7 @@ class _LawHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme theme = Theme.of(context).textTheme;
     final TextStyle grey =
-        theme.bodySmall!.copyWith(color: Colors.grey[700], height: LINE_HEIGHT);
+        theme.bodySmall!.copyWith(color: context.mutedText, height: LINE_HEIGHT);
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
       child: Column(
@@ -562,7 +562,7 @@ class _LawNormPageState extends State<LawNormPage> {
   Widget build(BuildContext context) {
     final List<LawEntry> norms = widget.law.norms;
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: _background(context),
       appBar: _appBar('${norms[_index].bez} ${widget.law.abk}', actions: [
         IconButton(
           tooltip: 'Inhaltsverzeichnis',
@@ -598,7 +598,7 @@ class _NormView extends StatelessWidget {
     final TextStyle body =
         theme.bodyMedium!.copyWith(fontSize: 15, height: LINE_HEIGHT);
     final TextStyle grey =
-        theme.bodySmall!.copyWith(color: Colors.grey[700], height: LINE_HEIGHT);
+        theme.bodySmall!.copyWith(color: context.mutedText, height: LINE_HEIGHT);
     final String section = law.sectionOf(norm);
     // Ohne seitlichen Rand, damit breite Tabellen beim Scrollen die ganze
     // Breite nutzen; Text und Tabellenanfang stehen trotzdem eingerückt
@@ -921,7 +921,7 @@ class _LawSearchPageState extends State<LawSearchPage> {
   Widget build(BuildContext context) {
     final TextTheme theme = Theme.of(context).textTheme;
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: _background(context),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
@@ -963,7 +963,7 @@ class _LawSearchPageState extends State<LawSearchPage> {
               child: Text(
                   'Suche nach Wörtern wie „Rufzeichen“ oder „Remote“ oder '
                   'nach einer Vorschrift wie „§ 16 AFuV“.',
-                  style: theme.bodyMedium?.copyWith(color: Colors.grey[700])),
+                  style: theme.bodyMedium?.copyWith(color: context.mutedText)),
             );
           }
           final List<LawHit> hits = searchLaws(laws, query);
@@ -982,7 +982,7 @@ class _LawSearchPageState extends State<LawSearchPage> {
                               ? '1 Vorschrift'
                               : '${hits.length} Vorschriften',
                       style:
-                          theme.bodySmall?.copyWith(color: Colors.grey[700])),
+                          theme.bodySmall?.copyWith(color: context.mutedText)),
                 );
               }
               final LawHit h = hits[i - 1];
@@ -1016,7 +1016,7 @@ class _LawSearchPageState extends State<LawSearchPage> {
                         Text.rich(
                           TextSpan(children: highlighted(h.snippet, highlight)),
                           style: theme.bodySmall?.copyWith(
-                              color: Colors.grey[800], height: LINE_HEIGHT),
+                              color: context.softText, height: LINE_HEIGHT),
                         ),
                       ],
                     ),

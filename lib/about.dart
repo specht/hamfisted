@@ -32,7 +32,7 @@ class _AboutState extends State<About> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         title: const Text("Über diese App"),
         backgroundColor: PRIMARY,

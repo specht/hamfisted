@@ -142,7 +142,7 @@ class _MyVotesPageState extends State<MyVotesPage> {
         children.add(Text(
             'Diese Erklärungen wurden geändert, nachdem du abgestimmt hast. '
             'Deine Stimme gilt für die neue Fassung nicht mehr.',
-            style: theme.bodySmall?.copyWith(color: Colors.grey[700])));
+            style: theme.bodySmall?.copyWith(color: context.mutedText)));
         children
             .addAll(stale.map((v) => _VoteTile(v, onTap: () => _open(v.qid))));
       }
@@ -154,7 +154,7 @@ class _MyVotesPageState extends State<MyVotesPage> {
     }
 
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
@@ -196,7 +196,7 @@ class _VoteTile extends StatelessWidget {
     final TextTheme theme = Theme.of(context).textTheme;
     final bool ok = vote.vote == Vote.ok;
     final TextStyle small =
-        theme.bodySmall!.copyWith(color: Colors.grey[800], height: LINE_HEIGHT);
+        theme.bodySmall!.copyWith(color: context.softText, height: LINE_HEIGHT);
     return Card(
       elevation: 1,
       margin: const EdgeInsets.only(top: 8),
@@ -235,9 +235,9 @@ class _VoteTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 4),
-                child: Icon(TablerIcons.chevron_right, color: Colors.black38),
+                child: Icon(TablerIcons.chevron_right, color: context.faint),
               ),
             ],
           ),

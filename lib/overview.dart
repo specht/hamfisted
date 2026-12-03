@@ -186,7 +186,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     SizedBox(
                       width: codeWidth,
                       child:
-                          Text(code, style: TextStyle(color: Colors.grey[600])),
+                          Text(code, style: TextStyle(color: context.mutedText)),
                     ),
                   Expanded(
                     child: Text(
@@ -197,7 +197,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: Container(
                         decoration: BoxDecoration(
-                          color: Color.lerp(PRIMARY, Colors.white, 0.7),
+                          color: context.tint(PRIMARY, 0.7),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Padding(
@@ -206,7 +206,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                           child: Text(
                               "${(GlobalData.questions!['questions_for_hid'][subhid] ?? []).length}",
                               style: GoogleFonts.alegreyaSans(
-                                  fontSize: 14, color: Colors.black87)),
+                                  fontSize: 14, color: context.textColor)),
                         )),
                   ),
                 ],
@@ -271,13 +271,13 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                         child: Center(
                           child: CircleAvatar(
                             backgroundColor:
-                                Color.lerp(PRIMARY, Colors.white, 0.8),
+                                context.tint(PRIMARY, 0.8),
                             radius: answerBadgeRadius(context),
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: GoogleFonts.alegreyaSans(
                                   fontSize: answerBadgeFontSize(context),
-                                  color: Colors.black87,
+                                  color: context.textColor,
                                   fontWeight: FontWeight.normal),
                             ),
                           ),
@@ -303,7 +303,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
       return Stack(
         children: [
           Container(
-            color: Color.lerp(PRIMARY, Colors.white, 0.9),
+            color: context.tint(PRIMARY, 0.9),
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
@@ -350,7 +350,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                       0),
                               child: Scaffold(
                                 backgroundColor:
-                                    Color.lerp(PRIMARY, Colors.white, 0.9),
+                                    context.tint(PRIMARY, 0.9),
                                 appBar: AppBar(
                                   backgroundColor: PRIMARY,
                                   foregroundColor: Colors.white,
@@ -359,7 +359,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                       "Technische Kenntnisse der Klasse N"),
                                 ),
                                 body: Container(
-                                  color: Color.lerp(PRIMARY, Colors.white, 0.9),
+                                  color: context.tint(PRIMARY, 0.9),
                                   child: SingleChildScrollView(
                                     physics:
                                         const NeverScrollableScrollPhysics(),
@@ -395,7 +395,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                         0),
                                 child: Scaffold(
                                   backgroundColor:
-                                      Color.lerp(PRIMARY, Colors.white, 0.9),
+                                      context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -407,8 +407,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                     color: Colors.transparent,
                                     child: SafeArea(
                                       child: Container(
-                                        color: Color.lerp(
-                                            PRIMARY, Colors.white, 0.9),
+                                        color: context.tint(PRIMARY, 0.9),
                                         child: SingleChildScrollView(
                                           physics:
                                               const NeverScrollableScrollPhysics(),
@@ -490,7 +489,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                             0),
                                 child: Scaffold(
                                   backgroundColor:
-                                      Color.lerp(PRIMARY, Colors.white, 0.9),
+                                      context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -607,7 +606,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                         0),
                                 child: Scaffold(
                                   backgroundColor:
-                                      Color.lerp(PRIMARY, Colors.white, 0.9),
+                                      context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -1137,7 +1136,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     }
 
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,

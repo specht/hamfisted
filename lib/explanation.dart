@@ -223,7 +223,7 @@ class SourceList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle style = TextStyle(fontSize: 13, color: Colors.grey[700]);
+    final TextStyle style = TextStyle(fontSize: 13, color: context.mutedText);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -378,7 +378,7 @@ class ExplanationCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
               child: Text(explanationOrigin(e),
-                  style: TextStyle(fontSize: 13, color: Colors.grey[700])),
+                  style: TextStyle(fontSize: 13, color: context.mutedText)),
             ),
             // Store-Bilder: ohne Server zeigte die Abstimmung nur einen Fehler
             if (kScreenshotMode)

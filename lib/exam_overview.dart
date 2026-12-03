@@ -22,7 +22,7 @@ class _ExamOverviewState extends State<ExamOverview> {
   Widget build(BuildContext context) {
     recalculateProbabilities();
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,

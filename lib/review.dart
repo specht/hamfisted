@@ -205,7 +205,7 @@ class _ReviewPageState extends State<ReviewPage> {
         Text(
             '$c geprüft · $b von Lernenden bestätigt · '
             '${e - c - b} Entwurf · ${data.uncertain} unsicher',
-            style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
+            style: theme.bodySmall?.copyWith(color: context.mutedText)),
       ]),
     );
   }
@@ -234,7 +234,7 @@ class _ReviewTile extends StatelessWidget {
     final TextStyle body =
         theme.bodyMedium!.copyWith(height: LINE_HEIGHT, fontSize: 15);
     final TextStyle small = theme.bodySmall!
-        .copyWith(height: LINE_HEIGHT, color: Colors.grey[800], fontSize: 13);
+        .copyWith(height: LINE_HEIGHT, color: context.softText, fontSize: 13);
     final String type = reviewTypes
         .firstWhere((t) => t.$1 == entry.typ, orElse: () => (entry.typ, entry.typ))
         .$2;
@@ -278,7 +278,7 @@ class _ReviewTile extends StatelessWidget {
                                 ? GREEN
                                 : entry.unsicher != null
                                     ? Colors.orange[800]
-                                    : Colors.grey[600]),
+                                    : context.mutedText),
                       ),
                       Expanded(
                         child: Text(

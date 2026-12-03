@@ -263,7 +263,7 @@ class _LookupListPageState extends State<LookupListPage> {
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall
-                          ?.copyWith(color: Colors.grey[800], height: 1.35)),
+                          ?.copyWith(color: context.softText, height: 1.35)),
                 ),
             ],
           ),
@@ -279,7 +279,7 @@ class _LookupListPageState extends State<LookupListPage> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(list.note,
             style: theme.bodySmall
-                ?.copyWith(color: Colors.grey[800], height: 1.35)),
+                ?.copyWith(color: context.softText, height: 1.35)),
         const SizedBox(height: 4),
         InkWell(
           onTap: () => launchUrl(Uri.parse(list.sourceUrl),
@@ -334,13 +334,13 @@ class _LookupListPageState extends State<LookupListPage> {
       return Padding(
         padding: const EdgeInsets.all(8),
         child: Text('Nichts gefunden.',
-            style: theme.bodySmall?.copyWith(color: Colors.grey[700])),
+            style: theme.bodySmall?.copyWith(color: context.mutedText)),
       );
     }
     Widget pad(Widget child) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         child: child);
-    final Color highlight = Color.lerp(PRIMARY, Colors.white, 0.82)!;
+    final Color highlight = context.tint(PRIMARY, 0.82);
     return Table(
       columnWidths: {
         0: const IntrinsicColumnWidth(),

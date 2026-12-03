@@ -147,21 +147,21 @@ class _StarredState extends State<Starred> {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: i == 0
-                                      ? Color.lerp(GREEN, Colors.white, 0.5)!
+                                      ? context.tint(GREEN, 0.5)
                                       : Colors.transparent, // Border color
                                   width: 1.5, // Border width
                                 ),
                               ),
                               child: CircleAvatar(
                                 backgroundColor: i == 0
-                                    ? Color.lerp(GREEN, Colors.white, 0.7)
-                                    : Color.lerp(PRIMARY, Colors.white, 0.8),
+                                    ? context.tint(GREEN, 0.7)
+                                    : context.tint(PRIMARY, 0.8),
                                 radius: answerBadgeRadius(context),
                                 child: Text(
                                   String.fromCharCode(65 + i),
                                   style: GoogleFonts.alegreyaSans(
                                       fontSize: answerBadgeFontSize(context),
-                                      color: Colors.black87,
+                                      color: context.textColor,
                                       fontWeight: FontWeight.normal),
                                 ),
                               ),
@@ -194,11 +194,11 @@ class _StarredState extends State<Starred> {
           key: Key(qid),
           direction: DismissDirection.startToEnd,
           dismissThresholds: const {DismissDirection.startToEnd: 0.7},
-          background: const Align(
+          background: Align(
             alignment: Alignment.centerLeft,
             child: Padding(
               padding: EdgeInsets.all(8.0),
-              child: Icon(TablerIcons.trash, color: Colors.black45),
+              child: Icon(TablerIcons.trash, color: context.faint),
             ),
           ),
           onDismissed: (direction) {
@@ -214,7 +214,7 @@ class _StarredState extends State<Starred> {
       );
     }
     return Scaffold(
-      backgroundColor: Color.lerp(PRIMARY, Colors.white, 0.9),
+      backgroundColor: context.tint(PRIMARY, 0.9),
       appBar: AppBar(
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
