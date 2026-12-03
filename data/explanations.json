@@ -1,4 +1,48 @@
 {
+ "2024_AA104": {
+  "geprueft_von": [],
+  "hash": "23e05527e5d7d9ab",
+  "md": "**Richtige Antwort: Baud (Bd)**\n\nDie Symbolrate gibt an, wie viele Symbole pro Sekunde übertragen werden. Ihre Einheit ist das Baud: 1 Bd bedeutet 1 Symbol pro Sekunde. So steht es auch in den Hilfsmitteln: „$R_\\text{S}$: Symbolrate in Baud“.\n\n## Warum die anderen Antworten falsch sind\n\n- **Bit pro Sekunde (Bit/s)**: Das ist die Einheit der Datenübertragungsrate $C$. Sie ist nur dann gleich der Symbolrate, wenn jedes Symbol genau ein Bit trägt. Allgemein gilt $C = R_\\text{S} \\cdot n$ mit $n$ Bit pro Symbol.\n- **Hertz (Hz)**: Hertz ist die Einheit der Frequenz, nicht der Symbolrate.\n- **Dezibel (dB)**: Dezibel beschreibt Verhältnisse und Pegel, etwa Verstärkung oder Dämpfung, aber keine Rate.\n\n**Merkhilfe:** Baud zählt Symbole, Bit/s zählt Bits.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5696,
+     0.2052,
+     0.0103
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Datenübertragungs-/Symbolrate",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.57
+   },
+   {
+    "text": "Wikipedia: Baud",
+    "url": "https://de.wikipedia.org/wiki/Baud"
+   },
+   {
+    "text": "Wikipedia: Hertz (Einheit)",
+    "url": "https://de.wikipedia.org/wiki/Hertz_(Einheit)"
+   },
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AA105": {
   "geprueft_von": [],
   "hash": "77928a353a2ce5e6",
@@ -51,6 +95,42 @@
     "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
     "w": 0.5,
     "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AA110": {
+  "geprueft_von": [],
+  "hash": "4eeed008d0f427f4",
+  "md": "**Richtige Antwort: 1 mW, 2 mW, 100 mW**\n\nEin Pegel in dBm gibt eine Leistung im Verhältnis zu 1 mW an. 0 dBm ist also genau 1 mW. Jede 3 dB verdoppeln die Leistung, jede 10 dB verzehnfachen sie.\n\n## Lösungsweg\n\nDie Formel $p = 10 \\cdot \\lg\\left(\\dfrac{P}{1\\ \\text{mW}}\\right)\\ \\text{dBm}$ nach $P$ umstellen:\n\n$$P = 1\\ \\text{mW} \\cdot 10^{\\frac{p}{10\\ \\text{dB}}}$$\n\n- $0\\ \\text{dBm}$: $P = 1\\ \\text{mW} \\cdot 10^{0} = 1\\ \\text{mW}$\n- $3\\ \\text{dBm}$: $P = 1\\ \\text{mW} \\cdot 10^{0{,}3} \\approx 2\\ \\text{mW}$\n- $20\\ \\text{dBm}$: $P = 1\\ \\text{mW} \\cdot 10^{2} = 100\\ \\text{mW}$\n\n**Mit der Pegeltabelle:** 3 dB entsprechen dem Leistungsverhältnis 2, 20 dB dem Leistungsverhältnis 100.\n\n## Warum die anderen Antworten falsch sind\n\n- **1 mW, 1,4 mW, 10 mW**: Hier wurde mit $20 \\cdot \\lg$ gerechnet, also mit dem Spannungsverhältnis aus der Pegeltabelle (3 dB ≙ 1,41, 20 dB ≙ 10). dBm ist aber ein Leistungspegel.\n- **0 mW, 3 mW, 20 mW**: Hier wurde die Zahl in dBm einfach als Milliwatt gelesen. 0 dBm bedeutet aber nicht „keine Leistung“, sondern genau die Bezugsleistung 1 mW.\n- **0 mW, 30 mW, 200 mW**: Auch hier ist 0 dBm fälschlich 0 mW. Die Werte passen zu keiner Umrechnung: 30 mW wären etwa 14,8 dBm, 200 mW etwa 23 dBm.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.1183,
+     0.1931,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Leistungs- und Spannungspegel",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
     "y": 0.12
    }
   ],
@@ -298,6 +378,28 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AB601": {
+  "geprueft_von": [],
+  "hash": "09411fa29ba8eba9",
+  "md": "**Richtige Antwort: das Bild, in dem der Pfeil vom kurzen, dicken Strich der Batterie (Minuspol) über den Widerstand zum langen, dünnen Strich (Pluspol) zeigt**\n\nMit der „physikalischen“ Stromrichtung ist die Bewegung der Elektronen gemeint. Elektronen sind negativ geladen und fließen im äußeren Stromkreis vom Minuspol zum Pluspol. Im Schaltzeichen der Batterie ist der lange, dünne Strich der Pluspol, der kurze, dicke Strich der Minuspol.\n\nIm richtigen Bild liegt der Minuspol unten. Der Pfeil auf der unteren Leitung zeigt vom Minuspol weg zum Widerstand, der Strom kommt oben am Pluspol wieder an.\n\n## Warum die anderen Antworten falsch sind\n\n- **Pfeil auf der oberen Leitung, vom Pluspol weg zum Widerstand**: Das ist die technische Stromrichtung (von Plus nach Minus), nicht die Richtung der Elektronen.\n- **Pfeil auf der unteren Leitung, vom Widerstand zum Minuspol**: Auch das ist die technische Stromrichtung, nur an der anderen Leitung eingezeichnet.\n- **Batterie umgedreht (Pluspol unten), Pfeil auf der unteren Leitung zum Widerstand**: Der Pfeil zeigt hier vom Pluspol weg. Das ist wieder die technische Stromrichtung.\n\n**Merkhilfe:** Technische Stromrichtung: Plus → Minus. Elektronen (physikalisch): Minus → Plus.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Elektrische Stromrichtung, Abschnitt Ladungsstrom gegenüber Ladungsträgerstrom",
+    "url": "https://de.wikipedia.org/wiki/Elektrische_Stromrichtung"
+   },
+   {
+    "text": "Wikipedia: Galvanische Zelle (Schaltzeichen mit Polbeschriftung)",
+    "url": "https://de.wikipedia.org/wiki/Galvanische_Zelle"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Physikalische Stromrichtung",
+    "url": "https://50ohm.de/A_physikalische_stromrichtung.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AC106": {
   "geprueft_von": [],
   "hash": "1d39f6acd0904c2f",
@@ -416,6 +518,108 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AC403": {
+  "geprueft_von": [],
+  "hash": "629917c0aeb7ed2b",
+  "md": "**Richtige Antwort: Die Spannung sinkt bei steigender Temperatur.**\n\nDie Durchlassspannung einer Silizium-Diode (etwa 0,7 V) hat einen negativen Temperaturkoeffizienten. Bei gleichem Strom sinkt sie um etwa 2 mV je Kelvin Temperaturanstieg (Faustformel; genauer etwa 1,7 mV/K bei Raumtemperatur). Grund: Der Sättigungsstrom der Diode steigt mit der Temperatur, deshalb reicht für denselben Strom eine kleinere Spannung.\n\n## Warum die anderen Antworten falsch sind\n\n- **Die Spannung steigt bei steigender Temperatur.**: Genau umgekehrt. Der Temperaturkoeffizient ist negativ.\n- **Die Spannung ist unabhängig von der Temperatur.**: Nein. Die Abhängigkeit ist so deutlich und gleichmäßig, dass man Dioden sogar als Temperaturfühler einsetzen kann.\n- **Die Spannung oszilliert mit steigender Temperatur.**: Die Spannung ändert sich stetig und etwa linear mit der Temperatur, sie schwingt nicht.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Diode, Abschnitt Temperaturabhängigkeit",
+    "url": "https://de.wikipedia.org/wiki/Diode#Temperaturabhängigkeit"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Diode II",
+    "url": "https://50ohm.de/A_diode_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AC408": {
+  "geprueft_von": [],
+  "hash": "1ba231561eddc308",
+  "md": "**Richtige Antwort: die galvanische Entkopplung zweier Stromkreise durch Licht.**\n\nEin Optokoppler enthält eine Leuchtdiode als Sender und eine Fotodiode oder einen Fototransistor als Empfänger in einem lichtdichten Gehäuse. Das Signal wird als Licht übertragen. Zwischen den beiden Stromkreisen gibt es dadurch keine leitende Verbindung, sie sind galvanisch getrennt.\n\nMan setzt Optokoppler zum Beispiel ein, wenn zwei Geräte unterschiedliche Massepotenziale haben oder wenn Brummschleifen vermieden werden sollen.\n\n## Warum die anderen Antworten falsch sind\n\n- **die Erzeugung von hochfrequentem Wechselstrom durch Licht.**: Ein Optokoppler erzeugt keine Signale, er überträgt nur ein Signal, das am Eingang anliegt.\n- **die Signalanzeige durch Licht.**: Das Licht bleibt im lichtdichten Gehäuse und ist von außen nicht zu sehen.\n- **die Erzeugung von Gleichstrom durch Licht.**: Ein Optokoppler dient nicht der Energieversorgung, sondern der Übertragung eines Signals.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Optokoppler",
+    "url": "https://de.wikipedia.org/wiki/Optokoppler"
+   },
+   {
+    "text": "Wikipedia: Galvanische Trennung",
+    "url": "https://de.wikipedia.org/wiki/Galvanische_Trennung"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Diode II (Optokoppler)",
+    "url": "https://50ohm.de/A_diode_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AC502": {
+  "geprueft_von": [],
+  "hash": "05bf8ac0648431f9",
+  "md": "**Richtige Antwort: spannungsgesteuert.**\n\nBeim Feldeffekttransistor (FET) steuert die Spannung zwischen Gate und Source den Strom zwischen Drain und Source. Das elektrische Feld dieser Spannung verändert die Leitfähigkeit des Kanals. Bei niedrigen Frequenzen fließt dabei praktisch kein Gatestrom, die Ansteuerung ist nahezu leistungslos.\n\n## Warum die anderen Antworten falsch sind\n\n- **stromgesteuert.**: Das beschreibt den Bipolartransistor, bei dem der Basisstrom den Kollektorstrom steuert.\n- **leistungsgesteuert.**: Eine Steuerung „durch Leistung“ gibt es beim FET nicht. Im Gegenteil: Er braucht zur Steuerung praktisch keine Leistung.\n- **optisch gesteuert.**: Ein gewöhnlicher FET wird nicht durch Licht gesteuert, sondern durch die Gate-Source-Spannung.\n\n**Merkhilfe:** Feldeffekt heißt: Das elektrische Feld einer Spannung steuert den Strom.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Feldeffekttransistor, Abschnitt Funktionsweise",
+    "url": "https://de.wikipedia.org/wiki/Feldeffekttransistor#Funktionsweise"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Transistor II",
+    "url": "https://50ohm.de/A_transistor_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AC507": {
+  "geprueft_von": [],
+  "hash": "4640169ca373dad9",
+  "md": "**Richtige Antwort: 1: Selbstleitender N-Kanal-Sperrschicht-FET, 2: Selbstleitender P-Kanal-Sperrschicht-FET**\n\nBeide Symbole zeigen einen Sperrschicht-FET (JFET): Der Kanal ist ein durchgehender Strich, und das Gate ist mit einem Pfeil direkt an den Kanal angeschlossen. Der Pfeil gibt die Kanalart an:\n\n- **Pfeil zum Kanal hin** (Symbol 1): N-Kanal\n- **Pfeil vom Kanal weg** (Symbol 2): P-Kanal\n\nEin Sperrschicht-FET ist immer selbstleitend: Ohne Spannung am Gate leitet der Kanal. Erst eine Gate-Source-Spannung in Sperrrichtung schnürt ihn ein.\n\n## Warum die anderen Antworten falsch sind\n\n- **1: Selbstsperrender N-Kanal-…, 2: Selbstsperrender P-Kanal-Sperrschicht-FET**: Die Kanalarten stimmen, aber Sperrschicht-FETs sind nicht selbstsperrend. Selbstsperrende FETs sind MOSFETs vom Anreicherungstyp, im Symbol mit gestrichelter Kanallinie.\n- **1: Selbstleitender P-Kanal-…, 2: Selbstleitender N-Kanal-Sperrschicht-FET**: Die Kanalarten sind vertauscht. Ein Pfeil zum Kanal hin bedeutet N-Kanal.\n- **1: Selbstsperrender P-Kanal-…, 2: Selbstsperrender N-Kanal-Sperrschicht-FET**: Beide Fehler zusammen: Kanalarten vertauscht und fälschlich selbstsperrend.\n\n**Merkhilfe:** Pfeil zeigt hi**n**ein: **N**-Kanal.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Sperrschicht-Feldeffekttransistor (Schaltsymbole n-Kanal/p-Kanal, Abschnitt Funktion)",
+    "url": "https://de.wikipedia.org/wiki/Sperrschicht-Feldeffekttransistor"
+   },
+   {
+    "text": "Wikipedia: Feldeffekttransistor, Abschnitt Typen und Schaltzeichen",
+    "url": "https://de.wikipedia.org/wiki/Feldeffekttransistor#Typen_und_Schaltzeichen"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Transistor II",
+    "url": "https://50ohm.de/A_transistor_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AC514": {
+  "geprueft_von": [],
+  "hash": "fd3abdacdc4cee77",
+  "md": "**Richtige Antwort: Die Gate-Source-Spannung steuert den Widerstand des Kanals zwischen Source und Drain.**\n\nDer FET ist spannungsgesteuert. Die Gate-Source-Spannung erzeugt ein elektrisches Feld, das den Querschnitt bzw. die Ladungsträgerdichte im Kanal verändert. Damit ändert sich der Widerstand des Kanals und so der Strom zwischen Drain und Source.\n\n## Warum die anderen Antworten falsch sind\n\n- **Die Gate-Source-Spannung steuert den Gatestrom.**: Ein Gatestrom fließt praktisch nicht. Beim Sperrschicht-FET ist der Übergang zwischen Gate und Kanal in Sperrrichtung gepolt, es fließt nur ein winziger Sperrstrom. Gesteuert wird der Strom im Kanal.\n- **Der Gatestrom steuert den Drainstrom.**: Das wäre ein stromgesteuertes Bauteil wie der Bipolartransistor (Basisstrom steuert Kollektorstrom). Beim FET gibt es keinen nennenswerten Gatestrom.\n- **Der Gatestrom steuert den Widerstand des Kanals zwischen Source und Drain.**: Der Kanalwiderstand wird zwar gesteuert, aber durch die Spannung, nicht durch einen Strom.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Feldeffekttransistor, Abschnitt Funktionsweise",
+    "url": "https://de.wikipedia.org/wiki/Feldeffekttransistor#Funktionsweise"
+   },
+   {
+    "text": "Wikipedia: Sperrschicht-Feldeffekttransistor, Abschnitt Besondere Merkmale",
+    "url": "https://de.wikipedia.org/wiki/Sperrschicht-Feldeffekttransistor#Besondere_Merkmale"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Transistor II",
+    "url": "https://50ohm.de/A_transistor_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AD101": {
   "geprueft_von": [],
   "hash": "ed44bcf9625a149a",
@@ -498,6 +702,180 @@
   "status": "entwurf",
   "typ": "rechnung"
  },
+ "2024_AD225": {
+  "geprueft_von": [],
+  "hash": "a2b7617e427241b7",
+  "md": "**Richtige Antwort: 10**\n\nDie Güte eines Reihenschwingkreises ist das Verhältnis von Blindwiderstand zu Verlustwiderstand bei der Resonanzfrequenz: $Q = \\dfrac{X_\\text{L}}{R_\\text{s}}$. Man braucht also zuerst $X_\\text{L}$ bei Resonanz.\n\n## Lösungsweg\n\n**Schritt 1:** Resonanzfrequenz:\n\n$$f_0 = \\frac{1}{2\\pi \\sqrt{L \\cdot C}} = \\frac{1}{2\\pi \\sqrt{100 \\cdot 10^{-6}\\ \\text{H} \\cdot 0{,}01 \\cdot 10^{-6}\\ \\text{F}}} = \\frac{1}{2\\pi \\cdot 10^{-6}\\ \\text{s}} \\approx 159\\ \\text{kHz}$$\n\n**Schritt 2:** Blindwiderstand der Spule bei $f_0$:\n\n$$X_\\text{L} = 2\\pi \\cdot f_0 \\cdot L \\approx 2\\pi \\cdot 159\\ \\text{kHz} \\cdot 100\\ \\mu\\text{H} = 100\\ \\Omega$$\n\n**Schritt 3:** Güte:\n\n$$Q = \\frac{X_\\text{L}}{R_\\text{s}} = \\frac{100\\ \\Omega}{10\\ \\Omega} = 10$$\n\n**Abkürzung:** Bei Resonanz gilt $X_\\text{L} = \\sqrt{L/C} = \\sqrt{10^{-4}\\ \\text{H} / 10^{-8}\\ \\text{F}} = 100\\ \\Omega$.\n\n## Warum die anderen Antworten falsch sind\n\n- **100**: Das ist der Blindwiderstand $X_\\text{L} = 100\\ \\Omega$. Er muss noch durch den Widerstand von 10 Ω geteilt werden.\n- **0,1**: Hier wurde der Bruch umgedreht: $R_\\text{s} / X_\\text{L} = 10\\ \\Omega / 100\\ \\Omega$.\n- **1**: Probe: Für $Q = 1$ müsste $X_\\text{L}$ bei Resonanz gleich $R_\\text{s} = 10\\ \\Omega$ sein. Tatsächlich ist $X_\\text{L} = 100\\ \\Omega$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2452,
+     0.1,
+     0.012
+    ],
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Schwingkreis",
+    "w": 0.85,
+    "x": 0.12,
+    "y": 0.25
+   },
+   {
+    "box": [
+     0.1198,
+     0.1183,
+     0.1717,
+     0.0077
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktiver Blindwiderstand",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.525,
+     0.6163,
+     0.0863,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Kreisfrequenz",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.61
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AD308": {
+  "geprueft_von": [],
+  "hash": "480fc1bb790b33d7",
+  "md": "**Richtige Antwort: das Bild mit lückenlos aneinandergereihten Halbwellen, die alle unterhalb der 0-V-Linie liegen**\n\nDie Schaltung ist ein Vollweggleichrichter mit Mittelpunktanzapfung (Mittelpunktschaltung): Der Transformator hat eine Mittelanzapfung, sie bildet den 0-V-Anschluss. Jede Hälfte der Sekundärwicklung speist eine Diode. So wird in jeder Halbperiode eine der beiden Dioden leitend, und beide Halbwellen erscheinen am Ausgang.\n\nEntscheidend für die Polarität ist die Richtung der Dioden: Beide Dioden zeigen mit der Kathode (Strich) zum Transformator, ihre **Anoden** liegen gemeinsam am Ausgang. Strom kann nur von der Anode zur Kathode fließen, also aus dem Ausgang heraus in den Transformator. Der Ausgang ist deshalb **negativ** gegenüber der Mittelanzapfung.\n\n## Warum die anderen Antworten falsch sind\n\n- **Lückenlose Halbwellen oberhalb der 0-V-Linie**: Das wäre richtig, wenn die Kathoden gemeinsam am Ausgang lägen. Hier sind es die Anoden, die Polarität ist also negativ.\n- **Halbwellen unterhalb der 0-V-Linie mit Lücken dazwischen**: Das ist eine Einweggleichrichtung, bei der nur jede zweite Halbwelle durchkommt. Mit zwei Dioden an der Mittelanzapfung wird aber jede Halbwelle genutzt.\n- **Halbwellen oberhalb der 0-V-Linie mit Lücken dazwischen**: Beides falsch: Einweggleichrichtung und falsche Polarität.\n\n**Merkhilfe:** Kathoden zusammen am Ausgang → Plus. Anoden zusammen am Ausgang → Minus.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Vollweggleichrichter",
+    "url": "https://50ohm.de/A_vollweggleichrichter.html"
+   },
+   {
+    "text": "Wikipedia: Gleichrichter, Abschnitt Mittelpunktgleichrichter (M2)",
+    "url": "https://de.wikipedia.org/wiki/Gleichrichter#Mittelpunktgleichrichter_(M2)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD309": {
+  "geprueft_von": [],
+  "hash": "04fde9765ea33d73",
+  "md": "**Richtige Antwort: 3 V; 100 Hz**\n\nDie Restwelligkeit ist der Wechselspannungsanteil, der der Gleichspannung noch überlagert ist. Man liest ihn als Abstand zwischen tiefstem und höchstem Punkt der Kurve ab. Die Brummfrequenz ergibt sich aus dem zeitlichen Abstand zweier gleicher Punkte der Kurve.\n\n## Lösungsweg\n\n**Spannung:** Ein Kästchen senkrecht sind 3 V. Die Kurve pendelt zwischen der 4. Linie (12 V) und der 5. Linie (15 V) über der 0-V-Linie. Der Unterschied ist genau ein Kästchen:\n\n$$U_\\text{Brumm} = 15\\ \\text{V} - 12\\ \\text{V} = 3\\ \\text{V}$$\n\n**Frequenz:** Ein Kästchen waagerecht sind 5 ms. Von einem Tiefpunkt zum nächsten sind es zwei Kästchen:\n\n$$T = 2 \\cdot 5\\ \\text{ms} = 10\\ \\text{ms} \\qquad f = \\frac{1}{T} = \\frac{1}{0{,}01\\ \\text{s}} = 100\\ \\text{Hz}$$\n\n100 Hz ist die doppelte Netzfrequenz. So eine Brummfrequenz entsteht bei einer Vollweggleichrichtung, bei der beide Halbwellen der 50-Hz-Netzspannung genutzt werden.\n\n## Warum die anderen Antworten falsch sind\n\n- **3 V; 50 Hz**: Die Spannung stimmt, aber die Periodendauer ist 10 ms, nicht 20 ms. 50 Hz wäre die Brummfrequenz einer Einweggleichrichtung.\n- **13,5 V ±1,5 V; 100 Hz**: Das beschreibt die ganze Ausgangsspannung (Mittelwert 13,5 V mit Schwankung), nicht die Restwelligkeit. Gefragt ist nur der Wechselanteil von 3 V.\n- **13,5 V ±1,5 V; 50 Hz**: Beide Fehler zusammen: ganze Spannung statt Restwelligkeit und falsche Frequenz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.6967,
+     0.0907,
+     0.0151
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Periodendauer",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.7
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Restwelligkeit",
+    "url": "https://50ohm.de/A_restwelligkeit.html"
+   },
+   {
+    "text": "Wikipedia: Brummspannung",
+    "url": "https://de.wikipedia.org/wiki/Brummspannung"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD322": {
+  "geprueft_von": [],
+  "hash": "05b2b3d51e6a58b0",
+  "md": "**Richtige Antwort: Zur Gleichspannungsversorgung und HF-Signalübertragung über eine gemeinsame Leitung.**\n\nEin Vorverstärker oder Konverter direkt an der Antenne (z. B. ein LNB) braucht eine Versorgungsspannung. Mit einem Bias-T spart man dafür eine eigene Leitung: Die Gleichspannung wird zusätzlich auf das Koaxialkabel gegeben, über das auch das HF-Signal läuft.\n\nDas gelingt mit einer Spule und einem Kondensator: Die Spule lässt die Gleichspannung durch, sperrt aber die Hochfrequenz. Der Kondensator lässt die Hochfrequenz durch, sperrt aber die Gleichspannung. So stören sich beide nicht. An der Antenne trennt ein zweites Bias-T Gleichspannung und HF-Signal wieder.\n\n## Warum die anderen Antworten falsch sind\n\n- **Zur Verteilung der Gleichspannung auf zwei unterschiedliche Geräte.**: Ein Bias-T verteilt nichts auf mehrere Geräte. Es führt Gleichspannung und HF auf einer Leitung zusammen bzw. trennt sie wieder.\n- **Zur Verteilung eines HF-Signals auf zwei Ausgänge.**: Beim Bias-T kommt das HF-Signal nur an einem Anschluss heraus, am anderen liegt die Gleichspannung.\n- **Zur Übertragung von zwei unterschiedlichen Gleichspannungen über eine gemeinsame Leitung.**: Zwei Gleichspannungen lassen sich mit Spule und Kondensator nicht voneinander trennen. Das Bias-T trennt Gleichspannung von Hochfrequenz.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Fernspeiseweiche",
+    "url": "https://50ohm.de/A_fernspeiseweiche.html"
+   },
+   {
+    "text": "Wikipedia: Fernspeisung, Abschnitt Hochfrequenztechnik",
+    "url": "https://de.wikipedia.org/wiki/Fernspeisung#Hochfrequenztechnik"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD404": {
+  "geprueft_von": [],
+  "hash": "c284301209459018",
+  "md": "**Richtige Antwort: Pufferstufe zwischen Oszillator und Last verwendet werden.**\n\nDie Schaltung ist eine Kollektorschaltung (Emitterfolger): Das Signal geht an die Basis, abgenommen wird es am Emitter. Der Kollektor liegt direkt an der Betriebsspannung, die mit einem Kondensator für Wechselspannung an Masse gelegt ist.\n\nTypisch für die Kollektorschaltung:\n\n- hoher Eingangswiderstand, kleiner Ausgangswiderstand\n- Spannungsverstärkung knapp unter 1\n- keine Phasendrehung (0°)\n\nWeil der hohe Eingangswiderstand den Oszillator kaum belastet und der kleine Ausgangswiderstand auch eine niederohmige Last treiben kann, eignet sich die Schaltung als Pufferstufe. Sie entkoppelt den Oszillator von der Last, und seine Frequenz bleibt stabiler.\n\n## Warum die anderen Antworten falsch sind\n\n- **Spannungsverstärker mit hoher Verstärkung verwendet werden.**: Die Spannungsverstärkung der Kollektorschaltung ist immer etwas kleiner als 1. Hohe Spannungsverstärkung liefert die Emitterschaltung.\n- **Phasenumkehrstufe verwendet werden.**: Ein- und Ausgangsspannung sind bei der Kollektorschaltung phasengleich, die Phase wird nicht umgekehrt.\n- **Frequenzvervielfacher verwendet werden.**: Ein Frequenzvervielfacher verzerrt das Signal absichtlich nichtlinear und wählt dann mit einem Schwingkreis oder Filter eine Oberschwingung aus. Die Kollektorschaltung arbeitet dagegen linear und hat keinen solchen Schwingkreis.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Kollektorschaltung",
+    "url": "https://50ohm.de/A_kollektorschaltung.html"
+   },
+   {
+    "text": "Wikipedia: Transistorgrundschaltungen, Abschnitt Kollektorschaltung (Emitterfolger)",
+    "url": "https://de.wikipedia.org/wiki/Transistorgrundschaltungen#Emitterfolger"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Frequenzvervielfacher II",
+    "url": "https://50ohm.de/A_frequenzvervielfacher_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD418": {
+  "geprueft_von": [],
+  "hash": "9399734b7ace00f4",
+  "md": "**Richtige Antwort: Bei null Ampere**\n\nIm C-Betrieb bekommt der Transistor keine Vorspannung. Ohne Eingangssignal sperrt er, es fließt kein Ruhestrom. Erst die Spitzen des HF-Eingangssignals steuern ihn kurz auf, der Stromflusswinkel ist kleiner als 180°. Deshalb ist der Wirkungsgrad hoch (etwa 80 bis 87 %), das Ausgangssignal enthält aber viele Oberschwingungen, die ein Schwingkreis oder Filter entfernen muss.\n\n## Warum die anderen Antworten falsch sind\n\n- **Bei etwa 10 bis 20 % des Stromes bei Nennleistung**: Ein Ruhestrom, der kleiner als im A-Betrieb, aber nicht null ist, kennzeichnet den AB-Betrieb. Im C-Betrieb ist der Ruhestrom null.\n- **Bei etwa 70 bis 80 % des Stromes bei Nennleistung**: Ein Ruhestrom erhöht die Verlustleistung und senkt den Wirkungsgrad. Der C-Betrieb ist gerade auf hohen Wirkungsgrad ausgelegt und kommt ohne Ruhestrom aus.\n- **Bei fast 100 % des Stromes bei Nennleistung**: Ein hoher Ruhestrom, der auch ohne Signal fließt, ist typisch für den A-Betrieb.\n\n**Merkhilfe:** A: hoher Ruhestrom, AB: kleiner, B: fast null, C: null.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verstärkerklassen",
+    "url": "https://50ohm.de/A_verstaerker_klasse.html"
+   },
+   {
+    "text": "Wikipedia: Endstufe, Abschnitt C-Betrieb",
+    "url": "https://de.wikipedia.org/wiki/Endstufe#C-Betrieb"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD420": {
+  "geprueft_von": [],
+  "hash": "6afd111d786c8284",
+  "md": "**Richtige Antwort: Wirkungsgrad bis zu 80 %, geringer Oberschwingungsanteil, sehr geringer Ruhestrom.**\n\nIm B-Betrieb liegt der Arbeitspunkt am Sperrpunkt des Transistors. Ohne Signal fließt fast kein Ruhestrom, und ein Transistor leitet nur während einer Halbwelle (Stromflusswinkel 180°). Weil im Ruhezustand kaum Leistung verbraucht wird, sind theoretisch bis zu etwa 80 % Wirkungsgrad möglich.\n\nEin einzelner Transistor liefert im B-Betrieb nur Halbwellen, also viele Oberschwingungen. Gering wird der Oberschwingungsanteil erst durch eine Gegentaktstufe (zwei Transistoren, je einer pro Halbwelle) oder einen abgestimmten Schwingkreis am Ausgang.\n\n## Warum die anderen Antworten falsch sind\n\n- **Wirkungsgrad 80 bis 87 %, hoher Oberschwingungsanteil, der Ruhestrom ist null.**: Das sind die Merkmale des C-Betriebs: Der Transistor leitet weniger als eine halbe Periode.\n- **Wirkungsgrad ca. 40 %, sehr geringer Oberschwingungsanteil, hoher Ruhestrom.**: Das sind die Merkmale des A-Betriebs: Der Transistor leitet während der ganzen Periode.\n- **Wirkungsgrad bis zu 70 %, geringer Oberschwingungsanteil, geringer bis mittlerer Ruhestrom.**: Ein Ruhestrom zwischen dem von A- und B-Betrieb gehört zum AB-Betrieb, nicht zum B-Betrieb. Beim B-Betrieb ist der Ruhestrom fast null.\n\n**Merkhilfe:** Je weniger Ruhestrom (A → AB → B → C), desto höher der Wirkungsgrad. Den höchsten Oberschwingungsanteil hat der C-Betrieb.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Verstärkerklassen",
+    "url": "https://50ohm.de/A_verstaerker_klasse.html"
+   },
+   {
+    "text": "Wikipedia: Endstufe, Abschnitt B-Betrieb (AB-Betrieb)",
+    "url": "https://de.wikipedia.org/wiki/Endstufe#B-Betrieb_(AB-Betrieb)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
  "2024_AD428": {
   "geprueft_von": [],
   "hash": "90a25298abcfa300",
@@ -520,6 +898,134 @@
   "rechnung_geprueft": true,
   "status": "entwurf",
   "typ": "rechnung"
+ },
+ "2024_AD611": {
+  "geprueft_von": [],
+  "hash": "ca03a446cc8e543f",
+  "md": "**Richtige Antwort: Frequenzinstabilität führen.**\n\nEin VFO (Oszillator mit einstellbarer Frequenz) soll nur auf der Frequenz schwingen, die sein Schwingkreis vorgibt. Gelangt HF aus anderen Teilen des Geräts zurück in den Oszillator, wirkt das wie eine zusätzliche, ungewollte Rückkopplung. Für alle Oszillatoren gilt: Unerwünschte Rückkopplungen können zu Frequenzinstabilitäten führen. Deshalb entkoppelt man einen Oszillator mit einer Pufferstufe vom Rest der Schaltung.\n\n## Warum die anderen Antworten falsch sind\n\n- **Frequenzsynthese führen.**: Frequenzsynthese ist ein gewolltes Verfahren, um viele Frequenzen aus einem stabilen Referenzoszillator abzuleiten, z. B. mit einer Phasenregelschleife (PLL). Sie entsteht nicht durch eine Störung.\n- **Gegenkopplung führen.**: Gegenkopplung ist eine gezielt eingebaute Rückführung des Ausgangssignals, die dem Eingangssignal entgegenwirkt. Hier geht es aber um eine unerwünschte Einkopplung von HF, die die Frequenz des Oszillators beeinflusst.\n- **Mehrwegeausbreitung führen.**: Mehrwegeausbreitung ist ein Effekt der Wellenausbreitung zwischen Sender und Empfänger (z. B. Reflexionen an Gebäuden), kein Vorgang innerhalb eines Oszillators.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Spannungsgesteuerter Oszillator (VCO)",
+    "url": "https://50ohm.de/A_oszillator_vco.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Oszillatorschaltungen",
+    "url": "https://50ohm.de/A_oszillator_schaltungen.html"
+   },
+   {
+    "text": "Wikipedia: Phasenregelschleife, Abschnitt Frequenzsynthese",
+    "url": "https://de.wikipedia.org/wiki/Phasenregelschleife#Frequenzsynthese"
+   },
+   {
+    "text": "Wikipedia: Negative Rückkopplung (Gegenkopplung)",
+    "url": "https://de.wikipedia.org/wiki/Negative_Rückkopplung"
+   },
+   {
+    "text": "Wikipedia: Mehrwegempfang",
+    "url": "https://de.wikipedia.org/wiki/Mehrwegempfang"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AD614": {
+  "geprueft_von": [],
+  "hash": "32e848ff5c7dc1ca",
+  "md": "**Richtige Antwort: einen kapazitiv rückgekoppelten Dreipunkt-Oszillator.**\n\nLinks im Bild liegt ein Schwingkreis aus Spule und Drehkondensator. Parallel dazu liegen zwei Kondensatoren in Reihe, ein **kapazitiver Spannungsteiler**. Sein Mittelpunkt ist mit dem Emitter verbunden, das obere Ende über einen Koppelkondensator mit der Basis. So wird ein Teil des Signals vom Emitter gleichphasig auf die Basis zurückgekoppelt, und die Schaltung schwingt von selbst auf der Frequenz des Schwingkreises. Eine Dreipunktschaltung mit geteilter Kapazität heißt kapazitive Dreipunktschaltung oder Colpitts-Oszillator.\n\nDer Kollektor liegt über den Kondensator an der Betriebsspannung wechselspannungsmäßig an Masse. Es ist also ein Oszillator in Kollektorschaltung.\n\n## Warum die anderen Antworten falsch sind\n\n- **einen Hochfrequenzverstärker in Kollektorschaltung.**: Die Kollektorschaltung stimmt, aber die Schaltung hat keinen Signaleingang. Sie erzeugt ihr Signal selbst über die Rückkopplung, ist also ein Oszillator.\n- **einen Hochfrequenzverstärker in Emitterschaltung.**: Weder Verstärker noch Emitterschaltung: Der Kollektor liegt wechselspannungsmäßig an Masse, und das Signal wird am Emitter abgenommen.\n- **einen Oberton-Oszillator in Kollektorschaltung.**: Ein Oberton-Oszillator braucht einen Quarz, der auf einer Oberschwingung betrieben wird. Hier bestimmt ein LC-Schwingkreis die Frequenz, ein Quarz ist nicht vorhanden.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Oszillatorschaltungen",
+    "url": "https://50ohm.de/A_oszillator_schaltungen.html"
+   },
+   {
+    "text": "Wikipedia: Colpitts-Schaltung",
+    "url": "https://de.wikipedia.org/wiki/Colpitts-Schaltung"
+   },
+   {
+    "text": "Wikipedia: Dreipunktschaltung",
+    "url": "https://de.wikipedia.org/wiki/Dreipunktschaltung"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE201": {
+  "geprueft_von": [],
+  "hash": "a740b55b8dbcb03a",
+  "md": "**Richtige Antwort: das Bild, in dem die Hüllkurve gleichmäßig auf- und abschwingt und sich in den Tiefpunkten genau in einem Punkt auf null berührt**\n\nDer Modulationsgrad ist $m = \\dfrac{\\hat{U}_\\text{mod}}{\\hat{U}_\\text{T}}$. Bei 100 % ist die Amplitude des Modulationssignals so groß wie die Trägeramplitude. Die Hüllkurve schwankt dann zwischen dem doppelten Trägerwert und genau null. Im Bild berühren sich obere und untere Hüllkurve deshalb in den Tiefpunkten, ohne dass dazwischen eine Lücke entsteht.\n\n## Warum die anderen Antworten falsch sind\n\n- **Bild mit konstanter Amplitude (gerade obere und untere Begrenzung)**: Hier ändert sich die Amplitude gar nicht. Das ist der unmodulierte Träger, $m = 0\\ \\%$.\n- **Bild mit leicht welliger Hüllkurve, die nie auf null geht**: Die Amplitude schwankt nur wenig. Der Modulationsgrad liegt deutlich unter 100 %.\n- **Bild, in dem die Hüllkurve zwischen den Bögen ein Stück lang auf null bleibt**: Das ist Übermodulation $(m > 100\\ \\%)$. Die Hüllkurve bleibt zeitweise auf null, das Signal wird verzerrt und kann Splatter erzeugen.\n\n**Merkhilfe:** 100 % heißt: Die Hüllkurve tippt gerade eben auf null.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5117,
+     0.106,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Modulationsgrad",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.51
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Amplitudenmodulation (AM) II",
+    "url": "https://50ohm.de/A_am_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE212": {
+  "geprueft_von": [],
+  "hash": "cf958f7800cc321c",
+  "md": "**Richtige Antwort: Die Verständlichkeit des Audiosignals auf der Empfängerseite nimmt ab.**\n\nEin Dynamik-Kompressor verstärkt leise Anteile der Sprache stärker als laute. Dadurch steigt die mittlere Sendeleistung, und das Signal setzt sich besser durch. Mit Maß eingestellt verbessert das die Verständlichkeit. Ist die Kompression zu hoch, klingt die Sprache unnatürlich und wird schlechter verständlich. Werden der Sprachprozessor oder die folgenden Stufen dabei übersteuert, entstehen zusätzlich Verzerrungen und Splatter.\n\n## Warum die anderen Antworten falsch sind\n\n- **Die Trägerunterdrückung nimmt ab.**: Den Träger unterdrückt der SSB-Modulator (ein Mischer). Der Kompressor bearbeitet nur das NF-Sprachsignal, bevor es in den Modulator kommt.\n- **Die Modulation des Senders führt zur Zerstörung der Endstufe.**: Der Kompressor hebt die mittlere Sendeleistung an, ohne dass die Spitzenleistung entsprechend steigt. Eine Zerstörung der Endstufe ist nicht die typische Folge.\n- **Das Signal kann im Empfänger nicht demoduliert werden.**: Auch ein stark komprimiertes SSB-Signal lässt sich demodulieren. Es klingt nur schlechter.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Dynamikkompressor II",
+    "url": "https://50ohm.de/A_dynamik_compressor_2.html"
+   },
+   {
+    "text": "Wikipedia: Einseitenbandmodulation, Abschnitt Erzeugung",
+    "url": "https://de.wikipedia.org/wiki/Einseitenbandmodulation#Erzeugung"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE306": {
+  "geprueft_von": [],
+  "hash": "4f46c33d6bbb6d1d",
+  "md": "**Richtige Antwort: zu Nachbarkanalstörungen.**\n\nDie Bandbreite eines FM-Signals wächst mit dem Frequenzhub. Das zeigt die Carson-Formel:\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod\\,max})$$\n\nIst der Hub $\\Delta f_\\text{T}$ zu groß, wird das Signal breiter als vorgesehen und reicht in die benachbarten Kanäle hinein. Dort stört es andere Stationen.\n\n## Warum die anderen Antworten falsch sind\n\n- **zur Verminderung der Ausgangsleistung.**: Bei FM steckt die Information in der Frequenz, die Sendeleistung bleibt konstant. Der Hub ändert die Bandbreite, nicht die Ausgangsleistung.\n- **zu unerwünschter Begrenzung des Trägerfrequenzsignals.**: Bei FM steckt die Information nur in der Frequenz, nicht in der Amplitude. Ein zu großer Hub hat mit einer Begrenzung der Amplitude nichts zu tun.\n- **zur Auslöschung der Seitenbänder.**: Ein größerer Hub löscht keine Seitenbänder aus. Im Gegenteil: Das Signal wird breiter, seine Anteile reichen weiter vom Träger weg.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse A: Frequenzmodulation (FM) III",
+    "url": "https://50ohm.de/A_fm_3.html"
+   },
+   {
+    "text": "Wikipedia: Frequenzmodulation",
+    "url": "https://de.wikipedia.org/wiki/Frequenzmodulation"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
  },
  "2024_AE308": {
   "geprueft_von": [],
@@ -547,6 +1053,80 @@
   "rechnung_geprueft": true,
   "status": "entwurf",
   "typ": "rechnung"
+ },
+ "2024_AE309": {
+  "geprueft_von": [],
+  "hash": "7c777713f275dabe",
+  "md": "**Richtige Antwort: 7,6 kHz**\n\nDie Bandbreite eines FM-Signals schätzt man mit der Carson-Formel ab: das Doppelte der Summe aus Frequenzhub und höchster Modulationsfrequenz. Die Trägerfrequenz von 145 MHz spielt dafür keine Rolle.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max}) = 2 \\cdot (1{,}8\\ \\text{kHz} + 2\\ \\text{kHz}) = 2 \\cdot 3{,}8\\ \\text{kHz} = 7{,}6\\ \\text{kHz}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **3,8 kHz**: Das ist nur die Klammer $(1{,}8\\ \\text{kHz} + 2\\ \\text{kHz})$. Der Faktor 2 fehlt: Das Signal belegt Platz auf beiden Seiten des Trägers.\n- **5,8 kHz**: Hier wurde der Faktor 2 nur auf die Modulationsfrequenz angewendet $(2 \\cdot 2\\ \\text{kHz} + 1{,}8\\ \\text{kHz})$. Die Klammer umfasst aber Hub und Modulationsfrequenz.\n- **12 kHz**: Dieser Wert ergibt sich aus keinem Rechenschritt der Carson-Formel. Er liegt deutlich über den 7,6 kHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AE311": {
+  "geprueft_von": [],
+  "hash": "4b25dec63abdc67c",
+  "md": "**Richtige Antwort: 2,5 kHz**\n\nDie Carson-Formel verknüpft Bandbreite, Hub und höchste Modulationsfrequenz. Man stellt sie nach der Modulationsfrequenz um und setzt die erlaubte Bandbreite von 10 kHz ein.\n\n## Lösungsweg\n\n$$B \\approx 2 \\cdot (\\Delta f_\\text{T} + f_\\text{mod max})$$\n\nnach $f_\\text{mod max}$ umstellen:\n\n$$f_\\text{mod max} = \\frac{B}{2} - \\Delta f_\\text{T} = \\frac{10\\ \\text{kHz}}{2} - 2{,}5\\ \\text{kHz} = 5\\ \\text{kHz} - 2{,}5\\ \\text{kHz} = 2{,}5\\ \\text{kHz}$$\n\n**Probe:** $2 \\cdot (2{,}5\\ \\text{kHz} + 2{,}5\\ \\text{kHz}) = 10\\ \\text{kHz}$.\n\n## Warum die anderen Antworten falsch sind\n\nGefragt ist die *höchste* Modulationsfrequenz, bei der die Bandbreite gerade noch 10 kHz beträgt.\n\n- **1,5 kHz**: Damit wäre $B = 2 \\cdot (2{,}5 + 1{,}5)\\ \\text{kHz} = 8\\ \\text{kHz}$. Das bleibt unter 10 kHz, ist aber nicht die höchste mögliche Modulationsfrequenz.\n- **2 kHz**: Damit wäre $B = 2 \\cdot (2{,}5 + 2)\\ \\text{kHz} = 9\\ \\text{kHz}$. Auch das ist erlaubt, aber nicht die Grenze.\n- **3 kHz**: Damit wäre $B = 2 \\cdot (2{,}5 + 3)\\ \\text{kHz} = 11\\ \\text{kHz}$. Das überschreitet die 10 kHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5246,
+     0.7323,
+     0.1173,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Carson-Bandbreite",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.73
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AE410": {
+  "geprueft_von": [],
+  "hash": "ef297b499937dc3d",
+  "md": "**Richtige Antwort: Ein Prüfsummenverfahren zur Fehlererkennung in Datenblöcken variabler Länge.**\n\nDer Sender berechnet aus einem Datenblock einen Prüfwert (den CRC-Wert) und hängt ihn an. Der Empfänger rechnet mit demselben Verfahren nach. Passt das Ergebnis nicht, ist bei der Übertragung ein Fehler aufgetreten. Der Datenblock darf dabei beliebig lang sein.\n\nZum Namen: Der angehängte Prüfwert enthält keine neue Information, er ist also *redundant*. *Zyklisch* heißt das Verfahren, weil es auf sogenannten zyklischen Codes beruht.\n\n## Warum die anderen Antworten falsch sind\n\n- **Die fortlaufende Prüfung eines zu übertragenden Datenstroms auf Redundanz**: Es wird nicht geprüft, *ob* Redundanz vorhanden ist. Die Redundanz (der Prüfwert) wird gezielt hinzugefügt, um damit Fehler zu erkennen.\n- **Umlaufende (zyklische) Überwachung einer Frequenz durch mehrere Stationen**: CRC ist ein Rechenverfahren für Daten und hat mit der Beobachtung von Frequenzen nichts zu tun.\n- **Wiederholte (zyklisch redundante) Prüfung der Amateurfunkanlage auf Fehler**: Geprüft werden übertragene oder gespeicherte Daten, nicht die Funkanlage.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Zyklische Redundanzprüfung",
+    "url": "https://de.wikipedia.org/wiki/Zyklische_Redundanzpr%C3%BCfung"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF115": {
+  "geprueft_von": [],
+  "hash": "06eac5daf83787dd",
+  "md": "**Richtige Antwort: Durch die ZF-Filter**\n\nNahselektion (Trennschärfe) ist die Fähigkeit, aus mehreren dicht nebeneinander liegenden Sendern den gewünschten herauszufiltern. Im Superhet erledigt das das ZF-Filter: Es arbeitet auf einer festen Zwischenfrequenz und kann deshalb schmal und steilflankig gebaut werden. Das ZF-Filter hat den maßgeblichen Anteil an der Trennschärfe des Empfängers.\n\n## Warum die anderen Antworten falsch sind\n\n- **Durch den Bandpass auf der Empfangsfrequenz**: Diese Vorselektion lässt den ganzen Empfangsbereich durch und hält z. B. die Spiegelfrequenz fern. Sie muss mit der Empfangsfrequenz mitlaufen oder umschaltbar sein. So schmal und steilflankig wie ein Festfrequenzfilter auf der ZF lässt sie sich nicht bauen.\n- **Durch die ZF-Verstärkung**: Ein Verstärker hebt den Pegel an. Welche Frequenzen er durchlässt, bestimmt das Filter davor.\n- **Durch den Empfangsvorverstärker**: Er hebt schwache Signale vor dem Mischer an, also die Empfindlichkeit, und trennt keine benachbarten Sender.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Überlagerungsempfänger",
+    "url": "https://de.wikipedia.org/wiki/%C3%9Cberlagerungsempf%C3%A4nger"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
  },
  "2024_AF203": {
   "geprueft_von": [],
@@ -583,5 +1163,1993 @@
   "rechnung_geprueft": true,
   "status": "entwurf",
   "typ": "rechnung"
+ },
+ "2024_AF215": {
+  "geprueft_von": [],
+  "hash": "0af21fd2525d80ae",
+  "md": "**Richtige Antwort: Er sollte möglichst gut thermisch isoliert zu anderen Wärmequellen im Gerät sein.**\n\nDie Frequenz eines VFO wandert mit der Zeit und mit der Temperatur (Frequenzdrift). Eine Temperaturkompensation gleicht nur einen Teil davon aus. Am stabilsten bleibt die Frequenz, wenn sich die Temperatur am VFO möglichst wenig ändert. Deshalb hält man ihn von allem fern, was im Gerät warm wird, etwa der Endstufe.\n\n## Warum die anderen Antworten falsch sind\n\n- **Er sollte auf einem eigenen Kühlkörper montiert sein**: Es geht nicht ums Kühlen, sondern um eine gleichbleibende Temperatur. Ein Kühlkörper allein hält die Wärme der anderen Baugruppen nicht vom VFO fern.\n- **Er sollte auf dem gleichen Kühlkörper wie der Leistungsverstärker angebracht werden**: Das Gegenteil ist richtig. Der Kühlkörper der Endstufe wird beim Senden warm und kühlt in Pausen wieder ab. Diese Temperaturschwankungen würden direkt auf den VFO übertragen.\n- **Er sollte durch einen kleinen Ventilator separat gekühlt werden**: Ein Luftstrom bringt wechselnde Lufttemperaturen an den VFO. Das macht die Temperatur unruhiger statt stabiler.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia (englisch): Variable-frequency oscillator, Abschnitt Stability",
+    "url": "https://en.wikipedia.org/wiki/Variable-frequency_oscillator#Stability"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF217": {
+  "geprueft_von": [],
+  "hash": "95dfa4bb8e30740f",
+  "md": "**Richtige Antwort: Intermodulation**\n\nVerarbeitet eine nichtlineare Stufe zwei Signale mit den Frequenzen $f_1$ und $f_2$ gleichzeitig, entstehen zusätzliche Frequenzen: Summen und Differenzen wie $f_1 + f_2$, $f_1 - f_2$ oder $2 f_1 - f_2$. Diese Mischprodukte heißen Intermodulationsprodukte. Im Empfänger können sie als Störsignale auf Frequenzen auftauchen, auf denen gar kein Sender ist.\n\n## Warum die anderen Antworten falsch sind\n\n- **Frequenzmodulation**: Das ist eine Modulationsart, die ein Sender gezielt anwendet. Sie entsteht nicht durch Nichtlinearität im Empfänger.\n- **erhöhter Signal-Rausch-Abstand**: Die Intermodulationsprodukte sind zusätzliche, unerwünschte Signale. Sie verbessern den Empfang nicht, sondern stören ihn.\n- **Dopplereffekt**: Er verschiebt die Frequenz, wenn sich der Abstand zwischen Sender und Empfänger ändert. Mit einer nichtlinearen Empfängerstufe hat er nichts zu tun.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Intermodulation",
+    "url": "https://de.wikipedia.org/wiki/Intermodulation"
+   },
+   {
+    "text": "Wikipedia: Doppler-Effekt",
+    "url": "https://de.wikipedia.org/wiki/Doppler-Effekt"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF229": {
+  "geprueft_von": [],
+  "hash": "ce2d869a962c0b80",
+  "md": "**Richtige Antwort: Das Ausgangssignal hat ein um 3 dB geringeres Signal-Rausch-Verhältnis als das Eingangssignal.**\n\nDie Rauschzahl $F$ ist das Verhältnis von Signal-Rausch-Verhältnis am Eingang zu dem am Ausgang. Der Verstärker fügt eigenes Rauschen hinzu, deshalb ist das SNR am Ausgang kleiner als am Eingang. $F = 2$ heißt: Das SNR halbiert sich, das sind 3 dB.\n\n## Lösungsweg\n\nRauschzahl in dB umrechnen:\n\n$$a_\\text{F} = 10 \\cdot \\log_{10}(F) = 10 \\cdot \\log_{10}(2) \\approx 3\\ \\text{dB}$$\n\nMit $a_\\text{F} = \\text{SNR}_\\text{Eingang} - \\text{SNR}_\\text{Ausgang}$ folgt:\n\n$$\\text{SNR}_\\text{Ausgang} = \\text{SNR}_\\text{Eingang} - 3\\ \\text{dB}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **um 3 dB höheres Signal-Rausch-Verhältnis**: Der Betrag stimmt, die Richtung nicht. Aus $F = \\dfrac{\\text{SNR}_\\text{Eingang}}{\\text{SNR}_\\text{Ausgang}} = 2$ folgt, dass das SNR am Ausgang kleiner ist.\n- **um 6 dB geringeres Signal-Rausch-Verhältnis**: 6 dB entsprechen $F = 4$ $(10 \\cdot \\log_{10}(4) \\approx 6\\ \\text{dB})$, nicht $F = 2$.\n- **um 6 dB höheres Signal-Rausch-Verhältnis**: Falscher Betrag und falsche Richtung.\n",
+  "quellen": [
+   {
+    "box": [
+     0.525,
+     0.1183,
+     0.0702,
+     0.0077
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Rauschzahl",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF231": {
+  "geprueft_von": [],
+  "hash": "adade9d24ecb20c1",
+  "md": "**Richtige Antwort: Der LNB schaltet die Polarisation um.**\n\nDer LNB bekommt seine Versorgungsspannung über das Antennenkabel. Im Bild speist das Bias-T die 12 V aus dem Netzteil auf das Kabel zum LNB ein. Über die Höhe dieser Spannung wählt man bei üblichen LNBs die Polarisationsebene: Unterhalb der Schaltschwelle von etwa 15 V empfängt der LNB vertikal, bei 18 V horizontal polarisierte Signale.\n\n## Warum die anderen Antworten falsch sind\n\n- **Der LNB schaltet auf einen anderen Satelliten um**: Bei LNBs für mehrere Satellitenpositionen (Monoblock-LNB) wählt man die Position mit einem eigenen Steuersignal (DiSEqC), nicht mit der Höhe der Versorgungsspannung.\n- **Der LNB wird durch Überspannung beschädigt**: 18 V ist eine der beiden regulären Betriebsspannungen.\n- **Der LNB schaltet den Empfangsbereich um**: Den oberen Frequenzbereich (Highband) wählt man bei einem Universal-LNB mit einem überlagerten 22-kHz-Signal, nicht mit der Spannung.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Rauscharmer Signalumsetzer (LNB)",
+    "url": "https://de.wikipedia.org/wiki/Rauscharmer_Signalumsetzer"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF401": {
+  "geprueft_von": [],
+  "hash": "ded7134a4a3ea028",
+  "md": "**Richtige Antwort: Als Verhältnis der HF-Ausgangsleistung zu der zugeführten Gleichstromleistung.**\n\nDer Wirkungsgrad ist allgemein abgegebene Leistung geteilt durch zugeführte Leistung:\n\n$$\\eta = \\frac{P_\\text{ab}}{P_\\text{zu}}, \\qquad P_\\text{ab} = P_\\text{zu} - P_\\text{V}$$\n\nBeim HF-Verstärker ist die abgegebene Leistung die HF-Ausgangsleistung. Zugeführt wird die Gleichstromleistung aus dem Netzteil. Was fehlt, wird im Verstärker zu Wärme (Verlustleistung $P_\\text{V}$).\n\n## Warum die anderen Antworten falsch sind\n\n- **Verhältnis der Stärke der erwünschten Aussendung zur Stärke der unerwünschten Aussendungen**: Das beschreibt, wie sauber das Sendesignal ist, nicht wie viel Leistung verloren geht.\n- **Verhältnis der HF-Leistung zu der Verlustleistung der Endstufe**: Im Nenner steht beim Wirkungsgrad die *zugeführte* Leistung, also HF-Leistung plus Verlustleistung. Bei $\\eta = 50\\ \\%$ wären HF-Leistung und Verlustleistung gleich groß, das falsche Verhältnis ergäbe 1.\n- **Erhöhung der Ausgangsleistung bezogen auf die Eingangsleistung**: Das ist die Verstärkung (Ausgangs- zu Eingangsleistung des Signals), nicht der Wirkungsgrad.\n",
+  "quellen": [
+   {
+    "box": [
+     0.5234,
+     0.4704,
+     0.0871,
+     0.0145
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Wirkungsgrad",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.1185,
+     0.252,
+     0.1306,
+     0.0103
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Verstärkung/Gewinn",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF420": {
+  "geprueft_von": [],
+  "hash": "9bba1227952ae000",
+  "md": "**Richtige Antwort: Der Drainstrom in beiden Transistoren verringert sich.**\n\n$R_3$ ist Teil eines Spannungsteilers an der Z-Diode: 6,2 V liegen an $R_2$, $R_3$ und $R_6$ in Reihe. Der Schleifer (Anschluss 2) greift eine Teilspannung ab. Sie gelangt über $R_5$ an die Mittelanzapfung von $T_1$ und von dort über beide Wicklungshälften an **beide** Gates. Wird der Schleifer Richtung 3 gedreht, also Richtung Masse, sinkt die Gatespannung. Beim LDMOS-Transistor (n-Kanal-MOSFET, Anreicherungstyp) steuert die Gate-Source-Spannung den Drainstrom: weniger Gatespannung, weniger Drainstrom.\n\n## Lösungsweg\n\nSpannungen an den Enden von $R_3$ (unbelasteter Spannungsteiler, $R_4 = 6{,}8\\ \\text{k}\\Omega$ belastet nur wenig):\n\n$$U_1 = 6{,}2\\ \\text{V} \\cdot \\frac{R_3 + R_6}{R_2 + R_3 + R_6} = 6{,}2\\ \\text{V} \\cdot \\frac{370\\ \\Omega}{640\\ \\Omega} \\approx 3{,}6\\ \\text{V}$$\n\n$$U_3 = 6{,}2\\ \\text{V} \\cdot \\frac{R_6}{R_2 + R_3 + R_6} = 6{,}2\\ \\text{V} \\cdot \\frac{150\\ \\Omega}{640\\ \\Omega} \\approx 1{,}45\\ \\text{V}$$\n\nDie Gatespannung lässt sich also zwischen etwa 1,45 V (Schleifer bei 3) und 3,6 V (Schleifer bei 1) einstellen. Richtung 3 wird sie kleiner.\n\n## Warum die anderen Antworten falsch sind\n\n- **Der Drainstrom in beiden Transistoren erhöht sich**: Das gilt für die Gegenrichtung (Richtung 1), weil dort die Gatespannung steigt.\n- **Der Drainstrom steigt in $K_1$ und sinkt in $K_2$**: Beide Gates hängen über die Wicklung von $T_1$ an derselben Gleichspannung. Der Ruhestrom ändert sich deshalb in beiden Transistoren gleich.\n- **Der Drainstrom sinkt in $K_1$ und steigt in $K_2$**: Aus demselben Grund falsch: Es gibt nur eine gemeinsame Arbeitspunkteinstellung für beide Transistoren.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2164,
+     0.1016,
+     0.0108
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Spannungsteiler",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.21
+   },
+   {
+    "text": "Wikipedia: Metall-Oxid-Halbleiter-Feldeffekttransistor",
+    "url": "https://de.wikipedia.org/wiki/Metall-Oxid-Halbleiter-Feldeffekttransistor"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AF637": {
+  "geprueft_von": [],
+  "hash": "0025885f10fcc333",
+  "md": "**Richtige Antwort: Laufzeit bzw. Verzögerung eines Signals in Sekunden**\n\nLatenz ist ein anderes Wort für Verzögerung: die Zeit zwischen einem Ereignis und dem erwarteten Folgeereignis, z. B. zwischen dem Eintreffen eines Signals am Eingang und seiner Ausgabe nach der digitalen Verarbeitung. Als Zeit wird sie in Sekunden angegeben, in der Praxis meist in Millisekunden.\n\n## Warum die anderen Antworten falsch sind\n\n- **Geschwindigkeit eines Signals in Metern pro Sekunde**: Das ist die Ausbreitungsgeschwindigkeit. Sie bestimmt zwar mit, wie lange ein Signal unterwegs ist, ist aber selbst keine Zeit.\n- **Schwankung der Frequenz eines Signals in Hertz pro Sekunde**: Das wäre eine Frequenzänderung oder -drift, keine Verzögerung.\n- **Schwankung der Amplitude eines Signals in Volt pro Sekunde**: Das wäre eine Spannungsänderung pro Zeit, ebenfalls keine Verzögerung.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Verzögerung (Telekommunikation)",
+    "url": "https://de.wikipedia.org/wiki/Verz%C3%B6gerung_(Telekommunikation)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG116": {
+  "geprueft_von": [],
+  "hash": "84417c3e8652c7b5",
+  "md": "**Richtige Antwort: $l$ beträgt zirka 40 m, $f_\\text{res}$ liegt bei zirka 3,65 MHz.**\n\nDie Traps sind Parallelschwingkreise (Sperrkreise). Bei ihrer Resonanzfrequenz sind sie sehr hochohmig und „schneiden“ die Antenne an dieser Stelle ab. Damit das innere Stück allein als Halbwellendipol für das **höhere** Band (80 m) arbeitet, müssen die Traps auf 80 m abgestimmt sein, und das Stück zwischen ihnen muss eine halbe Wellenlänge für 80 m lang sein. Auf 160 m liegen die Traps unterhalb ihrer Resonanz, wirken als Induktivität und verlängern die Antenne elektrisch. Dann strahlt der ganze Draht.\n\n## Lösungsweg\n\nWellenlänge bei 3,65 MHz:\n\n$$\\lambda \\approx \\frac{300}{f\\,[\\text{MHz}]}\\ \\text{m} = \\frac{300}{3{,}65}\\ \\text{m} \\approx 82\\ \\text{m}$$\n\nLänge des inneren Halbwellendipols:\n\n$$l \\approx \\frac{\\lambda}{2} \\approx 41\\ \\text{m}, \\quad \\text{also zirka 40 m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **$l$ zirka 80 m, $f_\\text{res}$ zirka 3,65 MHz**: Die Trap-Frequenz stimmt, aber 80 m sind eine ganze Wellenlänge auf 80 m $(\\approx 82\\ \\text{m})$. Das innere Stück soll ein Halbwellendipol sein.\n- **$l$ zirka 40 m, $f_\\text{res}$ zirka 1,85 MHz**: Die Länge passt, aber Traps auf 1,85 MHz würden ausgerechnet auf 160 m sperren. Dann hätte die Antenne auf 160 m nur noch das kurze Innenstück, und auf 80 m würden die Traps nichts abtrennen.\n- **$l$ zirka 80 m, $f_\\text{res}$ zirka 1,85 MHz**: 80 m sind etwa die halbe Wellenlänge für 160 m $(300 / 1{,}85 / 2 \\approx 81\\ \\text{m})$. Die Traps würden dann wieder auf 160 m sperren, und für 80 m gäbe es keine passende Halbwelle.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Sperrkreis, Abschnitt Mehrbandantennen",
+    "url": "https://de.wikipedia.org/wiki/Sperrkreis#Mehrbandantennen"
+   },
+   {
+    "text": "Wikipedia: Dipolantenne",
+    "url": "https://de.wikipedia.org/wiki/Dipolantenne"
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.1198,
+     0.2452,
+     0.1,
+     0.012
+    ],
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: Schwingkreis",
+    "w": 0.85,
+    "x": 0.12,
+    "y": 0.25
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG123": {
+  "geprueft_von": [],
+  "hash": "f40ceccc732382f0",
+  "md": "**Richtige Antwort: endgespeiste Multibandantenne**\n\nDas Bild zeigt einen Draht von etwa $\\lambda/2$, der an einem **Ende** gespeist wird. Am Ende eines Halbwellenstrahlers ist die Impedanz sehr hoch (im Kiloohm-Bereich). Deshalb sitzt dort ein Transformator mit $\\ddot{u} = 1:7$. Er setzt die 50 Ω des Kabels auf etwa 2,5 kΩ herauf. Dazu kommen eine Mantelwellensperre und ein kurzes Gegengewicht (mindestens $0{,}05 \\cdot \\lambda$).\n\nMultiband ist die Antenne, weil derselbe Draht auch auf den Vielfachen der Grundfrequenz passt: Ein Draht, der auf 80 m eine halbe Wellenlänge lang ist, ist auf 40 m eine ganze und auf 20 m zwei ganze Wellenlängen lang. Sein Ende bleibt jedes Mal ein Punkt hoher Impedanz, sodass derselbe Transformator passt.\n\n## Lösungsweg\n\nImpedanz auf der Antennenseite des Transformators, aus $\\ddot{u} = \\sqrt{Z_\\text{P} / Z_\\text{S}}$:\n\n$$Z_\\text{S} = \\frac{Z_\\text{P}}{\\ddot{u}^2} = 50\\ \\Omega \\cdot 7^2 = 50\\ \\Omega \\cdot 49 = 2450\\ \\Omega$$\n\n## Warum die anderen Antworten falsch sind\n\n- **Windomantenne**: Eine Windom wird nicht am Ende, sondern außermittig gespeist, etwa bei einem Drittel der Drahtlänge.\n- **W3DZZ**: Die W3DZZ ist ein in der Mitte gespeister Dipol für 80 m und 40 m mit Sperrkreisen (Traps) in beiden Hälften. Im Bild gibt es weder Mittelspeisung noch Traps.\n- **endgespeiste, magnetische Multibandantenne**: Eine Magnetantenne nutzt vor allem die magnetische Komponente des Feldes, z. B. eine Rahmenantenne oder eine kleine Magnetic Loop. Hier strahlt ein gestreckter Draht. Der Transformator mit Kern ist nur ein Anpassglied und strahlt nicht.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Dipolantenne",
+    "url": "https://de.wikipedia.org/wiki/Dipolantenne"
+   },
+   {
+    "box": [
+     0.1202,
+     0.4607,
+     0.1476,
+     0.0117
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Übersetzungsverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.46
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "text": "Wikipedia: W3DZZ-Antenne",
+    "url": "https://de.wikipedia.org/wiki/W3DZZ-Antenne"
+   },
+   {
+    "text": "Wikipedia (englisch): Shortwave broadband antenna, Abschnitt Windom",
+    "url": "https://en.wikipedia.org/wiki/Shortwave_broadband_antenna#Windom_anchor"
+   },
+   {
+    "text": "Wikipedia: Magnetantenne",
+    "url": "https://de.wikipedia.org/wiki/Magnetantenne"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG405": {
+  "geprueft_von": [],
+  "hash": "3d03eecaf4806136",
+  "md": "**Richtige Antwort: ca. 3,2 bis 4**\n\nEin Faltdipol hat die vierfache Impedanz eines gestreckten Halbwellendipols, also etwa 240 bis 300 Ω. An einem 75-Ω-Kabel passt das nicht zusammen, das Stehwellenverhältnis ist entsprechend hoch.\n\n## Lösungsweg\n\n**Schritt 1:** Impedanz des Faltdipols. Ein gestreckter Halbwellendipol hat etwa 60 bis 73 Ω, der Faltdipol das Vierfache:\n\n$$Z_\\text{Falt} \\approx 4 \\cdot 60\\ \\Omega = 240\\ \\Omega \\quad \\text{bis} \\quad 4 \\cdot 73\\ \\Omega \\approx 292\\ \\Omega$$\n\n**Schritt 2:** SWR bei reellem Abschluss mit $R_2 > Z$:\n\n$$s = \\frac{R_2}{Z} = \\frac{240\\ \\Omega}{75\\ \\Omega} = 3{,}2 \\quad \\text{bis} \\quad \\frac{292\\ \\Omega}{75\\ \\Omega} \\approx 3{,}9$$\n\nAlso etwa 3,2 bis 4.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,3**: Das ist der Kehrwert $75\\ \\Omega / 240\\ \\Omega \\approx 0{,}31$. Bei $R_2 > Z$ steht der größere Widerstand im Zähler. Ein SWR ist immer mindestens 1, weil $U_\\text{max}$ nie kleiner als $U_\\text{min}$ ist.\n- **ca. 1,5 bis 2**: Das ergäbe sich an 75 Ω nur mit einer Antennenimpedanz von etwa 112 bis 150 Ω (oder 37 bis 50 Ω). Ein Faltdipol liegt deutlich höher.\n- **5,7**: Dafür bräuchte die Antenne an 75 Ω rund 430 Ω. Das ist mehr als die 240 bis 300 Ω eines Faltdipols.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Dipolantenne",
+    "url": "https://de.wikipedia.org/wiki/Dipolantenne"
+   },
+   {
+    "box": [
+     0.1198,
+     0.3287,
+     0.1319,
+     0.0094
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Stehwellenverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.33
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AG426": {
+  "geprueft_von": [],
+  "hash": "a1c81f541984974a",
+  "md": "**Richtige Antwort: hochohmig für Gleichtaktanteile und niederohmig für Gegentaktanteile.**\n\nDas Nutzsignal auf einem Koaxialkabel ist ein Gegentaktsignal: Im Innenleiter fließt der Strom hin, im Schirm gleich stark zurück. Ihre Magnetfelder heben sich im Ferritkern auf, das Nutzsignal „sieht“ keine Induktivität. Eine Mantelwelle fließt dagegen auf der Außenseite des Schirms, ohne Gegenstrom. Für diesen Gleichtaktstrom wirkt die Wicklung um den Kern als Drossel mit hoher Induktivität und bremst ihn.\n\n## Warum die anderen Antworten falsch sind\n\n- **hochohmig für Oberschwingungen und niederohmig für Grundschwingungen**: Ob die Drossel sperrt, hängt nicht davon ab, ob es eine Grund- oder Oberschwingung ist, sondern davon, ob die Ströme gegensinnig (Gegentakt) oder gleichsinnig (Gleichtakt) fließen.\n- **hochohmig für alle Ströme im Außenleiter und niederohmig für alle Ströme im Innenleiter**: Im Außenleiter fließt auch der Rückstrom des Nutzsignals. Würde die Drossel ihn sperren, käme das Nutzsignal nicht mehr durch.\n- **hochohmig für Wechselströme des Innenleiters und niederohmig für Gleichströme des Außenleiters**: Der HF-Strom im Innenleiter ist das Nutzsignal. Ihn soll die Drossel gerade ungehindert durchlassen.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Drossel (Elektrotechnik), Abschnitt Stromkompensierte Drosseln",
+    "url": "https://de.wikipedia.org/wiki/Drossel_(Elektrotechnik)#Stromkompensierte_Drosseln"
+   },
+   {
+    "text": "Wikipedia: Mantelwelle",
+    "url": "https://de.wikipedia.org/wiki/Mantelwelle"
+   },
+   {
+    "text": "Wikipedia: Mantelwellenfilter",
+    "url": "https://de.wikipedia.org/wiki/Mantelwellenfilter"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH201": {
+  "geprueft_von": [],
+  "hash": "28abba27ad8c180a",
+  "md": "**Richtige Antwort: 40 m-Band**\n\nHamburg und München liegen nur rund 600 km auseinander. Für so eine kurze Strecke muss das Signal recht steil nach oben gehen und an der F-Region zurückkommen. Um die Mittagszeit kommen zwei Grenzen zusammen: Die D-Schicht dämpft tagsüber stark, und zwar umso mehr, je länger die Wellenlänge ist. Und steil einfallende Signale werden nur bis knapp oberhalb der kritischen Frequenz zurückgeworfen. Das 40-m-Band (etwa 7 MHz) liegt zwischen beiden Grenzen.\n\n## Warum die anderen Antworten falsch sind\n\n- **160 m-Band**: Mit etwa 1,8 MHz hat es die längste Wellenlänge der Auswahl und wird tagsüber von der D-Schicht am stärksten gedämpft.\n- **80 m-Band**: Auch bei etwa 3,5 MHz ist die Tagesdämpfung in der D-Schicht noch deutlich stärker als auf 40 m.\n- **15 m-Band**: Etwa 21 MHz sind für diese kurze Strecke zu hoch. Bei 600 km Entfernung und einer Reflexionshöhe von rund 300 km liegt die höchste brauchbare Frequenz nur etwa beim 1,4-Fachen der kritischen Frequenz $\\left(\\sqrt{1 + (600/600)^2} \\approx 1{,}41\\right)$. Für 21 MHz müsste die kritische Frequenz also bei rund 15 MHz liegen. Ist sie niedriger, durchdringt das steil abgestrahlte Signal die Ionosphäre. Nur flacher abgestrahlte Anteile kommen zurück, und die landen weit hinter München (tote Zone).\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   },
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH205": {
+  "geprueft_von": [],
+  "hash": "aa0f1ce8cfbed67a",
+  "md": "**Richtige Antwort: 90 ° liegt die höchste noch zur Erde zurückgeworfene Signalfrequenz bei 12 MHz.**\n\nDie kritische Frequenz $f_\\text{oF2}$ ist genau so festgelegt: die höchste Frequenz, bei der **senkrecht** (also unter 90°) in die Ionosphäre eintretende Strahlung von der F2-Region noch zur Erde zurückgebrochen wird. Höhere Frequenzen gehen bei senkrechtem Einfall durch die Ionosphäre hindurch, tiefere kommen zurück.\n\n## Lösungsweg\n\nDie höchste brauchbare Frequenz hängt vom Erhebungswinkel $\\alpha$ ab:\n\n$$\\text{MUF} \\approx \\frac{f_\\text{c}}{\\sin(\\alpha)}$$\n\nBei 90°: $\\text{MUF} = \\dfrac{12\\ \\text{MHz}}{\\sin 90°} = \\dfrac{12\\ \\text{MHz}}{1} = 12\\ \\text{MHz}$\n\nBei 45°: $\\text{MUF} = \\dfrac{12\\ \\text{MHz}}{\\sin 45°} \\approx \\dfrac{12\\ \\text{MHz}}{0{,}707} \\approx 17\\ \\text{MHz}$\n\n## Warum die anderen Antworten falsch sind\n\n- **90 °, niedrigste Frequenz 12 MHz**: Die kritische Frequenz ist eine *Obergrenze*. Frequenzen unter 12 MHz werden bei senkrechtem Einfall ebenfalls zurückgeworfen.\n- **45 °, höchste Frequenz 12 MHz**: Bei schrägem Einfall liegt die Grenze höher als die kritische Frequenz, bei 45° bei etwa 17 MHz.\n- **45 °, niedrigste Frequenz 12 MHz**: Weder Winkel noch Art der Grenze stimmen. Die Ionosphäre setzt hier eine obere Grenze, und die liegt bei 45° bei etwa 17 MHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.121,
+     0.0835,
+     0.4278,
+     0.0154
+    ],
+    "hilfsmittel_bild": 21,
+    "text": "Hilfsmittel S. 19: Formelzeichen, Konstanten und Tabellen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.1202,
+     0.1137,
+     0.1863,
+     0.0145
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Höchste brauchbare Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   },
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AH214": {
+  "geprueft_von": [],
+  "hash": "a3cce7e4458dcd22",
+  "md": "**Richtige Antwort: 2200 km**\n\nDie größte Sprungweite ergibt sich, wenn das Signal ganz flach (waagerecht) abgestrahlt wird und flach wieder auf der Erde ankommt. Wie weit das reicht, hängt nur von der Höhe der brechenden Schicht ab. Die E-Region liegt in etwa 90 bis 130 km Höhe. Mit rund 100 km kommt man auf gut 2200 km.\n\n## Lösungsweg\n\nVereinfachtes Modell: Die Brechung wird wie eine Spiegelung an einem Punkt in der Höhe $h$ behandelt. Der flach abgestrahlte Strahl berührt die Erdoberfläche (Radius $R \\approx 6371$ km) als Tangente. Im rechtwinkligen Dreieck aus Erdmittelpunkt, Sender und Umkehrpunkt gilt für den Winkel $\\varphi$ am Erdmittelpunkt:\n\n$$\\cos\\varphi = \\frac{R}{R + h} = \\frac{6371\\ \\text{km}}{6371\\ \\text{km} + 100\\ \\text{km}} \\approx 0{,}9845 \\quad\\Rightarrow\\quad \\varphi \\approx 10{,}1° \\approx 0{,}176\\ \\text{rad}$$\n\nDer Sprung reicht vom Sender bis zum Umkehrpunkt und genauso weit wieder zurück zur Erde. Auf der Erdoberfläche ist das der Bogen\n\n$$d = 2 \\cdot R \\cdot \\varphi \\approx 2 \\cdot 6371\\ \\text{km} \\cdot 0{,}176 \\approx 2240\\ \\text{km}$$\n\nWeil die Höhe der E-Region schwankt (bei 90 km sind es etwa 2130 km, bei 110 km etwa 2350 km), ist das Ergebnis nur ein Richtwert. Deshalb gilt hier eine größere Toleranz von 5 %. Die Antwort „etwa 2200 km“ passt.\n\n## Warum die anderen Antworten falsch sind\n\n- **1100 km**: Das ist nur die halbe Sprungweite, also der Weg bis unter den Umkehrpunkt. Hier fehlt der Faktor 2: Das Signal muss auch wieder herunterkommen.\n- **4500 km**: So weit kommt ein Sprung erst an der viel höheren F-Region (200 bis 400 km). Mit 400 km Höhe ergeben sich etwa 4400 km.\n- **9000 km**: Das schafft kein einzelner Sprung, auch nicht an der F-Region. Solche Entfernungen erfordern mehrere Sprünge.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Ionosphäre, Abschnitte E-Schicht und F-Schicht",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   },
+   {
+    "text": "Wikipedia: Erdradius",
+    "url": "https://de.wikipedia.org/wiki/Erdradius"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AH305": {
+  "geprueft_von": [],
+  "hash": "c3d0f2bbd926f47d",
+  "md": "**Richtige Antwort: Reflexion von Ultrakurzwellen an polaren Nordlichtern (Reflexion an polaren Ionisationserscheinungen).**\n\nPolarlichter entstehen, wenn energiereiche Teilchen des Sonnenwinds in die hohe Atmosphäre eindringen. Dabei wird die Luft dort stark ionisiert. An diesen ionisierten Bereichen werden auch Funkwellen oberhalb der Kurzwelle teilweise reflektiert. Funkamateure nutzen das, um auf 2 m weiter zu kommen als sonst, z. B. nach Schottland. Typisch ist ein rauer, verbrummter Klang. Deshalb arbeitet man bei Aurora oft in Telegrafie (CW).\n\n## Warum die anderen Antworten falsch sind\n\n- **Beugung von Ultrakurzwellen an Lichtquellen der Polarregion**: Nicht das Licht wirkt auf die Funkwellen, sondern die Ionisation. Und der Mechanismus ist Reflexion, nicht Beugung.\n- **Verstärkung der polaren Nordlichter mittels Ultrakurzwellen**: Die Funkwellen beeinflussen das Polarlicht nicht. Es ist umgekehrt: Das Polarlicht beeinflusst die Funkwellen.\n- **Reflexion von verbrummten Ultrakurzwellen am Polarkreis**: Der Brummton ist eine *Folge* der Reflexion am Polarlicht, nicht ihre Ursache. Der Polarkreis ist eine gedachte Linie auf der Landkarte und reflektiert nichts.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Polarlicht",
+    "url": "https://de.wikipedia.org/wiki/Polarlicht"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AI303": {
+  "geprueft_von": [],
+  "hash": "05e436834ec92b65",
+  "md": "**Richtige Antwort: 50 % des Spitzenwertes gemessen.**\n\nDie Pulsbreite ist die Zeit zwischen der ansteigenden und der abfallenden Flanke, gemessen dort, wo der Puls die Hälfte seines Spitzenwertes erreicht („Breite bei halber Höhe“, englisch „pulse width at 50 %“).\n\n## Warum die anderen Antworten falsch sind\n\n- **90 % des Spitzenwertes**: 10 % und 90 % sind die Bezugspunkte für die *Anstiegs- und Abfallzeit*, nicht für die Pulsbreite. Bei 90 % gemessen würde der Puls zu schmal.\n- **70 % des Spitzenwertes**: Etwa 71 % der Spannung entsprechen −3 dB. Diesen Punkt nutzt man z. B. für die Grenzfrequenz von Filtern, nicht für die Pulsbreite.\n- **10 % des Spitzenwertes**: Auch 10 % ist ein Bezugspunkt der Anstiegs- und Abfallzeit. Bei 10 % gemessen würde der Puls zu breit.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia (englisch): Full width at half maximum",
+    "url": "https://en.wikipedia.org/wiki/Full_width_at_half_maximum"
+   },
+   {
+    "text": "Wikipedia: Anstiegs- und Abfallzeit",
+    "url": "https://de.wikipedia.org/wiki/Anstiegs-_und_Abfallzeit"
+   },
+   {
+    "box": [
+     0.5754,
+     0.1143,
+     0.2758,
+     0.01
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Pegeltabelle",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.1202,
+     0.1172,
+     0.169,
+     0.0125
+    ],
+    "hilfsmittel_bild": 16,
+    "text": "Hilfsmittel S. 14: RC-Tiefpass / RC-Hochpass",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AI403": {
+  "geprueft_von": [],
+  "hash": "2d06f5a091af0935",
+  "md": "**Richtige Antwort: 3**\n\nBei einem reellen Abschlusswiderstand ist das Stehwellenverhältnis einfach das Verhältnis aus dem größeren und dem kleineren Widerstand. Ein 150-Ω-Widerstand an einem 50-Ω-System ergibt also $s = 3$.\n\n## Lösungsweg\n\n**Schritt 1:** Der Lastwiderstand ist größer als der Wellenwiderstand $(R_2 > Z)$, also gilt:\n\n$$s = \\frac{R_2}{Z} = \\frac{150\\ \\Omega}{50\\ \\Omega} = 3$$\n\n**Probe** über den Reflexionsfaktor:\n\n$$|r| = \\frac{R_2 - Z}{R_2 + Z} = \\frac{150\\ \\Omega - 50\\ \\Omega}{150\\ \\Omega + 50\\ \\Omega} = 0{,}5 \\qquad s = \\frac{1 + |r|}{1 - |r|} = \\frac{1{,}5}{0{,}5} = 3$$\n\n## Warum die anderen Antworten falsch sind\n\nDas Messgerät soll gerade prüfen, ob es bei bekannter Last richtig anzeigt. Zeigt es einen anderen Wert, misst es falsch. Zu den falschen Werten würden andere Lastwiderstände gehören:\n\n- **2**: Das wäre das SWR bei einem 100-Ω-Abschluss $(100\\ \\Omega / 50\\ \\Omega)$.\n- **2,5**: Das wäre das SWR bei einem 125-Ω-Abschluss $(125\\ \\Omega / 50\\ \\Omega)$.\n- **3,33**: Das wäre das SWR bei etwa 167 Ω $(166{,}7\\ \\Omega / 50\\ \\Omega)$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.3287,
+     0.1319,
+     0.0094
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Stehwellenverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.33
+   },
+   {
+    "box": [
+     0.1202,
+     0.4718,
+     0.1032,
+     0.0077
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Reflexionsfaktor",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.47
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AI502": {
+  "geprueft_von": [],
+  "hash": "09cbe8c0e5aae5f9",
+  "md": "**Richtige Antwort: Die Sendefrequenz eines CW-Senders**\n\nEin Frequenzzähler zählt die Schwingungen eines Signals während einer festen Zeit (der Torzeit) und zeigt eine einzige Zahl an: die mittlere Frequenz in dieser Zeit. Das passt genau zu einem CW-Sender, denn bei gedrückter Taste sendet er einen unmodulierten Träger mit fester Frequenz. Das Dämpfungsglied setzt die Sendeleistung auf einen Pegel herab, den der Zählereingang verträgt.\n\n## Warum die anderen Antworten falsch sind\n\n- **Den Frequenzhub eines FM-Senders**: Bei FM ändert sich die Frequenz ständig im Takt der Modulation. Der Zähler bildet aber einen Mittelwert über die Torzeit und erkennt diese Änderungen nicht. Er zeigt ungefähr die Trägerfrequenz an, nicht den Hub.\n- **Den Modulationsindex eines FM-Senders**: Der Modulationsindex ist  = \\Delta f_\\text{T} / f_\\text{mod}$. Er hängt vom Frequenzhub ab, und den kann der Zähler nicht messen (siehe oben).\n- **Die Ausdehnung des Seitenbandes eines SSB-Senders**: Die Breite eines Seitenbandes ist ein Frequenz*bereich*. Ein Zähler zeigt nur eine einzelne Frequenz an. Für die Bandbreite braucht man z. B. einen Spektrumanalysator.\n",
+  "quellen": [
+   {
+    "text": "Frequenzzähler (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Frequenzz%C3%A4hler"
+   },
+   {
+    "box": [
+     0.1202,
+     0.7323,
+     0.1129,
+     0.008
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Modulationsindex",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.73
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AI504": {
+  "geprueft_von": [],
+  "hash": "8358045ccac6864d",
+  "md": "**Richtige Antwort: der Hauptoszillator temperaturstabilisiert wird.**\n\nDer Zähler zählt die Schwingungen während der Torzeit. Diese Torzeit wird von einem Quarzoszillator erzeugt, der Zeitbasis (Hauptoszillator). Geht diese „Uhr“ falsch, ist jede Messung um denselben Anteil falsch. Die Genauigkeit des Zählers hängt deshalb vor allem an der Genauigkeit der Zeitbasis. Die Frequenz eines Quarzes ist leicht temperaturabhängig. Hält man ihn auf konstanter Temperatur (Quarzofen, OCXO), wird die Zeitbasis und damit die Messung genauer.\n\n## Warum die anderen Antworten falsch sind\n\n- **ein Vorteiler mit höherem Teilverhältnis benutzt wird.**: Ein Vorteiler teilt die Eingangsfrequenz herunter, bevor gezählt wird. Je stärker er teilt, desto weniger Impulse werden in der Torzeit gezählt. Die Anzeige wird gröber, nicht genauer.\n- **die Messdauer möglichst kurz gehalten wird.**: Umgekehrt. Bei kurzer Torzeit werden weniger Schwingungen gezählt, und der unvermeidliche Zählfehler von ±1 Schwingung fällt stärker ins Gewicht. Je höher der Zählerstand, desto genauer die Messung.\n- **das Eingangssignal gleichgerichtet wird.**: Gleichrichten ändert nichts an der Zeitbasis und macht die Messung nicht genauer. Ein Zweiweggleichrichter würde die Frequenz sogar verdoppeln.\n",
+  "quellen": [
+   {
+    "text": "Frequenzzähler (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Frequenzz%C3%A4hler"
+   },
+   {
+    "text": "Quarzoszillator (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Quarzoszillator"
+   },
+   {
+    "box": [
+     0.121,
+     0.0835,
+     0.4278,
+     0.0154
+    ],
+    "hilfsmittel_bild": 21,
+    "text": "Hilfsmittel S. 19: Formelzeichen, Konstanten und Tabellen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AI505": {
+  "geprueft_von": [],
+  "hash": "2cb427cdf0febb71",
+  "md": "**Richtige Antwort: die Auflösung.**\n\nEin Frequenzzähler zählt die Schwingungen während der Torzeit. Bei 1 s Torzeit entspricht ein gezählter Impuls 1 Hz, die Anzeige springt also in 1-Hz-Schritten. Bei 10 s Torzeit werden zehnmal so viele Schwingungen gezählt, ein Impuls entspricht dann 0,1 Hz. Die Anzeige bekommt eine Stelle mehr: Die Auflösung steigt. Dafür dauert jede Messung zehnmal so lange.\n\n## Warum die anderen Antworten falsch sind\n\n- **die Langzeitstabilität.**: Die Langzeitstabilität ist eine Eigenschaft des Quarzoszillators in der Zeitbasis. Sie ändert sich nicht, wenn man die Torzeit umschaltet.\n- **die Stabilität.**: Auch die Stabilität hängt am Oszillator der Zeitbasis, nicht an der eingestellten Torzeit.\n- **die Empfindlichkeit.**: Wie schwache Signale der Zähler noch erfasst, bestimmt seine Eingangsstufe (Verstärker und Trigger). Die Torzeit hat damit nichts zu tun.\n",
+  "quellen": [
+   {
+    "text": "Frequenzzähler (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Frequenzz%C3%A4hler"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AI611": {
+  "geprueft_von": [],
+  "hash": "3cd44c37fd44fbc6",
+  "md": "**Richtige Antwort: 9,7 W**\n\nDie Schaltung ist ein Leistungsmesskopf: Ein Abschlusswiderstand von etwa 50 Ω, ein Spannungsteiler 1:2 und ein Spitzenwertgleichrichter. Der Kondensator lädt sich auf den Spitzenwert der Wechselspannung auf, abzüglich der Durchlassspannung der Diode. Aus der gemessenen Gleichspannung rechnet man zurück auf die Spitzenspannung am Eingang, dann auf den Effektivwert und daraus auf die Leistung.\n\n## Lösungsweg\n\n**Schritt 1:** Spitzenspannung am Mittelpunkt des Spannungsteilers. Die Diode „verschluckt“ 0,7 V:\n\n$$\\hat{U}_\\text{M} = 14{,}9\\ \\text{V} + 0{,}7\\ \\text{V} = 15{,}6\\ \\text{V}$$\n\n**Schritt 2:** Der Spannungsteiler aus zwei gleichen 330-Ω-Widerständen halbiert die Spannung. Am Eingang liegt also die doppelte Spannung:\n\n$$\\hat{U}_\\text{E} = 2 \\cdot 15{,}6\\ \\text{V} = 31{,}2\\ \\text{V}$$\n\n**Schritt 3:** Gesamtwiderstand am Eingang: $R_1$ parallel zum Spannungsteiler $(330\\ \\Omega + 330\\ \\Omega = 660\\ \\Omega)$:\n\n$$R = \\frac{54{,}1\\ \\Omega \\cdot 660\\ \\Omega}{54{,}1\\ \\Omega + 660\\ \\Omega} \\approx 50\\ \\Omega$$\n\n**Schritt 4:** Effektivwert und Leistung:\n\n$$U_\\text{eff} = \\frac{\\hat{U}_\\text{E}}{\\sqrt{2}} \\approx 22{,}06\\ \\text{V} \\qquad P = \\frac{U_\\text{eff}^2}{R} = \\frac{\\hat{U}_\\text{E}^2}{2 \\cdot R} = \\frac{(31{,}2\\ \\text{V})^2}{2 \\cdot 50\\ \\Omega} \\approx 9{,}7\\ \\text{W}$$\n\nDie Belastung durch Diode, Kondensator und 10-kΩ-Widerstand ist dabei vernachlässigt.\n\n## Warum die anderen Antworten falsch sind\n\n- **19,4 W**: Hier wurde mit dem Spitzenwert statt mit dem Effektivwert gerechnet: $(31{,}2\\ \\text{V})^2 / 50\\ \\Omega$. Das ist doppelt so viel wie richtig.\n- **4,9 W**: Zwei Fehler: Der Spannungsteiler wurde übersehen (nur 15,6 V) und zusätzlich mit dem Spitzenwert gerechnet: $(15{,}6\\ \\text{V})^2 / 50\\ \\Omega$.\n- **37,8 W**: Dafür bräuchte man am 50-Ω-Eingang eine Spitzenspannung von etwa 61,5 V $(\\sqrt{2 \\cdot 37{,}8\\ \\text{W} \\cdot 50\\ \\Omega})$. Aus den Messwerten ergeben sich aber nur 31,2 V.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.2164,
+     0.1016,
+     0.0108
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Spannungsteiler",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.21
+   },
+   {
+    "box": [
+     0.5234,
+     0.0912,
+     0.2081,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Widerstände in Parallelschaltung",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.1202,
+     0.6163,
+     0.1677,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Effektiv- und Spitzenwerte",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.61
+   },
+   {
+    "box": [
+     0.1202,
+     0.4139,
+     0.0528,
+     0.0103
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Leistung",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.41
+   },
+   {
+    "text": "Spitzenwertgleichrichter (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Spitzenwertgleichrichter"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_AJ101": {
+  "geprueft_von": [],
+  "hash": "59318d7e1c853f43",
+  "md": "**Richtige Antwort: auf das für eine zufriedenstellende Kommunikation erforderliche Minimum eingestellt werden.**\n\nJe stärker ein Signal ist, desto weiter reicht es und desto eher stört es andere Stationen, auch auf Nachbarfrequenzen. Wer nur so viel Leistung verwendet, wie für eine sichere Verbindung nötig ist, hält diese Störungen klein. Das empfiehlt auch der IARU-Leitfaden zur Betriebstechnik („as little power as necessary“).\n\n## Warum die anderen Antworten falsch sind\n\n- **auf den maximal zulässigen Pegel eingestellt werden.**: Die Höchstleistung ist eine Obergrenze, kein Richtwert. Volle Leistung vergrößert die Reichweite des Signals und damit die Gefahr, andere zu stören.\n- **auf die für eine zufriedenstellende Kommunikation erforderlichen 750 W eingestellt werden.**: 750 W PEP ist die höchste zulässige Leistung für Klasse A auf vielen Bändern, kein „erforderlicher“ Wert. Für die meisten Verbindungen genügt viel weniger.\n- **die Hälfte des maximal zulässigen Pegels betragen.**: Ein fester Bruchteil der Höchstleistung hat nichts mit der Verbindung zu tun. Oft reicht noch weniger, manchmal braucht man mehr.\n",
+  "quellen": [
+   {
+    "text": "IARU, Ethics and Operating Procedures for the Radio Amateur, 3. Ausgabe, S. 40",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/01/Eth-operating-IARU-ENGLISH-version3-2010-amended-2021.pdf#page=40"
+   },
+   {
+    "box": [
+     0.4452,
+     0.0334,
+     0.1722,
+     0.0094
+    ],
+    "hilfsmittel_bild": 4,
+    "text": "Hilfsmittel S. 2: Tabellarische Übersicht",
+    "w": 0.3,
+    "x": 0.45,
+    "y": 0.03
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AJ103": {
+  "geprueft_von": [],
+  "hash": "c3aaa29753c94d9c",
+  "md": "**Richtige Antwort: in einem geerdeten Metallgehäuse untergebracht wird.**\n\nEine Abschirmung hält elektrische und magnetische Felder von einer Schaltung fern. Umgekehrt schützt sie auch die Umgebung vor den Feldern, die die Schaltung selbst abstrahlt. Bei einem digitalen Empfänger hilft beides: Störfelder von außen kommen nicht mehr an die Leiterplatte heran, und Störungen der Digitalschaltung erreichen die Antenne nicht mehr so leicht. Dafür braucht man ein leitfähiges Material, das mit Erde bzw. dem Bezugspotential verbunden ist, also ein geerdetes Metallgehäuse.\n\nDahinter stehen die beiden Grundanforderungen der EMV aus § 4 EMVG: Ein Gerät darf andere nicht unzulässig stören (Nr. 1) und muss selbst ausreichend störfest sein (Nr. 2).\n\n## Warum die anderen Antworten falsch sind\n\n- **in Epoxydharz eingegossen wird.**: Epoxydharz ist ein Isolator. Es schützt mechanisch und gegen Feuchtigkeit, schirmt aber keine Felder ab.\n- **über kunststoffisolierte Leitungen angeschlossen wird.**: Die Isolierung schützt vor Berührung und Kurzschluss. Gegen Störfelder hilft sie nicht, dafür bräuchte man abgeschirmte Leitungen.\n- **in einem Kunststoffgehäuse untergebracht wird.**: Kunststoff leitet nicht und schirmt daher nicht ab (außer er ist leitfähig beschichtet).\n",
+  "quellen": [
+   {
+    "text": "Abschirmung (Elektrotechnik) (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Abschirmung_(Elektrotechnik)"
+   },
+   {
+    "text": "§ 4 EMVG",
+    "url": "https://www.gesetze-im-internet.de/emvg_2016/__4.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AJ216": {
+  "geprueft_von": [],
+  "hash": "00f5a05488be902c",
+  "md": "**Richtige Antwort: sollte jede Stufe gut abgeschirmt sein.**\n\nEigenschwingungen entstehen, wenn ein Teil des verstärkten Signals unbeabsichtigt zurück an einen Eingang gelangt (Mitkopplung). Eine typische Ursache ist eine unzureichende Abschirmung zwischen Ein- und Ausgang. Schirmt man jede Stufe einzeln ab, können die Stufen sich nicht mehr gegenseitig über ihre Felder beeinflussen.\n\n## Warum die anderen Antworten falsch sind\n\n- **sollten die Abschirmungen der einzelnen Stufen nicht miteinander verbunden werden.**: Eine Abschirmung wirkt, wenn sie mit dem gemeinsamen Bezugspotential (Masse) verbunden ist. Getrennte, „schwebende“ Abschirmungen schirmen schlechter ab.\n- **sollten die Betriebsspannungen den einzelnen Stufen mit koaxialen oder verdrillten Leitungen zugeführt werden.**: Über die gemeinsame Betriebsspannung kann HF von Stufe zu Stufe gelangen, egal wie die Leitung verlegt ist. Üblich ist, die Versorgungsleitung über einen Durchführungskondensator in die abgeschirmte Stufe zu führen. Er lässt die Gleichspannung durch und blockiert die Hochfrequenz.\n- **sollte die vollständige Schaltung in einem einzelnen Metallgehäuse untergebracht sein.**: Ein gemeinsames Gehäuse schirmt nach außen ab. Innen können sich die Stufen aber weiter gegenseitig beeinflussen, und genau das führt zu Eigenschwingungen.\n",
+  "quellen": [
+   {
+    "text": "Rückkopplung (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/R%C3%BCckkopplung"
+   },
+   {
+    "text": "Abschirmung (Elektrotechnik) (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Abschirmung_(Elektrotechnik)"
+   },
+   {
+    "text": "Durchführungskondensator (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Durchf%C3%BChrungskondensator"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AJ223": {
+  "geprueft_von": [],
+  "hash": "d8942eed169c9913",
+  "md": "**Richtige Antwort: AM**\n\nWie groß die HF-Spannung am Ausgang einer Endstufe werden kann, hängt von ihrer Betriebsspannung ab. Schwankt die Betriebsspannung im Takt eines NF-Signals, schwankt auch die Amplitude (die Hüllkurve) des Sendesignals im selben Takt. Genau das ist Amplitudenmodulation. Klassische AM-Sender nutzen diesen Effekt sogar absichtlich: Dort wird der Betriebsspannung (Anodenspannung) der Endröhre das NF-Signal überlagert.\n\n## Warum die anderen Antworten falsch sind\n\n- **FM**: Bei FM ändert sich die Frequenz. Die Endstufe erzeugt die Frequenz aber nicht selbst, sie verstärkt nur das Signal, das ihr zugeführt wird. Eine schwankende Betriebsspannung verändert deshalb vor allem, wie stark sie verstärkt, also die Amplitude.\n- **NBFM**: Schmalband-FM ist eine Form der Frequenzmodulation, also aus demselben Grund falsch.\n- **SSB**: SSB ist eine Sonderform der AM, bei der der Träger und ein Seitenband unterdrückt sind. Eine überlagerte NF auf der Betriebsspannung unterdrückt aber weder den Träger noch ein Seitenband. Es entsteht gewöhnliche AM mit Träger und beiden Seitenbändern (Bandbreite $B = 2 \\cdot f_\\text{mod\\,max}$).\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.5117,
+     0.106,
+     0.01
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: Modulationsgrad",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.51
+   },
+   {
+    "box": [
+     0.1202,
+     0.6117,
+     0.0673,
+     0.0077
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: AM-Bandbreite",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.61
+   },
+   {
+    "text": "Amplitudenmodulation (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Amplitudenmodulation"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_AJ224": {
+  "geprueft_von": [],
+  "hash": "7f1951f77949a1c9",
+  "md": "**Richtige Antwort: 0,25 µW überschreitet, sollte sie um mindestens 40 dB gegenüber der maximalen PEP des Senders gedämpft werden.**\n\nNach § 16 Abs. 4 AFuV sind unerwünschte Aussendungen auf das geringstmögliche Maß zu beschränken. Die Richtwerte dazu hat die Bundesnetzagentur in der Verfügung 33/2007 veröffentlicht. Für 1,7 MHz bis 35 MHz gilt: mindestens 40 dB Dämpfung gegenüber der maximalen PEP des Senders oder alternativ höchstens 0,25 µW (−36 dBm). Zulässig ist jeweils der höhere der beiden Werte. Liegt eine unerwünschte Aussendung also unter 0,25 µW, ist sie in Ordnung. Liegt sie darüber, muss sie mindestens 40 dB unter der PEP liegen.\n\nDie Richtwerte gelten für Funkanlagen, die nicht unter das Funkanlagengesetz fallen, also vor allem für selbst gebaute oder umgebaute Geräte.\n\n## Warum die anderen Antworten falsch sind\n\n- **0,25 µW überschreitet, sollte sie um mindestens 60 dB …**: 60 dB gelten in den Bereichen 0,15–1,7 MHz und 50–1000 MHz, nicht zwischen 1,7 und 35 MHz.\n- **1 µW überschreitet, sollte sie um mindestens 60 dB …**: 1 µW ist der Alternativwert oberhalb von 1000 MHz. Dort beträgt die Dämpfung 50 dB, nicht 60 dB.\n- **1 µW überschreitet, sollte sie um mindestens 50 dB …**: Das ist der Richtwert für den Bereich oberhalb von 1000 MHz bis 40 GHz.\n",
+  "quellen": [
+   {
+    "text": "§ 16 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__16.html"
+   },
+   {
+    "text": "BNetzA Vfg. 33/2007, Richtwerte für unerwünschte Aussendungen",
+    "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/Amateurfunk/DL_Vfg_AFu/Vfg33_2007.pdf?__blob=publicationFile&v=2#page=1"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_BC217": {
+  "geprueft_von": [],
+  "hash": "1fe5d9a16b1c005e",
+  "md": "**Richtige Antwort: Repeater.**\n\nLaut IARU-Bandplan für das 2-m-Band ist der Bereich 145,575–145,7935 MHz ausschließlich für die Ausgaben von Relaisfunkstellen vorgesehen („Repeater output exclusive“). 145,600 MHz liegt in diesem Bereich. Eine Direktverbindung dort würde den Relaisbetrieb stören. FM-Sprechfunk ist auch im Bereich 145,206–145,5625 MHz vorgesehen, dort liegt der FM-Anruf auf 145,500 MHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **Weltraumkommunikation.**: Dafür sind 145,194–145,206 MHz und 145,794–145,806 MHz vorgesehen, ab 145,806 MHz folgt der Satellitenbereich. 145,600 MHz gehört nicht dazu.\n- **Morsetelegrafie und schmalbandige digitale Übertragungsverfahren.**: Diese Bereiche liegen am unteren Bandende, ab 144,025 MHz.\n- **Baken.**: Der Bakenbereich liegt bei 144,400–144,490 MHz, ebenfalls weit weg von 145,600 MHz.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.1979,
+     0.0165
+    ],
+    "hilfsmittel_bild": 11,
+    "text": "Hilfsmittel S. 9: IARU Bandplan 2m",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BE108": {
+  "geprueft_von": [],
+  "hash": "921ea1a97e715ae6",
+  "md": "**Richtige Antwort: Ich bleibe auf der Frequenz und tätige ein QSO mit der neu rufenden Station.**\n\nDie Verbindung mit der CQ rufenden Station ist beendet. Die neue Station hat Sie auf genau dieser Frequenz gerufen und hört dort. Am einfachsten und üblich ist es, ihr dort zu antworten. Eine Frequenz gehört niemandem: Laut IARU Region 1 hat kein Funkamateur und keine Runde ein Exklusivrecht auf eine bestimmte Frequenz, außer bei Notfunkverkehr.\n\n## Warum die anderen Antworten falsch sind\n\n- **Ich verständige mich mit der neuen Gegenstation auf eine andere Frequenz und führe dort das QSO weiter.**: Ein Frequenzwechsel ist nicht nötig. Er kostet Zeit, und man riskiert, die Gegenstation dabei zu verlieren.\n- **Ich gehe etwa 1 kHz neben die bisherige Frequenz und rufe dort die anrufende Station.**: Die Gegenstation hört auf der bisherigen Frequenz und findet Sie 1 kHz daneben womöglich nicht. Außerdem stören Sie so leicht Verbindungen auf der Nachbarfrequenz.\n- **Ich reagiere nicht auf den Anruf, weil die Frequenz der Station gehört, die CQ gerufen hat.**: Frequenzen gehören niemandem. Einen Anruf einfach zu ignorieren, ist außerdem unhöflich.\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1, HF Manager's Handbook, Nr. 5.28",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2019/08/hf_managers_handbook_v9.pdf#page=88"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BE116": {
+  "geprueft_von": [],
+  "hash": "1639b12537b5bacd",
+  "md": "**Richtige Antwort: sucht Verbindungen mit Stationen, die am Fieldday-Contest teilnehmen.**\n\nDer Anruf besteht aus drei Teilen:\n\n- **CQ FD**: So ruft man im Fieldday-Contest in Telegrafie (in SSB: „CQ Fieldday“).\n- **DD4UQ/P**: Das Rufzeichen mit dem Zusatz „/p“ für eine tragbare oder vorübergehend ortsfest betriebene Station, wie sie beim Fieldday üblich ist.\n- **TEST**: Das Wort am Ende eines CQ-Rufs zeigt in Telegrafie an, dass die Station an einem Contest teilnimmt.\n\n## Warum die anderen Antworten falsch sind\n\n- **sucht Verbindungen mit Stationen aus dem Raum Fulda.**: „FD“ steht hier für Fieldday, nicht für einen Ort.\n- **führt Testaussendungen im Full-Duplex-Betrieb durch.**: „TEST“ am Ende eines CQ-Rufs kennzeichnet einen Contest-Anruf, keine Testaussendung. „FD“ bedeutet nicht Full-Duplex.\n- **führt Testaussendungen des Fernmeldedienstes durch.**: DD4UQ ist ein Amateurfunkrufzeichen, und der Ruf ist ein gewöhnlicher Contest-Anruf.\n",
+  "quellen": [
+   {
+    "text": "DARC, Ausschreibung IARU-Region-1-Fieldday",
+    "url": "https://www.darc.de/der-club/referate/conteste/iaru-region-1-fieldday/regeln/"
+   },
+   {
+    "text": "IARU, Ethics and Operating Procedures for the Radio Amateur, 3. Ausgabe, S. 29",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/01/Eth-operating-IARU-ENGLISH-version3-2010-amended-2021.pdf#page=29"
+   },
+   {
+    "box": [
+     0.1653,
+     0.0579,
+     0.3726,
+     0.0111
+    ],
+    "hilfsmittel_bild": 10,
+    "text": "Hilfsmittel S. 8: International gebräuchliche Rufzeichenzusätze",
+    "w": 0.75,
+    "x": 0.16,
+    "y": 0.06
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BE117": {
+  "geprueft_von": [],
+  "hash": "53c6d7f956e94b54",
+  "md": "**Richtige Antwort: genauso schnell oder langsamer als der Anruf.**\n\nWer CQ ruft, gibt in dem Tempo, in dem er auch selbst sicher mitlesen kann. Der IARU-Leitfaden empfiehlt deshalb: CQ in dem Tempo rufen, in dem man beantwortet werden möchte, und beim Antworten nie schneller geben als die gerufene Station. So kann die Gegenstation Ihren Anruf sicher aufnehmen.\n\n## Warum die anderen Antworten falsch sind\n\n- **mit meiner gewohnten Geschwindigkeit.**: Ist Ihr gewohntes Tempo höher als das des Anrufers, kann er Sie womöglich nicht mitlesen.\n- **mit einem Gebetempo von maximal 60 CPM.**: Eine solche feste Obergrenze gibt es nicht. Entscheidend ist das Tempo des Anrufers.\n- **mit dem höchsten Tempo, das ich fehlerfrei geben kann.**: Fehlerfrei geben heißt nicht, dass die Gegenstation so schnell mitlesen kann. Maßgeblich ist ihr Tempo, nicht Ihres.\n",
+  "quellen": [
+   {
+    "text": "IARU, Ethics and Operating Procedures for the Radio Amateur, 3. Ausgabe, S. 26",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/01/Eth-operating-IARU-ENGLISH-version3-2010-amended-2021.pdf#page=26"
+   },
+   {
+    "text": "IARU, Ethics and Operating Procedures for the Radio Amateur, 3. Ausgabe, S. 21",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/01/Eth-operating-IARU-ENGLISH-version3-2010-amended-2021.pdf#page=21"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BE411": {
+  "geprueft_von": [],
+  "hash": "818648b44f0469bb",
+  "md": "**Richtige Antwort: Senderichtung von der Erde zum Satelliten**\n\nIn der Satellitenkommunikation bezeichnet „Uplink“ (englisch: Verbindung nach oben) die Richtung von der Erdstation zum Satelliten. Der Satellit empfängt die Uplinkfrequenz und setzt sie auf eine andere Frequenz um, mit der er zur Erde zurücksendet: den Downlink.\n\n## Warum die anderen Antworten falsch sind\n\n- **Senderichtung vom Satelliten zur Erde**: Das ist der Downlink, das Gegenstück zum Uplink.\n- **Horizontaler Winkel der Antenne**: Uplink ist eine Senderichtung, kein Winkel. Den Winkel braucht man zum Ausrichten der Antenne, er hat mit dem Begriff nichts zu tun.\n- **Vertikaler Winkel der Antenne**: Ebenfalls ein Winkel zum Ausrichten der Antenne, keine Senderichtung.\n",
+  "quellen": [
+   {
+    "text": "Uplink (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Uplink"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BF107": {
+  "geprueft_von": [],
+  "hash": "a8a385e657e1d062",
+  "md": "**Richtige Antwort: Ich bleibe erreichbar und gebe Informationen weiter, bis Hilfe eingetroffen ist.**\n\nMit dem ersten Anruf bei Polizei oder Rettungsleitstelle ist die Hilfe noch nicht abgeschlossen. Oft gibt es Rückfragen oder neue Informationen von der Station in Not. Deshalb gilt: die Frequenz nicht verlassen, bevor feststeht, dass jemand anderes hilft oder der Notverkehr beendet ist. Das Ende bestimmt die Station, die den Notruf abgesetzt hat.\n\n## Warum die anderen Antworten falsch sind\n\n- **Ich rufe regelmäßig die Polizei oder Rettungsleitstelle an und erkundige mich nach dem Stand.**: Solche Anrufe blockieren die Leitstelle, die mit dem Einsatz beschäftigt ist. Sinnvoll ist, erreichbar zu bleiben und neue Informationen weiterzugeben.\n- **Ich schalte mein Funkgerät ab, da ich meiner Pflicht nachgekommen bin.**: Dann ist die Verbindung zur Station in Not abgerissen. Rückfragen der Helfer und neue Meldungen kommen nicht mehr an.\n- **Ich informiere die Medien, damit über den Rettungseinsatz live berichtet werden kann.**: Das hilft niemandem in Not und kann den Einsatz stören.\n",
+  "quellen": [
+   {
+    "text": "DARC Distrikt Schwaben, Notfunk: Verhalten beim Empfang eines Notrufs",
+    "url": "https://www.darc.de/der-club/distrikte/t/notfunk/"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BF109": {
+  "geprueft_von": [],
+  "hash": "1976a6ad3f4eb63f",
+  "md": "**Richtige Antwort: in der ITU-Region 1 dem Notfunkverkehr dienen und für diesen freigehalten werden.**\n\nIm KW-Bandplan der IARU Region 1 sind diese Frequenzen als „Emergency Centre of Activity“ eingetragen: 3760 und 7110 kHz für die Region 1, 14300, 18160 und 21360 kHz weltweit. Hier soll sich Notfunkverkehr sammeln, damit Stationen in Not und Helfer wissen, wo sie einander finden. Damit das klappt, halten andere Stationen diese Frequenzen frei.\n\n## Warum die anderen Antworten falsch sind\n\n- **permanent abgehört werden, sofern das Funkgerät über einen 2. VFO verfügt.**: Eine solche Pflicht gibt es nicht. Ein zweiter VFO hat damit nichts zu tun.\n- **exklusiv der Nutzung durch Rettungsdienste dienen und nicht durch Funkamateure genutzt werden.**: Es sind Frequenzen des Amateurfunks, festgelegt im Bandplan der IARU. Notfunk wird hier von Funkamateuren abgewickelt.\n- **erst nach vorheriger Ankündigung durch die IARU verwendet werden.**: Ein Notfall kündigt sich nicht an. Die Frequenzen sind gerade dafür da, dass man sie im Notfall ohne Vorbereitung nutzen kann.\n",
+  "quellen": [
+   {
+    "text": "IARU Region 1 HF Band Plan",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2021/06/hf_r1_bandplan.pdf#page=1"
+   },
+   {
+    "text": "IARU Region 1, HF Manager's Handbook, Emergency Centres of Activity (DV05_C4_Rec_03)",
+    "url": "https://www.iaru-r1.org/wp-content/uploads/2019/08/hf_managers_handbook_v9.pdf#page=11"
+   },
+   {
+    "text": "Notfunk (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Notfunk"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_BG110": {
+  "geprueft_von": [],
+  "hash": "619d51756e80798b",
+  "md": "**Richtige Antwort: Ich finde diese in der internationalen Amateurfunk-Rufzeichenliste (Callbook) oder aus Informationen des Internets.**\n\nDie Postanschriften vieler Funkamateure stehen in sogenannten Callbooks. Es gibt auch ein internationales Callbook, dessen Daten die nationalen Amateurfunkverbände zusammentragen. Daneben findet man Anschriften auf Internetportalen wie QRZ.com.\n\n## Warum die anderen Antworten falsch sind\n\n- **Ich finde diese in der Amateurfunk-Rufzeichenliste auf den Internetseiten der Bundesnetzagentur.**: Die Bundesnetzagentur veröffentlicht nur die *deutschen* Rufzeichen und ihre Inhaber (§ 15 Abs. 1 AFuV). Ausländische Funkamateure stehen dort nicht.\n- **Ich finde diese in der VO Funk.**: Die VO Funk (ITU Radio Regulations) ist das internationale Regelwerk für die Nutzung der Funkfrequenzen. Anschriften von Funkamateuren enthält sie nicht.\n- **Ich finde diese im internationalen Telefonbuch.**: Ein Telefonbuch verzeichnet keine Rufzeichen. Aus dem Rufzeichen allein findet man dort niemanden.\n",
+  "quellen": [
+   {
+    "text": "QSL-Karte (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/QSL-Karte"
+   },
+   {
+    "text": "§ 15 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__15.html"
+   },
+   {
+    "text": "ITU Radio Regulations",
+    "url": "https://www.itu.int/pub/R-REG-RR"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EA104": {
+  "geprueft_von": [],
+  "hash": "ac7ae1f5613c2aed",
+  "md": "**Richtige Antwort: Ampere pro Meter (A/m)**\n\nDas sieht man an der Formel für die magnetische Feldstärke in einer Ringspule: $H = \\dfrac{I \\cdot N}{l_\\text{m}}$. Die Windungszahl $N$ hat keine Einheit, es bleibt also Strom durch Länge, Ampere pro Meter. Das ist auch die SI-Einheit der magnetischen Feldstärke.\n\n## Warum die anderen Antworten falsch sind\n\n- **Volt pro Meter (V/m)**: Das ist die Einheit der *elektrischen* Feldstärke, $E = \\dfrac{U}{d}$.\n- **Henry pro Meter (H/m)**: In dieser Einheit gibt man die magnetische Feldkonstante $\\mu_0$ an, nicht die Feldstärke.\n- **Watt pro Meter (W/m)**: Diese Einheit ergibt sich aus keiner der Formeln für Feldstärken.\n",
+  "quellen": [
+   {
+    "box": [
+     0.525,
+     0.2603,
+     0.2633,
+     0.0097
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Magnetische Feldstärke in einer Ringspule",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.26
+   },
+   {
+    "box": [
+     0.525,
+     0.5981,
+     0.2649,
+     0.01
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Elektrische Feldstärke im homogenen Feld",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.6
+   },
+   {
+    "text": "Magnetische Feldstärke (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Magnetische_Feldst%C3%A4rke"
+   },
+   {
+    "text": "Magnetische Feldkonstante (Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Magnetische_Feldkonstante"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EA113": {
+  "geprueft_von": [],
+  "hash": "da89efcf952b0199",
+  "md": "**Richtige Antwort: 0,2 µW**\n\nDer Vorsatz „Mikro“ (µ) steht für $10^{-6}$. Man schreibt $10^{-7}$ als $10^{-1} \\cdot 10^{-6}$ und erhält so 0,2 µW.\n\n## Lösungsweg\n\n$$2 \\cdot 10^{-7}\\ \\text{W} = 2 \\cdot 10^{-1} \\cdot 10^{-6}\\ \\text{W} = 0{,}2 \\cdot 10^{-6}\\ \\text{W} = 0{,}2\\ \\mu\\text{W}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **2 µW**: Das wären $2 \\cdot 10^{-6}$ W. Hier wurde der Exponent $-7$ wie $-6$ behandelt. Das Ergebnis ist zehnmal zu groß.\n- **20 µW**: Das wären $2 \\cdot 10^{-5}$ W, also hundertmal zu viel.\n- **200 µW**: Das wären $2 \\cdot 10^{-4}$ W, also tausendmal zu viel.\n",
+  "quellen": [
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_EB205": {
+  "geprueft_von": [],
+  "hash": "0dcd329bb6814992",
+  "md": "**Richtige Antwort: Das hochfrequente Magnetfeld kann nicht in den Kern eindringen, was den Querschnitt des Feldes verringert.**\n\nKupfer und Aluminium leiten sehr gut, sind aber nicht magnetisch. Das hochfrequente Magnetfeld der Spule induziert im Kern Wirbelströme. Deren eigenes Magnetfeld wirkt dem Spulenfeld entgegen, sodass das Feld kaum in den Kern eindringt (Skin-Effekt). Dem Feld bleibt in der Spule also weniger Querschnittsfläche. Die Induktivität ist proportional zur Querschnittsfläche $(L = \\mu_0 \\cdot \\mu_\\text{r} \\cdot N^2 \\cdot A / l)$, deshalb sinkt sie.\n\n## Warum die anderen Antworten falsch sind\n\n- **Kupfer und Aluminium sind ferromagnetisch und schwächen das Feld ab.**: Kupfer und Aluminium sind nicht ferromagnetisch. Ein ferromagnetischer Kern wie Eisen würde das Feld verstärken und die Induktivität erhöhen.\n- **Das leitfähige Metall schließt das Feld kurz, sodass es im Inneren der Spule verschwindet.**: Das Feld verschwindet nicht aus der Spule. Es wird nur aus dem Kern verdrängt, im übrigen Querschnitt der Spule bleibt es bestehen. Die Induktivität sinkt deshalb, wird aber nicht null.\n- **Kupfer und Aluminium sind nicht magnetisch und haben keinen Einfluss auf das Feld.**: Der erste Teil stimmt, der zweite nicht. Über die Wirbelströme beeinflusst der Kern das Feld sehr wohl.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Spule I",
+    "url": "https://50ohm.de/E_spule_1.html"
+   },
+   {
+    "text": "Wikipedia: Skin-Effekt",
+    "url": "https://de.wikipedia.org/wiki/Skin-Effekt"
+   },
+   {
+    "box": [
+     0.5246,
+     0.1183,
+     0.2444,
+     0.01
+    ],
+    "hilfsmittel_bild": 15,
+    "text": "Hilfsmittel S. 13: Induktivität einer langen Zylinderspule",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EB301": {
+  "geprueft_von": [],
+  "hash": "22ab40fadcc4ef42",
+  "md": "**Richtige Antwort: wenn ein zeitlich veränderlicher Strom durch einen elektrischen Leiter fließt**\n\nEin elektromagnetisches Feld entsteht nur, wenn sich elektrisches und magnetisches Feld zeitlich ändern und sich dadurch gegenseitig erzeugen. Dazu braucht man einen Strom, der sich zeitlich ändert, zum Beispiel einen hochfrequenten Wechselstrom in einer Antenne.\n\n## Warum die anderen Antworten falsch sind\n\n- **wenn ein zeitlich konstanter Strom durch einen elektrischen Leiter fließt**: Ein konstanter Strom ändert sich nicht. Zeitlich konstante Ströme erzeugen kein elektromagnetisches Feld.\n- **wenn eine zeitlich konstante Spannung an einem elektrischen Leiter anliegt**: Auch eine konstante Spannung ändert sich nicht und erzeugt daher kein elektromagnetisches Feld.\n- **wenn eine zeitlich konstante Spannung an einem elektrischen Isolator anliegt**: Hier ist die Spannung ebenfalls konstant, außerdem fließt durch einen Isolator kein Strom.\n\n**Merkhilfe:** Elektromagnetisches Feld braucht Änderung. Alles, was „zeitlich konstant“ ist, scheidet aus.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Elektromagnetisches Feld",
+    "url": "https://50ohm.de/E_em_feld.html"
+   },
+   {
+    "text": "Wikipedia: Elektromagnetische Welle",
+    "url": "https://de.wikipedia.org/wiki/Elektromagnetische_Welle"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EB404": {
+  "geprueft_von": [],
+  "hash": "e23bc4ddda5c381c",
+  "md": "**Richtige Antwort: 8,5 V**\n\nBei einer sinusförmigen Wechselspannung ist der Spitzenwert um den Faktor $\\sqrt{2}$ größer als der Effektivwert. Für den Effektivwert teilt man also durch $\\sqrt{2}$.\n\n## Lösungsweg\n\n$\\hat{U} = U_\\text{eff} \\cdot \\sqrt{2}$ nach $U_\\text{eff}$ umstellen:\n\n$$U_\\text{eff} = \\frac{\\hat{U}}{\\sqrt{2}} = \\frac{12\\ \\text{V}}{1{,}414} \\approx 8{,}5\\ \\text{V}$$\n\n**Kopfrechnen:** $\\dfrac{1}{\\sqrt{2}} \\approx 0{,}7$, also $12\\ \\text{V} \\cdot 0{,}7 \\approx 8{,}4\\ \\text{V}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **17 V**: Hier wurde mit $\\sqrt{2}$ malgenommen statt geteilt $(12\\ \\text{V} \\cdot \\sqrt{2} \\approx 17\\ \\text{V})$. Der Effektivwert ist immer kleiner als der Spitzenwert.\n- **24 V**: Das ist der Spitze-Spitze-Wert $U_\\text{SS} = 2 \\cdot \\hat{U}$, nicht der Effektivwert.\n- **6,0 V**: Hier wurden die 12 V halbiert. Halbieren führt vom Spitze-Spitze-Wert zum Spitzenwert, nicht vom Spitzenwert zum Effektivwert.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1202,
+     0.6163,
+     0.1677,
+     0.01
+    ],
+    "hilfsmittel_bild": 14,
+    "text": "Hilfsmittel S. 12: Effektiv- und Spitzenwerte",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.61
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_EC102": {
+  "geprueft_von": [],
+  "hash": "ac02cc26606c9225",
+  "md": "**Richtige Antwort: Metallschichtwiderstände**\n\nMetallschichtwiderstände lassen sich mit sehr kleiner Fertigungstoleranz und sehr kleinem Temperaturkoeffizienten herstellen. Deshalb nimmt man sie als Präzisionswiderstände.\n\n## Warum die anderen Antworten falsch sind\n\n- **Metalloxidschichtwiderstände**: Sie sind induktionsarm und werden vor allem für hohe Frequenzen (oberhalb von 30 MHz) eingesetzt, nicht als Präzisionswiderstände.\n- **Drahtwiderstände**: Sie sind hoch belastbar und werden als Hochlastwiderstände bei niedrigen Frequenzen eingesetzt. Gewickelt wirken sie wie eine Spule.\n- **LDR-Widerstände**: Ein LDR (Fotowiderstand) ändert seinen Widerstand mit dem Licht. Er ist gerade kein Widerstand mit festem, genauem Wert.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Widerstandsmaterialien",
+    "url": "https://50ohm.de/E_widerstand_materialien.html"
+   },
+   {
+    "text": "Wikipedia: Widerstand (Bauelement)",
+    "url": "https://de.wikipedia.org/wiki/Widerstand_(Bauelement)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EC103": {
+  "geprueft_von": [],
+  "hash": "6220337ef9ac88f0",
+  "md": "**Richtige Antwort: Metalloxidschichtwiderstände**\n\nBei Metalloxidschichtwiderständen liegt das Widerstandsmaterial als dünne Schicht auf einem Träger. Sie sind weitgehend induktionsarm und temperaturstabil und eignen sich deshalb besonders für Frequenzen oberhalb von 30 MHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **Metallschichtwiderstände**: Ihre Stärke ist die kleine Toleranz (Präzisionswiderstände). Sie sind weniger induktionsarm als Metalloxidschichtwiderstände.\n- **Drahtwiderstände**: Ein gewickelter Drahtwiderstand wirkt wie eine Spule und hat eine vergleichsweise hohe Induktivität. Er eignet sich nur für Gleichstrom oder niedrige Frequenzen.\n- **LDR-Widerstände**: Ein LDR (Fotowiderstand) ändert seinen Widerstand mit dem Licht. Das hat mit Hochfrequenztauglichkeit nichts zu tun.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Widerstandsmaterialien",
+    "url": "https://50ohm.de/E_widerstand_materialien.html"
+   },
+   {
+    "text": "Wikipedia: Widerstand (Bauelement)",
+    "url": "https://de.wikipedia.org/wiki/Widerstand_(Bauelement)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EC520": {
+  "geprueft_von": [],
+  "hash": "d7af9ac33bef7b5c",
+  "md": "**Richtige Antwort: die Schaltung an +12 V mit Vorwiderstand und Z-Diode in Sperrrichtung (Kathodenstrich am Pluspol, Anode an 0 V)**\n\nEine Z-Diode stabilisiert nur in **Sperrrichtung**: Ab der Durchbruchspannung (hier 4,7 V) steigt der Strom stark an, die Spannung bleibt fast gleich. Dazu muss die Kathode (der Strich mit dem abgeknickten Ende) am positiveren Punkt liegen. Außerdem braucht sie einen **Vorwiderstand**, der den Strom begrenzt. Der überschüssige Teil der 12 V fällt an diesem Widerstand ab.\n\n## Warum die anderen Antworten falsch sind\n\n- **+12 V, Z-Diode umgekehrt (Kathode an 0 V)**: Hier ist die Anode am Pluspol, die Z-Diode ist also in Durchlassrichtung gepolt. Dann verhält sie sich wie eine normale Siliziumdiode: Am Ausgang liegen nur etwa 0,6 bis 0,7 V statt 4,7 V.\n- **+12 V, Z-Diode direkt am Eingang, Widerstand dahinter**: Die Z-Diode liegt ohne Vorwiderstand an 12 V. Nichts begrenzt ihren Strom, sie würde überlastet. Am Ausgang hinter dem Widerstand liegen ohne Last außerdem die vollen 12 V an.\n- **−12 V, Z-Diode wie in der richtigen Schaltung gezeichnet**: Bei negativer Eingangsspannung ist die Anode (an 0 V) positiver als die Kathode. Die Diode leitet in Durchlassrichtung, am Ausgang liegen nur etwa −0,7 V. Für −4,7 V müsste die Z-Diode umgedreht eingebaut sein.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Diode I",
+    "url": "https://50ohm.de/E_diode_1.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Gleichrichter I",
+    "url": "https://50ohm.de/E_gleichrichter_1.html"
+   },
+   {
+    "text": "Wikipedia: Z-Diode",
+    "url": "https://de.wikipedia.org/wiki/Z-Diode"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EC610": {
+  "geprueft_von": [],
+  "hash": "7bbf3bcb5bb51f06",
+  "md": "**Richtige Antwort: 0,6 V**\n\nIm Bild ist ein NPN-Transistor: Der Pfeil am Emitter zeigt von der Basis weg. Damit ein Silizium-NPN-Transistor leitet, muss die Basis etwa 0,6 V positiver sein als der Emitter. Also $U_\\text{BE} \\approx +0{,}6\\ \\text{V}$.\n\n## Warum die anderen Antworten falsch sind\n\n- **-0,6 V**: Das gilt für einen PNP-Transistor (Pfeil zeigt zur Basis hin). Dort muss die Basis etwa 0,6 V negativer sein als der Emitter. Beim gezeichneten NPN-Transistor sperrt die Basis-Emitter-Diode bei −0,6 V.\n- **0,6 V oder -0,6 V**: Die Polarität ist durch den Transistortyp festgelegt. Beim NPN-Transistor funktioniert nur die positive Spannung.\n- **0 V**: Ohne Basis-Emitter-Spannung ist die Basis-Emitter-Diode nicht in Flussrichtung, der Transistor sperrt.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Transistor I",
+    "url": "https://50ohm.de/E_transistor_1.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EC614": {
+  "geprueft_von": [],
+  "hash": "e276fd4734b01b89",
+  "md": "**Richtige Antwort: der Transistor mit Basis −2,0 V, Emitter −1,4 V und Kollektor −5,6 V**\n\nAlle vier Bilder zeigen einen PNP-Transistor: Der Pfeil am Emitter zeigt zur Basis hin. Ein Silizium-PNP-Transistor leitet, wenn die Basis etwa 0,6 V **negativer** ist als der Emitter und der Kollektor noch negativer ist. Hier: $U_\\text{BE} = -2{,}0\\ \\text{V} - (-1{,}4\\ \\text{V}) = -0{,}6\\ \\text{V}$, und der Kollektor liegt mit −5,6 V am negativsten. Also fließt Kollektorstrom.\n\n## Warum die anderen Antworten falsch sind\n\n- **Basis −1,4 V, Emitter −2,0 V**: $U_\\text{BE} = -1{,}4\\ \\text{V} - (-2{,}0\\ \\text{V}) = +0{,}6\\ \\text{V}$. Die Basis ist positiver als der Emitter, beim PNP-Transistor sperrt dann die Basis-Emitter-Diode.\n- **Basis −2,0 V, Emitter −2,6 V**: $U_\\text{BE} = -2{,}0\\ \\text{V} - (-2{,}6\\ \\text{V}) = +0{,}6\\ \\text{V}$. Auch hier ist die Basis positiver als der Emitter, der Transistor sperrt.\n- **Basis +2,0 V, Emitter +1,4 V**: $U_\\text{BE} = +0{,}6\\ \\text{V}$. Das wäre die Bedingung für einen NPN-Transistor. Beim PNP-Transistor sperrt die Basis-Emitter-Diode.\n\n**Merkhilfe:** Nur auf $U_\\text{BE}$ schauen (Basis minus Emitter). PNP braucht etwa −0,6 V, NPN etwa +0,6 V.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Transistor I",
+    "url": "https://50ohm.de/E_transistor_1.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_ED304": {
+  "geprueft_von": [],
+  "hash": "40b21a6818ce59f2",
+  "md": "**Richtige Antwort: nur die positiven Halbwellen, dazwischen jeweils eine halbe Periode lang 0 V**\n\nDie Schaltung ist ein Einweggleichrichter: Transformator, eine Diode in Reihe und der Lastwiderstand. Die Diode leitet nur, wenn ihre Anode positiver ist als die Kathode. Dann liegt die Halbwelle am Widerstand. In der anderen Halbwelle sperrt die Diode, und die Spannung $U$ bleibt bei null. Ein Kondensator zum Glätten ist nicht eingezeichnet.\n\n## Warum die anderen Antworten falsch sind\n\n- **Halbwellen direkt hintereinander, ohne Lücke**: Hier wären beide Halbwellen genutzt (Zweiweg-Gleichrichtung, z. B. mit einem Brückengleichrichter). Mit nur einer Diode wird nur eine Halbwelle gleichgerichtet.\n- **vollständige Sinusschwingung mit positiver und negativer Halbwelle**: So sähe die Spannung ohne Diode aus. Die Diode lässt den Strom aber nur in eine Richtung fließen, eine negative Spannung entsteht am Widerstand nicht.\n- **fast glatte Gleichspannung mit kleiner Welligkeit**: Diese Form ergibt sich erst, wenn ein ausreichend großer Kondensator parallel zum Lastwiderstand liegt. Er lädt sich in der leitenden Halbwelle auf und entlädt sich in der Pause langsam. Ein solcher Kondensator fehlt in der Schaltung.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Gleichrichter I",
+    "url": "https://50ohm.de/E_gleichrichter_1.html"
+   },
+   {
+    "text": "Wikipedia: Gleichrichter",
+    "url": "https://de.wikipedia.org/wiki/Gleichrichter"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EE205": {
+  "geprueft_von": [],
+  "hash": "98da8b0fb92571e7",
+  "md": "**Richtige Antwort: Verringern der NF-Amplitude**\n\nBei SSB gibt es keinen Träger. Gesendet wird nur das Seitenband, und dessen Leistung hängt direkt vom Modulationssignal ab. Ist die NF-Amplitude (Mikrofonverstärkung) kleiner, wird der Sender weniger ausgesteuert und gibt weniger Leistung ab.\n\n## Warum die anderen Antworten falsch sind\n\n- **Lauter ins Mikrofon sprechen**: Das vergrößert die NF-Amplitude und damit die Ausgangsleistung, bewirkt also das Gegenteil.\n- **Verringern der Squelcheinstellung**: Die Squelch (Rauschsperre) gehört zum Empfänger. Sie schaltet das Rauschen in Sendepausen stumm und hat mit der Sendeleistung nichts zu tun.\n- **Erhöhen der NF-Bandbreite**: Die Bandbreite eines SSB-Signals entspricht etwa der Bandbreite des NF-Signals. Mehr NF-Bandbreite macht das Signal breiter, verringert aber nicht die Ausgangsleistung.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: SSB II",
+    "url": "https://50ohm.de/E_ssb_2.html"
+   },
+   {
+    "text": "Wikipedia: Rauschsperre",
+    "url": "https://de.wikipedia.org/wiki/Rauschsperre"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EE415": {
+  "geprueft_von": [],
+  "hash": "f9d59b1288b62b2c",
+  "md": "**Richtige Antwort: SSTV überträgt Standbilder, ATV bewegte Bilder.**\n\nSSTV (Slow Scan Television) überträgt einzelne Standbilder Zeile für Zeile. Das braucht weniger als 3 kHz Bandbreite, etwa so viel wie ein SSB-Sprachsignal. ATV (Amateurfunk-Fernsehen) überträgt Bewegtbilder, also richtiges Fernsehen.\n\n## Warum die anderen Antworten falsch sind\n\n- **SSTV wird nur auf Kurzwelle, ATV auf UKW verwendet.**: Wegen der geringen Bandbreite *kann* SSTV auf Kurzwelle betrieben werden, aber nicht *nur* dort: Auch auf den UKW-Bändern gibt es SSTV-Betrieb. ATV braucht mehrere Megahertz und wird meist ab dem 70-cm-Band aufwärts betrieben.\n- **SSTV belegt eine größere Bandbreite als ATV.**: Umgekehrt: SSTV kommt mit weniger als 3 kHz aus, ATV braucht typisch mehrere Megahertz.\n- **SSTV ist schwarzweiß, ATV in Farbe.**: SSTV-Bilder können farbig sein, Farbbild-Verfahren sind heute üblich. Der Unterschied ist Standbild gegen Bewegtbild, nicht die Farbe.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Digimodes in SSB",
+    "url": "https://50ohm.de/E_digimode_ssb.html"
+   },
+   {
+    "text": "Wikipedia: Slow Scan Television",
+    "url": "https://de.wikipedia.org/wiki/Slow_Scan_Television"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EF213": {
+  "geprueft_von": [],
+  "hash": "b51a7bb4976afdf3",
+  "md": "**Richtige Antwort: Verringerung des Rauschanteils im Signal**\n\nDie Noise Reduction (NR, digital auch DNR) erkennt Rauschanteile im Empfangssignal und unterdrückt sie. Das Nutzsignal soll dabei möglichst erhalten bleiben, solange es nicht zu tief im Rauschen liegt.\n\n## Warum die anderen Antworten falsch sind\n\n- **Verringerung des Rauschanteils in der Versorgungsspannung**: Die Noise Reduction arbeitet am Empfangssignal, nicht an der Stromversorgung des Geräts.\n- **Verringerung der Umgebungsgeräusche im Kopfhörer**: Gemeint ist das Rauschen, das mit dem Funksignal empfangen wird. Geräusche aus dem Raum um den Kopfhörer kommen gar nicht über den Empfänger.\n- **Verringerung des Dynamikbereichs im ZF-Signal**: Die Noise Reduction soll Rauschen entfernen, nicht laute und leise Signale aneinander angleichen.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Rauschunterdrückung",
+    "url": "https://50ohm.de/E_noise_reduction.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EF310": {
+  "geprueft_von": [],
+  "hash": "9518455fc80a40e4",
+  "md": "**Richtige Antwort: 2,4 kHz**\n\nDas Filter soll genau ein Seitenband durchlassen. Ein Seitenband ist etwa so breit wie das Sprachsignal. Für gut verständliche Sprache reichen Frequenzen von etwa 300 Hz bis etwa 3 kHz. Praktische SSB-Filter haben deshalb oft eine Bandbreite von etwa 2,4 kHz.\n\n## Warum die anderen Antworten falsch sind\n\n- **800 Hz**: Das ist zu schmal für Sprache. Ein großer Teil der für die Verständlichkeit wichtigen Frequenzen ginge verloren.\n- **455 kHz**: Das ist eine typische Zwischenfrequenz von Überlagerungsempfängern, keine sinnvolle Filterbandbreite. Ein so breites Filter würde beide Seitenbänder und viele Nachbarsignale durchlassen.\n- **10,7 MHz**: Auch das ist eine Frequenz und keine sinnvolle Bandbreite. Ein Filter dieser Breite könnte kein Seitenband unterdrücken.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: SSB II",
+    "url": "https://50ohm.de/E_ssb_2.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Frequenzmessung I",
+    "url": "https://50ohm.de/E_frequenzmessung_1.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EF602": {
+  "geprueft_von": [],
+  "hash": "84c88bc053f16d2d",
+  "md": "**Richtige Antwort: digitalisiert werden.**\n\nDigitale Signalverarbeitung rechnet mit Zahlen. Ein analoges Signal muss deshalb zuerst von einem Analog-Digital-Umsetzer (A/D-Umsetzer) abgetastet und in digitale Werte umgewandelt werden. Damit dabei nichts verloren geht, muss die Abtastrate mehr als doppelt so hoch sein wie die höchste Signalfrequenz $(f_\\text{abtast} > 2 \\cdot f_\\text{max})$.\n\n## Warum die anderen Antworten falsch sind\n\n- **demoduliert werden.**: Ein Rechner kann jede Zahlenfolge filtern, ob moduliert oder nicht. Notwendig ist nur, dass das Signal digitalisiert vorliegt.\n- **von Rauschen befreit werden.**: Rauschen entfernen ist eine typische *Aufgabe* eines digitalen Filters, keine Voraussetzung dafür.\n- **von Oberschwingungen befreit werden.**: Auch das kann ein digitales Filter erst erledigen, wenn das Signal digitalisiert ist.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Digitale Signalverarbeitung",
+    "url": "https://50ohm.de/E_digitale_signalverarbeitung_einleitung.html"
+   },
+   {
+    "box": [
+     0.1185,
+     0.4347,
+     0.0944,
+     0.0077
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Abtasttheorem",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.43
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EG109": {
+  "geprueft_von": [],
+  "hash": "8d2215c723ef8be3",
+  "md": "**Richtige Antwort: 6,58 m**\n\nErst die Wellenlänge zur Frequenz ausrechnen, dann mit $\\frac{5}{8}$ malnehmen. Gefragt ist die *elektrische* Länge, also die Länge ohne Verkürzungsfaktor.\n\n## Lösungsweg\n\n**Schritt 1:** Wellenlänge bei 28,5 MHz:\n\n$$\\lambda = \\frac{c_0}{f} = \\frac{3 \\cdot 10^8\\ \\text{m/s}}{28{,}5 \\cdot 10^6\\ \\text{Hz}} \\approx 10{,}53\\ \\text{m}$$\n\n**Schritt 2:** davon fünf Achtel:\n\n$$l = \\frac{5}{8} \\cdot \\lambda = 0{,}625 \\cdot 10{,}53\\ \\text{m} \\approx 6{,}58\\ \\text{m}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **5,26 m**: Das ist die halbe Wellenlänge $(\\lambda/2)$, also die Länge eines Halbwellenstrahlers, nicht eines 5/8-λ-Strahlers.\n- **3,29 m**: Das ist genau die Hälfte des richtigen Werts, also $\\frac{5}{8}$ der *halben* Wellenlänge $(\\frac{5}{8} \\cdot 5{,}26\\ \\text{m})$. Ein 5/8-λ-Strahler bezieht sich aber auf die ganze Wellenlänge.\n- **2,08 m**: Das ist nur etwa ein Fünftel der Wellenlänge $(2{,}08\\ \\text{m} / 10{,}53\\ \\text{m} \\approx 0{,}20)$, weit entfernt von $\\frac{5}{8} = 0{,}625$.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1194,
+     0.0849,
+     0.204,
+     0.012
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Wellenlänge und Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.09
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_EG202": {
+  "geprueft_von": [],
+  "hash": "4cc5d66123c5b5cf",
+  "md": "**Richtige Antwort: 95 %**\n\nAuf einem Antennendraht breitet sich die Welle etwas langsamer aus als im freien Raum. Der Korrekturfaktor dafür liegt bei Drahtantennen oft bei etwa 0,95. Eine Drahtantenne muss daher etwa 5 % kürzer sein als nach der Freiraum-Wellenlänge berechnet, damit sie resonant ist. Der genaue Wert hängt unter anderem von Drahtdicke, Isolierung und Umgebung ab.\n\n## Warum die anderen Antworten falsch sind\n\n- **100 %**: Das hieße: kein Unterschied zur Ausbreitung im freien Raum. Eine nach der Freiraum-Wellenlänge zugeschnittene Drahtantenne wäre dann schon resonant. In der Praxis muss man sie aber kürzen.\n- **66 %**: Das ist der typische Verkürzungsfaktor eines Koaxialkabels mit Voll-PE-Dielektrikum: $k_\\text{v} = \\dfrac{1}{\\sqrt{\\varepsilon_\\text{r}}} = \\dfrac{1}{\\sqrt{2{,}29}} \\approx 0{,}66$. Bei einem frei hängenden Antennendraht ist fast nur Luft um den Leiter, der Faktor liegt viel näher bei 1.\n- **75 %**: Auch dieser Wert ist für eine frei hängende Drahtantenne viel zu klein. Die Antenne müsste dann um ein Viertel gekürzt werden.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Verkürzungsfaktor I",
+    "url": "https://50ohm.de/E_verkuerzungsfaktor_1.html"
+   },
+   {
+    "box": [
+     0.5234,
+     0.1183,
+     0.2331,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Verkürzungsfaktor von HF-Leitungen",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.12
+   },
+   {
+    "box": [
+     0.1206,
+     0.2722,
+     0.2056,
+     0.0094
+    ],
+    "hilfsmittel_bild": 23,
+    "text": "Hilfsmittel S. 21: Relative Dielektrizitätszahl",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.27
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EG223": {
+  "geprueft_von": [],
+  "hash": "d2e52e24fa997477",
+  "md": "**Richtige Antwort: die Kopplung mit den elektrischen Leitungen im Haus reduziert wird.**\n\nEine Antenne im Haus liegt nah an Stromleitungen und Geräten. Beim Senden kann sie Energie in diese Leitungen einkoppeln und andere Geräte stören, beim Empfang fängt sie deren Störungen ein. Draußen ist der Abstand größer und diese Kopplung geringer.\n\n## Warum die anderen Antworten falsch sind\n\n- **sie in geringerem Ausmaß Ausstrahlungen unterworfen ist.**: Eine Sendeantenne soll ja gerade abstrahlen. Ein solcher Vorteil ergibt keinen Sinn.\n- **sie eine geringere Anzahl von Harmonischen abstrahlt.**: Harmonische (Oberwellen) entstehen im Sender. Man verringert sie mit einem Tiefpassfilter zwischen Senderausgang und Antenne, nicht durch den Ort der Antenne.\n- **das Sendesignal einen niedrigeren Pegel aufweist.**: Der Pegel hängt von Sender, Kabel und Antenne ab, nicht davon, ob die Antenne drinnen oder draußen steht. Ein niedrigerer Pegel wäre auch kein Vorteil.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Standortwahl",
+    "url": "https://50ohm.de/E_standortwahl.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Unerwünschte Aussendungen II",
+    "url": "https://50ohm.de/E_unerwuenschte_aussendungen_2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EG303": {
+  "geprueft_von": [],
+  "hash": "eb4ec10b5512d385",
+  "md": "**Richtige Antwort: N-Stecker**\n\nDer N-Stecker ist ein verschraubter Koaxialstecker mit 50 Ω Wellenwiderstand und ist bis weit in den GHz-Bereich einsetzbar. Er ist vergleichsweise groß und eignet sich deshalb besonders für hohe Spannungen und Leistungen.\n\n## Warum die anderen Antworten falsch sind\n\n- **SMA-Stecker**: Er hat zwar 50 Ω und ist bis in den GHz-Bereich geeignet, ist aber sehr klein. Für die höchste Spannungsfestigkeit und hohe Leistung ist er nicht die erste Wahl.\n- **UHF-Stecker**: Trotz des Namens hat er keinen definierten Wellenwiderstand und wird nur bis etwa 300 MHz eingesetzt.\n- **BNC-Stecker**: Er hat einen definierten Wellenwiderstand, ist aber meist nur bis etwa 1 GHz (teilweise bis 4 GHz) spezifiziert. Er ist kleiner als der N-Stecker und wird eher für kleinere Leistungen und Messgeräte verwendet.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Übertragungsleitungen II",
+    "url": "https://50ohm.de/E_uebertragungsleitungen_2.html"
+   },
+   {
+    "text": "Wikipedia: Koaxialstecker, Abschnitte N- und SMA-Steckverbinder",
+    "url": "https://de.wikipedia.org/wiki/Koaxialstecker#N-Steckverbinder"
+   },
+   {
+    "text": "Wikipedia: BNC-Steckverbinder",
+    "url": "https://de.wikipedia.org/wiki/BNC-Steckverbinder"
+   },
+   {
+    "text": "Wikipedia: UHF-Steckverbinder",
+    "url": "https://de.wikipedia.org/wiki/UHF-Steckverbinder"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EG509": {
+  "geprueft_von": [],
+  "hash": "395c1455437346ed",
+  "md": "**Richtige Antwort: 9,8 W**\n\nDie EIRP bezieht den Antennengewinn auf den isotropen Strahler. Der Gewinn ist hier aber auf den Dipol bezogen $(g_\\text{d})$. Darum kommen zu den 11 dB noch 2,15 dB dazu. Die Kabelverluste werden abgezogen.\n\n## Lösungsweg\n\n**Schritt 1:** Alle Pegel zusammenzählen:\n\n$$g_\\text{d} - a + 2{,}15\\ \\text{dB} = 11\\ \\text{dB} - 1\\ \\text{dB} + 2{,}15\\ \\text{dB} = 12{,}15\\ \\text{dB}$$\n\n**Schritt 2:** In einen Faktor umrechnen und mit der Senderleistung malnehmen:\n\n$$P_\\text{EIRP} = P_\\text{S} \\cdot 10^{\\frac{12{,}15\\ \\text{dB}}{10\\ \\text{dB}}} = 0{,}6\\ \\text{W} \\cdot 16{,}4 \\approx 9{,}8\\ \\text{W}$$\n\n## Warum die anderen Antworten falsch sind\n\n- **6,0 W**: Das ist die ERP: $0{,}6\\ \\text{W} \\cdot 10^{10\\ \\text{dB}/10\\ \\text{dB}} = 6{,}0\\ \\text{W}$. Hier fehlen die 2,15 dB für den Bezug auf den isotropen Strahler.\n- **7,8 W**: Das entspräche einem Gewinn von nur $10 \\cdot \\lg(7{,}8 / 0{,}6) \\approx 11{,}1\\ \\text{dB}$. Richtig sind 12,15 dB.\n- **12,7 W**: Das entspräche $10 \\cdot \\lg(12{,}7 / 0{,}6) \\approx 13{,}3\\ \\text{dB}$. Das ist mehr als der Gesamtgewinn ohne jeden Kabelverlust $(11\\ \\text{dB} + 2{,}15\\ \\text{dB} = 13{,}15\\ \\text{dB})$, also zu viel.\n",
+  "quellen": [
+   {
+    "box": [
+     0.525,
+     0.4723,
+     0.0302,
+     0.0074
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: EIRP",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.1202,
+     0.4723,
+     0.0242,
+     0.0074
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: ERP",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.47
+   },
+   {
+    "box": [
+     0.1198,
+     0.6622,
+     0.1371,
+     0.008
+    ],
+    "hilfsmittel_bild": 17,
+    "text": "Hilfsmittel S. 15: Gewinn von Antennen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.66
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_EH201": {
+  "geprueft_von": [],
+  "hash": "32ed1109aaa57f9f",
+  "md": "**Richtige Antwort: der durch die Bodenwelle nicht mehr erreicht wird und durch die Raumwelle noch nicht erreicht wird.**\n\nDie Bodenwelle reicht nur eine begrenzte Strecke um den Sender. Die Raumwelle kommt erst in einiger Entfernung wieder von der Ionosphäre herunter. Dazwischen liegt ein ringförmiges Gebiet, in dem man den Sender gar nicht hört: die Tote Zone. Für die Bodenwelle ist es zu weit weg, für die Raumwelle zu nah.\n\n## Warum die anderen Antworten falsch sind\n\n- **der durch die Bodenwelle überdeckt wird, so dass schwächere DX-Stationen zugedeckt werden.**: In diesem Bereich kommt ein Signal an. Die Tote Zone ist gerade der Bereich, in dem *kein* Signal ankommt.\n- **der durch die Bodenwelle erreicht wird und für die Raumwelle nicht zugänglich ist.**: Auch hier kommt die Bodenwelle an, man kann den Sender also hören. In der Toten Zone fehlen beide Wellen.\n- **der durch die Überlagerung der Bodenwelle mit der Raumwelle in einer Zone der gegenseitigen Auslöschung liegt.**: Das beschreibt Interferenz zwischen Boden- und Raumwelle. Sie führt zu schwankender Feldstärke (Fading). Dafür müssen beide Wellen ankommen, in der Toten Zone kommt aber keine an.\n",
+  "quellen": [
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Tote Zone I",
+    "url": "https://50ohm.de/E_tote_zone_1.html"
+   },
+   {
+    "text": "DARC-Lernplattform 50ohm.de, Klasse E: Fading",
+    "url": "https://50ohm.de/E_fading.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EH202": {
+  "geprueft_von": [],
+  "hash": "0f588e310ed77260",
+  "md": "**Richtige Antwort: Feldstärkeschwankungen (Fading)**\n\nDie Bodenwelle läuft an der Erdoberfläche entlang, die Raumwelle kommt über die Ionosphäre zum Empfänger. Beide legen unterschiedlich lange Wege zurück und kommen deshalb mit wechselnder Phasenlage an. Sie überlagern sich (Interferenz): Mal verstärken sie sich, mal löschen sie sich teilweise aus. Die Empfangsfeldstärke schwankt – das ist **Fading** (Schwund). Diesen Fall nennt man auch **Nahschwund**.\n\n## Warum die anderen Antworten falsch sind\n\n- **Frequenzverschiebung (Doppler-Effekt)**: Der Doppler-Effekt entsteht, wenn sich Sender oder Empfänger bewegen. Mit der Überlagerung von Boden- und Raumwelle hat er nichts zu tun.\n- **Rückstreuung (Backscatter)**: Dabei werden Wellen in Richtung des Senders zurückgestreut. Das ist ein eigener Ausbreitungsweg und keine Überlagerung von Boden- und Raumwelle.\n- **Rauschen (Noise)**: Rauschen ist eine Störgröße mit breitem Frequenzspektrum, die im Sender, im Empfänger und auf dem Übertragungsweg entsteht. Es wird nicht durch das Zusammenwirken zweier Wellen desselben Senders verursacht.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Nahschwund",
+    "url": "https://de.wikipedia.org/wiki/Nahschwund"
+   },
+   {
+    "text": "Wikipedia: Fading (Elektrotechnik)",
+    "url": "https://de.wikipedia.org/wiki/Fading_(Elektrotechnik)"
+   },
+   {
+    "text": "Wikipedia: Doppler-Effekt",
+    "url": "https://de.wikipedia.org/wiki/Doppler-Effekt"
+   },
+   {
+    "text": "Wikipedia: Rauschen (Physik)",
+    "url": "https://de.wikipedia.org/wiki/Rauschen_(Physik)"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EH209": {
+  "geprueft_von": [],
+  "hash": "458cf237c1fcb30f",
+  "md": "**Richtige Antwort: vom Ionisierungsgrad in der D-Region.**\n\nDie D-Region ist die unterste Schicht der Ionosphäre (etwa 70–90 km Höhe, nur am Tag). Dort ist die Luft dicht, die Elektronen stoßen oft mit anderen Teilchen zusammen und die Raumwelle wird **gedämpft**. Diese Dämpfung ist umso stärker, je größer die Wellenlänge, also je niedriger die Frequenz ist. Unterhalb einer bestimmten Frequenz kommt zu wenig Signal an: Das ist die niedrigste brauchbare Frequenz (LUF). Je stärker die D-Region ionisiert ist, desto mehr dämpft sie und desto höher liegt die LUF.\n\n**Merkhilfe:** LUF – unten – D-Region dämpft. MUF – oben – Reflexion an den höheren Schichten.\n\n## Warum die anderen Antworten falsch sind\n\n- **vom Ionisierungsgrad in der E-Region.**: Die Dämpfung, die die LUF bestimmt, entsteht vor allem in der tiefer liegenden D-Region.\n- **vom Abstrahlwinkel der Antenne.**: Die untere Grenze entsteht durch die Dämpfung in der Ionosphäre. Diese Dämpfung erzeugt nicht die Antenne.\n- **von der Polarisation der Antenne.**: Auch die Polarisation ist eine Eigenschaft der Antenne. Die Grenze nach unten setzt die Dämpfung in der D-Region.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Lowest usable high frequency",
+    "url": "https://en.wikipedia.org/wiki/Lowest_usable_high_frequency"
+   },
+   {
+    "text": "Wikipedia: Ionosphäre, Abschnitt D-Schicht",
+    "url": "https://de.wikipedia.org/wiki/Ionosph%C3%A4re#D-Schicht"
+   },
+   {
+    "text": "Wikipedia: Lowest Usable Frequency",
+    "url": "https://de.wikipedia.org/wiki/Lowest_Usable_Frequency"
+   },
+   {
+    "box": [
+     0.1202,
+     0.1137,
+     0.1863,
+     0.0145
+    ],
+    "hilfsmittel_bild": 20,
+    "text": "Hilfsmittel S. 18: Höchste brauchbare Frequenz",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.12
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EI201": {
+  "geprueft_von": [],
+  "hash": "bef7ddac8bde0bcd",
+  "md": "**Richtige Antwort: Zur genaueren Bestimmung von Resonanzfrequenzen und Impedanzen von Schwingkreisen und Antennen.**\n\nEin Netzwerkanalysator schickt ein Testsignal in das Messobjekt und misst, was reflektiert und was durchgelassen wird – abhängig von der Frequenz. Ein **vektorieller** Netzwerkanalysator erfasst dabei nicht nur die Amplitude, sondern auch die **Phase**. Daraus lässt sich die komplexe Impedanz berechnen (z. B. im Smith-Diagramm), und man sieht, bei welcher Frequenz ein Schwingkreis oder eine Antenne in Resonanz ist. Bei Antennen ergibt sich daraus auch das Stehwellenverhältnis über der Frequenz.\n\n## Warum die anderen Antworten falsch sind\n\n- **Zum Aufzeichnen des zeitlichen Verlaufs schneller Wechselströme.**: Den zeitlichen Verlauf zeigt ein Oszilloskop. Der Netzwerkanalysator misst im Frequenzbereich.\n- **Zur Überprüfung der Frequenzreinheit eines Senders.**: Dafür nimmt man einen Spektrumanalysator; er zeigt das Spektrum des Sendersignals mit allen Oberwellen und Nebenaussendungen. Ein Netzwerkanalysator misst dagegen, wie ein Messobjekt auf sein eigenes Testsignal reagiert.\n- **Zur Bestimmung des Erdungswiderstandes einer Amateurfunkstation.**: Dafür gibt es eigene Messverfahren mit Erdspießen als Hilfserdern und Sonden.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Netzwerkanalysator",
+    "url": "https://de.wikipedia.org/wiki/Netzwerkanalysator"
+   },
+   {
+    "text": "Wikipedia: Oszilloskop",
+    "url": "https://de.wikipedia.org/wiki/Oszilloskop"
+   },
+   {
+    "text": "Wikipedia: Spektrumanalysator",
+    "url": "https://de.wikipedia.org/wiki/Spektrumanalysator"
+   },
+   {
+    "text": "Wikipedia: Erdungswiderstand, Abschnitt Messung",
+    "url": "https://de.wikipedia.org/wiki/Erdungswiderstand"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EI502": {
+  "geprueft_von": [],
+  "hash": "c257b523c54052f0",
+  "md": "**Richtige Antwort: ein Kilohertz**\n\nDie Anzeige lautet 145,00137 MHz. Die Stellen vor dem Komma zählen ganze Megahertz. Jede Stelle nach dem Komma ist zehnmal kleiner als die vorherige:\n\n| Stelle nach dem Komma | 1. | 2. | 3. | 4. | 5. |\n|---|---|---|---|---|---|\n| Ziffer | 0 | 0 | 1 | 3 | 7 |\n| Stellenwert | 100 kHz | 10 kHz | **1 kHz** | 100 Hz | 10 Hz |\n\nDas X steht über der dritten Stelle nach dem Komma, der Ziffer 1. Ihr Stellenwert ist $10^{-3}\\ \\text{MHz} = 10^{3}\\ \\text{Hz} = 1\\ \\text{kHz}$.\n\n**Merkhilfe:** Bei einer Anzeige in MHz stehen die ersten drei Nachkommastellen für die Kilohertz.\n\n## Warum die anderen Antworten falsch sind\n\n- **hundert Hertz**: Das ist der Stellenwert der vierten Nachkommastelle (Ziffer 3), eine Stelle rechts vom X.\n- **zehn Hertz**: Das ist der Stellenwert der fünften Nachkommastelle (Ziffer 7), der letzten Stelle der Anzeige.\n- **ein Hertz**: Diese Stelle zeigt die Anzeige gar nicht an; dafür bräuchte sie eine sechste Nachkommastelle.\n",
+  "quellen": [
+   {
+    "box": [
+     0.2294,
+     0.1916,
+     0.0919,
+     0.01
+    ],
+    "hilfsmittel_bild": 13,
+    "text": "Hilfsmittel S. 11: Zehnerpotenzen",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.18
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EJ205": {
+  "geprueft_von": [],
+  "hash": "fa44d299d335b8eb",
+  "md": "**Richtige Antwort: ein Tiefpassfilter nachgeschaltet werden.**\n\nOberwellen (Harmonische) haben ganzzahlige Vielfache der Sendefrequenz: $2f$, $3f$, $4f$ … Sie liegen also immer **oberhalb** der Nutzfrequenz. Ein Tiefpass lässt Frequenzen unterhalb seiner Grenzfrequenz durch und dämpft höhere. Legt man die Grenzfrequenz knapp über die Sendefrequenz, kommt das Nutzsignal durch und die Oberwellen werden gedämpft. Weil die Oberwellen im Sender entstehen, muss das Filter **hinter** den Sender, also zwischen Sender und Antenne.\n\nUnerwünschte Aussendungen wie Oberwellen sind nach § 16 Abs. 4 AFuV auf das geringstmögliche Maß zu beschränken.\n\n## Warum die anderen Antworten falsch sind\n\n- **ein Hochpassfilter nachgeschaltet werden.**: Ein Hochpass lässt die hohen Frequenzen durch und dämpft die tiefen. Er würde die Oberwellen durchlassen und eher das Nutzsignal schwächen.\n- **eine Bandsperre vorgeschaltet werden.**: Vor dem Sender kann ein Filter nichts gegen Oberwellen tun, die erst im Sender entstehen. Außerdem dämpft eine Bandsperre nur einen bestimmten Frequenzbereich, nicht alle Oberwellen.\n- **ein Notchfilter vorgeschaltet werden.**: Ein Notchfilter (Kerbfilter) unterdrückt nur eine einzelne, schmale Frequenz – und vor dem Sender wirkt es ohnehin nicht auf die im Sender erzeugten Oberwellen.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Harmonische",
+    "url": "https://de.wikipedia.org/wiki/Harmonische"
+   },
+   {
+    "text": "Wikipedia: Tiefpass",
+    "url": "https://de.wikipedia.org/wiki/Tiefpass"
+   },
+   {
+    "text": "Wikipedia: Hochpass",
+    "url": "https://de.wikipedia.org/wiki/Hochpass"
+   },
+   {
+    "text": "Wikipedia: Bandsperre",
+    "url": "https://de.wikipedia.org/wiki/Bandsperre"
+   },
+   {
+    "text": "§ 16 Abs. 4 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__16.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_EK102": {
+  "geprueft_von": [],
+  "hash": "b3cafa5332acb93b",
+  "md": "**Richtige Antwort: Quadratisch gemittelt über 6 Minuten für Grenzwerte nach Anhang 1b, als kurzfristiger Effektivwert für Grenzwerte nach Anhang 1a und als momentaner Spitzenwert für Grenzwerte nach Anhang 3**\n\nFür ortsfeste Amateurfunkanlagen gelten die Grenzwerte der 26. BImSchV (§ 3 BEMFV). Hochfrequenzanlagen müssen nach § 2 Abs. 1 der 26. BImSchV die Grenzwerte der Anhänge 1a und 1b und bei gepulsten Feldern zusätzlich Anhang 3 einhalten. Die Anhänge sagen jeweils, wie die Feldstärke zu bewerten ist:\n\n- **Anhang 1b** (100 kHz bis 300 GHz): Grenzwerte „quadratisch gemittelt über 6-Minuten-Intervalle“.\n- **Anhang 1a** (bis 10 MHz): Grenzwerte als Effektivwerte; anders als in Anhang 1b steht hier keine Mittelung über 6 Minuten.\n- **Anhang 3** (gepulste Felder): Grenze für den **Spitzenwert** der Feldstärke, z. B. oberhalb 10 MHz das 32-Fache der Werte aus Anhang 1b.\n\n## Warum die anderen Antworten falsch sind\n\n- **Quadratisch gemittelt über 3 Minuten für Grenzwerte nach Anhang 1b, …**: Anhang 1b mittelt über 6 Minuten, nicht über 3 Minuten.\n- **Tagsüber maximale Momentanwerte und in den Nachtstunden zwischen Einbruch der Dunkelheit und Sonnenaufgang quadratisch gemittelt über 6 Minuten**: Die 26. BImSchV unterscheidet bei Hochfrequenzanlagen nicht zwischen Tag und Nacht. Die Art der Bewertung hängt vom Anhang ab, nicht von der Tageszeit.\n- **Tagsüber maximale Momentanwerte und in den Nachtstunden zwischen Einbruch der Dunkelheit und Sonnenaufgang quadratisch gemittelt über 3 Minuten**: Weder eine Tag-Nacht-Regel noch eine Mittelung über 3 Minuten steht in der 26. BImSchV.\n",
+  "quellen": [
+   {
+    "text": "§ 2 Abs. 1 26. BImSchV",
+    "url": "https://www.gesetze-im-internet.de/bimschv_26/__2.html"
+   },
+   {
+    "text": "26. BImSchV Anhang 1a und 1b",
+    "url": "https://www.gesetze-im-internet.de/bimschv_26/anhang_1.html"
+   },
+   {
+    "text": "26. BImSchV Anhang 3",
+    "url": "https://www.gesetze-im-internet.de/bimschv_26/anhang_3.html"
+   },
+   {
+    "text": "§ 3 BEMFV",
+    "url": "https://www.gesetze-im-internet.de/bemfv/__3.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_NA102": {
+  "geprueft_von": [],
+  "hash": "3cc4798ccb338a1f",
+  "md": "**Richtige Antwort: 13**\n\nMan teilt die Drahtlänge durch die Länge pro Antenne und rundet **ab**: Eine angefangene Antenne ist keine Antenne.\n\n## Lösungsweg\n\n$$\\frac{250\\ \\text{m}}{18{,}5\\ \\text{m}} \\approx 13{,}5$$\n\nEs reicht also für 13 ganze Antennen. Probe: $13 \\cdot 18{,}5\\ \\text{m} = 240{,}5\\ \\text{m}$. Es bleiben $9{,}5\\ \\text{m}$ übrig, zu wenig für eine weitere Antenne.\n\n## Warum die anderen Antworten falsch sind\n\n- **14**: Hier wurde 13,5 aufgerundet. Für 14 Antennen bräuchte man aber $14 \\cdot 18{,}5\\ \\text{m} = 259\\ \\text{m}$, mehr als vorhanden.\n- **12**: Das ist zu wenig: $12 \\cdot 18{,}5\\ \\text{m} = 222\\ \\text{m}$. Vom Rest $(28\\ \\text{m})$ lässt sich noch eine 13. Antenne herstellen.\n- **15**: Dafür bräuchte man $15 \\cdot 18{,}5\\ \\text{m} = 277{,}5\\ \\text{m}$.\n",
+  "quellen": [
+   {
+    "text": "Eigene Rechnung (Division mit Abrunden), nachgerechnet im Prüfblock"
+   }
+  ],
+  "rechnung_geprueft": true,
+  "status": "entwurf",
+  "typ": "rechnung"
+ },
+ "2024_NC402": {
+  "geprueft_von": [],
+  "hash": "27b121c9bc29f341",
+  "md": "**Richtige Antwort: Leuchtdiode**\n\nDas Dreieck mit dem Querstrich ist das Zeichen einer **Diode**. Die beiden Pfeile zeigen vom Bauteil **weg**: Das Bauteil sendet Licht aus. Zusammen ergibt das die Leuchtdiode (LED).\n\n**Merkhilfe:** Pfeile nach außen – Licht kommt heraus (LED). Pfeile nach innen – Licht fällt hinein (Fotodiode).\n\n## Warum die anderen Antworten falsch sind\n\n- **Spule**: Eine Spule wird als Folge von Bögen oder als ausgefülltes Rechteck gezeichnet, nicht als Dreieck mit Strich.\n- **Kondensator**: Ein Kondensator besteht im Schaltzeichen aus zwei parallelen Platten (zwei kurze Striche quer zur Leitung).\n- **Batterie**: Eine Zelle oder Batterie wird als langer und kurzer Strich nebeneinander gezeichnet (Plus- und Minuspol).\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Liste der Schaltzeichen (Elektrik/Elektronik), Abschnitt Dioden",
+    "url": "https://de.wikipedia.org/wiki/Liste_der_Schaltzeichen_(Elektrik/Elektronik)#Dioden"
+   },
+   {
+    "text": "Wikipedia: Leuchtdiode",
+    "url": "https://de.wikipedia.org/wiki/Leuchtdiode"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_NE203": {
+  "geprueft_von": [],
+  "hash": "618b4d8c6478d05c",
+  "md": "**Richtige Antwort: AM hat einen Träger und zwei Seitenbänder, SSB arbeitet mit Trägerunterdrückung und nur einem Seitenband.**\n\nBei AM (Amplitudenmodulation) sendet man den **Träger** und darüber und darunter je ein **Seitenband** mit demselben Inhalt. Deshalb ist ein AM-Signal doppelt so breit wie die höchste Modulationsfrequenz: $B = 2 \\cdot f_\\text{mod,max}$.\n\nSSB (Single Sideband, Einseitenbandmodulation) lässt den Träger weg (unterdrückt ihn) und sendet nur **ein** Seitenband: das obere (USB) oder das untere (LSB). Das spart Bandbreite und Sendeleistung: Das zweite Seitenband hätte ohnehin denselben Inhalt, und ohne ständigen Träger ist die nötige Sendeleistung erheblich geringer.\n\n## Warum die anderen Antworten falsch sind\n\n- **AM hat einen Träger und ein Seitenband, SSB arbeitet mit Trägerunterdrückung und hat zwei Seitenbänder.**: Genau vertauscht: AM hat zwei Seitenbänder, SSB („Single Sideband“) nur eines.\n- **AM hat keinen Träger und zwei Seitenbänder, SSB arbeitet mit Trägerunterdrückung und nur einem Seitenband.**: Der SSB-Teil stimmt, aber AM sendet den Träger mit.\n- **AM hat keinen Träger und zwei Seitenbänder, SSB arbeitet mit Träger und nur einem Seitenband.**: Beides falsch: AM hat einen Träger, bei SSB wird er unterdrückt.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Einseitenbandmodulation",
+    "url": "https://de.wikipedia.org/wiki/Einseitenbandmodulation"
+   },
+   {
+    "text": "Wikipedia: Amplitudenmodulation",
+    "url": "https://de.wikipedia.org/wiki/Amplitudenmodulation"
+   },
+   {
+    "box": [
+     0.1202,
+     0.6117,
+     0.0673,
+     0.0077
+    ],
+    "hilfsmittel_bild": 18,
+    "text": "Hilfsmittel S. 16: AM-Bandbreite",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.61
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_NE307": {
+  "geprueft_von": [],
+  "hash": "0a5d610f34975190",
+  "md": "**Richtige Antwort: FM-Sprechfunk, DMR, D-STAR**\n\nHandfunkgeräte für 2 m und 70 cm senden üblicherweise nur in (Schmalband-)**FM**. Viele Geräte haben zusätzlich eine digitale Sprechfunkart; verbreitet sind **DMR**, **D-STAR** und C4FM. Dazu passt der Bandplan: Die Relais- und Anrufkanäle sind für „FM/Digital Voice“ vorgesehen.\n\n## Warum die anderen Antworten falsch sind\n\n- **CW-Morsetelegrafie, FT8, D-STAR**: D-STAR stimmt, aber CW und FT8 sind keine üblichen Betriebsarten für Handfunkgeräte. FT8 wird vor allem auf Kurzwelle genutzt, mit einem Computer am Funkgerät.\n- **SSB-Sprechfunk, DMR, RTTY**: DMR stimmt, aber SSB und RTTY können übliche Handfunkgeräte nicht senden; sie senden nur FM (und ggf. digitale Sprache).\n- **AM-Sprechfunk, C4FM, FT8**: C4FM gibt es zwar in Handfunkgeräten, aber AM ist dort höchstens zum Empfang vorgesehen, und FT8 ist eine Kurzwellen-Betriebsart.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Walkie-Talkie, Abschnitt Amateurfunk",
+    "url": "https://de.wikipedia.org/wiki/Walkie-Talkie#Amateurfunk"
+   },
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.1979,
+     0.0165
+    ],
+    "hilfsmittel_bild": 11,
+    "text": "Hilfsmittel S. 9: IARU Bandplan 2m",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   },
+   {
+    "box": [
+     0.1202,
+     0.0835,
+     0.2217,
+     0.0165
+    ],
+    "hilfsmittel_bild": 12,
+    "text": "Hilfsmittel S. 10: IARU Bandplan 70cm",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.08
+   },
+   {
+    "text": "Wikipedia: FT8",
+    "url": "https://de.wikipedia.org/wiki/FT8"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_NI201": {
+  "geprueft_von": [],
+  "hash": "dc1fcff603a6a7e4",
+  "md": "**Richtige Antwort: Stehwellenmessgerät**\n\nIst eine Antenne nicht an die Leitung angepasst, wird ein Teil der Leistung zurück zum Sender reflektiert. Ein Stehwellenmessgerät (SWR-Meter) misst die hinlaufende und die rücklaufende Welle getrennt und zeigt daraus das Stehwellenverhältnis (SWR) an. Bei perfekter Anpassung gibt es keine rücklaufende Welle, das SWR ist dann 1. Je größer die Fehlanpassung, desto größer das SWR.\n\n## Warum die anderen Antworten falsch sind\n\n- **Multimeter**: Ein Multimeter misst Spannung, Strom und Widerstand. Hin- und rücklaufende Wellen auf der Antennenleitung kann es nicht unterscheiden.\n- **Frequenzzähler**: Er misst nur die Frequenz eines Signals, nicht, wie viel davon reflektiert wird.\n- **Feldstärkemessgerät**: Es misst die Stärke elektromagnetischer Felder, z. B. in der Umgebung einer Antenne. Über die Anpassung zwischen Leitung und Antenne sagt es nichts aus.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.3287,
+     0.1319,
+     0.0094
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Stehwellenverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.33
+   },
+   {
+    "text": "Wikipedia: Stehwellenmessgerät",
+    "url": "https://de.wikipedia.org/wiki/Stehwellenmessger%C3%A4t"
+   },
+   {
+    "text": "Wikipedia: Multimeter",
+    "url": "https://de.wikipedia.org/wiki/Multimeter"
+   },
+   {
+    "text": "Wikipedia: Frequenzzähler",
+    "url": "https://de.wikipedia.org/wiki/Frequenzz%C3%A4hler"
+   },
+   {
+    "text": "Wikipedia: Feldstärkemessgerät",
+    "url": "https://de.wikipedia.org/wiki/Feldst%C3%A4rkemessger%C3%A4t"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_NI202": {
+  "geprueft_von": [],
+  "hash": "72367954fafdab48",
+  "md": "**Richtige Antwort: Transceiver**\n\nEin SWR-Meter vergleicht die vom Sender zur Antenne **hinlaufende** Welle mit der von der Antenne **zurücklaufenden** Welle. Dafür braucht es ein Hochfrequenzsignal, und das liefert der Sender. Das SWR-Meter wird deshalb zwischen Transceiver und Antenne geschaltet: auf der einen Seite die Antenne, auf der anderen Seite der Transceiver, der zur Messung kurz sendet.\n\n## Warum die anderen Antworten falsch sind\n\n- **Dummy Load**: Eine Dummy Load (Ersatzlast) ist ein Abschlusswiderstand, der eine Antenne ersetzt. Sie liefert kein Signal. Auf der anderen Seite des SWR-Meters gäbe es dann keine hinlaufende Welle und damit nichts zu messen.\n- **Netzteil**: Ein Netzteil liefert Gleichspannung für die Geräte, aber kein Hochfrequenzsignal.\n- **Antennenschalter**: Ein Antennenschalter verteilt nur Leitungen auf verschiedene Antennen. Er erzeugt ebenfalls kein Signal; ohne Sender gibt es nichts zu messen.\n",
+  "quellen": [
+   {
+    "box": [
+     0.1198,
+     0.3287,
+     0.1319,
+     0.0094
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Stehwellenverhältnis",
+    "w": 0.5,
+    "x": 0.12,
+    "y": 0.33
+   },
+   {
+    "box": [
+     0.525,
+     0.3287,
+     0.1427,
+     0.01
+    ],
+    "hilfsmittel_bild": 19,
+    "text": "Hilfsmittel S. 17: Rücklaufende Leistung",
+    "w": 0.5,
+    "x": 0.52,
+    "y": 0.33
+   },
+   {
+    "text": "Wikipedia: Stehwellenmessgerät",
+    "url": "https://de.wikipedia.org/wiki/Stehwellenmessger%C3%A4t"
+   },
+   {
+    "text": "Wikipedia: Ersatzlast",
+    "url": "https://de.wikipedia.org/wiki/Ersatzlast"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_NK303": {
+  "geprueft_von": [],
+  "hash": "a27d7f427c77025c",
+  "md": "**Richtige Antwort: Verbrennungen, Muskelverkrampfungen, Herzrhythmusstörungen**\n\nFließt Strom durch den Körper, wirkt er auf drei Arten:\n\n- **Wärme:** Der Strom erhitzt das Gewebe – es entstehen Verbrennungen, auch innen im Körper.\n- **Reizung der Muskeln:** Muskeln verkrampfen sich. Bei Wechselstrom kann man einen umfassten Leiter dann oft nicht mehr loslassen.\n- **Reizung des Herzens:** Das Herz kann aus dem Takt geraten (Herzrhythmusstörungen bis zum lebensgefährlichen Herzkammerflimmern). Solche Störungen können auch erst Stunden nach dem Unfall auftreten – deshalb gehört nach einem Stromunfall eine ärztliche Untersuchung mit EKG dazu.\n\n## Warum die anderen Antworten falsch sind\n\n- **Verätzungen, Muskelentzündungen, Herzklopfen**: Verätzungen entstehen durch Chemikalien, nicht durch Strom. Muskelentzündung und Herzklopfen sind keine typischen Folgen einer Körperdurchströmung.\n- **Verbrühungen, Muskelkater, Atembeschwerden**: Verbrühungen entstehen durch heiße Flüssigkeiten oder Dampf. Muskelkater kommt von Überanstrengung.\n- **Verkochungen, Muskelzucken, Herzasthma**: „Verkochungen“ (innere Verbrennungen) kommen bei Stromunfällen zwar vor. Herzasthma gehört aber nicht zu den typischen Folgen; am Herzen drohen Rhythmusstörungen. Als Ganzes passt die Liste deshalb nicht.\n",
+  "quellen": [
+   {
+    "text": "Wikipedia: Stromunfall",
+    "url": "https://de.wikipedia.org/wiki/Stromunfall"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "verstaendnis"
+ },
+ "2024_VA304": {
+  "geprueft_von": [],
+  "hash": "f04a60173a3555e4",
+  "md": "**Richtige Antwort: Die nationale Verwaltung eines jeden Landes legt eigenständig fest, ob eine Morseprüfung erforderlich ist.**\n\nIn den Radio Regulations der ITU regelt Artikel 25 den Amateurfunkdienst. Nach Nr. 25.5 bestimmt jede Verwaltung selbst, ob jemand für eine Amateurfunkzulassung Morsekenntnisse nachweisen muss. Eine weltweite Pflicht zum Morsen gibt es also nicht.\n\nDeutschland verlangt keine Morseprüfung. Nach § 4 Abs. 7 AFuV kann man Hören und Geben von Morsezeichen in einer **freiwilligen** Zusatzprüfung nachweisen.\n\n## Warum die anderen Antworten falsch sind\n\n- **Bei einer Sendeleistung von mehr als 100 W benötigt der Funkamateur den Nachweis einer erfolgreich abgelegten Morseprüfung.**: Eine solche Leistungsgrenze steht nicht in den Radio Regulations. Ob Morsen verlangt wird, entscheidet jedes Land selbst.\n- **Wer Frequenzen unter 30 MHz nutzen will, muss eine Morseprüfung ablegen.**: Eine solche Pflicht steht nicht in den Radio Regulations. Auch für die Kurzwelle entscheidet jedes Land selbst; in Deutschland hat jede Klasse ohne Morseprüfung mindestens ein Kurzwellenband (Klasse N z. B. 28–29,7 MHz).\n- **In den Radio Regulations (RR) werden bezüglich der Morsequalifikation keine Regelungen getroffen.**: Doch, Nr. 25.5 regelt das Thema. Die Regelung lautet nur, dass jedes Land selbst entscheidet.\n",
+  "quellen": [
+   {
+    "text": "ITU Radio Regulations, Artikel 25 Nr. 25.5",
+    "url": "https://www.itu.int/pub/R-REG-RR"
+   },
+   {
+    "text": "§ 4 Abs. 7 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__4.html"
+   },
+   {
+    "box": [
+     0.4452,
+     0.0334,
+     0.1722,
+     0.0094
+    ],
+    "hilfsmittel_bild": 4,
+    "text": "Hilfsmittel S. 2: Tabellarische Übersicht",
+    "w": 0.3,
+    "x": 0.45,
+    "y": 0.03
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VB107": {
+  "geprueft_von": [],
+  "hash": "4fc3424adf103125",
+  "md": "**Richtige Antwort: Nein, nur in den Ländern, die die Empfehlung T/R 61-01 umgesetzt haben, sofern er dort keinen festen Wohnsitz hat.**\n\nT/R 61-01 ist eine **Empfehlung** der CEPT (Europäische Konferenz der Verwaltungen für Post und Telekommunikation). Nach Anhang 1 gilt die „CEPT-Amateurfunkgenehmigung“ nur für Personen ohne Wohnsitz im Gastland, nur für einen vorübergehenden Aufenthalt und nur in Ländern, die die Empfehlung übernommen haben. Welche Länder das sind, zeigt die Umsetzungsliste der CEPT.\n\nDeutschland erkennt umgekehrt ausländische Genehmigungen unter Berücksichtigung der CEPT-Regelungen an (§ 8 Abs. 1 AFuV).\n\n## Warum die anderen Antworten falsch sind\n\n- **Ja, alle CEPT-Mitgliedsländer müssen die Empfehlung T/R 61-01 anwenden.**: Eine Empfehlung verpflichtet kein Land. Jedes Land entscheidet selbst, ob es sie umsetzt; die Umsetzungsliste zeigt den Stand je Land.\n- **Nein, die Anwendung der CEPT-Empfehlung T/R 61-01 ist nur in den Mitgliedsstaaten der Europäischen Union zulässig.**: Die CEPT ist nicht die EU. Nach T/R 61-01 können sogar Länder außerhalb der CEPT an dem Verfahren teilnehmen (Anhänge 3 und 4).\n- **Ja, er muss sich aber an die Amateurfunkregelungen des Heimatlandes halten.**: Erstens gilt die Genehmigung nicht in allen CEPT-Ländern. Zweitens muss man sich im Gastland an dessen Vorschriften halten (Anhang 1 Nr. 2.2), nicht an die des Heimatlandes.\n",
+  "quellen": [
+   {
+    "text": "CEPT-Empfehlung T/R 61-01, Anhang 1 Nr. 1 und 2.2",
+    "url": "https://docdb.cept.org/document/925"
+   },
+   {
+    "text": "CEPT-Empfehlung T/R 61-01, Stand der Umsetzung in den einzelnen Ländern",
+    "url": "https://docdb.cept.org/implementation/925"
+   },
+   {
+    "text": "§ 8 Abs. 1 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__8.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VC108": {
+  "geprueft_von": [],
+  "hash": "d1a5ce7ccfb3764b",
+  "md": "**Richtige Antwort: Das Amateurfunkgesetz (AFuG) sieht kein Mindestalter vor.**\n\nNach § 4 Abs. 2 AFuG ist **jede natürliche Person** mit Wohnsitz in Deutschland auf Antrag zur Prüfung zuzulassen. Nach § 3 Abs. 1 AFuG wird eine natürliche Person zum Amateurfunkdienst zugelassen, wenn sie die Prüfung bestanden hat. Eine Altersgrenze nennt das Gesetz an keiner Stelle.\n\n## Warum die anderen Antworten falsch sind\n\n- **Das Mindestalter für die Antragstellung beträgt 15 Jahre.**: Ein solches Mindestalter steht nicht im AFuG.\n- **Das Amateurfunkgesetz (AFuG) sieht ab Klassen E ein Mindestalter von 16 Jahren vor.**: Das AFuG unterscheidet beim Alter nicht nach Klassen; es gibt gar keine Altersgrenze.\n- **Für die Erteilung der Klasse A ist die Volljährigkeit Voraussetzung.**: Auch für Klasse A verlangt das AFuG keine Volljährigkeit.\n",
+  "quellen": [
+   {
+    "text": "§ 3 Abs. 1 AFuG",
+    "url": "https://www.gesetze-im-internet.de/afug_1997/__3.html"
+   },
+   {
+    "text": "§ 4 Abs. 2 AFuG",
+    "url": "https://www.gesetze-im-internet.de/afug_1997/__4.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VC120": {
+  "geprueft_von": [],
+  "hash": "b7f3e8a4e3dbe7f2",
+  "md": "**Richtige Antwort: Ja, er kann den Grad der Störfestigkeit seiner Geräte selbst bestimmen.**\n\nStörfestigkeit ist die Fähigkeit eines Geräts, trotz elektromagnetischer Störungen ohne Beeinträchtigung zu arbeiten (§ 3 Nr. 6 EMVG). Das EMVG verlangt sie als grundlegende Anforderung (§ 4 Nr. 2 EMVG). § 7 Abs. 2 AFuG erlaubt dem Funkamateur aber ausdrücklich, davon abzuweichen: Er **kann den Grad der Störfestigkeit seiner Amateurfunkstelle selbst bestimmen**.\n\nDer Preis dafür: Ist seine Station weniger störfest, muss er Störungen durch andere Geräte hinnehmen, wenn diese die Anforderungen des EMVG erfüllen (§ 7 Abs. 2 Satz 2 AFuG).\n\n**Merkhilfe:** Störfestigkeit (was bei mir ankommt) darf ich selbst wählen. Störaussendung (was ich bei anderen anrichte) muss ich begrenzen (§ 7 Abs. 1 AFuG).\n\n## Warum die anderen Antworten falsch sind\n\n- **Ja, aber nur in Richtung Verbesserung der Störfestigkeit**: Das Gesetz erlaubt die Abweichung in beide Richtungen. Er darf auch weniger störfest bauen und trägt dann selbst die Folgen.\n- **Nein, die Störfestigkeit ist vorgegeben und muss eingehalten werden.**: § 7 Abs. 2 AFuG erlaubt ausdrücklich die Abweichung.\n- **Nein, selbstgebaute Amateurfunkgeräte müssen im Bezug auf Störfestigkeit kommerziell hergestellten Geräten entsprechen.**: Eine solche Pflicht gibt es nicht. Der Funkamateur bestimmt die Störfestigkeit selbst.\n",
+  "quellen": [
+   {
+    "text": "§ 7 Abs. 1 und 2 AFuG",
+    "url": "https://www.gesetze-im-internet.de/afug_1997/__7.html"
+   },
+   {
+    "text": "§ 4 Nr. 2 EMVG",
+    "url": "https://www.gesetze-im-internet.de/emvg_2016/__4.html"
+   },
+   {
+    "text": "§ 3 Nr. 6 EMVG",
+    "url": "https://www.gesetze-im-internet.de/emvg_2016/__3.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VD503": {
+  "geprueft_von": [],
+  "hash": "05e4d1470f2e3c96",
+  "md": "**Richtige Antwort: 50 W ERP**\n\nEine Relaisfunkstelle ist nach § 2 Nr. 4 und 5 AFuV eine fernbediente oder automatisch arbeitende Amateurfunkstelle. Für solche Stationen legt Anlage 1 Abs. 1 der AFuV fest: Oberhalb von 30 MHz beträgt die maximal zulässige Strahlungsleistung **50 Watt ERP**. Diese Grenze gilt für die Station selbst und hängt nicht von der Zeugnisklasse ab.\n\n## Warum die anderen Antworten falsch sind\n\n- **750 W PEP für Klasse A, 75 W PEP für Klasse E und 10 W PEP für Klasse N**: Das erinnert an die Leistungsgrenzen der Zeugnisklassen für den eigenen Betrieb (z. B. 750 W PEP und 75 W PEP auf 2 m). Für Relaisfunkstellen gilt aber die eigene Grenze aus Anlage 1 Abs. 1.\n- **100 W PEP**: Diese Grenze sieht Anlage 1 für Relaisfunkstellen nicht vor. Außerdem wird die Grenze für Relais als Strahlungsleistung (ERP) angegeben, nicht als Senderleistung (PEP).\n- **150 W ERP**: Auch diesen Wert nennt Anlage 1 für Relaisfunkstellen nicht; es sind 50 W ERP.\n",
+  "quellen": [
+   {
+    "text": "AFuV Anlage 1 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/anlage_1.html"
+   },
+   {
+    "text": "§ 2 Nr. 4 und 5 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__2.html"
+   },
+   {
+    "box": [
+     0.1254,
+     0.0636,
+     0.7645,
+     0.0131
+    ],
+    "hilfsmittel_bild": 3,
+    "text": "Hilfsmittel S. 1: Amateurfunkverordnung Anlage 1",
+    "w": 0.78,
+    "x": 0.12,
+    "y": 0.06
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VD723": {
+  "geprueft_von": [],
+  "hash": "5dc38db873c9372a",
+  "md": "**Richtige Antwort: 28 bis 29,7 MHz, 144 bis 146 MHz, 430 bis 440 MHz**\n\nWelche Bänder jemand nutzen darf, richtet sich nach der Zeugnisklasse (§ 9 Abs. 2 AFuV). In der Tabelle der AFuV Anlage 1 hat die Spalte „Klasse N“ nur in drei Zeilen einen Eintrag: 28–29,7 MHz (10 m, 10 W ERP), 144–146 MHz (2 m, 6,1 W ERP) und 430–440 MHz (70 cm, 6,1 W ERP).\n\n**Merkhilfe:** Klasse N = 10 m, 2 m, 70 cm.\n\n## Warum die anderen Antworten falsch sind\n\n- **7 bis 7,2 MHz, 14 bis 14,35 MHz, 1240 bis 1300 MHz**: Für diese Bänder hat die Spalte „Klasse N“ keinen Eintrag. 40 m und 20 m sind nur für Klasse A freigegeben, 23 cm für Klasse A und E.\n- **Auf allen dem Amateurfunk in Deutschland zugewiesenen Kurzwellen-Frequenzbereichen**: Von den Kurzwellenbändern darf Klasse N nur 28–29,7 MHz nutzen.\n- **Auf allen dem Amateurfunk in Deutschland zugewiesenen Frequenzbereichen oberhalb der Kurzwelle**: Oberhalb der Kurzwelle darf Klasse N nur 2 m und 70 cm nutzen, nicht z. B. 6 m, 23 cm oder die Mikrowellenbänder.\n",
+  "quellen": [
+   {
+    "text": "AFuV Anlage 1, A Tabellarische Übersicht",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/anlage_1.html"
+   },
+   {
+    "box": [
+     0.4452,
+     0.0334,
+     0.1722,
+     0.0094
+    ],
+    "hilfsmittel_bild": 4,
+    "text": "Hilfsmittel S. 2: Tabellarische Übersicht",
+    "w": 0.3,
+    "x": 0.45,
+    "y": 0.03
+   },
+   {
+    "text": "§ 9 Abs. 2 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__9.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
+ },
+ "2024_VD736": {
+  "geprueft_von": [],
+  "hash": "cb9bfd4d86adb628",
+  "md": "**Richtige Antwort: 75 W PEP**\n\nIn der Tabelle der AFuV Anlage 1 steht für Klasse A in allen Bändern von 2 320 MHz (13 cm) bis 250 GHz eine Höchstleistung von **75 W PEP**. Zwischen 1 300 MHz und 2 320 MHz gibt es kein Amateurfunkband. PEP ist die Spitzenleistung des Senders (§ 2 Nr. 7 AFuV).\n\n## Warum die anderen Antworten falsch sind\n\n- **750 W PEP**: Das ist die Grenze für Klasse A in den meisten Bändern bis 1 300 MHz (z. B. 20 m, 2 m, 70 cm, 23 cm). Ab 2 320 MHz sind es nur noch 75 W PEP.\n- **150 W PEP**: Diesen Wert hat die Tabelle nur für Klasse A im Band 10 100–10 150 kHz (30 m).\n- **100 W PEP**: Das ist die Grenze für Klasse E in einigen Kurzwellenbändern (z. B. 3 500–3 800 kHz), nicht für Klasse A im Mikrowellenbereich.\n",
+  "quellen": [
+   {
+    "text": "AFuV Anlage 1, A Tabellarische Übersicht",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/anlage_1.html"
+   },
+   {
+    "box": [
+     0.4452,
+     0.0334,
+     0.1722,
+     0.0094
+    ],
+    "hilfsmittel_bild": 4,
+    "text": "Hilfsmittel S. 2: Tabellarische Übersicht",
+    "w": 0.3,
+    "x": 0.45,
+    "y": 0.03
+   },
+   {
+    "text": "§ 2 Nr. 7 AFuV",
+    "url": "https://www.gesetze-im-internet.de/afuv_2005/__2.html"
+   }
+  ],
+  "rechnung_geprueft": false,
+  "status": "entwurf",
+  "typ": "vorschrift"
  }
 }
