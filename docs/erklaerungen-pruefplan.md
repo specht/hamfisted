@@ -1,20 +1,26 @@
-# Prüfplan: von KI-Entwürfen zu geprüften Erklärungen
+# Prüfplan: von KI-Entwürfen zu bestätigten Erklärungen
 
-Ziel: Jede Erklärung ist bestätigt oder geprüft. Stimmt die Crowd zu
-(`status: bestaetigt`), reicht das; wir gehen nicht alle bestätigten
-Erklärungen noch einmal durch. Einzelne Erklärungen bestätigen wir selbst,
-ohne auf Stimmen zu warten (`status: geprueft`): mit einem „stimmt“ in der App
-von einem eingetragenen Prüfgerät. Einwände zählen in beiden Fällen weiter und
-landen in der Liste für Claude.
+Ziel: Jede Erklärung ist von Lernenden bestätigt (`status: bestaetigt`). Wir
+gehen bestätigte Erklärungen nicht noch einmal durch. Einwände zählen weiter
+und landen in der Liste für Claude.
+
+Niemandes Meinung ist das letzte Wort, auch unsere nicht: Ein Einwand wird an
+den Quellen geprüft, im Zweifel gilt der amtliche Fragenkatalog. Ist er
+berechtigt, wird die Erklärung korrigiert und die Abstimmung beginnt von vorn;
+sonst wird er begründet abgelehnt (`explanations/einwaende_abgelehnt.json`).
 
 ## Stufen einer Erklärung
 
 | Stufe | Wer | Woran erkennbar |
 |---|---|---|
-| Entwurf | KI | Datei in `explanations/2024/`, Prüfskript grün: Quellen zeigen auf echte Stellen, Rechnungen sind nachgerechnet (`typ: rechnung`) |
+| Entwurf | KI | Datei in `explanations/2024/`, Prüfskript grün: Quellen zeigen auf echte Stellen, Rechnungen sind nachgerechnet (`typ: rechnung`). Die App zeigt „Entwurf · noch nicht bestätigt“ |
 | gemeldet | Crowd | mindestens ein Einwand („fehlerhaft“) zur aktuellen Fassung, weder umgesetzt noch abgelehnt |
-| bestätigt | Crowd | `status: bestaetigt`: mindestens 10× „stimmt“ von verschiedenen Geräten, die die Frage vorher selbst richtig beantwortet hatten (höchstens 2 Geräte je Netz), kein offener Einwand. Die App zeigt „Von n Lernenden bestätigt“ |
-| geprüft | wir | `status: geprueft` mit `geprueft_hash`: ein „stimmt“ von einem Gerät aus `explanations/pruefgeraete.json` zur aktuellen Fassung. Die App zeigt „Geprüft“. Claude setzt das nie von Hand |
+| bestätigt | Crowd | `status: bestaetigt`: mindestens 5× „stimmt“ (`CROWD_MIN_OK` in `scripts/check_explanations.py`) von verschiedenen Geräten, die die Frage vorher selbst richtig beantwortet hatten (höchstens 2 Geräte je Netz), kein offener Einwand. Die App zeigt „Von n Lernenden bestätigt“ |
+
+Vorerst ausgesetzt (Entscheidung 2026-12-03): die Stufe „geprüft“ durch
+Fachleute. Solange nicht festgelegt ist, wer als Prüfer gilt, bleibt
+`explanations/pruefgeraete.json` leer; die Technik dafür (siehe unten) bleibt
+erhalten. Unsere eigenen Stimmen zählen wie alle anderen.
 
 Stimmen gelten immer für eine Fassung (Hash des Textes). Wird eine Erklärung
 geändert, zählen alte Stimmen nicht mehr. Wer abgestimmt hatte, sieht sie in
@@ -37,7 +43,7 @@ Release also erst auswerten und committen, dann bauen.
 Die offenen Einwände schreibt das Skript nach `.lokal/einwaende.md`. Die
 Datei bleibt außerhalb des Repositorys, weil die Texte von Nutzern stammen.
 
-## Eigene Prüfung mit einem Prüfgerät
+## Eigene Prüfung mit einem Prüfgerät (vorerst ausgesetzt)
 
 Einmalig das eigene Gerät eintragen:
 
