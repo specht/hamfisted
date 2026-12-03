@@ -50,6 +50,9 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool _screenshotDone = false;
   // zuletzt gezeigte Fragen, damit eine Frage nicht sofort wiederkommt
   final List<String> recentQuestions = [];
+
+  /// In diesem Quiz beantwortete Fragen: nur deren Lernschritte haben Vorrang
+  final Set<String> sessionQuestions = {};
   // schon gestellte Fragen, neueste zuerst; Seite 0 ist die aktuelle Frage,
   // nach rechts wischen blättert zurück
   final List<_PastQuestion> history = [];
@@ -213,6 +216,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       now,
       Random(),
       recent: recentQuestions,
+      session: sessionQuestions,
     );
     recentQuestions.add(next);
     if (recentQuestions.length > 20) recentQuestions.removeAt(0);
@@ -349,6 +353,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       // answer is correct
       foundCorrect = true;
       answerColor[i] = GREEN;
+      sessionQuestions.add(qid!);
       if (!guessedWrong) {
         // Falsche Versuche wurden schon als „again“ verbucht.
         GlobalData.instance.reviewQuestion(
@@ -368,6 +373,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       answerColor[i] = RED;
       // nur der erste Fehlversuch zählt; nach dem Aufdecken nichts mehr
       if (!guessedWrong && !foundCorrect) {
+        sessionQuestions.add(qid!);
         GlobalData.instance.questionAnsweredWrong(qid!);
       }
       guessedWrong = true;

@@ -165,7 +165,7 @@ void main() {
     SrsCard card(String q) => cards[q]!;
 
     test('fällige Lernschritte zuerst', () {
-      expect(pickNextQuestion(['neu', 'sicher', 'lernen'], card, scheduler, t0, Random(1)), 'lernen');
+      expect(pickNextQuestion(['neu', 'sicher', 'lernen'], card, scheduler, t0, Random(1), session: {'lernen'}), 'lernen');
     });
 
     test('sonst die am wenigsten sichere Frage', () {
@@ -186,11 +186,11 @@ void main() {
       final all = m.keys.toList();
       final shown = <String>['falsch'];
       for (int i = 0; i < 5; i++) {
-        final q = pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(i), recent: shown);
+        final q = pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(i), recent: shown, session: {'falsch'});
         expect(q, isNot('falsch'));
         shown.add(q);
       }
-      expect(pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(9), recent: shown), 'falsch');
+      expect(pickNextQuestion(all, (q) => m[q]!, scheduler, later, Random(9), recent: shown, session: {'falsch'}), 'falsch');
     });
 
     test('kleines Kapitel: Abstand so groß wie möglich', () {
@@ -202,11 +202,11 @@ void main() {
     test('noch nicht fälliger Lernschritt wartet', () {
       final c = scheduler.review(const SrsCard(), Rating.again, t0);
       final m = {'a': c, 'b': const SrsCard()};
-      expect(pickNextQuestion(['a', 'b'], (q) => m[q]!, scheduler, t0 + 1000, Random(1)), 'b');
-      expect(pickNextQuestion(['a', 'b'], (q) => m[q]!, scheduler, t0 + minutes(2), Random(1)), 'a');
+      expect(pickNextQuestion(['a', 'b'], (q) => m[q]!, scheduler, t0 + 1000, Random(1), session: {'a'}), 'b');
+      expect(pickNextQuestion(['a', 'b'], (q) => m[q]!, scheduler, t0 + minutes(2), Random(1), session: {'a'}), 'a');
     });
 
-    test('am nächsten Tag nicht dieselben Fragen in derselben Reihenfolge', () {
+    test('neues Quiz beginnt nicht mit den Fragen des letzten', () {
       // Neue Fragen, richtig beantwortet, stehen im Lernschritt (in 10 Minuten
       // fällig). Am nächsten Tag dürfen sie nicht alle vorgezogen werden.
       final m = <String, SrsCard>{};
@@ -215,26 +215,31 @@ void main() {
       List<String> session(int start, int seed) {
         final r = Random(seed);
         final shown = <String>[];
+        final answered = <String>{};
         for (int i = 0; i < 12; i++) {
-          final q = pickNextQuestion(all, c, scheduler, start + i * 20000, r, recent: shown);
+          final q = pickNextQuestion(all, c, scheduler, start + i * 20000, r, recent: shown, session: answered);
           shown.add(q);
+          answered.add(q);
           m[q] = scheduler.review(c(q), Rating.good, start + i * 20000);
         }
         return shown;
       }
 
       final first = session(t0, 1);
-      final second = session(t0 + days(1), 2);
+      // auch kurz danach (neues Quiz, Lernschritte schon fällig)
+      final second = session(t0 + minutes(15), 2);
       expect(second.where(first.contains).length, lessThan(4));
     });
 
-    test('Lernschritt aus dieser Sitzung hat Vorrang, ein alter nicht mehr', () {
+    test('Lernschritt hat nur in seiner Sitzung Vorrang', () {
       final c = scheduler.review(const SrsCard(), Rating.again, t0);
       final m = {'a': c, 'b': const SrsCard(), 'x': const SrsCard()};
-      expect(pickNextQuestion(['a', 'b', 'x'], (q) => m[q]!, scheduler, t0 + minutes(30), Random(1)), 'a');
+      SrsCard f(String q) => m[q]!;
+      final later = t0 + minutes(5);
+      expect(pickNextQuestion(['a', 'b', 'x'], f, scheduler, later, Random(1), session: {'a'}), 'a');
+      // neues Quiz: nicht immer 'a' zuerst
       final picks = {
-        for (int i = 0; i < 50; i++)
-          pickNextQuestion(['a', 'b', 'x'], (q) => m[q]!, scheduler, t0 + days(1), Random(i))
+        for (int i = 0; i < 50; i++) pickNextQuestion(['a', 'b', 'x'], f, scheduler, later, Random(i))
       };
       expect(picks, containsAll(['b', 'x']));
     });
