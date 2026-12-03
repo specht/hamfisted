@@ -102,14 +102,14 @@ nginx_config = <<~eos
         location / {
             root /usr/share/nginx/html;
             try_files $uri $uri/ /index.html;
-            location ~* \\.(js|wasm|json|png|jpg|ttf|otf|si|svg)$ {
+            # Code und Daten tragen keinen Hash im Namen: immer nachfragen
+            # (ETag, meist nur 304), damit nach einem Update nicht alter und
+            # neuer Code gemischt laufen.
+            location ~* \\.(html|js|mjs|wasm|json)$ {
+                add_header Cache-Control "no-cache";
+            }
+            location ~* \\.(png|jpg|ttf|otf|svg|pdf)$ {
                 add_header Cache-Control "public, max-age=3600";
-            }
-            location = /index.html {
-                add_header Cache-Control "no-cache";
-            }
-            location = /flutter_service_worker.js {
-                add_header Cache-Control "no-cache";
             }
         }
     }

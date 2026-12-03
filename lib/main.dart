@@ -30,6 +30,8 @@ void main() async {
         await rootBundle.loadString('assets/google_fonts/OFL.txt'));
     yield LicenseEntryWithLineBreaks(['Tabler Icons'],
         await rootBundle.loadString('assets/fonts/tabler-icons-LICENSE.txt'));
+    yield LicenseEntryWithLineBreaks(['Roboto'],
+        await rootBundle.loadString('assets/fonts/Roboto-LICENSE.txt'));
   });
   await GlobalData.instance.launchGlobalData;
   if (kScreenshotMode) await prepareScreenshotMode();

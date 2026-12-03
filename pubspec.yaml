@@ -47,6 +47,7 @@ flutter:
     - data/listen/
     - assets/
     - assets/fonts/tabler-icons-LICENSE.txt
+    - assets/fonts/Roboto-LICENSE.txt
     - assets/google_fonts/
     - fonts/
   fonts:
@@ -54,6 +55,11 @@ flutter:
     - family: TablerIconsApp
       fonts:
         - asset: assets/fonts/tabler-icons-app.ttf
+    # Nur damit Flutter im Web Roboto (seine Grundschrift) nicht von
+    # fonts.gstatic.com lädt; die App selbst setzt Alegreya Sans (Apache 2.0)
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
     - family: AlegreyaSans
       fonts:
         - asset: fonts/AlegreyaSans-Regular.ttf

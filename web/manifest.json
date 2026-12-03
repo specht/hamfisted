@@ -1,12 +1,11 @@
 {
-    "name": "hamfisted",
-    "short_name": "hamfisted",
+    "name": "Hamfisted – Amateurfunkprüfung",
+    "short_name": "Hamfisted",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#e8eef2",
+    "theme_color": "#1d5479",
+    "description": "Lernen für die Amateurfunkprüfung: alle Prüfungsfragen der Bundesnetzagentur mit Erklärungen.",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +30,6 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "de"
 }

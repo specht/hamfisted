@@ -18,7 +18,9 @@ DIR=${HAMFISTED_DIR:-services/hamfisted}
 cd "$(dirname "$0")/.."
 
 if [ "${1:-}" != "--no-build" ]; then
-    flutter build web --release
+    # Ohne CDN: sonst lädt der Browser CanvasKit und Schriften von Google
+    # (gstatic.com), also mit Weitergabe der IP-Adresse.
+    flutter build web --release --no-web-resources-cdn
 fi
 
 ssh "$HOST" "mkdir -p $DIR/backend $DIR/build/web $DIR/data"
