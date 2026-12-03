@@ -92,6 +92,8 @@ erreichbar sind.
 ### Text (Markdown)
 
 - Formeln in LaTeX: inline `$…$`, abgesetzt `$$…$$` in eigener Zeile.
+- Produkte aus Symbolen mit Malpunkt: `2\pi \cdot f \cdot C`, `\sqrt{L \cdot C}` statt `2\pi f C`.
+  In der App stehen die Buchstaben sonst zu dicht, vor allem in Brüchen im Fließtext.
 - Klammern um eine Inline-Formel mit in die Formel nehmen: `$(100 + 159)$` statt `($100 + 159$)`,
   sonst kann die Klammer in der App allein am Zeilenende stehen.
 - In der App werden die Antworten gemischt, daher **nie auf Buchstaben A–D verweisen**,
