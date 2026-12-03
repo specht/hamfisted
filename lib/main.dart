@@ -14,6 +14,7 @@ import 'exam.dart';
 import 'exam_overview.dart';
 import 'overview.dart';
 import 'quiz.dart';
+import 'screenshot_mode.dart';
 import 'starred.dart';
 
 void main() async {
@@ -29,12 +30,14 @@ void main() async {
         await rootBundle.loadString('assets/google_fonts/OFL.txt'));
   });
   await GlobalData.instance.launchGlobalData;
+  if (kScreenshotMode) await prepareScreenshotMode();
   runApp(
     ChangeNotifierProvider.value(
       value: GlobalData.instance,
       child: const Hamfisted(),
     ),
   );
+  if (kScreenshotMode) runScreenshotScene();
 }
 
 class Hamfisted extends StatelessWidget {
@@ -46,6 +49,7 @@ class Hamfisted extends StatelessWidget {
     return MaterialApp(
       title: 'Amateurfunkprüfung',
       debugShowCheckedModeBanner: false,
+      navigatorKey: kScreenshotMode ? screenshotNavigator : null,
       // showPerformanceOverlay: true,
       themeMode: ThemeMode.system,
       theme: ThemeData(

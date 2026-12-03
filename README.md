@@ -18,14 +18,16 @@ Mit dieser App kannst du dich auf die Amateurfunkprüfung für die Klassen N, E 
 <p><b>Update April 2024:</b> Diese App beinhaltet jetzt den neuen Fragenkatalog der Bundesnetzagentur.</p>
 
 <p align='left'>
- <img src='craft/screenshots/android/phone/01.png' width='32%'/>
- <img src='craft/screenshots/android/phone/02.png' width='32%'/>
- <img src='craft/screenshots/android/phone/03.png' width='32%'/>
+ <img src='craft/screenshots/android/phone/01.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/02.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/03.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/04.png' width='24%'/>
 </p>
 <p align='left'>
- <img src='craft/screenshots/android/phone/04.png' width='32%'/>
- <img src='craft/screenshots/android/phone/05.png' width='32%'/>
- <img src='craft/screenshots/android/phone/06.png' width='32%'/>
+ <img src='craft/screenshots/android/phone/05.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/06.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/07.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/08.png' width='24%'/>
 </p>
 
 <br/>

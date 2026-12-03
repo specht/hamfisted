@@ -132,14 +132,17 @@ class QuestionSearchIndex {
 }
 
 class QuestionSearchPage extends StatefulWidget {
-  const QuestionSearchPage({super.key});
+  /// Suchbegriff beim Öffnen (für Bildschirmfotos)
+  final String initialQuery;
+  const QuestionSearchPage({super.key, this.initialQuery = ''});
 
   @override
   State<QuestionSearchPage> createState() => _QuestionSearchPageState();
 }
 
 class _QuestionSearchPageState extends State<QuestionSearchPage> {
-  final TextEditingController _query = TextEditingController();
+  late final TextEditingController _query =
+      TextEditingController(text: widget.initialQuery);
   String? _area;
 
   static const List<(String?, String)> _areas = [

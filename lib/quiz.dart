@@ -13,6 +13,7 @@ import 'display_settings.dart';
 import 'explanation.dart';
 import 'lists.dart';
 import 'laws.dart';
+import 'screenshot_mode.dart';
 import 'srs.dart';
 
 class Quiz extends StatefulWidget {
@@ -46,6 +47,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase3 = false;
   bool solvedAll = false;
   bool explanationExpanded = false;
+  bool _screenshotDone = false;
   // zuletzt gezeigte Fragen, damit eine Frage nicht sofort wiederkommt
   final List<String> recentQuestions = [];
   // schon gestellte Fragen, neueste zuerst; Seite 0 ist die aktuelle Frage,
@@ -202,7 +204,9 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     };
     solvedAll = candidates.every((q) =>
         recallSlot(GlobalData.scheduler.retrievability(cards[q]!, now)) == 0);
-    final String next = pickNextQuestion(
+    final String? shot = _screenshotDone ? null : screenshotQid;
+    _screenshotDone = true;
+    final String next = shot ?? pickNextQuestion(
       candidates,
       (q) => cards[q]!,
       GlobalData.scheduler,
@@ -223,7 +227,32 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         Colors.transparent
       ];
       answerIndex = [0, 1, 2, 3];
-      answerIndex.shuffle();
+      answerIndex.shuffle(shot != null ? Random(shot.hashCode) : null);
+    });
+    if (shot != null && screenshotReveal) _revealForScreenshot();
+  }
+
+  /// Bildschirmfotos: richtige Antwort und Erklärung zeigen, auf Wunsch
+  /// die Erklärung oben an den Bildschirm scrollen.
+  void _revealForScreenshot() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setState(() {
+        // „unsicher“: Die richtige Antwort bleibt stehen, statt dass gleich
+        // die nächste Frage kommt.
+        unsure = true;
+        tapAnswer(0);
+        explanationExpanded = true;
+      });
+      if (!screenshotScrollToExplanation) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final RenderObject? box =
+            _explanationKey.currentContext?.findRenderObject();
+        if (box == null || !_listController.hasClients) return;
+        final double top =
+            RenderAbstractViewport.of(box).getOffsetToReveal(box, 0.0).offset;
+        _listController.jumpTo(
+            (top - 8).clamp(0.0, _listController.position.maxScrollExtent));
+      });
     });
   }
 

@@ -202,6 +202,19 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
   );
 }
 
+/// Sprungziel in den Hilfsmitteln für eine exportierte Quelle mit
+/// `hilfsmittel_bild`.
+AidTarget aidTargetForSource(Map q) {
+  final List? box = q['box'] as List?;
+  return AidTarget(q['hilfsmittel_bild'], (q['x'] as num).toDouble(),
+      (q['y'] as num).toDouble(),
+      width: (q['w'] as num? ?? 0.5).toDouble(),
+      marks: [
+        if (box != null)
+          Rect.fromLTWH(_d(box[0]), _d(box[1]), _d(box[2]), _d(box[3]))
+      ]);
+}
+
 /// Quellenangaben; Hilfsmittel-Abschnitte und Links lassen sich antippen.
 class SourceList extends StatelessWidget {
   final List quellen;
@@ -227,14 +240,7 @@ class SourceList extends StatelessWidget {
     IconData icon = TablerIcons.notes;
     if (q['hilfsmittel_bild'] != null) {
       icon = TablerIcons.book;
-      final List? box = q['box'] as List?;
-      final target = AidTarget(q['hilfsmittel_bild'],
-          (q['x'] as num).toDouble(), (q['y'] as num).toDouble(),
-          width: (q['w'] as num? ?? 0.5).toDouble(),
-          marks: [
-            if (box != null)
-              Rect.fromLTWH(_d(box[0]), _d(box[1]), _d(box[2]), _d(box[3]))
-          ]);
+      final AidTarget target = aidTargetForSource(q);
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
     } else if (q['liste'] != null) {
       icon = TablerIcons.table;
