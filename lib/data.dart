@@ -405,8 +405,14 @@ Widget getAnswerWidget(String qid, int i) {
     });
   }
   return Builder(builder: (context) {
+    // Erste Zeile mittig zum Buchstabenkreis daneben (7 Rand + 1,5 Linie +
+    // Radius), damit einzeilige Antworten auf einer Linie mit A–D stehen
+    final double badgeCenter = 7 + 1.5 + answerBadgeRadius(context);
+    final double lineHeight =
+        MediaQuery.textScalerOf(context).scale(ANSWER_FONT_SIZE) * LINE_HEIGHT;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+      padding: EdgeInsets.fromLTRB(
+          0, max(4.0, badgeCenter - lineHeight / 2), 10, 10),
       child: QuestionText(
         (q['answers'] as List)[i] as String,
         style: answerTextStyle(context),
