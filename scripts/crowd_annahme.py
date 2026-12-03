@@ -2,11 +2,17 @@
 """Stimmen aus der App auswerten: Erklärungen als von Lernenden bestätigt
 markieren oder zurücksetzen, Einwände für die Überarbeitung sammeln.
 
-    python3 scripts/crowd_annahme.py --stimmen dev
-    python3 scripts/crowd_annahme.py --stimmen https://hamfisted.nhcham.org
-    python3 scripts/crowd_annahme.py --stimmen antwort.json --probe
+    python3 scripts/crowd_annahme.py --stimmen https://hamfisted.nhcham.org --commit
+    python3 scripts/crowd_annahme.py --stimmen dev --probe
+    python3 scripts/crowd_annahme.py --stimmen antwort.json
 
-Vor jedem Build laufen lassen. Regel für `status: bestaetigt`:
+Getrennt vom Build: Das Skript läuft dort, wo die Stimmen erreichbar sind
+(Admin-Token, siehe stimmen.py), und schreibt seine Entscheidungen in die
+Erklärungen und nach data/explanations.json. Mit --commit landen genau diese
+Dateien als Commit „Crowd-Stand vom …“ im Repository. Builds, auch in der
+Cloud, lesen nur diesen Stand und brauchen keinen Zugriff auf die Stimmen.
+
+Regel für `status: bestaetigt`:
 
 - mindestens CROWD_MIN_OK Stimmen „stimmt“ zur aktuellen Fassung (Hash des
   Textes), jede von einem eigenen Gerät, das die Frage vorher richtig
@@ -20,11 +26,12 @@ Erklärungen mit `status: geprueft` bleiben unberührt. Eine bestätigte
 Erklärung fällt auf `entwurf` zurück, sobald die Regel nicht mehr erfüllt ist
 (neuer Einwand, geänderter Text, zurückgezogene Stimmen).
 
-Offene Einwände mit Begründung schreibt das Skript nach build/einwaende.md
+Offene Einwände mit Begründung schreibt das Skript nach .lokal/einwaende.md
 (nicht im Repository: die Texte stammen von Nutzern). Danach exportiert es
 data/explanations.json neu.
 """
 import argparse
+import subprocess
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -34,7 +41,9 @@ from stimmen import CROWD_MIN_OK, bewerte, lade_abgelehnt, load_votes, short
 
 ROOT = ce.ROOT
 ERKLAERUNGEN = ROOT / 'explanations' / '2024'
-EINWAENDE_PATH = ROOT / 'build' / 'einwaende.md'
+# Lokale Arbeitsdateien, nicht im Repository und nicht im Build-Verzeichnis
+EINWAENDE_PATH = ROOT / '.lokal' / 'einwaende.md'
+EXPORT_PATH = ROOT / 'data' / 'explanations.json'
 
 
 def setze_status(text, status, stimmen=None, text_hash=None):
@@ -102,11 +111,42 @@ def einwaende_md(einwaende):
     return '\n'.join(zeilen)
 
 
+def commit_nachricht(aenderungen, datum=None):
+    datum = datum or datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    neu = sum(1 for *_, was in aenderungen if ': bestätigt' in was)
+    zurueck = sum(1 for *_, was in aenderungen if 'zurück auf entwurf' in was)
+    teile = [f'{neu} bestätigt'] if neu else []
+    if zurueck:
+        teile.append(f'{zurueck} zurück auf Entwurf')
+    if len(aenderungen) > neu + zurueck:
+        teile.append(f'{len(aenderungen) - neu - zurueck} mit neuer Stimmenzahl')
+    kopf = f'Crowd-Stand vom {datum}: ' + ', '.join(teile)
+    return kopf + '\n\n' + '\n'.join(f'- {was}' for *_, was in aenderungen) + '\n'
+
+
+def _git(*args):
+    return subprocess.run(['git', *args], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout
+
+
+def unsaubere_dateien(pfade):
+    """Dateien unter `pfade` mit nicht committeten Änderungen."""
+    rel = [str(p.relative_to(ROOT)) for p in pfade]
+    return [z[3:] for z in _git('status', '--porcelain', '--', *rel).splitlines()]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--stimmen', required=True, help="'dev', URL des Backends oder JSON-Datei")
     ap.add_argument('--probe', action='store_true', help='nur anzeigen, nichts schreiben')
+    ap.add_argument('--commit', action='store_true',
+                    help='geänderte Erklärungen und den Export als eigenen Commit festhalten')
     args = ap.parse_args(argv)
+    if args.commit and not args.probe:
+        offen = unsaubere_dateien([ERKLAERUNGEN, EXPORT_PATH])
+        if offen:
+            sys.exit('Nicht committete Änderungen, erst committen oder verwerfen:\n  '
+                     + '\n  '.join(offen))
 
     votes = load_votes(args.stimmen)
     dateien = sorted(ERKLAERUNGEN.glob('*.md'))
@@ -124,7 +164,15 @@ def main(argv=None):
         path.write_text(neu, encoding='utf-8')
     EINWAENDE_PATH.parent.mkdir(exist_ok=True)
     EINWAENDE_PATH.write_text(einwaende_md(einwaende), encoding='utf-8')
-    return ce.main(['--export'])
+    rc = ce.main(['--export'])
+    if rc != 0 or not args.commit or not aenderungen:
+        return rc
+    pfade = [str(p.relative_to(ROOT)) for p, _, _ in aenderungen]
+    pfade.append(str(EXPORT_PATH.relative_to(ROOT)))
+    _git('add', '--', *pfade)
+    _git('commit', '-q', '-m', commit_nachricht(aenderungen), '--', *pfade)
+    print('Committet: ' + commit_nachricht(aenderungen).split('\n')[0])
+    return 0
 
 
 if __name__ == '__main__':

@@ -19,16 +19,20 @@ Stimmen gelten immer für eine Fassung (Hash des Textes). Wird eine Erklärung
 geändert, zählen alte Stimmen nicht mehr. Wer abgestimmt hatte, sieht sie in
 der App unter „Deine Stimmen“ als „überarbeitet – bitte noch einmal prüfen“.
 
-## Vor jedem Build
+## Stimmen auswerten (getrennt vom Build)
 
-    python3 scripts/crowd_annahme.py --stimmen https://hamfisted.nhcham.org
+    python3 scripts/crowd_annahme.py --stimmen https://hamfisted.nhcham.org --commit
 
-Das Skript holt die Stimmen, setzt `status: bestaetigt` (oder nimmt ihn
-zurück, wenn ein Einwand kommt oder der Text sich geändert hat), schreibt die
-offenen Einwände nach `build/einwaende.md` und exportiert
-`data/explanations.json`. Die Änderungen an den Erklärungen als eigenen Commit
-„Crowd-Stand vom …“ festhalten. `build/einwaende.md` bleibt außerhalb des
-Repositorys, weil die Texte von Nutzern stammen.
+Das läuft lokal, denn nur dort gibt es das Admin-Token für die Stimmen. Das
+Skript setzt `status: bestaetigt` (oder nimmt ihn zurück, wenn ein Einwand
+kommt oder der Text sich geändert hat), exportiert `data/explanations.json`
+und hält beides mit `--commit` als Commit „Crowd-Stand vom …“ fest. Builds,
+auch in der Cloud, nehmen nur diesen Stand aus dem Repository; sie rufen das
+Skript nicht auf und brauchen keinen Zugriff auf die Stimmen. Vor einem
+Release also erst auswerten und committen, dann bauen.
+
+Die offenen Einwände schreibt das Skript nach `.lokal/einwaende.md`. Die
+Datei bleibt außerhalb des Repositorys, weil die Texte von Nutzern stammen.
 
 Den Stand zeigt `scripts/fortschritt.py`:
 
@@ -49,7 +53,7 @@ durchgehen. Für jede gibt es drei Ausgänge:
 2. **Unberechtigt:** Oft zeigt auch eine falsche Meldung, dass der Text
    missverständlich ist; dann trotzdem umformulieren (wie 1.). Ist der Text
    klar, die Meldung in `explanations/einwaende_abgelehnt.json` eintragen
-   (`frage`, `hash`, `geraet` aus `build/einwaende.md`, dazu unsere
+   (`frage`, `hash`, `geraet` aus `.lokal/einwaende.md`, dazu unsere
    `begruendung` und das `datum`, aber nicht den Text der Meldung), damit sie
    nicht dauerhaft als „gemeldet“ zählt.
 3. **Unklar:** Hat die Person Kontakt angegeben, nachfragen; sonst fachlich

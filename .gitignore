@@ -50,3 +50,6 @@ app.*.map.json
 .DS_Store
 .metadata
 .vscode
+
+# Lokale Arbeitsdateien (Einwände mit Nutzertexten, ITU-Originale)
+/.lokal/

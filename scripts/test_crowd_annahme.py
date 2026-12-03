@@ -73,6 +73,20 @@ class AnnahmeTest(unittest.TestCase):
         self.assertEqual(self.status(), 'entwurf')
         ce.pruefe_datei(self.path, self.katalog)
 
+    def test_commit_nachricht(self):
+        p = Path('x')
+        n = ca.commit_nachricht([(p, '', 'AC108: bestätigt (12× stimmt)'),
+                                 (p, '', 'AA105: zurück auf entwurf (1 Einwand/Einwände)'),
+                                 (p, '', 'AB205: Stimmen 10 → 11 (11× stimmt)')],
+                                datum='2026-12-03')
+        self.assertTrue(n.startswith('Crowd-Stand vom 2026-12-03: 1 bestätigt, '
+                                     '1 zurück auf Entwurf, 1 mit neuer Stimmenzahl\n\n'))
+        self.assertIn('- AC108: bestätigt (12× stimmt)', n)
+
+    def test_einwaende_nicht_im_build(self):
+        # flutter clean löscht build/; Arbeitsdateien liegen deshalb woanders
+        self.assertNotIn('build', ca.EINWAENDE_PATH.relative_to(ce.ROOT).parts)
+
     def test_geprueft_bleibt(self):
         text = self.path.read_text(encoding='utf-8').replace(
             'status: entwurf', 'status: geprueft').replace(
