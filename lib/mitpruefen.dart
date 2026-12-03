@@ -12,6 +12,7 @@ import 'data.dart';
 import 'explanation.dart' hide displayQid;
 import 'icons.dart';
 import 'question_text.dart';
+import 'screenshot_mode.dart' show kScreenshotMode;
 import 'question_search.dart' show QuestionSearchIndex;
 import 'vote_panel.dart' show defaultCrowdClient;
 import 'srs.dart';
@@ -143,6 +144,7 @@ class ReviewData {
   static const ReviewData offline = ReviewData({}, {}, online: false);
 
   static Future<ReviewData> load([CrowdClient? client]) async {
+    if (kScreenshotMode) return _screenshotData();
     final CrowdClient c = client ?? defaultCrowdClient;
     try {
       final summary = await c.summary();
@@ -185,12 +187,29 @@ class ReviewData {
   }
 }
 
+/// Bildschirmfotos: ein gleichbleibender, glaubwürdiger Stand ohne Server.
+ReviewData _screenshotData() {
+  final Random r = Random(1750);
+  final Map<String, ({int ok, int falsch})> summary = {};
+  final Map<String, Vote> mine = {};
+  for (final qid in GlobalData.explanations.keys) {
+    final double x = r.nextDouble();
+    if (x < 0.35) continue;
+    summary[qid] = (ok: r.nextInt(CROWD_MIN_OK + 2), falsch: x > 0.95 ? 1 : 0);
+    if (x > 0.9 && x <= 0.95) mine[qid] = Vote.ok;
+  }
+  return ReviewData(summary, mine);
+}
+
 bool _isOpen(Map<String, dynamic> e) =>
     e['status'] != 'bestaetigt' && e['status'] != 'geprueft';
 
 class _StatusLabel extends StatelessWidget {
   final ReviewStatus status;
-  const _StatusLabel(this.status);
+
+  /// Gültige „stimmt“ bisher; null, wenn unbekannt (ohne Server).
+  final int? confirmations;
+  const _StatusLabel(this.status, {this.confirmations});
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +224,33 @@ class _StatusLabel extends StatelessWidget {
       ReviewStatus.mineOk => (AppIcons.check, context.green),
       ReviewStatus.mineWrong => (AppIcons.flag, context.red),
     };
+    final int? ok = confirmations;
+    // Noch zu prüfen: wie viele Bestätigungen es schon gibt (gefüllte Punkte)
+    // und wie viele noch fehlen
+    if (status == ReviewStatus.open && ok != null) {
+      final int missing = max(1, CROWD_MIN_OK - ok);
+      return Row(mainAxisSize: MainAxisSize.min, children: [
+        for (int k = 0; k < CROWD_MIN_OK; k++)
+          Container(
+            width: 9,
+            height: 9,
+            margin: const EdgeInsets.only(right: 3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: k < ok ? context.markGreen : Colors.transparent,
+              border: Border.all(
+                  color: k < ok ? context.markGreen : context.mutedText,
+                  width: 1.2),
+            ),
+          ),
+        const SizedBox(width: 5),
+        Text(
+            missing == 1
+                ? 'noch 1 Bestätigung nötig'
+                : 'noch $missing Bestätigungen nötig',
+            style: TextStyle(fontSize: 13, color: color)),
+      ]);
+    }
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(icon, size: 16, color: color),
       const SizedBox(width: 4),
@@ -530,7 +576,9 @@ class _TopicPageState extends State<TopicPage> {
                       style: const TextStyle(fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(height: 4),
-                _StatusLabel(data.statusOf(qid)),
+                _StatusLabel(data.statusOf(qid),
+                    confirmations:
+                        data.online ? (data.summary[qid]?.ok ?? 0) : null),
               ],
             ),
           ),
