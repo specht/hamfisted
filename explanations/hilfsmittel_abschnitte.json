@@ -10,7 +10,8 @@
     "11": {"Zehnerpotenzen": "Zehnerpotenz", "Farbcode von Widerständen": "Farbe Wert Multiplikator"},
     "15": {"Pegeltabelle": "Leistungsverhältnis Spannungsverhältnis"},
     "16": {"AM-Bandbreite": "Bandbreite"},
-    "17": {"An R2 abgegebene Leistung": "abgegebene Leistung"}
+    "17": {"An R2 abgegebene Leistung": "abgegebene Leistung"},
+    "20": {"Elektrische Feldkonstante": "elektrische Feldkonstante,", "Magnetische Feldkonstante": "magnetische Feldkonstante,"}
   },
   "seiten": {
     "1": {
@@ -146,6 +147,11 @@
     },
     "19": {
       "Formelzeichen, Konstanten und Tabellen": [0.12, 0.09]
+    },
+    "20": {
+      "Feldwellenwiderstand des freien Raumes": [0.6, 0.33],
+      "Elektrische Feldkonstante": [0.6, 0.59],
+      "Magnetische Feldkonstante": [0.6, 0.72]
     },
     "21": {
       "Spezifischer Widerstand": [0.12, 0.09],
