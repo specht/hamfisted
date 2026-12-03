@@ -3,8 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:printing/printing.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 
 import 'aid_search.dart';
 import 'data.dart';
@@ -314,7 +315,7 @@ class _AidState extends State<Aid>
         actions: [
           IconButton(
             tooltip: 'Suchen',
-            icon: const Icon(TablerIcons.search),
+            icon: const Icon(AppIcons.search),
             onPressed: () async {
               final AidSearchHit? hit = await showSearch<AidSearchHit?>(
                 context: context,
@@ -324,7 +325,7 @@ class _AidState extends State<Aid>
             },
           ),
           PopupMenuButton<String>(
-              icon: const Icon(TablerIcons.dots_vertical),
+              icon: const Icon(AppIcons.dots_vertical),
             onSelected: (value) {
               if (value.startsWith("bookmark_")) {
                 int page = int.parse(value.split("_")[1]);
@@ -333,6 +334,16 @@ class _AidState extends State<Aid>
                 openLaws(context);
               } else if (value == 'show_lists') {
                 openLists(context);
+              } else if (value == "print_pdf") {
+                // Amtliches PDF liegt der App bei: Drucken geht auch offline,
+                // der Systemdialog bietet zusätzlich „Als PDF speichern“.
+                Printing.layoutPdf(
+                  name: 'Hilfsmittel Amateurfunkprüfung',
+                  onLayout: (_) async =>
+                      (await rootBundle.load('assets/Hilfsmittel.pdf'))
+                          .buffer
+                          .asUint8List(),
+                );
               } else if (value == "save_pdf") {
                 launchUrl(Uri.parse(
                   "https://www.bundesnetzagentur.de/SharedDocs/Downloads/DE/Sachgebiete/Telekommunikation/Unternehmen_Institutionen/Frequenzen/Amateurfunk/AntraegeFormulare/Hilfsmittel_12062024.pdf",
@@ -345,7 +356,7 @@ class _AidState extends State<Aid>
                       value: "bookmark_${b.page}",
                       child: ListTile(
                         title: Text(b.title),
-                        leading: const Icon(TablerIcons.bookmark),
+                        leading: const Icon(AppIcons.bookmark),
                         visualDensity: VisualDensity.compact,
                       ),
                     )),
@@ -353,10 +364,19 @@ class _AidState extends State<Aid>
                 lawsMenuItem,
                 listsMenuItem,
                 const PopupMenuItem<String>(
+                  value: "print_pdf",
+                  child: ListTile(
+                    title: Text("Drucken"),
+                    visualDensity: VisualDensity.compact,
+                    leading: Icon(AppIcons.printer),
+                  ),
+                ),
+                const PopupMenuItem<String>(
                   value: "save_pdf",
                   child: ListTile(
                     title: Text("Im Browser öffnen"),
-                    leading: Icon(TablerIcons.world),
+                    visualDensity: VisualDensity.compact,
+                    leading: Icon(AppIcons.world),
                   ),
                 ),
               ];

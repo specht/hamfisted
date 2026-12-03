@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 
 import 'data.dart';
 import 'my_votes.dart';
@@ -433,13 +433,13 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                           radius: answerBadgeRadius(context),
                           child: color == GREEN
                               ? Icon(
-                                  TablerIcons.check,
+                                  AppIcons.check,
                                   color: context.green,
                                   size: answerBadgeRadius(context) * 1.1,
                                 )
                               : color == RED
                                   ? Icon(
-                                      TablerIcons.x,
+                                      AppIcons.x,
                                       color: context.red,
                                       size: answerBadgeRadius(context) * 1.1,
                                     )
@@ -673,7 +673,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
             (GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung')),
         actions: [
           PopupMenuButton(
-              icon: const Icon(TablerIcons.dots_vertical),onSelected: (value) async {
+              icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
             if (value == "show_aid") {
               Navigator.of(context).pushNamed('/aid');
             } else if (value == 'show_laws') {
@@ -694,7 +694,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Hilfsmittel"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(TablerIcons.book),
+                  leading: Icon(AppIcons.book),
                 ),
               ),
               lawsMenuItem,
@@ -708,7 +708,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
               //   child: const ListTile(
               //     title: Text("Fortschritt löschen"),
               //     visualDensity: VisualDensity.compact,
-              //     leading: Icon(TablerIcons.trash),
+              //     leading: Icon(AppIcons.trash),
               //   ),
               // ),
             ];
@@ -758,7 +758,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    icon: const Icon(TablerIcons.check),
+                    icon: const Icon(AppIcons.check),
                     label: const Text(
                       "Alle Fragen beantwortet!",
                       style: TextStyle(
@@ -842,7 +842,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 0, 0),
             child: Row(children: [
-              Icon(TablerIcons.history, size: 20, color: context.faint),
+              Icon(AppIcons.history, size: 20, color: context.faint),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -854,7 +854,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
               TextButton.icon(
                 onPressed: _toCurrentQuestion,
                 iconAlignment: IconAlignment.end,
-                icon: const Icon(TablerIcons.chevron_right),
+                icon: const Icon(AppIcons.chevron_right),
                 label: const Text('Zur aktuellen'),
               ),
             ]),
@@ -997,7 +997,7 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
                     width: w,
                     onTap: widget.onStar,
                     icon: Icon(
-                      questionIsStarred ? TablerIcons.star_filled : TablerIcons.star,
+                      questionIsStarred ? AppIcons.star_filled : AppIcons.star,
                       color: questionIsStarred ? Colors.yellow[700] : null,
                       size: ICON_SIZE,
                     ),
@@ -1006,13 +1006,13 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
                   _item(
                     width: w,
                     onTap: widget.onHelp,
-                    icon: const Icon(TablerIcons.bulb, size: ICON_SIZE),
+                    icon: const Icon(AppIcons.bulb, size: ICON_SIZE),
                     label: "Erklärung\nanzeigen",
                   ),
                   _item(
                     width: w,
                     onTap: widget.onSkip,
-                    icon: const Icon(TablerIcons.player_skip_forward, size: ICON_SIZE),
+                    icon: const Icon(AppIcons.player_skip_forward, size: ICON_SIZE),
                     label: "Frage\nüberspringen",
                   ),
                 ],

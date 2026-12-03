@@ -4,7 +4,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 
 import 'about.dart';
 import 'aid.dart';
@@ -28,6 +28,8 @@ void main() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Alegreya Sans'],
         await rootBundle.loadString('assets/google_fonts/OFL.txt'));
+    yield LicenseEntryWithLineBreaks(['Tabler Icons'],
+        await rootBundle.loadString('assets/fonts/tabler-icons-LICENSE.txt'));
   });
   await GlobalData.instance.launchGlobalData;
   if (kScreenshotMode) await prepareScreenshotMode();
@@ -95,8 +97,8 @@ ThemeData _theme(Brightness b, TextTheme base) {
         dark ? ThemeData(brightness: b).textTheme : base)),
     // Tabler-Icons auch dort, wo Flutter selbst Symbole setzt
     actionIconTheme: ActionIconThemeData(
-      backButtonIconBuilder: (context) => const Icon(TablerIcons.arrow_left),
-      closeButtonIconBuilder: (context) => const Icon(TablerIcons.x),
+      backButtonIconBuilder: (context) => const Icon(AppIcons.arrow_left),
+      closeButtonIconBuilder: (context) => const Icon(AppIcons.x),
     ),
   );
 }

@@ -5,7 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data.dart';
@@ -128,7 +128,7 @@ const PopupMenuItem<String> listsMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Listen'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(TablerIcons.table),
+    leading: Icon(AppIcons.table),
   ),
 );
 
@@ -183,7 +183,7 @@ class ListsPage extends StatelessWidget {
                   child: ListTile(
                     title: Text(title),
                     subtitle: Text(summary),
-                    trailing: const Icon(TablerIcons.chevron_right),
+                    trailing: const Icon(AppIcons.chevron_right),
                     onTap: () => openList(context, slug),
                   ),
                 ),
@@ -287,7 +287,7 @@ class _LookupListPageState extends State<LookupListPage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(children: [
-              Icon(TablerIcons.external_link, size: 16, color: context.accent),
+              Icon(AppIcons.external_link, size: 16, color: context.accent),
               const SizedBox(width: 6),
               Flexible(
                 child: Text('Original: ${list.sourceText}',
@@ -308,7 +308,7 @@ class _LookupListPageState extends State<LookupListPage> {
         textCapitalization: TextCapitalization.characters,
         decoration: InputDecoration(
           isDense: true,
-          prefixIcon: const Icon(TablerIcons.search, size: 20),
+          prefixIcon: const Icon(AppIcons.search, size: 20),
           hintText:
               list.seriesColumn >= 0 ? 'Kenner, Rufzeichen oder Land' : 'Suchen',
           border: const OutlineInputBorder(),
@@ -318,7 +318,7 @@ class _LookupListPageState extends State<LookupListPage> {
                 ? const SizedBox.shrink()
                 : IconButton(
                     tooltip: 'Suche löschen',
-                    icon: const Icon(TablerIcons.x, size: 18),
+                    icon: const Icon(AppIcons.x, size: 18),
                     onPressed: _query.clear),
           ),
         ),

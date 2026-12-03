@@ -3,7 +3,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 
 import 'data.dart';
 import 'question_detail.dart';
@@ -96,7 +96,7 @@ const reviewMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Erklärungen prüfen'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(TablerIcons.clipboard_check),
+    leading: Icon(AppIcons.clipboard_check),
   ),
 );
 
@@ -136,11 +136,11 @@ class _ReviewPageState extends State<ReviewPage> {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
                 tooltip: 'Neu würfeln',
-                icon: const Icon(TablerIcons.refresh),
+                icon: const Icon(AppIcons.refresh),
                 onPressed: _drawSample),
             IconButton(
                 tooltip: 'Stichprobe schließen',
-                icon: const Icon(TablerIcons.x),
+                icon: const Icon(AppIcons.x),
                 onPressed: () => setState(() => _sample = null)),
           ])));
       children.addAll(_sample!.map((r) => _ReviewTile(r, showType: true)));
@@ -159,7 +159,7 @@ class _ReviewPageState extends State<ReviewPage> {
         actions: [
           IconButton(
             tooltip: 'Stichprobe',
-            icon: const Icon(TablerIcons.dice_5),
+            icon: const Icon(AppIcons.dice_5),
             onPressed: _drawSample,
           ),
         ],
@@ -268,12 +268,12 @@ class _ReviewTile extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 1, right: 6),
                         child: Icon(
                             entry.checked
-                                ? TablerIcons.rosette_discount_check
+                                ? AppIcons.rosette_discount_check
                                 : entry.confirmed
-                                    ? TablerIcons.users
+                                    ? AppIcons.users
                                     : entry.unsicher != null
-                                    ? TablerIcons.alert_triangle
-                                    : TablerIcons.file_text,
+                                    ? AppIcons.alert_triangle
+                                    : AppIcons.file_text,
                             size: 16,
                             color: entry.done
                                 ? GREEN

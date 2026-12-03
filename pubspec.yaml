@@ -30,7 +30,7 @@ dependencies:
   markdown: ^7.3.1
   file_picker: ^11.0.3
   http: ^1.6.0
-  flutter_tabler_icons: ^1.43.0
+  printing: ^5.15.1
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -46,9 +46,14 @@ flutter:
     - data/gesetze/
     - data/listen/
     - assets/
+    - assets/fonts/tabler-icons-LICENSE.txt
     - assets/google_fonts/
     - fonts/
   fonts:
+    # Tabler Icons (MIT), dünner Schnitt; erzeugt von scripts/icon_font.py
+    - family: TablerIconsApp
+      fonts:
+        - asset: assets/fonts/tabler-icons-app.ttf
     - family: AlegreyaSans
       fonts:
         - asset: fonts/AlegreyaSans-Regular.ttf

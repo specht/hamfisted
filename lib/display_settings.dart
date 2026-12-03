@@ -2,7 +2,7 @@
 // Querformat.
 // Die Schriftgröße kommt aus den Einstellungen des Systems.
 import 'package:flutter/material.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 
 import 'data.dart';
 
@@ -21,7 +21,7 @@ const PopupMenuItem<String> displaySettingsMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Darstellung'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(TablerIcons.sun_moon),
+    leading: Icon(AppIcons.sun_moon),
   ),
 );
 
@@ -78,15 +78,15 @@ class _DisplaySettingsSheet extends StatelessWidget {
               segments: const [
                 ButtonSegment(
                     value: ThemeMode.light,
-                    icon: Icon(TablerIcons.sun),
+                    icon: Icon(AppIcons.sun),
                     label: Text('Hell')),
                 ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: Icon(TablerIcons.moon),
+                    icon: Icon(AppIcons.moon),
                     label: Text('Dunkel')),
                 ButtonSegment(
                     value: ThemeMode.system,
-                    icon: Icon(TablerIcons.device_mobile),
+                    icon: Icon(AppIcons.device_mobile),
                     label: Text('Wie Gerät')),
               ],
               selected: {themeMode},

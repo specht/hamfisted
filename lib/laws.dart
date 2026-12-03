@@ -6,7 +6,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'aid_search.dart' show normalizeForSearch, foldAe;
@@ -245,7 +245,7 @@ const PopupMenuItem<String> lawsMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Gesetze'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(TablerIcons.section_sign),
+    leading: Icon(AppIcons.section_sign),
   ),
 );
 
@@ -278,7 +278,7 @@ class LawsPage extends StatelessWidget {
       appBar: _appBar('Gesetze und Verordnungen', actions: [
         IconButton(
           tooltip: 'In den Gesetzen suchen',
-          icon: const Icon(TablerIcons.search),
+          icon: const Icon(AppIcons.search),
           onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (context) => const LawSearchPage())),
         ),
@@ -314,7 +314,7 @@ class LawsPage extends StatelessWidget {
                       mode: LaunchMode.externalApplication),
                   title: abk,
                   subtitle: title,
-                  trailing: Icon(TablerIcons.external_link,
+                  trailing: Icon(AppIcons.external_link,
                       size: 18, color: context.faint),
                 ),
               Padding(
@@ -371,7 +371,7 @@ Widget _card(BuildContext context,
               ],
             ),
           ),
-          trailing ?? Icon(TablerIcons.chevron_right, color: context.faint),
+          trailing ?? Icon(AppIcons.chevron_right, color: context.faint),
         ]),
       ),
     ),
@@ -420,7 +420,7 @@ class LawTocPage extends StatelessWidget {
           appBar: _appBar(law.abk, actions: [
             IconButton(
               tooltip: 'In den Gesetzen suchen',
-              icon: const Icon(TablerIcons.search),
+              icon: const Icon(AppIcons.search),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (context) => LawSearchPage(only: law.slug))),
             ),
@@ -524,7 +524,7 @@ Widget _sourceLink(BuildContext context, String url, TextStyle style) =>
                   decoration: TextDecoration.underline,
                   decorationColor: context.accent.withValues(alpha: 0.4))),
           const SizedBox(width: 4),
-          Icon(TablerIcons.external_link, size: 14, color: context.accent),
+          Icon(AppIcons.external_link, size: 14, color: context.accent),
         ]),
       ),
     );
@@ -566,7 +566,7 @@ class _LawNormPageState extends State<LawNormPage> {
       appBar: _appBar('${norms[_index].bez} ${widget.law.abk}', actions: [
         IconButton(
           tooltip: 'Inhaltsverzeichnis',
-          icon: const Icon(TablerIcons.list_details),
+          icon: const Icon(AppIcons.list_details),
           onPressed: () => Navigator.of(context).pushReplacement(
               MaterialPageRoute(
                   builder: (context) => LawTocPage(slug: widget.law.slug))),
@@ -943,7 +943,7 @@ class _LawSearchPageState extends State<LawSearchPage> {
           if (_query.text.isNotEmpty)
             IconButton(
               tooltip: 'Leeren',
-              icon: const Icon(TablerIcons.x),
+              icon: const Icon(AppIcons.x),
               onPressed: () => setState(() => _query.clear()),
             ),
         ],

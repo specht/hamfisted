@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'icons.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -119,18 +119,18 @@ class ExplanationStatusChip extends StatelessWidget {
       case ExplanationState.checked:
         final List names = explanation['geprueft_von'] ?? [];
         label = names.isEmpty ? 'Geprüft' : 'Geprüft von ${names.join(', ')}';
-        icon = TablerIcons.rosette_discount_check;
+        icon = AppIcons.rosette_discount_check;
         color = context.green;
       case ExplanationState.confirmed:
         label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt';
-        icon = TablerIcons.users;
+        icon = AppIcons.users;
         color = context.green;
       // Dass die Rechnung maschinell geprüft ist, setzt man bei einer
       // Erklärung voraus; die App erwähnt es nicht eigens.
       case ExplanationState.calculationChecked:
       case ExplanationState.draft:
         label = 'Entwurf · noch nicht geprüft';
-        icon = TablerIcons.pencil;
+        icon = AppIcons.pencil;
         color = const Color(0xffb07d00);
     }
     return Row(
@@ -179,7 +179,7 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
                 style: Theme.of(context).textTheme.titleMedium),
           ),
           ListTile(
-            leading: const Icon(TablerIcons.bug),
+            leading: const Icon(AppIcons.bug),
             title: const Text('Auf GitHub melden'),
             subtitle: const Text('Öffnet ein vorausgefülltes Issue'),
             onTap: () {
@@ -188,7 +188,7 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
             },
           ),
           ListTile(
-            leading: const Icon(TablerIcons.mail),
+            leading: const Icon(AppIcons.mail),
             title: const Text('Per E-Mail melden'),
             subtitle: const Text(FEEDBACK_MAIL),
             onTap: () {
@@ -237,20 +237,20 @@ class SourceList extends StatelessWidget {
     if (q is String) q = {'text': q};
     final String text = q['text'] ?? '';
     VoidCallback? onTap;
-    IconData icon = TablerIcons.notes;
+    IconData icon = AppIcons.notes;
     if (q['hilfsmittel_bild'] != null) {
-      icon = TablerIcons.book;
+      icon = AppIcons.book;
       final AidTarget target = aidTargetForSource(q);
       onTap = () => Navigator.of(context).pushNamed('/aid', arguments: target);
     } else if (q['liste'] != null) {
-      icon = TablerIcons.table;
+      icon = AppIcons.table;
       onTap = () => openList(context, q['liste'], row: q['zeile']);
     } else if (q['url'] != null && lawTargetForUrl(q['url']) != null) {
       // Gesetz liegt in der App: dort öffnen, auch ohne Netz
-      icon = TablerIcons.section_sign;
+      icon = AppIcons.section_sign;
       onTap = () => openLawUrl(context, q['url']);
     } else if (q['url'] != null) {
-      icon = TablerIcons.external_link;
+      icon = AppIcons.external_link;
       onTap = () =>
           launchUrl(Uri.parse(q['url']), mode: LaunchMode.externalApplication);
     }
@@ -342,7 +342,7 @@ class ExplanationCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
               child: Row(
                 children: [
-                  Icon(TablerIcons.bulb, color: context.accent),
+                  Icon(AppIcons.bulb, color: context.accent),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -356,7 +356,7 @@ class ExplanationCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(expanded ? TablerIcons.chevron_up : TablerIcons.chevron_down),
+                  Icon(expanded ? AppIcons.chevron_up : AppIcons.chevron_down),
                 ],
               ),
             ),
@@ -396,7 +396,7 @@ class ExplanationCard extends StatelessWidget {
                   padding: const EdgeInsets.all(4),
                   child: TextButton.icon(
                     onPressed: () => reportExplanationError(context, qid),
-                    icon: const Icon(TablerIcons.flag, size: 18),
+                    icon: const Icon(AppIcons.flag, size: 18),
                     label: const Text('Erklärung falsch?'),
                   ),
                 ),
