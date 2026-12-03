@@ -1,6 +1,7 @@
 // Textbreite: Breite der Inhaltsspalte auf Tablets und im Querformat.
 // Die Schriftgröße kommt aus den Einstellungen des Systems.
 import 'package:flutter/material.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'data.dart';
 
@@ -19,7 +20,7 @@ const PopupMenuItem<String> displaySettingsMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Textbreite'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(Icons.width_normal_outlined),
+    leading: Icon(TablerIcons.arrows_horizontal),
   ),
 );
 

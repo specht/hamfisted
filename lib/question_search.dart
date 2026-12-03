@@ -3,6 +3,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'aid_search.dart' show normalizeForSearch, foldAe;
 import 'data.dart';
@@ -184,7 +185,7 @@ class _QuestionSearchPageState extends State<QuestionSearchPage> {
           if (query.isNotEmpty)
             IconButton(
               tooltip: 'Leeren',
-              icon: const Icon(Icons.close),
+              icon: const Icon(TablerIcons.x),
               onPressed: () => setState(() => _query.clear()),
             ),
         ],
@@ -285,7 +286,7 @@ class _HitTile extends StatelessWidget {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Padding(
                   padding: EdgeInsets.only(top: 1, right: 6),
-                  child: Icon(Icons.check, size: 16, color: GREEN),
+                  child: Icon(TablerIcons.check, size: 16, color: GREEN),
                 ),
                 Expanded(
                   child: answers.isEmpty

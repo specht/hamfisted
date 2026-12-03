@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'backup_ui.dart';
 import 'data.dart';
@@ -1141,11 +1142,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
         actions: [
           IconButton(
             tooltip: 'Fragen durchsuchen',
-            icon: const Icon(Icons.search),
+            icon: const Icon(TablerIcons.search),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => const QuestionSearchPage())),
           ),
-          PopupMenuButton(onSelected: (value) async {
+          PopupMenuButton(
+              icon: const Icon(TablerIcons.dots_vertical),onSelected: (value) async {
             if (value == 'show_aid') {
               Navigator.of(context).pushNamed('/aid');
             } else if (value == 'show_laws') {
@@ -1177,7 +1179,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Hilfsmittel"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.menu_book),
+                  leading: Icon(TablerIcons.book),
                 ),
               ),
               lawsMenuItem,
@@ -1190,7 +1192,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: const ListTile(
                   title: Text("Fortschritt löschen"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.delete_outline),
+                  leading: Icon(TablerIcons.trash),
                 ),
               ),
               const PopupMenuItem<String>(
@@ -1198,7 +1200,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Fortschritt sichern"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.file_download_outlined),
+                  leading: Icon(TablerIcons.download),
                 ),
               ),
               const PopupMenuItem<String>(
@@ -1206,7 +1208,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Fortschritt laden"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.file_upload_outlined),
+                  leading: Icon(TablerIcons.upload),
                 ),
               ),
               if (kDebugMode)
@@ -1215,7 +1217,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                   child: ListTile(
                     title: Text("Fortschritt simulieren"),
                     visualDensity: VisualDensity.compact,
-                    leading: Icon(Icons.trolley),
+                    leading: Icon(TablerIcons.flask),
                   ),
                 ),
               const PopupMenuDivider(),
@@ -1224,7 +1226,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Einführung wiederholen"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.restart_alt),
+                  leading: Icon(TablerIcons.refresh),
                 ),
               ),
               const PopupMenuItem<String>(
@@ -1232,7 +1234,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 child: ListTile(
                   title: Text("Über diese App"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.info_outline),
+                  leading: Icon(TablerIcons.info_circle),
                 ),
               ),
             ];
@@ -1309,7 +1311,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                             const Padding(
                               padding: EdgeInsets.only(bottom: 8.0),
                               child: Icon(
-                                Icons.list,
+                                TablerIcons.list,
                                 size: ICON_SIZE,
                               ),
                             ),
@@ -1349,8 +1351,8 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                                 padding: const EdgeInsets.only(bottom: 8.0),
                                 child: Icon(
                                   GlobalData.starBox.length == 0
-                                      ? Icons.star_border
-                                      : Icons.star,
+                                      ? TablerIcons.star
+                                      : TablerIcons.star_filled,
                                   size: ICON_SIZE,
                                 ),
                               ),
@@ -1384,7 +1386,7 @@ class _OverviewBottomMenuState extends State<OverviewBottomMenu> {
                             Padding(
                               padding: EdgeInsets.only(bottom: 8.0),
                               child: Icon(
-                                Icons.alarm,
+                                TablerIcons.alarm,
                                 size: ICON_SIZE,
                               ),
                             ),

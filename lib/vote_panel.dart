@@ -1,5 +1,6 @@
 // „Stimmt diese Erklärung?“ – Abstimmung unter einer Erklärung.
 import 'package:flutter/material.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:http/http.dart' as http;
 
 import 'crowd.dart';
@@ -69,8 +70,8 @@ CrowdClient get defaultCrowdClient =>
 /// Daumen hoch (grün) oder runter (rot), überall gleich für eine Stimme.
 Widget voteIcon(Vote vote, {bool muted = false, double size = 20}) => Icon(
       vote == Vote.ok
-          ? Icons.thumb_up_alt_outlined
-          : Icons.thumb_down_alt_outlined,
+          ? TablerIcons.thumb_up
+          : TablerIcons.thumb_down,
       color: muted ? Colors.grey : (vote == Vote.ok ? GREEN : RED),
       size: size,
     );
@@ -328,7 +329,7 @@ class _VotePanelState extends State<VotePanel> {
               flushTextButton(
                   'Name, Rufzeichen oder E-Mail angeben (freiwillig)',
                   _editContact,
-                  icon: Icons.person_add_alt)
+                  icon: TablerIcons.user_plus)
             else
               Row(children: [
                 Expanded(

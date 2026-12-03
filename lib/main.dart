@@ -4,6 +4,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'about.dart';
 import 'aid.dart';
@@ -51,6 +52,12 @@ class Hamfisted extends StatelessWidget {
         brightness: Brightness.light,
         colorScheme: ColorScheme.fromSeed(seedColor: PRIMARY, brightness: Brightness.light),
         textTheme: _withLineHeight(GoogleFonts.alegreyaSansTextTheme(textTheme)),
+        // Tabler-Icons auch dort, wo Flutter selbst Symbole setzt
+        actionIconTheme: ActionIconThemeData(
+          backButtonIconBuilder: (context) =>
+              const Icon(TablerIcons.arrow_left),
+          closeButtonIconBuilder: (context) => const Icon(TablerIcons.x),
+        ),
       ),
       builder: (context, child) => DisplaySettingsScope(child: child!),
       home: const Overview(),

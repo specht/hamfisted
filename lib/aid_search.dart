@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'aid.dart';
 import 'data.dart';
@@ -225,7 +226,7 @@ class AidSearchDelegate extends SearchDelegate<AidSearchHit?> {
         if (query.isNotEmpty)
           IconButton(
             tooltip: 'Löschen',
-            icon: const Icon(Icons.clear),
+            icon: const Icon(TablerIcons.x),
             onPressed: () => query = '',
           ),
       ];
@@ -233,7 +234,7 @@ class AidSearchDelegate extends SearchDelegate<AidSearchHit?> {
   @override
   Widget? buildLeading(BuildContext context) => IconButton(
         tooltip: 'Zurück',
-        icon: const BackButtonIcon(),
+        icon: const Icon(TablerIcons.arrow_left),
         onPressed: () => close(context, null),
       );
 
@@ -268,7 +269,7 @@ class AidSearchDelegate extends SearchDelegate<AidSearchHit?> {
             final int? page = hit.printedPage;
             return ListTile(
               leading: Icon(
-                hit.section ? Icons.bookmark_outline : Icons.notes,
+                hit.section ? TablerIcons.bookmark : TablerIcons.notes,
                 color: PRIMARY,
               ),
               title: Text(

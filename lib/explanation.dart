@@ -116,15 +116,15 @@ class ExplanationStatusChip extends StatelessWidget {
       case ExplanationState.checked:
         final List names = explanation['geprueft_von'] ?? [];
         label = 'Geprüft von ${names.join(', ')}';
-        icon = Icons.verified_outlined;
+        icon = TablerIcons.rosette_discount_check;
         color = GREEN;
       case ExplanationState.calculationChecked:
         label = 'Rechnung nachgerechnet · Text Entwurf';
-        icon = Icons.calculate_outlined;
+        icon = TablerIcons.calculator;
         color = const Color(0xffb07d00);
       case ExplanationState.draft:
         label = 'Entwurf · noch nicht geprüft';
-        icon = Icons.edit_note;
+        icon = TablerIcons.pencil;
         color = const Color(0xffb07d00);
     }
     return Row(
@@ -173,7 +173,7 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
                 style: Theme.of(context).textTheme.titleMedium),
           ),
           ListTile(
-            leading: const Icon(Icons.bug_report_outlined),
+            leading: const Icon(TablerIcons.bug),
             title: const Text('Auf GitHub melden'),
             subtitle: const Text('Öffnet ein vorausgefülltes Issue'),
             onTap: () {
@@ -182,7 +182,7 @@ Future<void> reportExplanationError(BuildContext context, String qid) async {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.mail_outline),
+            leading: const Icon(TablerIcons.mail),
             title: const Text('Per E-Mail melden'),
             subtitle: const Text(FEEDBACK_MAIL),
             onTap: () {
@@ -218,9 +218,9 @@ class SourceList extends StatelessWidget {
     if (q is String) q = {'text': q};
     final String text = q['text'] ?? '';
     VoidCallback? onTap;
-    IconData icon = Icons.notes;
+    IconData icon = TablerIcons.notes;
     if (q['hilfsmittel_bild'] != null) {
-      icon = Icons.menu_book_outlined;
+      icon = TablerIcons.book;
       final List? box = q['box'] as List?;
       final target = AidTarget(q['hilfsmittel_bild'],
           (q['x'] as num).toDouble(), (q['y'] as num).toDouble(),
@@ -235,7 +235,7 @@ class SourceList extends StatelessWidget {
       icon = TablerIcons.section_sign;
       onTap = () => openLawUrl(context, q['url']);
     } else if (q['url'] != null) {
-      icon = Icons.open_in_new;
+      icon = TablerIcons.external_link;
       onTap = () =>
           launchUrl(Uri.parse(q['url']), mode: LaunchMode.externalApplication);
     }
@@ -325,7 +325,7 @@ class ExplanationCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
               child: Row(
                 children: [
-                  const Icon(Icons.lightbulb_outline, color: PRIMARY),
+                  const Icon(TablerIcons.bulb, color: PRIMARY),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -339,7 +339,7 @@ class ExplanationCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(expanded ? Icons.expand_less : Icons.expand_more),
+                  Icon(expanded ? TablerIcons.chevron_up : TablerIcons.chevron_down),
                 ],
               ),
             ),
@@ -376,7 +376,7 @@ class ExplanationCard extends StatelessWidget {
                   padding: const EdgeInsets.all(4),
                   child: TextButton.icon(
                     onPressed: () => reportExplanationError(context, qid),
-                    icon: const Icon(Icons.flag_outlined, size: 18),
+                    icon: const Icon(TablerIcons.flag, size: 18),
                     label: const Text('Erklärung falsch?'),
                   ),
                 ),

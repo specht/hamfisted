@@ -4,6 +4,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'crowd.dart';
 import 'data.dart';
@@ -17,7 +18,7 @@ const PopupMenuItem<String> myVotesMenuItem = PopupMenuItem<String>(
   child: ListTile(
     title: Text('Deine Stimmen'),
     visualDensity: VisualDensity.compact,
-    leading: Icon(Icons.how_to_vote_outlined),
+    leading: Icon(TablerIcons.checklist),
   ),
 );
 
@@ -236,7 +237,7 @@ class _VoteTile extends StatelessWidget {
               ),
               const Padding(
                 padding: EdgeInsets.only(left: 4),
-                child: Icon(Icons.chevron_right, color: Colors.black38),
+                child: Icon(TablerIcons.chevron_right, color: Colors.black38),
               ),
             ],
           ),

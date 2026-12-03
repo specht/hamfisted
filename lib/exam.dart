@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'data.dart';
 import 'srs.dart';
@@ -120,9 +121,9 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
       }
       const List<String> stateLabel = ['Korrekt', 'Falsch', 'Nicht'];
       const List<Icon> stateIcon = [
-        Icon(Icons.check, color: GREEN, size: 20),
-        Icon(Icons.close, color: RED, size: 20),
-        Icon(Icons.help_outline, color: Colors.black54, size: 20),
+        Icon(TablerIcons.check, color: GREEN, size: 20),
+        Icon(TablerIcons.x, color: RED, size: 20),
+        Icon(TablerIcons.help_circle, color: Colors.black54, size: 20),
       ];
 
       return Scaffold(
@@ -190,7 +191,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                               const Padding(
                                 padding: EdgeInsets.all(14.0),
                                 child: Icon(
-                                  Icons.expand_more, // Trailing icon
+                                  TablerIcons.chevron_down, // Trailing icon
                                   color: Colors.grey,
                                 ),
                               ),
@@ -260,7 +261,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                                 answerBadgeRadius(
                                                                     context),
                                                             child: Icon(
-                                                                Icons.close,
+                                                                TablerIcons.x,
                                                                 color: RED,
                                                                 size: answerBadgeRadius(
                                                                         context) *
@@ -321,7 +322,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                               answerBadgeRadius(
                                                                   context),
                                                           child: Icon(
-                                                              Icons.check,
+                                                              TablerIcons.check,
                                                               color: GREEN,
                                                               size: answerBadgeRadius(
                                                                       context) *
@@ -378,8 +379,8 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                             icon: Icon(
                                                 (GlobalData.starBox.get(qid) ??
                                                         false)
-                                                    ? Icons.star
-                                                    : Icons.star_border),
+                                                    ? TablerIcons.star_filled
+                                                    : TablerIcons.star),
                                             onPressed: () {
                                               setState(() {
                                                 bool questionIsStarred =
@@ -422,7 +423,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                             backgroundColor: examPassed
                                 ? Color.lerp(GREEN, Colors.white, 0.7)
                                 : Color.lerp(RED, Colors.white, 0.7),
-                            child: Icon(examPassed ? Icons.check : Icons.close,
+                            child: Icon(examPassed ? TablerIcons.check : TablerIcons.x,
                                 color: examPassed ? GREEN : RED, size: 20)),
                       ),
                       Expanded(
@@ -465,7 +466,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                         child: CircleAvatar(
                           backgroundColor: Colors.transparent,
                           radius: 16,
-                          child: Icon(Icons.alarm,
+                          child: Icon(TablerIcons.alarm,
                               size: 20, color: Colors.black87),
                         ),
                       ),
@@ -601,7 +602,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                     onPressed: () {
                       Navigator.of(context).pushNamed('/aid');
                     },
-                    icon: const Icon(Icons.menu_book),
+                    icon: const Icon(TablerIcons.book),
                   ),
                   StreamBuilder(
                     stream: Stream.periodic(const Duration(milliseconds: 250)),
@@ -649,7 +650,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
           //         child: ListTile(
           //           title: Text("Hilfsmittel"),
           //           visualDensity: VisualDensity.compact,
-          //           leading: Icon(Icons.menu_book),
+          //           leading: Icon(TablerIcons.book),
           //         ),
           //       ),
           //     ];
@@ -717,7 +718,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                             Padding(
                               padding: EdgeInsets.only(bottom: 8.0),
                               child: Icon(
-                                Icons.cancel_outlined,
+                                TablerIcons.circle_x,
                                 size: ICON_SIZE,
                               ),
                             ),
@@ -812,7 +813,7 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                             Padding(
                               padding: EdgeInsets.only(bottom: 8.0),
                               child: Icon(
-                                Icons.check,
+                                TablerIcons.check,
                                 size: ICON_SIZE,
                               ),
                             ),

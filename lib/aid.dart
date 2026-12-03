@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'aid_search.dart';
 import 'data.dart';
@@ -312,7 +313,7 @@ class _AidState extends State<Aid>
         actions: [
           IconButton(
             tooltip: 'Suchen',
-            icon: const Icon(Icons.search),
+            icon: const Icon(TablerIcons.search),
             onPressed: () async {
               final AidSearchHit? hit = await showSearch<AidSearchHit?>(
                 context: context,
@@ -322,6 +323,7 @@ class _AidState extends State<Aid>
             },
           ),
           PopupMenuButton<String>(
+              icon: const Icon(TablerIcons.dots_vertical),
             onSelected: (value) {
               if (value.startsWith("bookmark_")) {
                 int page = int.parse(value.split("_")[1]);
@@ -340,7 +342,7 @@ class _AidState extends State<Aid>
                       value: "bookmark_${b.page}",
                       child: ListTile(
                         title: Text(b.title),
-                        leading: const Icon(Icons.bookmark_outline),
+                        leading: const Icon(TablerIcons.bookmark),
                         visualDensity: VisualDensity.compact,
                       ),
                     )),
@@ -350,7 +352,7 @@ class _AidState extends State<Aid>
                   value: "save_pdf",
                   child: ListTile(
                     title: Text("Im Browser öffnen"),
-                    leading: Icon(Icons.open_in_browser_outlined),
+                    leading: Icon(TablerIcons.world),
                   ),
                 ),
               ];

@@ -2,6 +2,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'crowd.dart';
 import 'data.dart';
@@ -40,7 +41,7 @@ class _QuestionDetailPageState extends State<QuestionDetailPage> {
           if (known)
             IconButton(
               tooltip: starred ? 'Nicht mehr merken' : 'Für später merken',
-              icon: Icon(starred ? Icons.star : Icons.star_border,
+              icon: Icon(starred ? TablerIcons.star_filled : TablerIcons.star,
                   color: starred ? Colors.yellow[700] : null),
               onPressed: () => setState(() => starred
                   ? GlobalData.instance.unstarQuestion(qid)
@@ -115,7 +116,7 @@ class _CorrectAnswer extends StatelessWidget {
                   child: CircleAvatar(
                     backgroundColor: Color.lerp(GREEN, Colors.white, 0.7),
                     radius: answerBadgeRadius(context),
-                    child: Icon(Icons.check,
+                    child: Icon(TablerIcons.check,
                         color: GREEN, size: answerBadgeRadius(context) * 1.1),
                   ),
                 ),

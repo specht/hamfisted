@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'data.dart';
 import 'display_settings.dart';
@@ -197,7 +198,7 @@ class _StarredState extends State<Starred> {
             alignment: Alignment.centerLeft,
             child: Padding(
               padding: EdgeInsets.all(8.0),
-              child: Icon(Icons.delete_outline, color: Colors.black45),
+              child: Icon(TablerIcons.trash, color: Colors.black45),
             ),
           ),
           onDismissed: (direction) {
@@ -218,7 +219,8 @@ class _StarredState extends State<Starred> {
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
         actions: [
-          PopupMenuButton(onSelected: (value) async {
+          PopupMenuButton(
+              icon: const Icon(TablerIcons.dots_vertical),onSelected: (value) async {
             if (value == "show_aid") {
               Navigator.of(context).pushNamed('/aid');
             } else if (value == 'display_settings') {
@@ -236,7 +238,7 @@ class _StarredState extends State<Starred> {
                 child: ListTile(
                   title: Text("Hilfsmittel"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.menu_book),
+                  leading: Icon(TablerIcons.book),
                 ),
               ),
               if (showTextWidthSetting(context)) displaySettingsMenuItem,
@@ -245,7 +247,7 @@ class _StarredState extends State<Starred> {
                 child: ListTile(
                   title: Text("Alle gemerkten Fragen löschen"),
                   visualDensity: VisualDensity.compact,
-                  leading: Icon(Icons.delete_outline),
+                  leading: Icon(TablerIcons.trash),
                 ),
               ),
             ];
