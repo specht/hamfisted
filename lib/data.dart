@@ -90,6 +90,14 @@ extension AppColors on BuildContext {
   /// App-Blau für Überschriften, Links und Symbole auf der Fläche; im
   /// Dunkeln heller, sonst zu wenig Kontrast.
   Color get accent => isDark ? const Color(0xff8fc3e8) : PRIMARY;
+
+  /// Farbe der Fortschrittsstufe [k] (0 = sicher gewusst … 4 = unbekannt).
+  /// Im Dunkeln vom hellen App-Blau zu einem gedämpften Grau, das sich noch
+  /// von der Kartenfläche abhebt; sonst stünde das Unbekannte hell im
+  /// Vordergrund und das Gelernte dunkel auf dunklem Grund.
+  Color progressColor(int k) => isDark
+      ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
+      : PROGRESS_COLORS[k];
 }
 
 
@@ -477,7 +485,7 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
               backgroundColor: context.isDark
               ? const Color(0x18ffffff)
               : const Color(0x10000000),
-              color: PROGRESS_COLORS[k],
+              color: context.progressColor(k),
               value: 1.0,
             ),
           ),
