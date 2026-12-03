@@ -180,7 +180,7 @@ class _MyVotesPageState extends State<MyVotesPage> {
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
-                ?.copyWith(color: PRIMARY, fontWeight: FontWeight.bold)),
+                ?.copyWith(color: context.accent, fontWeight: FontWeight.bold)),
       );
 }
 

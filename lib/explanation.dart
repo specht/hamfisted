@@ -93,7 +93,7 @@ class MarkdownWithMath extends StatelessWidget {
         p: theme.textTheme.bodyMedium
             ?.copyWith(fontSize: 15, height: LINE_HEIGHT),
         h2: theme.textTheme.titleMedium
-            ?.copyWith(color: PRIMARY, fontWeight: FontWeight.bold),
+            ?.copyWith(color: context.accent, fontWeight: FontWeight.bold),
         h2Padding: const EdgeInsets.only(top: 12),
         blockSpacing: 10,
         // Listen ohne Punkte: jeder Eintrag beginnt fett mit der Antwort und
@@ -260,7 +260,7 @@ class SourceList extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 16, color: onTap != null ? PRIMARY : Colors.grey),
+          Icon(icon, size: 16, color: onTap != null ? context.accent : Colors.grey),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -268,9 +268,9 @@ class SourceList extends StatelessWidget {
               style: onTap == null
                   ? style
                   : style.copyWith(
-                      color: PRIMARY,
+                      color: context.accent,
                       decoration: TextDecoration.underline,
-                      decorationColor: PRIMARY.withValues(alpha: 0.4)),
+                      decorationColor: context.accent.withValues(alpha: 0.4)),
             ),
           ),
         ],
@@ -345,7 +345,7 @@ class ExplanationCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
               child: Row(
                 children: [
-                  const Icon(TablerIcons.bulb, color: PRIMARY),
+                  Icon(TablerIcons.bulb, color: context.accent),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

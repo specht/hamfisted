@@ -305,7 +305,7 @@ class LawsPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(8, 20, 8, 4),
                 child: Text('Nur online',
                     style: theme.titleSmall?.copyWith(
-                        color: PRIMARY, fontWeight: FontWeight.bold)),
+                        color: context.accent, fontWeight: FontWeight.bold)),
               ),
               for (final (abk, title, url) in onlineOnlyLaws)
                 _card(
@@ -439,7 +439,7 @@ class LawTocPage extends StatelessWidget {
                       style:
                           (e.level == 1 ? theme.titleSmall : theme.bodyMedium)
                               ?.copyWith(
-                                  color: PRIMARY, fontWeight: FontWeight.bold)),
+                                  color: context.accent, fontWeight: FontWeight.bold)),
                 );
               }
               return InkWell(
@@ -494,7 +494,7 @@ class _LawHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(law.title,
-              style: theme.titleLarge?.copyWith(color: PRIMARY, height: 1.2)),
+              style: theme.titleLarge?.copyWith(color: context.accent, height: 1.2)),
           if (law.longTitle.isNotEmpty && law.longTitle != law.title)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -520,11 +520,11 @@ Widget _sourceLink(BuildContext context, String url, TextStyle style) =>
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text('Quelle: gesetze-im-internet.de',
               style: style.copyWith(
-                  color: PRIMARY,
+                  color: context.accent,
                   decoration: TextDecoration.underline,
-                  decorationColor: PRIMARY.withValues(alpha: 0.4))),
+                  decorationColor: context.accent.withValues(alpha: 0.4))),
           const SizedBox(width: 4),
-          const Icon(TablerIcons.external_link, size: 14, color: PRIMARY),
+          Icon(TablerIcons.external_link, size: 14, color: context.accent),
         ]),
       ),
     );
@@ -621,7 +621,7 @@ class _NormView extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold)),
               ...highlighted(norm.title, highlight),
             ]),
-            style: theme.titleMedium?.copyWith(color: PRIMARY, height: 1.25),
+            style: theme.titleMedium?.copyWith(color: context.accent, height: 1.25),
           ),
         ])
           inset(w),

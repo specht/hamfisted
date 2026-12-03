@@ -270,7 +270,7 @@ class AidSearchDelegate extends SearchDelegate<AidSearchHit?> {
             return ListTile(
               leading: Icon(
                 hit.section ? TablerIcons.bookmark : TablerIcons.notes,
-                color: PRIMARY,
+                color: context.accent,
               ),
               title: Text(
                 hit.text,

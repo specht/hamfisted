@@ -287,11 +287,11 @@ class _LookupListPageState extends State<LookupListPage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(children: [
-              const Icon(TablerIcons.external_link, size: 16, color: PRIMARY),
+              Icon(TablerIcons.external_link, size: 16, color: context.accent),
               const SizedBox(width: 6),
               Flexible(
                 child: Text('Original: ${list.sourceText}',
-                    style: theme.bodySmall?.copyWith(color: PRIMARY)),
+                    style: theme.bodySmall?.copyWith(color: context.accent)),
               ),
             ]),
           ),

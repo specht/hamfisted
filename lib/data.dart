@@ -86,6 +86,10 @@ extension AppColors on BuildContext {
   Color get mutedText => isDark ? Colors.grey[400]! : Colors.grey[700]!;
   Color get softText => isDark ? Colors.grey[300]! : Colors.grey[800]!;
   Color get faint => isDark ? Colors.white54 : Colors.black45;
+
+  /// App-Blau für Überschriften, Links und Symbole auf der Fläche; im
+  /// Dunkeln heller, sonst zu wenig Kontrast.
+  Color get accent => isDark ? const Color(0xff8fc3e8) : PRIMARY;
 }
 
 

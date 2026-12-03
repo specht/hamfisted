@@ -5,6 +5,7 @@
 //   --no-build        vorhandenes build/web_screenshots verwenden
 //   --device <name>   nur ein Gerät (android-phone, android-tablet, iphone, ipad)
 //   --scene <n>       nur eine Szene (1 … 8)
+//   --dark            dunkler Modus, Ausgabe nach build/store_screenshots_dark/
 //   --raw             zusätzlich die reinen App-Bilder ablegen
 //                     (build/store_screenshots_raw/)
 //
@@ -27,7 +28,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = join(ROOT, 'build/web_screenshots');
-const OUT = join(ROOT, 'craft/screenshots');
+const DARK = process.argv.includes('--dark');
+const OUT = join(ROOT, DARK ? 'build/store_screenshots_dark' : 'craft/screenshots');
 
 // Zielformate. css: Breite der App in logischen Pixeln (bestimmt das Layout:
 // Telefon einspaltig, Tablet mit Textspalte).
@@ -211,7 +213,7 @@ async function shoot(d, scene) {
   const { shotW, top, dpr, cssH } = layout(d);
   const app = await openPage(d.css, cssH, dpr);
   const ready = waitForConsole(app.sessionId, 'SCREENSHOT_READY', 120000);
-  await app.send('Page.navigate', { url: `${origin}/?${scene.query}` });
+  await app.send('Page.navigate', { url: `${origin}/?${scene.query}${DARK ? '&theme=dark' : ''}` });
   await ready;
   await sleep(500);
   const raw = (await app.send('Page.captureScreenshot', { format: 'png' })).data;
