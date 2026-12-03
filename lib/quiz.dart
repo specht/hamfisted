@@ -422,6 +422,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
       elevation: 1,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTapCancel: onTapCancel,
         onTapDown: onTapDown,
@@ -434,7 +435,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                   : context.tint(color, 0.5),
               width: 1.5,
             ),
-            borderRadius: BorderRadius.circular(4),
+            // wie die Karte, sonst stehen die Ecken des Rands ab
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Center(
             child: Container(
@@ -509,7 +511,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           backgroundColor: PRIMARY,
           foregroundColor: Colors.white,
           title: Text(
-              GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung'),
+              shortHeading(hid!)),
         ),
         body: const Center(
           child: Padding(
@@ -627,7 +629,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
 
     Switch unsureSwitch = Switch(
       value: unsure,
-      activeColor: Colors.red[900],
+      // Unsicher sein gehört zum Lernen: Bernstein statt Fehler-Rot
+      activeThumbColor: context.warn,
       onChanged: (value) {
         if (!unsure) {
           setState(() => unsure = value);
@@ -641,7 +644,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
         backgroundColor: PRIMARY,
         foregroundColor: Colors.white,
         title: Text(
-            (GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung')),
+            shortHeading(hid!)),
         actions: [
           PopupMenuButton(
               icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
@@ -717,6 +720,7 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
           ? _pastBottomMenu(history[_page - 1])
           : QuizBottomMenu(
               qid: qid!,
+              answered: foundCorrect,
               feelingUnsureWidget: unsureSwitch,
               onFeelingUnsure: () {
                 unsureSwitch.onChanged!(true);
@@ -744,7 +748,8 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                 });
               },
               onSkip: () {
-                launchAnimation(quick: true);
+                // Beantwortet: wie Tippen auf eine farbige Antwort
+                foundCorrect ? launchAnimation() : launchAnimation(quick: true);
               },
             ),
     );
@@ -850,10 +855,15 @@ class QuizBottomMenu extends StatefulWidget {
   final Function? onSkip;
   final String qid;
 
+  /// Frage ist beantwortet: Aus „Frage überspringen“ wird „Nächste Frage“,
+  /// hervorgehoben, damit klar ist, wie es weitergeht.
+  final bool answered;
+
   const QuizBottomMenu(
       {super.key,
       required this.qid,
       required this.feelingUnsureWidget,
+      this.answered = false,
       this.onFeelingUnsure,
       this.onSkip,
       this.onHelp,
@@ -868,36 +878,56 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
       {required double width,
       required Function? onTap,
       required Widget icon,
-      required String label}) {
+      required String label,
+      bool highlight = false}) {
     final bool enabled = onTap != null;
-    return SizedBox(
-      width: width,
-      child: InkWell(
-        onTap: enabled ? () => onTap() : null,
-        child: Opacity(
-          opacity: enabled ? 1.0 : 0.35,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: 4, vertical: BOTTOM_MENU_ITEM_PADDING),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
-                  child: SizedBox(height: ICON_SIZE, child: icon),
-                ),
-                FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(height: LINE_HEIGHT),
-                    )),
-              ],
+    final Widget content = Opacity(
+      opacity: enabled ? 1.0 : 0.35,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: 4, vertical: BOTTOM_MENU_ITEM_PADDING),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: SizedBox(height: ICON_SIZE, child: icon),
             ),
-          ),
+            FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    height: LINE_HEIGHT,
+                    color: highlight ? context.accent : null,
+                    fontWeight: highlight ? FontWeight.bold : null,
+                  ),
+                )),
+          ],
         ),
       ),
+    );
+    return SizedBox(
+      width: width,
+      child: highlight
+          // getönte Fläche hinter dem nächsten Schritt
+          ? Padding(
+              padding: const EdgeInsets.all(4),
+              child: Material(
+                color: context.tint(PRIMARY, 0.85),
+                borderRadius: BorderRadius.circular(12),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: enabled ? () => onTap() : null,
+                  child: content,
+                ),
+              ),
+            )
+          : InkWell(
+              onTap: enabled ? () => onTap() : null,
+              child: content,
+            ),
     );
   }
 
@@ -953,8 +983,15 @@ class _QuizBottomMenuState extends State<QuizBottomMenu> {
                   _item(
                     width: w,
                     onTap: widget.onSkip,
-                    icon: const Icon(AppIcons.player_skip_forward, size: ICON_SIZE),
-                    label: "Frage\nüberspringen",
+                    icon: widget.answered
+                        ? Icon(AppIcons.arrow_right,
+                            size: ICON_SIZE, color: context.accent)
+                        : const Icon(AppIcons.player_skip_forward,
+                            size: ICON_SIZE),
+                    label: widget.answered
+                        ? "Nächste\nFrage"
+                        : "Frage\nüberspringen",
+                    highlight: widget.answered,
                   ),
                 ],
               );

@@ -8,6 +8,7 @@ class AppIcons {
   static const IconData alarm = IconData(0xea04, fontFamily: 'TablerIconsApp');
   static const IconData alert_triangle = IconData(0xea06, fontFamily: 'TablerIconsApp');
   static const IconData arrow_left = IconData(0xea19, fontFamily: 'TablerIconsApp');
+  static const IconData arrow_right = IconData(0xea1f, fontFamily: 'TablerIconsApp');
   static const IconData book = IconData(0xea39, fontFamily: 'TablerIconsApp');
   static const IconData bookmark = IconData(0xea3a, fontFamily: 'TablerIconsApp');
   static const IconData bug = IconData(0xea48, fontFamily: 'TablerIconsApp');

@@ -86,7 +86,8 @@ ThemeData _theme(Brightness b, TextTheme base) {
       ColorScheme.fromSeed(seedColor: PRIMARY, brightness: b).copyWith(
     surface: dark ? DARK_BASE : null,
     // Karten, Menüs, Blätter
-    surfaceContainerLow: dark ? const Color(0xff1d252d) : null,
+    // hell: weiße Karten, die sich klar von der getönten Fläche abheben
+    surfaceContainerLow: dark ? const Color(0xff1d252d) : Colors.white,
     surfaceContainer: dark ? const Color(0xff1f2830) : null,
     surfaceContainerHigh: dark ? const Color(0xff232d36) : null,
   );

@@ -103,6 +103,10 @@ extension AppColors on BuildContext {
   /// Dunkeln heller, sonst zu wenig Kontrast.
   Color get accent => isDark ? const Color(0xff8fc3e8) : PRIMARY;
 
+  /// Bernstein für „Entwurf“ und „Einwand offen“: dunkel genug für kleine
+  /// Schrift (mindestens 4,5:1 auf Karte und Fläche).
+  Color get warn => isDark ? const Color(0xffe0a93a) : const Color(0xff8a5f00);
+
   /// Farbe der Fortschrittsstufe [k] (0 = sicher gewusst … 4 = unbekannt).
   /// Im Dunkeln vom hellen App-Blau zu einem gedämpften Grau, das sich noch
   /// von der Kartenfläche abhebt; sonst stünde das Unbekannte hell im
@@ -221,6 +225,25 @@ const Map<String, String> examTitle = {
   'B': 'Betriebliche Kenntnisse',
   'V': 'Kenntnisse von Vorschriften',
 };
+/// Kurze Namen der Prüfungsteile für Titelleisten und Zwischenüberschriften;
+/// die langen Namen aus dem Katalog werden dort abgeschnitten, und zwar
+/// genau an der Stelle, die die Teile unterscheidet.
+const Map<String, String> shortHeadings = {
+  '2024/TN': 'Technik N',
+  '2024/TE': 'Technik E und N',
+  '2024/TA': 'Technik A, E und N',
+  '2024/TE_only': 'Technik E (ohne N)',
+  '2024/TA_only': 'Technik A (ohne N und E)',
+  '2024/1': 'Betrieb',
+  '2024/2': 'Vorschriften',
+};
+
+/// Titel für einen Abschnitt: kurz, wo es einen kurzen Namen gibt.
+String shortHeading(String hid) =>
+    shortHeadings[hid] ??
+    GlobalData.questions?['headings']?[hid] ??
+    'Amateurfunkprüfung';
+
 const Map<String, String> questionCountKey = {
   'N': '2024/TN',
   'E': '2024/TE_only',
@@ -404,8 +427,12 @@ Widget getQuestionWidget(String qid) {
     if (q['challenge_svg'] != null) {
       final double aspect =
           q['challenge_svg_width'] / q['challenge_svg_height'];
-      final double width =
-          cwidth * min(q['challenge_svg_width'] as num, 250) / 250;
+      // Höchstens 40 % der Bildschirmhöhe, damit unter hohen Bildern die
+      // Antworten noch zu sehen sind; schmaler statt verzerrt
+      final double maxHeight = MediaQuery.sizeOf(context).height * 0.4;
+      final double width = min(
+          cwidth * min(q['challenge_svg_width'] as num, 250) / 250,
+          maxHeight * aspect);
       parts.add(Padding(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
         child: SvgPicture.asset(
@@ -425,7 +452,13 @@ Widget getQuestionWidget(String qid) {
           decoration: BoxDecoration(
               color: context.isDark ? Colors.white : null,
               borderRadius: BorderRadius.circular(4)),
-          child: Image(image: AssetImage("data/2024/${q['challenge_png']}")),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+            child: Image(
+                image: AssetImage("data/2024/${q['challenge_png']}"),
+                fit: BoxFit.contain),
+          ),
         ),
       ));
     }
@@ -526,5 +559,54 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
             ),
           ),
     ]);
+  }
+}
+
+/// Erklärt die Farben von [ProgressBarForHid] und die Zahl auf den Karten.
+class ProgressLegend extends StatelessWidget {
+  final bool count;
+  const ProgressLegend({super.key, this.count = true});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle? style = Theme.of(context)
+        .textTheme
+        .bodyMedium
+        ?.copyWith(color: context.mutedText);
+    Widget swatch(int k, String label) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 18,
+              height: 6,
+              decoration: BoxDecoration(
+                color: context.progressColor(k),
+                borderRadius: BorderRadius.circular(1),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(label, style: style),
+          ],
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(spacing: 16, runSpacing: 4, children: [
+            swatch(0, 'sitzt'),
+            swatch(2, 'wackelt'),
+            swatch(4, 'noch nicht gekonnt'),
+          ]),
+          if (count)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                  'Die Zahl rechts: Fragen, die sitzen, von allen Fragen.',
+                  style: style),
+            ),
+        ],
+      ),
+    );
   }
 }

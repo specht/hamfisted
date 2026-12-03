@@ -208,7 +208,9 @@ class _QuestionSearchPageState extends State<QuestionSearchPage> {
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
-                    label: Text(label),
+                    // Chip blendet sonst den letzten Buchstaben aus, weil
+                    // die Breite um Bruchteile eines Pixels zu knapp ist
+                    label: Text(label, overflow: TextOverflow.visible),
                     selected: _area == area,
                     showCheckmark: false,
                     onSelected: (_) => setState(() => _area = area),

@@ -131,7 +131,7 @@ class ExplanationStatusChip extends StatelessWidget {
       case ExplanationState.draft:
         label = 'Entwurf · noch nicht bestätigt';
         icon = AppIcons.pencil;
-        color = const Color(0xffb07d00);
+        color = context.warn;
     }
     return Row(
       mainAxisSize: MainAxisSize.min,

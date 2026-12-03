@@ -163,70 +163,77 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
   }
 
   List<Widget> getChapterCards({String hid = '', bool demo = false}) {
-    List<Widget> cards = [];
-    for (var subhid in (GlobalData.questions!['children'][hid] ?? [])) {
-      String label = GlobalData.questions!['headings'][subhid] ?? subhid;
-      cards.add(
-        InkWell(
-          child: Card(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            surfaceTintColor: Colors.transparent,
-            elevation: 2,
-            child: ListTile(
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: Container(
-                        decoration: BoxDecoration(
-                          color: context.tint(PRIMARY, 0.7),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          child: Text(
-                              "${(GlobalData.questions!['questions_for_hid'][subhid] ?? []).length}",
-                              style: GoogleFonts.alegreyaSans(
-                                  fontSize: 14, color: context.textColor)),
-                        )),
-                  ),
-                ],
+    return [
+      for (var subhid in (GlobalData.questions!['children'][hid] ?? []))
+        topicCard(subhid, demo: demo),
+    ];
+  }
+
+  /// Karte für einen Abschnitt: Name, sichere von allen Fragen, Fortschritt.
+  Widget topicCard(String subhid, {bool demo = false}) {
+    final String label = GlobalData.questions!['headings'][subhid] ?? subhid;
+    final List qids = GlobalData.questions!['questions_for_hid'][subhid] ?? [];
+    final int sure = demo
+        ? 0
+        : qids
+            .where((q) =>
+                recallSlot(GlobalData.instance
+                    .getRecallProbabilityForQuestion(q as String)) ==
+                0)
+            .length;
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      surfaceTintColor: Colors.transparent,
+      elevation: 2,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          if (demo) return;
+          final bool hasChildren =
+              GlobalData.questions!['children'][subhid] != null;
+          Navigator.of(context)
+              .pushNamed(hasChildren ? '/overview' : '/quiz',
+                  arguments: subhid)
+              .then((value) {
+            setState(() {});
+          });
+        },
+        child: ListTile(
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Text(label)),
+              Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: Tooltip(
+                  message: '$sure von ${qids.length} Fragen sitzen',
+                  child: Container(
+                      decoration: BoxDecoration(
+                        color: context.tint(PRIMARY, 0.7),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
+                        child: Text(
+                            sure == 0
+                                ? '${qids.length}'
+                                : '$sure / ${qids.length}',
+                            style: GoogleFonts.alegreyaSans(
+                                fontSize: 14, color: context.textColor)),
+                      )),
+                ),
               ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: ProgressBarForHid(hid: subhid, demo: demo),
-              ),
-            ),
+            ],
           ),
-          onTap: () {
-            if (demo) return;
-            if (GlobalData.questions!['children'][subhid] != null) {
-              Navigator.of(context)
-                  .pushNamed('/overview', arguments: subhid)
-                  .then((value) {
-                setState(() {});
-              });
-            } else {
-              Navigator.of(context)
-                  .pushNamed('/quiz', arguments: subhid)
-                  .then((value) {
-                setState(() {});
-              });
-            }
-          },
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: ProgressBarForHid(hid: subhid, demo: demo),
+          ),
         ),
-      );
-    }
-    return cards;
+      ),
+    );
   }
 
   Widget introScreen() {
@@ -434,7 +441,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                       onSkip: () {},
                                       feelingUnsureWidget: Switch(
                                         value: false,
-                                        activeColor: Colors.red[900],
+                                        activeThumbColor: context.warn,
                                         onChanged: (value) {},
                                       ),
                                     ),
@@ -1181,13 +1188,13 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           })
         ],
         title: Text(
-            (GlobalData.questions!['headings'][hid] ?? 'Amateurfunkprüfung')),
+            shortHeading(hid)),
       ),
       body: Padding(
         padding: EdgeInsets.zero,
         child: ListView(
           padding: contentPadding(context),
-          children: cards,
+          children: [...cards, const ProgressLegend()],
         ),
       ),
       bottomNavigationBar: const OverviewBottomMenu(),

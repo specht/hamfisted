@@ -95,13 +95,23 @@ class CheckInvitationCard extends StatelessWidget {
             ),
             SizedBox(
               width: double.infinity,
-              child: Wrap(alignment: WrapAlignment.end, children: [
+              child: Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
                 TextButton(
                   onPressed: () async {
                     await _inviteAnswered();
                     onClose();
                   },
-                  child: const Text('OK'),
+                  child: const Text('Später'),
+                ),
+                // direkt hin, statt im Menü suchen zu lassen
+                FilledButton(
+                  onPressed: () async {
+                    // erst öffnen, solange die Karte noch steht
+                    openCheckExplanations(context);
+                    await _inviteAnswered();
+                    onClose();
+                  },
+                  child: const Text('Erklärungen prüfen'),
                 ),
               ]),
             ),
@@ -215,10 +225,7 @@ class _StatusLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final (IconData icon, Color color) = switch (status) {
       ReviewStatus.open => (AppIcons.pencil, context.accent),
-      ReviewStatus.disputed => (
-          AppIcons.alert_triangle,
-          const Color(0xffb07d00)
-        ),
+      ReviewStatus.disputed => (AppIcons.alert_triangle, context.warn),
       ReviewStatus.enough => (AppIcons.users, context.mutedText),
       ReviewStatus.confirmed => (AppIcons.users, context.green),
       ReviewStatus.mineOk => (AppIcons.check, context.green),

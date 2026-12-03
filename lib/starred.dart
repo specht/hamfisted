@@ -72,19 +72,15 @@ class _StarredState extends State<Starred> {
   Widget build(BuildContext context) {
     List<Widget> cards = [];
     cards.add(Padding(
-      padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 8.0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Text(
-        "Anmerkung: Bei den hier angezeigten Fragen ist immer Antwort A die korrekte Antwort.",
-        style: TextStyle(
-          fontSize: 14,
-          color: context.textColor,
-          fontWeight: FontWeight.normal,
-          fontStyle: FontStyle.italic,
-          fontFamily: "Alegreya Sans",
-        ),
+        'Tippe auf eine Frage, um die Antworten und die Erklärung zu sehen.',
+        style: Theme.of(context)
+            .textTheme
+            .bodyMedium
+            ?.copyWith(color: context.mutedText),
       ),
     ));
-    cards.add(const Divider());
     List<dynamic> sortedKeys = GlobalData.starBox.keys.toList();
     sortedKeys.sort((a, b) {
       const order = ['N', 'E', 'A', 'B', 'V'];
@@ -106,12 +102,13 @@ class _StarredState extends State<Starred> {
       hidList = hidList.reversed.toList();
       String hid = hidList.join(' / ');
 
+      // Prüfungsteil kurz, dann das Kapitel
       const Map<String, String> tr = {
         'TN': 'Technik N',
         'TE': 'Technik E',
         'TA': 'Technik A',
-        '1': 'Betrieb:',
-        '2': 'Vorschriften:',
+        '1': 'Betrieb',
+        '2': 'Vorschriften',
       };
       for (int i = 2; i < hidList.length; i++) {
         if (hidList[i] != (i < lastHidList.length ? lastHidList[i] : '')) {
@@ -145,7 +142,11 @@ class _StarredState extends State<Starred> {
             double cwidth = min(constraints.maxWidth, textColumnWidth);
             return Card(
               elevation: 1,
+              // die richtige Antwort wie auf der Seite einer Frage umrandet
               shape: RoundedRectangleBorder(
+                  side: i == 0
+                      ? BorderSide(color: context.tint(GREEN, 0.5))
+                      : BorderSide.none,
                   borderRadius: BorderRadius.circular(8)),
               surfaceTintColor: Colors.transparent,
               child: Center(

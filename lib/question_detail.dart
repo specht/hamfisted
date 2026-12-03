@@ -66,8 +66,9 @@ class _QuestionDetailPageState extends State<QuestionDetailPage> {
                   getQuestionWidget(qid),
                   _CorrectAnswer(qid),
                   if (explanationFor(qid) != null)
+                    // ohne eigenen Abstand: gleich breit wie Frage und Antwort
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      padding: EdgeInsets.zero,
                       child: Center(
                         child: ConstrainedBox(
                           constraints:
