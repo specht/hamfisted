@@ -34,6 +34,8 @@ rsync -az --delete \
     backend/ "$HOST:$DIR/backend/"
 rsync -az --delete build/web/ "$HOST:$DIR/build/web/"
 # Das Backend liest die Datei neu ein, sobald sie sich ändert.
+# Der Ruby-Code ist nur eingebunden (src/ruby:/app): ohne Neustart liefe der
+# alte weiter, deshalb unten immer „restart ruby“.
 rsync -az data/explanations.json "$HOST:$DIR/data/explanations.json"
 
-ssh "$HOST" "cd $DIR/backend && test -f env.rb || { echo 'env.rb fehlt auf dem Server' >&2; exit 1; }; ./config.rb build && ./config.rb up -d && sleep 20 && curl -fsS https://\$(ruby -e 'require \"./env.rb\"; print WEBSITE_HOST')/api/ping && echo"
+ssh "$HOST" "cd $DIR/backend && test -f env.rb || { echo 'env.rb fehlt auf dem Server' >&2; exit 1; }; ./config.rb build && ./config.rb up -d && ./config.rb restart ruby && sleep 20 && curl -fsS https://\$(ruby -e 'require \"./env.rb\"; print WEBSITE_HOST')/api/ping && echo"
