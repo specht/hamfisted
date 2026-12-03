@@ -120,7 +120,7 @@ class _CorrectAnswer extends StatelessWidget {
                     backgroundColor: context.tint(GREEN, 0.7),
                     radius: answerBadgeRadius(context),
                     child: Icon(TablerIcons.check,
-                        color: GREEN, size: answerBadgeRadius(context) * 1.1),
+                        color: context.green, size: answerBadgeRadius(context) * 1.1),
                   ),
                 ),
                 SizedBox(

@@ -292,9 +292,9 @@ class _HitTile extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 1, right: 6),
-                  child: Icon(TablerIcons.check, size: 16, color: GREEN),
+                Padding(
+                  padding: const EdgeInsets.only(top: 1, right: 6),
+                  child: Icon(TablerIcons.check, size: 16, color: context.green),
                 ),
                 Expanded(
                   child: answers.isEmpty

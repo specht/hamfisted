@@ -68,12 +68,15 @@ CrowdClient get defaultCrowdClient =>
     _defaultClient ??= CrowdClient(http.Client(), HiveDeviceStore());
 
 /// Daumen hoch (grün) oder runter (rot), überall gleich für eine Stimme.
-Widget voteIcon(Vote vote, {bool muted = false, double size = 20}) => Icon(
-      vote == Vote.ok
-          ? TablerIcons.thumb_up
-          : TablerIcons.thumb_down,
-      color: muted ? Colors.grey : (vote == Vote.ok ? GREEN : RED),
-      size: size,
+Widget voteIcon(Vote vote, {bool muted = false, double size = 20}) =>
+    Builder(
+      builder: (context) => Icon(
+        vote == Vote.ok ? TablerIcons.thumb_up : TablerIcons.thumb_down,
+        color: muted
+            ? Colors.grey
+            : (vote == Vote.ok ? context.green : context.red),
+        size: size,
+      ),
     );
 
 /// Textknopf ohne Innenabstand an den Seiten: steht bündig mit dem Text
@@ -342,7 +345,7 @@ class _VotePanelState extends State<VotePanel> {
               ]),
           ],
           if (_error != null) ...[
-            Text(_error!, style: small.copyWith(color: RED)),
+            Text(_error!, style: small.copyWith(color: context.red)),
             Wrap(spacing: 20, children: [
               flushTextButton('Fehler anders melden',
                   () => reportExplanationError(context, widget.qid)),
@@ -467,7 +470,7 @@ class _ContactDialogState extends State<ContactDialog> {
                   'unter „Danke“ stehen.'),
             ),
             if (_error != null)
-              Text(_error!, style: small.copyWith(color: RED)),
+              Text(_error!, style: small.copyWith(color: context.red)),
           ],
         ),
       ),

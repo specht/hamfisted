@@ -44,11 +44,22 @@ Future<void> setColumnWidth(double columnWidth) async {
 }
 
 /// Fragenbilder im dunklen Modus: Die Zeichnungen des Katalogs sind reine
-/// Graustufen (schwarze Linien), invertiert werden sie weiß auf dunkel.
-const ColorFilter invertColors = ColorFilter.matrix([
-  -1, 0, 0, 0, 255, //
-  0, -1, 0, 0, 255, //
-  0, 0, -1, 0, 255, //
+/// Graustufen. Schwarz wird zur hellen Schriftfarbe, Weiß (Flächen und
+/// Abdeckungen in den Zeichnungen) genau zur Kartenfarbe, Grau dazwischen.
+/// Ein reines Invertieren machte weiße Flächen schwarz.
+const Color _DARK_INK = Color(0xffe6e8eb);
+const Color _DARK_CARD = Color(0xff1d252d);
+
+/// Zeile der Farbmatrix für einen Kanal: 0 (schwarz) → [ink], 255 → [card]
+List<double> _row(int i, double ink, double card) => [
+      for (int k = 0; k < 4; k++) k == i ? -(ink - card) : 0.0,
+      ink * 255,
+    ];
+
+final ColorFilter invertColors = ColorFilter.matrix([
+  ..._row(0, _DARK_INK.r, _DARK_CARD.r),
+  ..._row(1, _DARK_INK.g, _DARK_CARD.g),
+  ..._row(2, _DARK_INK.b, _DARK_CARD.b),
   0, 0, 0, 1, 0,
 ]);
 
@@ -78,7 +89,7 @@ extension AppColors on BuildContext {
       Color.lerp(c, isDark ? DARK_BASE : Colors.white, t)!;
 
   /// Fläche von Karten und Kästen
-  Color get cardColor => isDark ? const Color(0xff1d252d) : Colors.white;
+  Color get cardColor => isDark ? _DARK_CARD : Colors.white;
 
   /// Haupttext, Nebentext (grau), schwacher Text und Symbole
   Color get textColor =>
@@ -95,6 +106,11 @@ extension AppColors on BuildContext {
   /// Im Dunkeln vom hellen App-Blau zu einem gedämpften Grau, das sich noch
   /// von der Kartenfläche abhebt; sonst stünde das Unbekannte hell im
   /// Vordergrund und das Gelernte dunkel auf dunklem Grund.
+  /// Grün und Rot für Symbole und Text (richtig/falsch); im Dunkeln heller,
+  /// sonst steht dunkles Rot auf dunkelrot getöntem Grund
+  Color get green => isDark ? Color.lerp(GREEN, Colors.white, 0.35)! : GREEN;
+  Color get red => isDark ? Color.lerp(RED, Colors.white, 0.5)! : RED;
+
   Color progressColor(int k) => isDark
       ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
       : PROGRESS_COLORS[k];

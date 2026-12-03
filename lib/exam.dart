@@ -121,8 +121,8 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
       }
       const List<String> stateLabel = ['Korrekt', 'Falsch', 'Nicht'];
       List<Icon> stateIcon = [
-        Icon(TablerIcons.check, color: GREEN, size: 20),
-        Icon(TablerIcons.x, color: RED, size: 20),
+        Icon(TablerIcons.check, color: context.green, size: 20),
+        Icon(TablerIcons.x, color: context.red, size: 20),
         Icon(TablerIcons.help_circle, color: context.faint, size: 20),
       ];
 
@@ -262,7 +262,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                                     context),
                                                             child: Icon(
                                                                 TablerIcons.x,
-                                                                color: RED,
+                                                                color: context.red,
                                                                 size: answerBadgeRadius(
                                                                         context) *
                                                                     1.1),
@@ -323,7 +323,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                                                   context),
                                                           child: Icon(
                                                               TablerIcons.check,
-                                                              color: GREEN,
+                                                              color: context.green,
                                                               size: answerBadgeRadius(
                                                                       context) *
                                                                   1.1),
@@ -423,7 +423,7 @@ class _ExamState extends State<Exam> with TickerProviderStateMixin {
                                 ? context.tint(GREEN, 0.7)
                                 : context.tint(RED, 0.7),
                             child: Icon(examPassed ? TablerIcons.check : TablerIcons.x,
-                                color: examPassed ? GREEN : RED, size: 20)),
+                                color: examPassed ? context.green : context.red, size: 20)),
                       ),
                       Expanded(
                         child: Padding(
@@ -748,7 +748,10 @@ class _ExamBottomMenuState extends State<ExamBottomMenu> {
                                 height: ICON_SIZE,
                                 child: FittedBox(
                                   child: CircularProgressIndicator(
-                                    backgroundColor: Colors.black12,
+                                    color: context.accent,
+                                    backgroundColor: context.isDark
+                                        ? Colors.white24
+                                        : Colors.black12,
                                     value: widget.exam.selectedAnswerForQuestion
                                             .length /
                                         25,

@@ -815,8 +815,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
             dotsDecorator: DotsDecorator(
               size: const Size.square(6.0),
               activeSize: const Size(12.0, 8.0),
-              activeColor: PRIMARY,
-              color: Colors.black26,
+              activeColor: context.accent,
+              color: context.isDark ? Colors.white30 : Colors.black26,
               spacing: const EdgeInsets.symmetric(horizontal: 3.0),
               activeShape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25.0)),
@@ -1460,8 +1460,10 @@ class IntroMenuHighlight extends AnimatedWidget {
             width: w,
             top: 0,
             bottom: bottom,
+            // mit der Farbe der Menüleiste, im Dunkeln also dunkel
             child: ColoredBox(
-              color: Colors.white
+              color: Theme.of(context)
+                  .canvasColor
                   .withValues(alpha: 0.7 * v * min(1.0, (p - i).abs())),
             ),
           ),
@@ -1474,8 +1476,8 @@ class IntroMenuHighlight extends AnimatedWidget {
             opacity: v,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: PRIMARY.withValues(alpha: 0.06),
-                border: Border.all(color: PRIMARY, width: 2),
+                color: context.accent.withValues(alpha: 0.06),
+                border: Border.all(color: context.accent, width: 2),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),

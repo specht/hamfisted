@@ -190,8 +190,9 @@ class _ReviewPageState extends State<ReviewPage> {
             LinearProgressIndicator(
               value: n == 0 ? 0 : e / n,
               minHeight: 8,
-              color: PRIMARY.withValues(alpha: 0.35),
-              backgroundColor: Colors.grey[300],
+              color: context.accent.withValues(alpha: 0.35),
+              backgroundColor:
+                  context.isDark ? Colors.white12 : Colors.grey[300],
             ),
             LinearProgressIndicator(
               value: n == 0 ? 0 : (c + b) / n,

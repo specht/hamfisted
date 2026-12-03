@@ -434,13 +434,13 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
                           child: color == GREEN
                               ? Icon(
                                   TablerIcons.check,
-                                  color: GREEN,
+                                  color: context.green,
                                   size: answerBadgeRadius(context) * 1.1,
                                 )
                               : color == RED
                                   ? Icon(
                                       TablerIcons.x,
-                                      color: RED,
+                                      color: context.red,
                                       size: answerBadgeRadius(context) * 1.1,
                                     )
                                   : Text(

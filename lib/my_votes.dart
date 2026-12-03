@@ -109,7 +109,7 @@ class _MyVotesPageState extends State<MyVotesPage> {
       ));
     } else if (votes == null) {
       children.addAll([
-        Text(_error!, style: theme.bodyMedium?.copyWith(color: RED)),
+        Text(_error!, style: theme.bodyMedium?.copyWith(color: context.red)),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(

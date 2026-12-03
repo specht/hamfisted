@@ -120,11 +120,11 @@ class ExplanationStatusChip extends StatelessWidget {
         final List names = explanation['geprueft_von'] ?? [];
         label = names.isEmpty ? 'Geprüft' : 'Geprüft von ${names.join(', ')}';
         icon = TablerIcons.rosette_discount_check;
-        color = GREEN;
+        color = context.green;
       case ExplanationState.confirmed:
         label = 'Von ${explanation['bestaetigt_stimmen']} Lernenden bestätigt';
         icon = TablerIcons.users;
-        color = GREEN;
+        color = context.green;
       // Dass die Rechnung maschinell geprüft ist, setzt man bei einer
       // Erklärung voraus; die App erwähnt es nicht eigens.
       case ExplanationState.calculationChecked:
