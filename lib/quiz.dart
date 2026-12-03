@@ -45,6 +45,10 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
   bool animationPhase2 = false;
   bool animationPhase3 = false;
   bool solvedAll = false;
+  // Kapitel beim Öffnen schon geschafft? Dann keine Glückwünsche, wenn es
+  // geschafft bleibt; sonst einmal, sobald es geschafft ist.
+  bool? _solvedAtStart;
+  bool _congratulated = false;
   bool explanationExpanded = false;
   bool _screenshotDone = false;
   // zuletzt gezeigte Fragen, damit eine Frage nicht sofort wiederkommt
@@ -160,6 +164,36 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  /// Gerade das letzte Stück des Kapitels geschafft: fragen, ob es zurück
+  /// zur Übersicht gehen soll, statt einfach weitere Fragen zu stellen.
+  Future<void> _showChapterDone(int count) async {
+    if (!mounted) return;
+    final bool? back = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: Icon(AppIcons.rosette_discount_check,
+            color: context.green, size: 48),
+        title: const Text('Geschafft!'),
+        content: Text(count == 1
+            ? 'Du kannst die Frage gerade. Wenn du später wieder übst, '
+                'kommt sie dran, bevor du sie vergisst.'
+            : 'Du kannst gerade alle $count Fragen. Wenn du später wieder '
+                'übst, kommen sie dran, bevor du sie vergisst.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Weiter üben'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Zur Übersicht'),
+          ),
+        ],
+      ),
+    );
+    if (back == true && mounted) Navigator.of(context).pop();
+  }
+
   void pickTask() {
     if (qid != null && answerIndex.isNotEmpty) {
       history.insert(
@@ -190,6 +224,14 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     };
     solvedAll = candidates.every((q) =>
         recallSlot(GlobalData.scheduler.retrievability(cards[q]!, now)) == 0);
+    if (_solvedAtStart == null) {
+      _solvedAtStart = solvedAll;
+    } else if (solvedAll && !_solvedAtStart! && !_congratulated) {
+      _congratulated = true;
+      final int count = candidates.length;
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _showChapterDone(count));
+    }
     final String? shot = _screenshotDone ? null : screenshotQid;
     _screenshotDone = true;
     final String next = shot ?? pickNextQuestion(
