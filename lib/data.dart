@@ -126,9 +126,21 @@ extension AppColors on BuildContext {
   Color get markGreen => isDark ? Color.lerp(GREEN, Colors.white, 0.1)! : GREEN;
   Color get markRed => isDark ? Color.lerp(RED, Colors.white, 0.2)! : RED;
 
-  Color progressColor(int k) => isDark
-      ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
-      : PROGRESS_COLORS[k];
+  /// Stufe k des Fortschritts (0 sitzt … 4 noch nicht gekonnt). Die letzte
+  /// ist durchscheinend, damit sie auf getöntem Grund (Legende) nicht als
+  /// fremdes Grau absticht; auf weißen Karten wirkt sie wie bisher.
+  Color progressColor(int k) {
+    if (k == 4) {
+      return isDark ? const Color(0x1fffffff) : const Color(0x1f000000);
+    }
+    return isDark
+        ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
+        : PROGRESS_COLORS[k];
+  }
+
+  /// Bernstein für Balken und Symbole (wie der Unsicher-Schalter); als
+  /// Textfarbe auf Weiß zu hell, dafür gibt es [warn].
+  Color get amber => isDark ? const Color(0xffe0a93a) : UNSURE_COLOR;
 }
 
 /// Kreis mit dem Antwortbuchstaben; wächst mit der Schriftgröße des Systems
@@ -517,6 +529,39 @@ Widget getAnswerWidget(String qid, int i) {
   });
 }
 
+/// Balken aus Abschnitten mit kleinen Lücken, damit man die Anteile
+/// auseinanderhält. Abschnitte mit 0 fallen weg.
+class SegmentedBar extends StatelessWidget {
+  final List<(int, Color)> parts;
+  final double height;
+  const SegmentedBar(this.parts, {super.key, this.height = 5});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<(int, Color)> shown = [
+      for (final p in parts)
+        if (p.$1 > 0) p
+    ];
+    return SizedBox(
+      height: height,
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (int i = 0; i < shown.length; i++) ...[
+          if (i > 0) const SizedBox(width: 2),
+          Expanded(
+            flex: shown[i].$1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: shown[i].$2,
+                borderRadius: BorderRadius.circular(height / 2),
+              ),
+            ),
+          ),
+        ],
+      ]),
+    );
+  }
+}
+
 class ProgressBarForHid extends StatefulWidget {
   final String hid;
   final bool demo;
@@ -554,19 +599,9 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
             GlobalData.instance.getRecallProbabilityForQuestion(qid))] += 1;
       }
     }
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+    return SegmentedBar([
       for (int k = 0; k <= 4; k++)
-        if (countForDuration[k] > 0)
-          Flexible(
-            flex: countForDuration[k],
-            child: LinearProgressIndicator(
-              backgroundColor: context.isDark
-                  ? const Color(0x18ffffff)
-                  : const Color(0x10000000),
-              color: context.progressColor(k),
-              value: 1.0,
-            ),
-          ),
+        (countForDuration[k], context.progressColor(k))
     ]);
   }
 }

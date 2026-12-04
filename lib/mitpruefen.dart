@@ -329,24 +329,12 @@ class _ReviewBar extends StatelessWidget {
   const _ReviewBar(this.counts);
 
   @override
-  Widget build(BuildContext context) {
-    final List<(int, Color)> parts = [
-      (counts.mine, context.accent),
-      (counts.confirmed, context.green),
-      (counts.disputed, context.warn),
-      (counts.open, context.progressColor(4)),
-    ];
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(2),
-      child: SizedBox(
-        height: 5,
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (int n, Color c) in parts)
-            if (n > 0) Expanded(flex: n, child: ColoredBox(color: c)),
-        ]),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => SegmentedBar([
+        (counts.mine, context.accent),
+        (counts.confirmed, context.green),
+        (counts.disputed, context.amber),
+        (counts.open, context.progressColor(4)),
+      ]);
 }
 
 /// „3 von dir geprüft · 51 noch zu prüfen · 2 mit Einwand“
@@ -372,7 +360,18 @@ Widget _countRow(BuildContext context, _Counts c) {
     }
   }
   if (c.disputed > 0) {
-    add('${c.disputed} mit Einwand', base.copyWith(color: context.warn));
+    // Bernstein ist als Schrift zu hell: dunkle Schrift, Symbol in Bernstein
+    if (parts.isNotEmpty) parts.add(TextSpan(text: ' · ', style: base));
+    parts.add(WidgetSpan(
+      alignment: PlaceholderAlignment.middle,
+      child: Padding(
+        padding: const EdgeInsets.only(right: 3),
+        child: Icon(AppIcons.alert_triangle, size: 15, color: context.amber),
+      ),
+    ));
+    parts.add(TextSpan(
+        text: '${c.disputed} mit Einwand',
+        style: base.copyWith(color: context.textColor)));
   }
   return Text.rich(TextSpan(children: parts));
 }
@@ -407,7 +406,7 @@ class _ReviewLegend extends StatelessWidget {
       child: Wrap(spacing: 16, runSpacing: 4, children: [
         swatch(context.accent, 'von dir geprüft'),
         swatch(context.green, 'bestätigt'),
-        swatch(context.warn, 'mit Einwand'),
+        swatch(context.amber, 'mit Einwand'),
         swatch(context.progressColor(4), 'noch zu prüfen'),
       ]),
     );
