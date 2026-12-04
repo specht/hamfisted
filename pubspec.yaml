@@ -17,7 +17,6 @@ dependencies:
   get_it: ^7.6.4
   google_fonts: ^6.1.0
   hive_flutter: ^1.1.0
-  introduction_screen: ^5.0.1
   package_info_plus: ^10.2.2
   provider: ^6.0.5
   path_provider: ^2.1.1

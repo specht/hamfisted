@@ -5,10 +5,10 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:introduction_screen/introduction_screen.dart';
 import 'app_menu.dart';
 import 'mitpruefen.dart';
 import 'icons.dart';
+import 'intro_pager.dart';
 
 import 'backup_ui.dart';
 import 'data.dart';
@@ -804,24 +804,12 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               ),
             ),
           ),
-          IntroductionScreen(
-            next: const Text("Nächster Tipp"),
-            done: const Text("Los geht's!"),
+          IntroPager(
             onDone: () {
               setState(() {
                 GlobalData.box.put('shown_intro', true);
               });
             },
-            dotsDecorator: DotsDecorator(
-              size: const Size.square(6.0),
-              activeSize: const Size(12.0, 8.0),
-              activeColor: context.accent,
-              color: context.isDark ? Colors.white30 : Colors.black26,
-              spacing: const EdgeInsets.symmetric(horizontal: 3.0),
-              activeShape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25.0)),
-            ),
-            curve: Curves.easeInOutCubic,
             onChange: (page) {
               animatingForward = (page > oldPage);
               if (introTitles[page] != introTitles[oldPage]) {
@@ -862,9 +850,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
 
               oldPage = page;
             },
-            isProgressTap: false,
-            globalBackgroundColor: Colors.transparent,
-            rawPages: const [
+            pages: const [
               Stack(
                 children: [
                   IntroScreenColumn(

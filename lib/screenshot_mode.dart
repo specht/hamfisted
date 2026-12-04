@@ -37,11 +37,15 @@ bool get screenshotReveal => _params.containsKey('reveal');
 /// Erklärung oben an den Bildschirm scrollen (?scroll=explanation).
 bool get screenshotScrollToExplanation => _params['scroll'] == 'explanation';
 
+/// Einführung zeigen und auf diese Seite springen (?intro=3), sonst null.
+int? get screenshotIntroPage =>
+    kScreenshotMode ? int.tryParse(_params['intro'] ?? '') : null;
+
 /// Vor runApp: Einführung überspringen und einen Lernstand anlegen, wie ihn
 /// jemand nach einigen Wochen Üben hat. Immer derselbe (fester Zufallswert).
 Future<void> prepareScreenshotMode() async {
   if (!kScreenshotMode) return;
-  await GlobalData.box.put('shown_intro', true);
+  await GlobalData.box.put('shown_intro', screenshotIntroPage == null);
   final Random rnd = Random(1750);
   final int now = timestamp();
   const int day = 24 * 60 * 60 * 1000;
