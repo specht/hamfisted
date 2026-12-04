@@ -528,8 +528,10 @@ class _QuizState extends State<Quiz> with TickerProviderStateMixin {
     List<Widget> cards = [];
 
     cards.add(
+      // bündig mit der Fragekarte (Rand 4) und mit Luft zur Titelleiste,
+      // wie die Balken in den Karten der Übersicht
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0),
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
         child: ProgressBarForHid(hid: hid!),
       ),
     );

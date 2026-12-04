@@ -296,51 +296,45 @@ bool get shouldAskForGoal =>
 Future<void> postponeGoalQuestion() =>
     GlobalData.configBox.put(_LATER_KEY, true);
 
-/// Karte ganz oben: das Ziel, die Chance, alles Fehlende zu bestehen, und
-/// „Ändern“.
-class GoalSummaryCard extends StatelessWidget {
+/// Überschrift über den Teilen fürs Ziel: das Ziel, die Chance, alles
+/// Fehlende zu bestehen, und „Ändern“. Ohne eigene Karte, damit die Teile
+/// selbst oben stehen.
+class GoalHeader extends StatelessWidget {
   final Lernziel goal;
   final VoidCallback onChanged;
-  const GoalSummaryCard(
-      {super.key, required this.goal, required this.onChanged});
+  const GoalHeader({super.key, required this.goal, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     final TextTheme theme = Theme.of(context).textTheme;
     final int percent = (goal.passProbability * 100).round();
     final int n = goal.exams.length;
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      surfaceTintColor: Colors.transparent,
-      elevation: 2,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-        child: Row(
-          children: [
-            Icon(AppIcons.flag, color: context.accent),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(goal.title,
-                      style: theme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.bold)),
-                  Text(
-                      n == 1
-                          ? 'Chance, den Prüfungsteil zu bestehen: $percent %'
-                          : 'Chance, alle $n Teile zu bestehen: $percent %',
-                      style:
-                          theme.bodyMedium?.copyWith(color: context.mutedText)),
-                ],
-              ),
+    return Padding(
+      // links wie sectionTitle; rechts bündig mit dem Rand der Karten
+      padding: const EdgeInsets.fromLTRB(16, 12, 4, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Dein Ziel: ${goal.title}',
+                    style: theme.titleSmall?.copyWith(
+                        color: context.accent, fontWeight: FontWeight.bold)),
+                Text(
+                    n == 1
+                        ? 'Chance, den Prüfungsteil zu bestehen: $percent %'
+                        : 'Chance, alle $n Teile zu bestehen: $percent %',
+                    style:
+                        theme.bodyMedium?.copyWith(color: context.mutedText)),
+              ],
             ),
-            TextButton(
-              onPressed: () => openLernziel(context, onChanged),
-              child: const Text('Ändern'),
-            ),
-          ],
-        ),
+          ),
+          TextButton(
+            onPressed: () => openLernziel(context, onChanged),
+            child: const Text('Ändern'),
+          ),
+        ],
       ),
     );
   }

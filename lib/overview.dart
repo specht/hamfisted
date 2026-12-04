@@ -202,8 +202,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           if (!shown.contains(h)) h
       ];
       return [
-        GoalSummaryCard(goal: goal, onChanged: changed),
-        sectionTitle(context, 'Für dein Ziel'),
+        GoalHeader(goal: goal, onChanged: changed),
         // einzelne Teile benannt wie auf der Zielseite und der Prüfungsseite
         for (final (String h, String? label) in goal.learnSections)
           topicCard(h, label: label),
