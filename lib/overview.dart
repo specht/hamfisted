@@ -191,7 +191,8 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
   List<Widget> rootCards() {
     void changed() => setState(() {});
     final List<String> all = [
-      for (final h in GlobalData.questions!['children'][ROOT_HID] ?? []) h as String
+      for (final h in GlobalData.questions!['children'][ROOT_HID] ?? [])
+        h as String
     ];
     final Lernziel? goal = Lernziel.current;
     if (goal != null) {
@@ -258,8 +259,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
           final bool hasChildren =
               GlobalData.questions!['children'][subhid] != null;
           Navigator.of(context)
-              .pushNamed(hasChildren ? '/overview' : '/quiz',
-                  arguments: subhid)
+              .pushNamed(hasChildren ? '/overview' : '/quiz', arguments: subhid)
               .then((value) {
             setState(() {});
           });
@@ -273,7 +273,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
               Padding(
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Tooltip(
-                  message: '$sure von ${qids.length} Fragen sitzen',
+                  message: '${qids.length} Fragen, $sure davon sitzen',
                   child: Container(
                       decoration: BoxDecoration(
                         color: context.tint(PRIMARY, 0.7),
@@ -282,10 +282,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
-                        child: Text(
-                            sure == 0
-                                ? '${qids.length}'
-                                : '$sure / ${qids.length}',
+                        child: Text('${qids.length}',
                             style: GoogleFonts.alegreyaSans(
                                 fontSize: 14, color: context.textColor)),
                       )),
@@ -333,8 +330,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                         padding: const EdgeInsets.all(7.0),
                         child: Center(
                           child: CircleAvatar(
-                            backgroundColor:
-                                context.tint(PRIMARY, 0.8),
+                            backgroundColor: context.tint(PRIMARY, 0.8),
                             radius: answerBadgeRadius(context),
                             child: Text(
                               String.fromCharCode(65 + i),
@@ -412,8 +408,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                           constraints.maxWidth,
                                       0),
                               child: Scaffold(
-                                backgroundColor:
-                                    context.tint(PRIMARY, 0.9),
+                                backgroundColor: context.tint(PRIMARY, 0.9),
                                 appBar: AppBar(
                                   backgroundColor: PRIMARY,
                                   foregroundColor: Colors.white,
@@ -457,8 +452,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                             constraints.maxWidth,
                                         0),
                                 child: Scaffold(
-                                  backgroundColor:
-                                      context.tint(PRIMARY, 0.9),
+                                  backgroundColor: context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -551,8 +545,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                                 constraints.maxWidth,
                                             0),
                                 child: Scaffold(
-                                  backgroundColor:
-                                      context.tint(PRIMARY, 0.9),
+                                  backgroundColor: context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -668,8 +661,7 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                                             constraints.maxWidth,
                                         0),
                                 child: Scaffold(
-                                  backgroundColor:
-                                      context.tint(PRIMARY, 0.9),
+                                  backgroundColor: context.tint(PRIMARY, 0.9),
                                   appBar: AppBar(
                                     backgroundColor: PRIMARY,
                                     foregroundColor: Colors.white,
@@ -1201,63 +1193,65 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
                 builder: (context) => const QuestionSearchPage())),
           ),
           PopupMenuButton(
-              icon: const Icon(AppIcons.dots_vertical),onSelected: (value) async {
-            if (handleCommonMenuEntry(context, value)) return;
-            if (value == 'clear_progress') {
-              showMyDialog(context);
-            } else if (value == 'feign_progress') {
-              feignProgress();
-            } else if (value == 'show_intro') {
-              await GlobalData.box.delete('shown_intro');
-              setState(() {
-                resetIntro();
-              });
-            } else if (value == 'lernziel') {
-              openLernziel(context, () => setState(() {}));
-            } else if (value == 'about') {
-              Navigator.of(context).pushNamed('/about');
-            } else if (value == 'review_explanations') {
-              openReview(context);
-            } else if (value == 'export_progress') {
-              await exportProgress(context);
-            } else if (value == 'import_progress') {
-              if (await importProgress(context)) setState(() {});
-            }
-          }, itemBuilder: (itemBuilder) {
-            return <PopupMenuEntry<String>>[
-              // Nachschlagen
-              ...referenceMenuItems(),
-              const PopupMenuDivider(),
-              // Mitmachen bei den Erklärungen
-              checkMenuItem,
-              // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
-              if (hasMyVotes) myVotesMenuItem,
-              const PopupMenuDivider(),
-              // Dein Lernstand; Löschen zuletzt
-              menuEntry('export_progress', AppIcons.download,
-                  'Fortschritt sichern'),
-              menuEntry('import_progress', AppIcons.upload,
-                  'Fortschritt laden'),
-              menuEntry('clear_progress', AppIcons.trash, 'Fortschritt löschen',
-                  enabled: solvedQuestionCount > 0),
-              const PopupMenuDivider(),
-              // App
-              menuEntry('lernziel', AppIcons.flag, 'Lernziel'),
-              displaySettingsMenuItem,
-              menuEntry('show_intro', AppIcons.refresh,
-                  'Einführung wiederholen'),
-              menuEntry('about', AppIcons.info_circle, 'Über diese App'),
-              // Nur in Entwicklerversionen
-              if (isDevBuild || kDebugMode) const PopupMenuDivider(),
-              if (isDevBuild) reviewMenuItem,
-              if (kDebugMode)
-                menuEntry('feign_progress', AppIcons.flask,
-                    'Fortschritt simulieren'),
-            ];
-          })
+              icon: const Icon(AppIcons.dots_vertical),
+              onSelected: (value) async {
+                if (handleCommonMenuEntry(context, value)) return;
+                if (value == 'clear_progress') {
+                  showMyDialog(context);
+                } else if (value == 'feign_progress') {
+                  feignProgress();
+                } else if (value == 'show_intro') {
+                  await GlobalData.box.delete('shown_intro');
+                  setState(() {
+                    resetIntro();
+                  });
+                } else if (value == 'lernziel') {
+                  openLernziel(context, () => setState(() {}));
+                } else if (value == 'about') {
+                  Navigator.of(context).pushNamed('/about');
+                } else if (value == 'review_explanations') {
+                  openReview(context);
+                } else if (value == 'export_progress') {
+                  await exportProgress(context);
+                } else if (value == 'import_progress') {
+                  if (await importProgress(context)) setState(() {});
+                }
+              },
+              itemBuilder: (itemBuilder) {
+                return <PopupMenuEntry<String>>[
+                  // Nachschlagen
+                  ...referenceMenuItems(),
+                  const PopupMenuDivider(),
+                  // Mitmachen bei den Erklärungen
+                  checkMenuItem,
+                  // Erst sichtbar, wenn von diesem Gerät eine Stimme bekannt ist
+                  if (hasMyVotes) myVotesMenuItem,
+                  const PopupMenuDivider(),
+                  // Dein Lernstand; Löschen zuletzt
+                  menuEntry('export_progress', AppIcons.download,
+                      'Fortschritt sichern'),
+                  menuEntry(
+                      'import_progress', AppIcons.upload, 'Fortschritt laden'),
+                  menuEntry(
+                      'clear_progress', AppIcons.trash, 'Fortschritt löschen',
+                      enabled: solvedQuestionCount > 0),
+                  const PopupMenuDivider(),
+                  // App
+                  menuEntry('lernziel', AppIcons.flag, 'Lernziel'),
+                  displaySettingsMenuItem,
+                  menuEntry(
+                      'show_intro', AppIcons.refresh, 'Einführung wiederholen'),
+                  menuEntry('about', AppIcons.info_circle, 'Über diese App'),
+                  // Nur in Entwicklerversionen
+                  if (isDevBuild || kDebugMode) const PopupMenuDivider(),
+                  if (isDevBuild) reviewMenuItem,
+                  if (kDebugMode)
+                    menuEntry('feign_progress', AppIcons.flask,
+                        'Fortschritt simulieren'),
+                ];
+              })
         ],
-        title: Text(
-            shortHeading(hid)),
+        title: Text(shortHeading(hid)),
       ),
       body: Padding(
         padding: EdgeInsets.zero,

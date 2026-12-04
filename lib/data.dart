@@ -62,7 +62,11 @@ final ColorFilter invertColors = ColorFilter.matrix([
   ..._row(0, _DARK_INK.r, _DARK_CARD.r),
   ..._row(1, _DARK_INK.g, _DARK_CARD.g),
   ..._row(2, _DARK_INK.b, _DARK_CARD.b),
-  0, 0, 0, 1, 0,
+  0,
+  0,
+  0,
+  1,
+  0,
 ]);
 
 /// Hell, dunkel oder wie das System (Einstellung).
@@ -119,15 +123,13 @@ extension AppColors on BuildContext {
 
   /// Gefüllter Kreis für richtig/falsch (weißes Symbol darauf); im Dunkeln
   /// etwas heller, damit er sich vom dunklen Grund abhebt.
-  Color get markGreen =>
-      isDark ? Color.lerp(GREEN, Colors.white, 0.1)! : GREEN;
+  Color get markGreen => isDark ? Color.lerp(GREEN, Colors.white, 0.1)! : GREEN;
   Color get markRed => isDark ? Color.lerp(RED, Colors.white, 0.2)! : RED;
 
   Color progressColor(int k) => isDark
       ? Color.lerp(accent, const Color(0xff3a4653), k / 4)!
       : PROGRESS_COLORS[k];
 }
-
 
 /// Kreis mit dem Antwortbuchstaben; wächst mit der Schriftgröße des Systems
 /// wie der Buchstabe darin.
@@ -164,8 +166,8 @@ const Color UNSURE_COLOR = Color(0xffe69500);
 /// untere Innenrand der Einträge zählt zum Sicherheitsbereich; beides
 /// zusammen ließ die Leiste auf Geräten mit Gestenleiste zu hoch wirken.
 /// Die Beschriftungen bleiben ganz über dem Sicherheitsbereich.
-double bottomMenuInset(BuildContext context) => max(0.0,
-    MediaQuery.of(context).viewPadding.bottom - BOTTOM_MENU_ITEM_PADDING);
+double bottomMenuInset(BuildContext context) => max(
+    0.0, MediaQuery.of(context).viewPadding.bottom - BOTTOM_MENU_ITEM_PADDING);
 
 /// Breite des Antworttexts neben dem Buchstaben in einer Zeile der Breite
 /// [cwidth].
@@ -229,6 +231,7 @@ const Map<String, String> examTitle = {
   'B': 'Betriebliche Kenntnisse',
   'V': 'Kenntnisse von Vorschriften',
 };
+
 /// Kurze Namen der Prüfungsteile für Titelleisten und Zwischenüberschriften;
 /// die langen Namen aus dem Katalog werden dort abgeschnitten, und zwar
 /// genau an der Stelle, die die Teile unterscheidet.
@@ -558,8 +561,8 @@ class _ProgressBarForHidState extends State<ProgressBarForHid> {
             flex: countForDuration[k],
             child: LinearProgressIndicator(
               backgroundColor: context.isDark
-              ? const Color(0x18ffffff)
-              : const Color(0x10000000),
+                  ? const Color(0x18ffffff)
+                  : const Color(0x10000000),
               color: context.progressColor(k),
               value: 1.0,
             ),
@@ -581,8 +584,7 @@ Widget sectionTitle(BuildContext context, String text) => Container(
 
 /// Erklärt die Farben von [ProgressBarForHid] und die Zahl auf den Karten.
 class ProgressLegend extends StatelessWidget {
-  final bool count;
-  const ProgressLegend({super.key, this.count = true});
+  const ProgressLegend({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -615,13 +617,6 @@ class ProgressLegend extends StatelessWidget {
             swatch(2, 'wackelt'),
             swatch(4, 'noch nicht gekonnt'),
           ]),
-          if (count)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                  'Die Zahl rechts: Fragen, die sitzen, von allen Fragen.',
-                  style: style),
-            ),
         ],
       ),
     );

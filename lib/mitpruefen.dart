@@ -296,14 +296,148 @@ List<String> get _myAreas =>
 Future<void> _setMyArea(String hid, bool on) => GlobalData.configBox
     .put(_AREAS_KEY, [..._myAreas.where((h) => h != hid), if (on) hid]);
 
-String _countLine(ReviewData data, List<String> qids) {
-  final int todo = qids.where((q) => data.statusOf(q).needsReview).length;
-  final int mine = qids.where((q) => data.statusOf(q).mine).length;
-  return [
-    todo == 0 ? 'nichts mehr zu prüfen' : '$todo noch zu prüfen',
-    if (mine > 0) '$mine von dir',
-  ].join(' · ');
+/// Wie viele Erklärungen eines Themas in welchem Stand sind.
+class _Counts {
+  int mine = 0, confirmed = 0, disputed = 0, open = 0;
+
+  _Counts(ReviewData data, Iterable<String> qids) {
+    for (final String q in qids) {
+      switch (data.statusOf(q)) {
+        case ReviewStatus.mineOk:
+        case ReviewStatus.mineWrong:
+          mine++;
+        case ReviewStatus.confirmed:
+        case ReviewStatus.enough:
+          confirmed++;
+        case ReviewStatus.disputed:
+          disputed++;
+        case ReviewStatus.open:
+          open++;
+      }
+    }
+  }
+
+  /// Noch zu prüfen (für dich): offen oder mit Einwand
+  int get todo => open + disputed;
+  int get total => mine + confirmed + todo;
 }
+
+/// Balken wie in der Lernübersicht: von dir geprüft, bestätigt, mit Einwand,
+/// noch zu prüfen.
+class _ReviewBar extends StatelessWidget {
+  final _Counts counts;
+  const _ReviewBar(this.counts);
+
+  @override
+  Widget build(BuildContext context) {
+    final List<(int, Color)> parts = [
+      (counts.mine, context.accent),
+      (counts.confirmed, context.green),
+      (counts.disputed, context.warn),
+      (counts.open, context.progressColor(4)),
+    ];
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(2),
+      child: SizedBox(
+        height: 5,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (int n, Color c) in parts)
+            if (n > 0) Expanded(flex: n, child: ColoredBox(color: c)),
+        ]),
+      ),
+    );
+  }
+}
+
+/// „3 von dir geprüft · 51 noch zu prüfen · 2 mit Einwand“
+Widget _countRow(BuildContext context, _Counts c) {
+  final TextStyle base = TextStyle(fontSize: 14, color: context.mutedText);
+  final List<InlineSpan> parts = [];
+  void add(String text, TextStyle style) {
+    if (parts.isNotEmpty) parts.add(TextSpan(text: ' · ', style: base));
+    parts.add(TextSpan(text: text, style: style));
+  }
+
+  if (c.mine > 0) {
+    add('${c.mine} von dir geprüft',
+        base.copyWith(color: context.accent, fontWeight: FontWeight.bold));
+  }
+  if (c.todo == 0) {
+    add(c.confirmed == c.total ? 'alle bestätigt' : 'nichts mehr offen',
+        base.copyWith(color: context.green));
+  } else {
+    // getrennt von „mit Einwand“ gezählt, wie die Abschnitte im Balken
+    if (c.open > 0) {
+      add('${c.open} noch zu prüfen', base.copyWith(color: context.textColor));
+    }
+  }
+  if (c.disputed > 0) {
+    add('${c.disputed} mit Einwand', base.copyWith(color: context.warn));
+  }
+  return Text.rich(TextSpan(children: parts));
+}
+
+/// Erklärt die Farben des Balkens.
+class _ReviewLegend extends StatelessWidget {
+  const _ReviewLegend();
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle? style = Theme.of(context)
+        .textTheme
+        .bodyMedium
+        ?.copyWith(color: context.mutedText);
+    Widget swatch(Color color, String label) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 18,
+              height: 6,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(1),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(label, style: style),
+          ],
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Wrap(spacing: 16, runSpacing: 4, children: [
+        swatch(context.accent, 'von dir geprüft'),
+        swatch(context.green, 'bestätigt'),
+        swatch(context.warn, 'mit Einwand'),
+        swatch(context.progressColor(4), 'noch zu prüfen'),
+      ]),
+    );
+  }
+}
+
+/// Stand unter einem Titel: Balken und Zahlen.
+Widget _status(BuildContext context, _Counts c) => Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ReviewBar(c),
+          const SizedBox(height: 6),
+          _countRow(context, c),
+        ],
+      ),
+    );
+
+/// Karte im Stil der Lernübersicht.
+Widget _card(Widget child) => Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      surfaceTintColor: Colors.transparent,
+      elevation: 2,
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+
+/// Eine Runde „Weiter prüfen“: niemand prüft 1750 am Stück.
+const int _roundSize = 20;
 
 Widget _hint(BuildContext context, String text) => Container(
       width: double.infinity,
@@ -372,44 +506,112 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
     _open(TopicPage(title: '„$t“', qids: hits, client: widget.client));
   }
 
-  Widget _topicTile(ReviewData data, String hid, {bool dense = false}) {
-    final List<String> qids = _questionsOf(hid);
-    return ListTile(
-      dense: dense,
-      title: Text(_heading(hid)),
-      subtitle: Text(_countLine(data, qids)),
-      trailing: const Icon(AppIcons.chevron_right),
-      onTap: () => _open(TopicPage(
-          title: _heading(hid), qids: qids, hid: hid, client: widget.client)),
-    );
+  void _openTopic(String hid) => _open(TopicPage(
+      title: _heading(hid),
+      qids: _questionsOf(hid),
+      hid: hid,
+      client: widget.client));
+
+  /// Thema ohne Unterthemen: Karte, ein Tipp öffnet die Liste.
+  Widget _topicCard(ReviewData data, String hid) => _card(ListTile(
+        title: Text(_heading(hid)),
+        subtitle: _status(context, _Counts(data, _questionsOf(hid))),
+        trailing: const Icon(AppIcons.chevron_right),
+        onTap: () => _openTopic(hid),
+      ));
+
+  /// Kapitel mit Unterthemen: Karte zum Aufklappen.
+  Widget _chapterCard(ReviewData data, String chapter, List<String> subs) =>
+      _card(ExpansionTile(
+        title: Text(_heading(chapter)),
+        subtitle: _status(context, _Counts(data, _questionsOf(chapter))),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        children: [
+          for (final String sub in subs) ...[
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            ListTile(
+              contentPadding: const EdgeInsets.fromLTRB(28, 4, 16, 8),
+              title: Text(_heading(sub), style: const TextStyle(fontSize: 15)),
+              subtitle: _status(context, _Counts(data, _questionsOf(sub))),
+              trailing: const Icon(AppIcons.chevron_right),
+              onTap: () => _openTopic(sub),
+            ),
+          ],
+        ],
+      ));
+
+  /// Oben: was du schon getan hast, wie weit alle sind, und gleich weiter.
+  Widget _summaryCard(ReviewData data) {
+    final TextTheme theme = Theme.of(context).textTheme;
+    final List<String> all = [
+      for (final (String root, _) in reviewAreas) ..._questionsOf(root)
+    ];
+    final _Counts c = _Counts(data, all);
+    final List<String> areas = _myAreas;
+    final List<String> scope = areas.isEmpty
+        ? all
+        : {for (final h in areas) ..._questionsOf(h)}.toList();
+    final List<String> next = data.toReview(scope).take(_roundSize).toList();
+    return _card(Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (c.mine > 0)
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Text('${c.mine}',
+                  style: theme.headlineMedium!.copyWith(
+                      color: context.accent, fontWeight: FontWeight.bold)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                    c.mine == 1
+                        ? 'Erklärung hast du geprüft. Danke!'
+                        : 'Erklärungen hast du geprüft. Danke!',
+                    style: theme.titleMedium),
+              ),
+            ])
+          else
+            Text(
+                'Such dir Themen aus, in denen du dich auskennst. Zu jeder '
+                'Erklärung beantwortest du erst die Frage und sagst dann, ob '
+                'sie stimmt. Ein begründetes „Nein“ hilft genauso viel wie '
+                'ein „Ja“.',
+                style: theme.bodyMedium!.copyWith(height: LINE_HEIGHT)),
+          const SizedBox(height: 12),
+          Text('Alle zusammen: ${c.confirmed + c.mine} von ${c.total} geprüft',
+              style: theme.bodyMedium!.copyWith(color: context.mutedText)),
+          _status(context, c),
+          if (next.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              Expanded(
+                child: Text(
+                    areas.isEmpty
+                        ? 'Einwände zuerst'
+                        : 'Aus deinen Fachgebieten, Einwände zuerst',
+                    style: theme.bodySmall!.copyWith(color: context.mutedText)),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                onPressed: () => _open(
+                    ReviewFlowPage(queue: next, title: 'Erklärungen prüfen')),
+                child: Text(c.mine > 0
+                    ? 'Weiter prüfen (${next.length})'
+                    : 'Loslegen (${next.length})'),
+              ),
+            ]),
+          ],
+        ],
+      ),
+    ));
   }
 
   @override
   Widget build(BuildContext context) {
     final ReviewData? data = _data;
-    final List<Widget> children = [
-      _hint(
-          context,
-          'Such dir Themen aus, in denen du dich auskennst. Zu jeder '
-          'Erklärung beantwortest du erst die Frage und sagst dann, ob die '
-          'Erklärung stimmt. Ein begründetes „Nein“ hilft genauso viel wie '
-          'ein „Ja“.'),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: TextField(
-          controller: _search,
-          textInputAction: TextInputAction.search,
-          onSubmitted: _runSearch,
-          decoration: InputDecoration(
-            hintText: 'Begriff suchen, z. B. Dipol, SWR, Rufzeichen',
-            prefixIcon: const Icon(AppIcons.search),
-            filled: true,
-            fillColor: context.cardColor,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-          ),
-        ),
-      ),
-    ];
+    final List<Widget> children = [];
     if (data == null) {
       children.add(const Padding(
         padding: EdgeInsets.all(32),
@@ -422,33 +624,39 @@ class _CheckExplanationsPageState extends State<CheckExplanationsPage> {
             'Die Stimmen sind gerade nicht abrufbar. Du siehst den Stand '
             'dieser App-Version; abstimmen geht wieder mit Verbindung.'));
       }
+      children.add(_summaryCard(data));
+      children.add(const _ReviewLegend());
+    }
+    children.add(Padding(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+      child: TextField(
+        controller: _search,
+        textInputAction: TextInputAction.search,
+        onSubmitted: _runSearch,
+        decoration: InputDecoration(
+          hintText: 'Begriff suchen, z. B. Dipol, SWR, Rufzeichen',
+          prefixIcon: const Icon(AppIcons.search),
+          filled: true,
+          fillColor: context.cardColor,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
+    ));
+    if (data != null) {
       final List<String> mine = _myAreas;
       if (mine.isNotEmpty) {
         children.add(_sectionTitle(context, 'Deine Fachgebiete'));
         for (final hid in mine) {
-          children.add(_topicTile(data, hid));
+          children.add(_topicCard(data, hid));
         }
       }
       for (final (root, name) in reviewAreas) {
         children.add(_sectionTitle(context, name));
         for (final chapter in _children(root)) {
           final List<String> subs = _children(chapter);
-          if (subs.isEmpty) {
-            children.add(_topicTile(data, chapter));
-            continue;
-          }
-          children.add(ExpansionTile(
-            title: Text(_heading(chapter)),
-            subtitle: Text(_countLine(data, _questionsOf(chapter))),
-            shape: const Border(),
-            children: [
-              for (final sub in subs)
-                Padding(
-                  padding: const EdgeInsets.only(left: 12),
-                  child: _topicTile(data, sub, dense: true),
-                ),
-            ],
-          ));
+          children.add(subs.isEmpty
+              ? _topicCard(data, chapter)
+              : _chapterCard(data, chapter, subs));
         }
       }
     }
@@ -549,9 +757,8 @@ class _TopicPageState extends State<TopicPage> {
       children.add(Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Row(children: [
-          Expanded(
-              child:
-                  Text(_countLine(data, widget.qids), style: theme.bodyMedium)),
+          Expanded(child: _status(context, _Counts(data, widget.qids))),
+          const SizedBox(width: 12),
           if (todo.isNotEmpty)
             FilledButton(
               onPressed: () => _review(todo),
