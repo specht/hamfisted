@@ -48,6 +48,29 @@ class Lernziel {
 
   List<String> get hids => [for (final e in exams) questionCountKey[e]!];
 
+  /// Abschnitte zum Lernen: Wer N und E (und A) noch vor sich hat, lernt
+  /// Technik besser in einem Baum nach Themen (Katalog: „E und N“ bzw.
+  /// „A, E und N“); geprüft wird trotzdem in getrennten Teilen. Für einen
+  /// Aufstieg gibt es keinen gemeinsamen Abschnitt ohne N, dort einzeln.
+  /// (Abschnitt, Name; null = Name aus dem Katalog)
+  List<(String, String?)> get learnSections {
+    final Set<String> tech = {
+      for (final e in exams)
+        if (['N', 'E', 'A'].contains(e)) e
+    };
+    final String? combined = tech.containsAll(['N', 'E', 'A'])
+        ? '2024/TA'
+        : tech.containsAll(['N', 'E'])
+            ? '2024/TE'
+            : null;
+    return [
+      if (combined != null) (combined, null),
+      for (final e in exams)
+        if (combined == null || !tech.contains(e))
+          (questionCountKey[e]!, examTitle[e]),
+    ];
+  }
+
   List<String> get qids => [
         for (final h in hids)
           for (final q in GlobalData.questions!['questions_for_hid'][h] ?? [])

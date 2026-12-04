@@ -187,16 +187,17 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     ];
     final Lernziel? goal = Lernziel.current;
     if (goal != null) {
+      final Set<String> shown = {for (final s in goal.learnSections) s.$1};
       final List<String> rest = [
         for (final h in all)
-          if (!goal.hids.contains(h)) h
+          if (!shown.contains(h)) h
       ];
       return [
         GoalSummaryCard(goal: goal, onChanged: changed),
         sectionTitle(context, 'Für dein Ziel'),
-        // benannt wie die Prüfungsteile auf der Zielseite und der Prüfungsseite
-        for (final e in goal.exams)
-          topicCard(questionCountKey[e]!, label: examTitle[e]),
+        // einzelne Teile benannt wie auf der Zielseite und der Prüfungsseite
+        for (final (String h, String? label) in goal.learnSections)
+          topicCard(h, label: label),
         if (rest.isNotEmpty)
           Theme(
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
