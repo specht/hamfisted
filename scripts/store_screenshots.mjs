@@ -10,6 +10,8 @@
 //                     (build/store_screenshots_raw/)
 //   --feature         nur die Vorstellungsgrafik für Google Play (1024×500,
 //                     craft/feature.png): Name, Satz und zwei App-Bilder
+//   --header          nur die Kopfzeile der App-Store-Produktseite
+//                     (3840×1646 und 5244×2950, craft/appstore-header/)
 //   --query <q> --out <datei.png>
 //                     nur das App-Bild einer beliebigen Adresse (z. B.
 //                     'scene=detail&qid=EA104'), ohne Rahmen; zum Nachsehen
@@ -269,7 +271,7 @@ async function shoot(d, scene) {
 // Vorstellungsgrafik (Google Play „Feature graphic“): 1024×500, Text links,
 // rechts zwei App-Bilder, unten angeschnitten wie ein Telefon im Bild.
 const FEATURE_SHOTS = ['scene=detail&qid=NE205', 'scene=overview'];
-async function feature() {
+async function featureShots() {
   const css = 392, dpr = 2, cssH = 760;
   const raws = [];
   for (const q of FEATURE_SHOTS) {
@@ -281,9 +283,14 @@ async function feature() {
     raws.push((await app.send('Page.captureScreenshot', { format: 'png' })).data);
     await app.close();
   }
-  const page = await openPage(1024, 500, 2);
+  return raws;
+}
+
+/// Vorlage in cssW×cssH (mal dpr) aufnehmen, auf w×h bringen, nach target.
+async function renderFeature(raws, { cssW, cssH, dpr, query, w, h, target }) {
+  const page = await openPage(cssW, cssH, dpr);
   const loaded = waitForConsole(page.sessionId, 'FRAME_LOADED', 20000);
-  await page.send('Page.navigate', { url: `${origin}/__feature.html` });
+  await page.send('Page.navigate', { url: `${origin}/__feature.html${query}` });
   await loaded;
   const done = waitForConsole(page.sessionId, 'FRAME_READY', 20000);
   await page.send('Runtime.evaluate', {
@@ -292,14 +299,36 @@ async function feature() {
   await done;
   const out = (await page.send('Page.captureScreenshot', { format: 'png' })).data;
   await page.close();
-  // Google Play will genau 1024×500: halb so groß rechnen wie aufgenommen
   const big = join(tmpdir(), `feature-${process.pid}.png`);
   writeFileSync(big, Buffer.from(out, 'base64'));
-  const target = join(ROOT, 'craft/feature.png');
-  const r = spawnSync('convert', [big, '-resize', '1024x500!', '-strip', target], { stdio: 'inherit' });
+  const r = spawnSync('convert', [big, '-resize', `${w}x${h}!`, '-strip', join(ROOT, target)],
+    { stdio: 'inherit' });
   rmSync(big, { force: true });
   if (r.status !== 0) throw new Error('convert fehlgeschlagen');
-  console.log('craft/feature.png');
+  console.log(target);
+}
+
+async function feature() {
+  // Google Play will genau 1024×500: doppelt aufnehmen, dann verkleinern
+  await renderFeature(await featureShots(),
+    { cssW: 1024, cssH: 500, dpr: 2, query: '', w: 1024, h: 500, target: 'craft/feature.png' });
+}
+
+// Kopfzeile der App-Store-Produktseite in Apples zwei Größen, mit und ohne
+// Namen (je nachdem, was Apple auf dem Bild selbst anzeigt)
+const HEADERS = [
+  { cssW: 1920, cssH: 823, dpr: 2, w: 3840, h: 1646, name: 'breit' },
+  { cssW: 2622, cssH: 1475, dpr: 2, w: 5244, h: 2950, name: '16x9' },
+];
+async function header() {
+  const raws = await featureShots();
+  mkdirSync(join(ROOT, 'craft/appstore-header'), { recursive: true });
+  for (const hd of HEADERS) {
+    for (const noname of [false, true]) {
+      await renderFeature(raws, { ...hd, query: `?fill=0.86${noname ? '&noname' : ''}`,
+        target: `craft/appstore-header/header-${hd.name}${noname ? '-ohne-name' : ''}.png` });
+    }
+  }
 }
 
 let failed = 0;
@@ -307,7 +336,11 @@ try {
   if (args.includes('--feature')) {
     try { await feature(); } catch (e) { failed++; console.error(`Vorstellungsgrafik: ${e.message}`); }
   }
-  for (const d of (args.includes('--feature') ? [] : devices)) {
+  if (args.includes('--header')) {
+    try { await header(); } catch (e) { failed++; console.error(`Kopfzeile: ${e.message}`); }
+  }
+  const only = args.includes('--feature') || args.includes('--header');
+  for (const d of (only ? [] : devices)) {
     for (const s of scenes) {
       try { await shoot(d, s); }
       catch (e) { failed++; console.error(`${d.name} Szene ${s.n}: ${e.message}`); }
@@ -387,9 +420,13 @@ function featureHtml() {
 <html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Alegreya Sans'; font-weight: 400; src: url('/__fonts/AlegreyaSans-Regular.ttf'); }
 @font-face { font-family: 'Alegreya Sans'; font-weight: 700; src: url('/__fonts/AlegreyaSans-Bold.ttf'); }
-html, body { margin: 0; padding: 0; overflow: hidden; width: 1024px; height: 500px; }
+html, body { margin: 0; padding: 0; overflow: hidden; width: 100vw; height: 100vh; }
 body { font-family: 'Alegreya Sans', sans-serif; color: #fff; position: relative;
   background: linear-gradient(165deg, #2a6a96 0%, #1d5479 45%, #123a56 100%); }
+/* Bühne in der Größe der Play-Grafik; für andere Formate skaliert und mittig */
+#stage { position: absolute; left: 0; top: 0; width: 1024px; height: 500px; transform-origin: 0 0; }
+body.noname #name { display: none; }
+body.noname h2 { margin-top: 0; }
 #waves { position: absolute; left: -170px; top: -170px; width: 640px; height: 640px; opacity: 0.09; }
 #text { position: absolute; left: 72px; top: 0; bottom: 0; width: 440px;
   display: flex; flex-direction: column; justify-content: center; }
@@ -402,7 +439,7 @@ p { margin: 14px 0 0; font-size: 23px; line-height: 1.3; color: rgba(255,255,255
   box-shadow: 0 8px 36px rgba(0,0,0,0.4); }
 #s0 { left: 742px; top: 58px; z-index: 2; }
 #s1 { left: 556px; top: 104px; z-index: 1; }
-</style></head><body>
+</style></head><body><div id="stage">
 <svg id="waves" viewBox="0 0 100 100" fill="none" stroke="#fff">
 ${[10, 22, 34, 46, 58, 70, 82, 94].map((q) => `<circle cx="50" cy="50" r="${q / 2}" stroke-width="0.8"/>`).join('')}
 </svg>
@@ -412,7 +449,16 @@ ${[10, 22, 34, 46, 58, 70, 82, 94].map((q) => `<circle cx="50" cy="50" r="${q / 
   <p>Alle 1750 Prüfungsfragen für die Klassen N,&nbsp;E und&nbsp;A, mit&nbsp;Erklärungen.</p>
 </div>
 <img class="shot" id="s0"><img class="shot" id="s1">
+</div>
 <script>
+// ?fill=0.9: Anteil der Fläche, den die Bühne höchstens einnimmt; ?noname
+const opts = new URLSearchParams(location.search);
+if (opts.has('noname')) document.body.classList.add('noname');
+const fill = Number(opts.get('fill') || 1);
+const sc = Math.min(innerWidth / 1024, innerHeight / 500) * fill;
+const stage = document.getElementById('stage');
+stage.style.transform = 'translate(' + (innerWidth - 1024 * sc) / 2 + 'px, ' +
+  (innerHeight - 500 * sc) / 2 + 'px) scale(' + sc + ')';
 async function setup(imgs) {
   const els = [document.getElementById('s0'), document.getElementById('s1')];
   els.forEach((el, i) => { el.src = imgs[i]; });
