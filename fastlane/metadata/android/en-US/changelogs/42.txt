@@ -1,0 +1,3 @@
+Fixed: a question you answered wrong counted as known right away, in the progress bars and in the "Geschafft!" at the end of a chapter. The overview is more compact.
+
+New in 0.5: explanations for all 1750 exam questions, with worked calculations and sources; drafted by an AI, open for you to check. Study goal: the app shows only the exam parts you still need and your chance of passing them. Also search, reference, FSRS spaced repetition and dark mode.

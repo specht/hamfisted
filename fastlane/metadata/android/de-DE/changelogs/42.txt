@@ -1,0 +1,3 @@
+Korrigiert: Eine falsch beantwortete Frage zählte sofort als gewusst, im Fortschritt wie beim „Geschafft!“ am Ende eines Kapitels. Die Übersicht ist kompakter.
+
+Neu in 0.5: Erklärungen zu allen 1750 Prüfungsfragen, mit Rechenwegen und Quellen; eine KI hat sie entworfen, du kannst sie prüfen. Lernziel: Die App zeigt nur die Prüfungsteile, die dir fehlen, und deine Chance, sie zu bestehen. Außerdem Suche, Nachschlagen, Wiederholen nach FSRS und dunkler Modus.
