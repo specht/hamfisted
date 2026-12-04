@@ -79,6 +79,11 @@ class SrsCard {
 
   bool get isNew => reps == 0;
 
+  /// Zuletzt falsch beantwortet und seitdem nicht wieder richtig: nach
+  /// „again“ steht die Frage am Anfang der Lern- oder Wiederlernschritte.
+  /// (In diesen Phasen vergibt die App kein „hard“, siehe [ratingForAnswer].)
+  bool get lastAnswerWrong => !isNew && phase != Phase.review && step == 0;
+
   /// Kompakte Form zum Speichern in Hive.
   List<dynamic> toList() => [
         stability,
@@ -127,8 +132,12 @@ class FsrsScheduler {
 
   /// Wahrscheinlichkeit, die Frage jetzt zu wissen (0 für neue Fragen).
   /// Rechnet mit Tagesbruchteilen, damit der Wert stetig fällt.
+  ///
+  /// Nach einer falschen Antwort 0, bis sie wieder richtig beantwortet ist:
+  /// Die Vergessenskurve beginnt bei jeder Antwort bei 100 %, sonst zählte
+  /// eine eben falsch beantwortete Frage als sicher gewusst.
   double retrievability(SrsCard c, int now) {
-    if (c.isNew) return 0;
+    if (c.isNew || c.lastAnswerWrong) return 0;
     final double days = max(0, now - c.lastReview) / MS_PER_DAY;
     return _forgettingCurve(days, c.stability);
   }
@@ -387,7 +396,11 @@ String pickNextQuestion(
   int worst = -1;
   List<String> worstQuestions = [];
   for (final q in pool) {
-    final int slot = recallSlot(scheduler.retrievability(cardFor(q), now));
+    final SrsCard card = cardFor(q);
+    // Falsch beantwortet und der Lernschritt noch nicht fällig: warten lassen
+    final int slot = card.lastAnswerWrong && card.due > now
+        ? 0
+        : recallSlot(scheduler.retrievability(card, now));
     if (slot > worst) {
       worst = slot;
       worstQuestions = [q];

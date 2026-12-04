@@ -65,7 +65,7 @@ void main() {
       final w = List<double>.from(FSRS_DEFAULT_PARAMETERS);
       w[20] = 0.2;
       final s = FsrsScheduler(w: w);
-      const card = SrsCard(stability: 1, difficulty: 5, lastReview: t0, reps: 1);
+      const card = SrsCard(stability: 1, difficulty: 5, lastReview: t0, reps: 1, phase: Phase.review);
       expect(s.retrievability(card, t0), closeTo(1.0, 1e-6));
       expect(s.retrievability(card, t0 + days(1)), closeTo(0.9, 1e-6));
       expect(s.retrievability(card, t0 + days(2)), closeTo(0.84028935, 1e-6));
@@ -126,6 +126,31 @@ void main() {
       expect(r1, greaterThan(r2));
       // bei t = S genau 90 %
       expect(scheduler.retrievability(c, t0 + days(c.stability)), closeTo(0.9, 1e-6));
+    });
+
+    test('Falsch beantwortet: zählt nicht als gewusst', () {
+      // neue Frage falsch
+      var c = scheduler.review(const SrsCard(), Rating.again, t0);
+      expect(scheduler.retrievability(c, t0 + minutes(1)), 0);
+      expect(recallSlot(scheduler.retrievability(c, t0 + minutes(1))), 4);
+      // erst gewusst, im selben Durchgang dann falsch
+      c = scheduler.review(const SrsCard(), Rating.good, t0);
+      c = scheduler.review(c, Rating.again, t0 + minutes(10));
+      expect(scheduler.retrievability(c, t0 + minutes(11)), 0);
+      // sitzt seit Tagen, jetzt vergessen
+      c = scheduler.review(const SrsCard(), Rating.easy, t0);
+      c = scheduler.review(c, Rating.again, t0 + days(10));
+      expect(scheduler.retrievability(c, t0 + days(10) + minutes(1)), 0);
+      // danach wieder richtig: zählt wieder
+      c = scheduler.review(c, Rating.good, t0 + days(10) + minutes(10));
+      expect(scheduler.retrievability(c, t0 + days(10) + minutes(11)),
+          greaterThan(0.8));
+    });
+
+    test('Einmal richtig in den Lernschritten zählt als gewusst', () {
+      final c = scheduler.review(const SrsCard(), Rating.good, t0);
+      expect(c.phase, Phase.learning);
+      expect(recallSlot(scheduler.retrievability(c, t0 + minutes(1))), 0);
     });
 
     test('Speicherform übersteht Hin- und Rückweg', () {
