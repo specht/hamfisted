@@ -686,34 +686,110 @@ def pruefe_datei(path, katalog, abschnitte=None):
     return eintrag, hinweise
 
 
+# Wikimedia verlangt einen erkennbaren Client; ohne antwortet Wikipedia bei
+# vielen Abrufen bald mit 429.
+USER_AGENT = 'hamfisted-check/1.0 (https://github.com/specht/hamfisted)'
+
+
+def wiki_titel(url):
+    """(Host, Artikeltitel) eines Wikipedia-Links, sonst None."""
+    import urllib.parse
+    teile = urllib.parse.urlsplit(url)
+    if not teile.netloc.endswith('.wikipedia.org') or \
+            not teile.path.startswith('/wiki/'):
+        return None
+    return teile.netloc, urllib.parse.unquote(teile.path[len('/wiki/'):])
+
+
+def _abrufen(url, methode='GET'):
+    """Abruf mit neuen Versuchen: bei 429 nach Retry-After (höchstens 30 s),
+    bei Zeitüberschreitung oder Verbindungsfehler nach kurzer Pause."""
+    import time
+    import urllib.error
+    import urllib.request
+    for versuch in range(4):
+        req = urllib.request.Request(
+            url, method=methode, headers={'User-Agent': USER_AGENT})
+        try:
+            return urllib.request.urlopen(req, timeout=30)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or versuch == 3:
+                raise
+            warte = e.headers.get('Retry-After', '')
+            time.sleep(min(int(warte) if warte.isdigit() else 5 * (versuch + 1), 30))
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if versuch == 3:
+                raise
+            time.sleep(3 * (versuch + 1))
+
+
+def pruefe_wikipedia(urls):
+    """Wikipedia-Artikel über die API prüfen, 50 Titel je Abruf, mit
+    Weiterleitungen. Liefert {url: (ok, grund)}."""
+    import urllib.parse
+    ergebnis = {}
+    nach_host = {}
+    for url in urls:
+        host, titel = wiki_titel(url)
+        nach_host.setdefault(host, []).append((url, titel))
+    for host, eintraege in sorted(nach_host.items()):
+        for i in range(0, len(eintraege), 50):
+            block = eintraege[i:i + 50]
+            query = urllib.parse.urlencode({
+                'action': 'query', 'format': 'json', 'formatversion': '2',
+                'redirects': '1', 'titles': '|'.join(t for _, t in block)})
+            try:
+                with _abrufen(f'https://{host}/w/api.php?{query}') as r:
+                    daten = json.load(r)['query']
+            except Exception as e:
+                for url, _ in block:
+                    ergebnis[url] = (False, e)
+                continue
+            umweg = {n['from']: n['to'] for n in daten.get('normalized', [])}
+            umweg.update({w['from']: w['to'] for w in daten.get('redirects', [])})
+            seiten = {p['title']: p for p in daten.get('pages', []) if 'title' in p}
+            for url, titel in block:
+                t = titel
+                for _ in range(5):  # Normalisierung, dann Weiterleitungen
+                    if t not in umweg:
+                        break
+                    t = umweg[t]
+                seite = seiten.get(t)
+                if seite is None or seite.get('missing') or seite.get('invalid'):
+                    ergebnis[url] = (False, f'Artikel fehlt bei {host}')
+                else:
+                    ergebnis[url] = (True, 'Wikipedia-API')
+    return ergebnis
+
+
 def pruefe_links(export):
     """Ruft jede verlinkte Quelle einmal ab. Liefert die Anzahl der Fehler."""
     import urllib.parse
-    import urllib.request
     urls = sorted({q['url'].split('#')[0] for e in export.values()
                    for q in e['quellen'] if 'url' in q})
+    wiki = pruefe_wikipedia([u for u in urls if wiki_titel(u)])
     fehler = 0
     for url in urls:
-        # Umlaute im Pfad kodieren; bei Zeitüberschreitung ein zweiter Versuch
-        abruf = urllib.parse.quote(url, safe=':/?#[]@!$&\'()*+,;=%~')
-        # Erst HEAD; manche Server (bfs.de) beantworten nur GET richtig
-        for methode in ('HEAD', 'HEAD', 'GET'):
-            try:
-                req = urllib.request.Request(
-                    abruf, method=methode, headers={'User-Agent': 'hamfisted-check'})
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    ok = r.status < 400
-                    grund = f'HTTP {r.status}'
-            except Exception as e:
-                ok = False
-                grund = e
-            if ok:
-                break
-        if not ok:
-            print(f'  FEHLER Link {url}: {grund}')
+        if url in wiki:
+            ok, grund = wiki[url]
+        else:
+            # Umlaute im Pfad kodieren; bei Zeitüberschreitung ein zweiter Versuch
+            abruf = urllib.parse.quote(url, safe=':/?#[]@!$&\'()*+,;=%~')
+            # Erst HEAD; manche Server (bfs.de) beantworten nur GET richtig
+            for methode in ('HEAD', 'HEAD', 'GET'):
+                try:
+                    with _abrufen(abruf, methode) as r:
+                        ok = r.status < 400
+                        grund = f'HTTP {r.status}'
+                except Exception as e:
+                    ok = False
+                    grund = e
+                if ok:
+                    break
         if ok:
             print(f'  ok    Link {url}')
         else:
+            print(f'  FEHLER Link {url}: {grund}')
             fehler += 1
     return fehler
 

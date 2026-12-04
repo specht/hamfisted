@@ -399,3 +399,17 @@ class TestEchteErklaerungen(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestWikiTitel(unittest.TestCase):
+    def test_wikipedia_links(self):
+        self.assertEqual(
+            ce.wiki_titel('https://de.wikipedia.org/wiki/Empf%C3%A4ngerdynamik'),
+            ('de.wikipedia.org', 'Empfängerdynamik'))
+        self.assertEqual(
+            ce.wiki_titel('https://en.wikipedia.org/wiki/Fading_(Elektrotechnik)'),
+            ('en.wikipedia.org', 'Fading_(Elektrotechnik)'))
+
+    def test_andere_links(self):
+        self.assertIsNone(ce.wiki_titel('https://www.itu.int/rec/R-REC-M.1172/en'))
+        self.assertIsNone(ce.wiki_titel('https://de.wikipedia.org/w/index.php?x=1'))
