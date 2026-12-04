@@ -3,6 +3,9 @@ Mit Hamfisted lernst du für die Amateurfunkprüfung der Klassen N, E und A. Die
 Üben mit System
 Die App merkt sich, welche Fragen du schon kannst, und fragt jede wieder ab, kurz bevor du sie vergessen würdest (Spaced Repetition nach FSRS). Du übst nach Themen, nach Prüfungsteil oder alles gemischt.
 
+Dein Lernziel
+Sag der App, für welche Klasse du lernst und welche du schon hast. Dann zeigt sie dir genau die Prüfungsteile, die dir noch fehlen, und deine Chance, alle zu bestehen.
+
 Erklärungen zu jeder Frage
 Warum die richtige Antwort stimmt und warum die anderen nicht, mit Rechenweg und Quellen zum Nachlesen. Die Erklärungen hat eine KI entworfen; jeder Rechenweg wird von einem Programm nachgerechnet. Findest du trotzdem einen Fehler, kannst du ihn direkt unter der Erklärung melden. Wer sich auskennt, kann im Bereich „Erklärungen prüfen“ helfen, sie zu bestätigen.
 

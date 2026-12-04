@@ -1,0 +1,5 @@
+New: explanations for all 1750 exam questions, with worked calculations and sources. They were drafted by an AI; you can report a mistake under every explanation or help confirm them under "Erklärungen prüfen" in the menu.
+
+New: study goal. Pick the class you are aiming for and the one you already hold, and the app shows only the exam parts you still need, with your chance of passing them.
+
+Also: questions as crisp text, search, reference, FSRS spaced repetition, dark mode.

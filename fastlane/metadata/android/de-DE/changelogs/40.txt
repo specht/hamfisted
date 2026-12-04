@@ -1,0 +1,5 @@
+Neu: Erklärungen zu allen 1750 Prüfungsfragen, mit Rechenwegen und Quellen. Eine KI hat sie entworfen; du kannst unter jeder Erklärung Fehler melden oder im Menü unter „Erklärungen prüfen“ helfen, sie zu bestätigen.
+
+Neu: Lernziel. Sag, welche Klasse du anstrebst und welche du schon hast, dann zeigt die App nur die Prüfungsteile, die dir fehlen, und deine Chance, sie zu bestehen.
+
+Außerdem: Fragen als scharfer Text, Suche, Nachschlagen, Wiederholen nach FSRS, dunkler Modus.

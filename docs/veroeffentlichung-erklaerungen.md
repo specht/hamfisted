@@ -2,7 +2,7 @@
 
 ## Play Store / App Store: „Neu in dieser Version“ (höchstens 500 Zeichen)
 
-Steht in fastlane/metadata/android/de-DE/changelogs/39.txt (en-US daneben).
+Steht in fastlane/metadata/android/de-DE/changelogs/40.txt (en-US daneben).
 
 ## Längere Fassung (Website, Ankündigung)
 

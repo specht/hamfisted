@@ -3,6 +3,9 @@ Hamfisted helps you prepare for the German amateur radio exam (classes N, E and 
 Practice with a system
 The app keeps track of which questions you already know and asks each one again just before you would forget it (spaced repetition with FSRS). Practice by topic, by exam part or everything mixed.
 
+Your study goal
+Tell the app which class you are studying for and which one you already hold. It then shows exactly the exam parts you still need, and your chance of passing all of them.
+
 An explanation for every question
 Why the correct answer is right and why the others are wrong, with worked calculations and sources. The explanations were drafted by an AI; every calculation is checked by a program. If you still find a mistake, you can report it right below the explanation. If you know the subject, you can help confirm explanations in the "Erklärungen prüfen" section.
 
