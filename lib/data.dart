@@ -14,6 +14,9 @@ import 'display_settings.dart';
 import 'icons.dart';
 import 'lernziel.dart';
 import 'question_text.dart';
+import 'segmented_bar.dart';
+
+export 'segmented_bar.dart' show SegmentedBar;
 import 'srs.dart';
 
 const GREEN = Color(0xff2e9e44);
@@ -527,39 +530,6 @@ Widget getAnswerWidget(String qid, int i) {
       ),
     );
   });
-}
-
-/// Balken aus Abschnitten mit kleinen Lücken, damit man die Anteile
-/// auseinanderhält. Abschnitte mit 0 fallen weg.
-class SegmentedBar extends StatelessWidget {
-  final List<(int, Color)> parts;
-  final double height;
-  const SegmentedBar(this.parts, {super.key, this.height = 5});
-
-  @override
-  Widget build(BuildContext context) {
-    final List<(int, Color)> shown = [
-      for (final p in parts)
-        if (p.$1 > 0) p
-    ];
-    return SizedBox(
-      height: height,
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        for (int i = 0; i < shown.length; i++) ...[
-          if (i > 0) const SizedBox(width: 2),
-          Expanded(
-            flex: shown[i].$1,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: shown[i].$2,
-                borderRadius: BorderRadius.circular(height / 2),
-              ),
-            ),
-          ),
-        ],
-      ]),
-    );
-  }
 }
 
 class ProgressBarForHid extends StatefulWidget {
