@@ -64,13 +64,7 @@ class Lernziel {
             ? '2024/TE'
             : null;
     return [
-      if (combined != null)
-        (
-          combined,
-          combined == '2024/TA'
-              ? 'Technik der Klassen N, E und A'
-              : 'Technik der Klassen N und E'
-        ),
+      if (combined != null) (combined, null),
       for (final e in exams)
         if (combined == null || !tech.contains(e))
           (questionCountKey[e]!, examTitle[e]),

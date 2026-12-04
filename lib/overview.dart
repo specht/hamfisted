@@ -178,6 +178,14 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
     ('Betrieb und Vorschriften', ['2024/1', '2024/2']),
   ];
 
+  /// Kürzere Namen für die Technik-Abschnitte der obersten Ebene; die Namen
+  /// aus dem Katalog brechen auf dem Telefon um („… der Klassen A, E / und N“).
+  static const Map<String, String> rootLabels = {
+    '2024/TN': 'Technik der Klasse N',
+    '2024/TE': 'Technik der Klassen N und E',
+    '2024/TA': 'Technik der Klassen N, E und A',
+  };
+
   /// Oberste Ebene: mit Ziel vorn die fehlenden Prüfungsteile und alles
   /// andere zugeklappt; ohne Ziel alle Teile in Gruppen.
   List<Widget> rootCards() {
@@ -227,7 +235,9 @@ class _OverviewState extends State<Overview> with TickerProviderStateMixin {
 
   /// Karte für einen Abschnitt: Name, sichere von allen Fragen, Fortschritt.
   Widget topicCard(String subhid, {bool demo = false, String? label}) {
-    label ??= GlobalData.questions!['headings'][subhid] ?? subhid;
+    label ??= rootLabels[subhid] ??
+        GlobalData.questions!['headings'][subhid] ??
+        subhid;
     final List qids = GlobalData.questions!['questions_for_hid'][subhid] ?? [];
     final int sure = demo
         ? 0
