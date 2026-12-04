@@ -10,8 +10,10 @@
 //                     (build/store_screenshots_raw/)
 //   --feature         nur die Vorstellungsgrafik für Google Play (1024×500,
 //                     craft/feature.png): Name, Satz und zwei App-Bilder
-//   --header          nur die Kopfzeile der App-Store-Produktseite
-//                     (3840×1646 und 5244×2950, craft/appstore-header/)
+//   --header          nur die App-Store-Bilder: Kopfzeile (3840×1646, mit und
+//                     ohne Namen) und Suchergebnis (3840×2560) in
+//                     craft/appstore-header/; mit --safe Apples sicheren
+//                     Bereich rot eingezeichnet
 //   --query <q> --out <datei.png>
 //                     nur das App-Bild einer beliebigen Adresse (z. B.
 //                     'scene=detail&qid=EA104'), ohne Rahmen; zum Nachsehen
@@ -126,6 +128,10 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
   '.css': 'text/css' };
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path === '/__appstore.html') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(appstoreHtml());
+  }
   if (path === '/__feature.html') {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     return res.end(featureHtml());
@@ -287,10 +293,10 @@ async function featureShots() {
 }
 
 /// Vorlage in cssW×cssH (mal dpr) aufnehmen, auf w×h bringen, nach target.
-async function renderFeature(raws, { cssW, cssH, dpr, query, w, h, target }) {
+async function renderFeature(raws, { cssW, cssH, dpr, query, w, h, target, path = '/__feature.html' }) {
   const page = await openPage(cssW, cssH, dpr);
   const loaded = waitForConsole(page.sessionId, 'FRAME_LOADED', 20000);
-  await page.send('Page.navigate', { url: `${origin}/__feature.html${query}` });
+  await page.send('Page.navigate', { url: `${origin}${path}${query}` });
   await loaded;
   const done = waitForConsole(page.sessionId, 'FRAME_READY', 20000);
   await page.send('Runtime.evaluate', {
@@ -301,7 +307,9 @@ async function renderFeature(raws, { cssW, cssH, dpr, query, w, h, target }) {
   await page.close();
   const big = join(tmpdir(), `feature-${process.pid}.png`);
   writeFileSync(big, Buffer.from(out, 'base64'));
-  const r = spawnSync('convert', [big, '-resize', `${w}x${h}!`, '-strip', join(ROOT, target)],
+  // ohne Alphakanal: Apple nimmt keine Transparenz an
+  const r = spawnSync('convert', [big, '-resize', `${w}x${h}!`, '-alpha', 'remove', '-alpha', 'off',
+    '-strip', join(ROOT, target)],
     { stdio: 'inherit' });
   rmSync(big, { force: true });
   if (r.status !== 0) throw new Error('convert fehlgeschlagen');
@@ -314,20 +322,24 @@ async function feature() {
     { cssW: 1024, cssH: 500, dpr: 2, query: '', w: 1024, h: 500, target: 'craft/feature.png' });
 }
 
-// Kopfzeile der App-Store-Produktseite in Apples zwei Größen, mit und ohne
-// Namen (je nachdem, was Apple auf dem Bild selbst anzeigt)
-const HEADERS = [
-  { cssW: 1920, cssH: 823, dpr: 2, w: 3840, h: 1646, name: 'breit' },
-  { cssW: 2622, cssH: 1475, dpr: 2, w: 5244, h: 2950, name: '16x9' },
+// App Store: Kopfzeile der Produktseite (21:9) und Bild für die
+// Suchergebnisse (3:2). Maße und sichere Bereiche nach Apples „Creative
+// assets specifications“; alles Wichtige liegt im sicheren Bereich, der Rest
+// darf je nach Gerät abgeschnitten werden.
+const APPSTORE = [
+  { kind: 'kopfzeile', cssW: 1920, cssH: 823, dpr: 2, w: 3840, h: 1646 },
+  { kind: 'kopfzeile', noname: true, cssW: 1920, cssH: 823, dpr: 2, w: 3840, h: 1646 },
+  { kind: 'suchergebnis', cssW: 1920, cssH: 1280, dpr: 2, w: 3840, h: 2560 },
 ];
 async function header() {
   const raws = await featureShots();
   mkdirSync(join(ROOT, 'craft/appstore-header'), { recursive: true });
-  for (const hd of HEADERS) {
-    for (const noname of [false, true]) {
-      await renderFeature(raws, { ...hd, query: `?fill=0.86${noname ? '&noname' : ''}`,
-        target: `craft/appstore-header/header-${hd.name}${noname ? '-ohne-name' : ''}.png` });
-    }
+  const safe = args.includes('--safe');  // sicheren Bereich einzeichnen (zum Prüfen)
+  for (const a of APPSTORE) {
+    const name = `${a.kind}${a.noname ? '-ohne-name' : ''}${safe ? '-safe' : ''}`;
+    await renderFeature(raws, { ...a, path: '/__appstore.html',
+      query: `?kind=${a.kind}${a.noname ? '&noname' : ''}${safe ? '&safe' : ''}`,
+      target: `craft/appstore-header/${name}.png` });
   }
 }
 
@@ -415,6 +427,80 @@ document.fonts.load('700 10px "Alegreya Sans"').then(() => console.log('FRAME_LO
 // Vorlage der Vorstellungsgrafik, in CSS-Pixeln 1024×500 (aufgenommen mit
 // doppelter Auflösung). Wichtiges bleibt weg vom Rand: Google Play legt je
 // nach Ansicht Schaltflächen darüber oder schneidet an.
+// Vorlage für die App-Store-Bilder. Koordinaten in CSS-Pixeln (halbe
+// Zielgröße); SAFE ist Apples sicherer Bereich, ebenfalls halbiert.
+function appstoreHtml() {
+  return `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; src: url('/__fonts/AlegreyaSans-Regular.ttf'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; src: url('/__fonts/AlegreyaSans-Bold.ttf'); }
+html, body { margin: 0; padding: 0; overflow: hidden; width: 100vw; height: 100vh; }
+body { font-family: 'Alegreya Sans', sans-serif; color: #fff; position: relative;
+  background: linear-gradient(165deg, #2a6a96 0%, #1d5479 45%, #123a56 100%); }
+#waves { position: absolute; opacity: 0.09; }
+#safe { position: absolute; display: flex; align-items: center; justify-content: center; }
+body.zeigen #safe { outline: 3px dashed #ff4d4d; }
+.shot { position: absolute; border-radius: 6%/3.1%; box-shadow: 0 8px 36px rgba(0,0,0,0.4); }
+.name { display: flex; align-items: center; }
+.name img { box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+h1, h2, p { margin: 0; }
+h1 { font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-weight: 700; line-height: 1.1; }
+p { line-height: 1.3; color: rgba(255,255,255,0.86); text-wrap: balance; }
+</style></head><body>
+<svg id="waves" viewBox="0 0 100 100" fill="none" stroke="#fff">
+${[10, 22, 34, 46, 58, 70, 82, 94].map((q) => `<circle cx="50" cy="50" r="${q / 2}" stroke-width="0.6"/>`).join('')}
+</svg>
+<div id="safe"></div>
+<img class="shot" id="s0"><img class="shot" id="s1">
+<script>
+const opts = new URLSearchParams(location.search);
+const kind = opts.get('kind');
+if (opts.has('safe')) document.body.classList.add('zeigen');
+const safe = document.getElementById('safe');
+const waves = document.getElementById('waves');
+const s0 = document.getElementById('s0'), s1 = document.getElementById('s1');
+function box(el, x, y, w, h) {
+  Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px' });
+  if (h !== undefined) el.style.height = h + 'px';
+}
+const nameRow = (icon, size) =>
+  '<div class="name" style="gap:' + size * 0.28 + 'px"><img src="/__icon.png" style="width:' + icon +
+  'px;height:' + icon + 'px;border-radius:' + icon * 0.23 + 'px"><h1 style="font-size:' + size +
+  'px">Hamfisted</h1></div>';
+if (kind === 'kopfzeile') {
+  // 3840×1646, sicher 1646×661 ab (1097, 493)
+  box(safe, 548.5, 246.5, 823, 330.5);
+  box(waves, 960 - 700, 411 - 700, 1400, 1400);
+  safe.innerHTML = opts.has('noname')
+    ? '<div style="text-align:center"><h2 style="font-size:68px">Lernen für die<br>Amateurfunkprüfung</h2>' +
+      '<p style="font-size:32px;margin-top:22px">Alle 1750 Prüfungsfragen, mit Erklärungen</p></div>'
+    : '<div style="display:flex;flex-direction:column;align-items:center">' + nameRow(120, 112) +
+      '<h2 style="font-size:50px;margin-top:26px">Lernen für die Amateurfunkprüfung</h2></div>';
+  // Zierde an den Rändern; auf schmalen Geräten abgeschnitten
+  box(s1, 150, 150, 330); box(s0, 1440, 110, 330);
+} else {
+  // 3840×2560, sicher 2168×1030 ab (836, 765)
+  box(safe, 418, 382.5, 1084, 515);
+  box(waves, -260, -300, 1300, 1300);
+  safe.style.justifyContent = 'space-between';
+  safe.innerHTML = '<div style="width:560px">' + nameRow(92, 84) +
+    '<h2 style="font-size:46px;margin-top:30px">Alle 1750 Prüfungsfragen für Klasse&nbsp;N, E und&nbsp;A</h2>' +
+    '<p style="font-size:32px;margin-top:18px">mit Erklärungen, Lernziel und Prüfungssimulation</p></div>';
+  // zwei App-Bilder rechts im sicheren Bereich (Seitenverhältnis 392:760)
+  box(s1, 418 + 1084 - 266 - 190, 382.5 + 40, 244);
+  box(s0, 418 + 1084 - 266, 382.5, 266);
+}
+async function setup(imgs) {
+  [s0, s1].forEach((el, i) => { el.src = imgs[i]; });
+  await Promise.all([s0, s1].map((el) => el.decode()));
+  await document.fonts.ready;
+  console.log('FRAME_READY');
+}
+document.fonts.ready.then(() => console.log('FRAME_LOADED'));
+</script></body></html>`;
+}
+
 function featureHtml() {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
