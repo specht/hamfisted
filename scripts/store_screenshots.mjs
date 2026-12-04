@@ -18,7 +18,8 @@
 // (lib/screenshot_mode.dart: fester Lernstand, Szene aus der Adresse).
 // Chrome ohne Fenster nimmt jede Szene in der Größe des Geräts auf; danach
 // setzt eine HTML-Vorlage Überschrift und Bild auf das Zielformat.
-// Ergebnis: craft/screenshots/<plattform>/<gerät>/NN.png. Die Ordner unter
+// Ergebnis: craft/screenshots/<plattform>/<gerät>/<gerät>-NN.png (phone,
+// tablet für 7 und 10 Zoll, iphone, ipad). Die Ordner unter
 // fastlane/metadata/android/*/images/ verweisen per Symlink dorthin
 // (F-Droid und Google Play).
 //
@@ -42,10 +43,10 @@ const OUT = join(ROOT, DARK ? 'build/store_screenshots_dark' : 'craft/screenshot
 // App Store: 6,9-Zoll-iPhone 1320×2868, 13-Zoll-iPad 2064×2752 (Pflichtgrößen;
 // kleinere Geräte skaliert Apple selbst).
 const DEVICES = [
-  { name: 'android-phone', dir: 'android/phone', w: 1080, h: 1920, css: 392 },
-  { name: 'android-tablet', dir: 'android/tablet', w: 1440, h: 2560, css: 640 },
-  { name: 'iphone', dir: 'ios/iphone', w: 1320, h: 2868, css: 430 },
-  { name: 'ipad', dir: 'ios/ipad', w: 2064, h: 2752, css: 820 },
+  { name: 'android-phone', dir: 'android/phone', prefix: 'phone', w: 1080, h: 1920, css: 392 },
+  { name: 'android-tablet', dir: 'android/tablet', prefix: 'tablet', w: 1440, h: 2560, css: 640 },
+  { name: 'iphone', dir: 'ios/iphone', prefix: 'iphone', w: 1320, h: 2868, css: 430 },
+  { name: 'ipad', dir: 'ios/ipad', prefix: 'ipad', w: 2064, h: 2752, css: 820 },
 ];
 
 // Szenen: Adresse für lib/screenshot_mode.dart und Text darüber.
@@ -252,7 +253,9 @@ async function shoot(d, scene) {
   const out = (await frame.send('Page.captureScreenshot', { format: 'png' })).data;
   await frame.close();
 
-  const name = String(scene.n).padStart(2, '0');
+  // Gerät im Dateinamen: in der Play Console liegen alle Bilder in einer
+  // flachen Mediathek
+  const name = `${d.prefix}-${String(scene.n).padStart(2, '0')}`;
   mkdirSync(join(OUT, d.dir), { recursive: true });
   writeFileSync(join(OUT, d.dir, `${name}.png`), Buffer.from(out, 'base64'));
   if (args.includes('--raw')) {

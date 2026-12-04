@@ -17,16 +17,16 @@ Bundesnetzagentur (3. Auflage, März 2024). Sie ist kostenlos, ohne Werbung und
 funktioniert auch offline.
 
 <p align='left'>
- <img src='craft/screenshots/android/phone/01.png' width='24%'/>
- <img src='craft/screenshots/android/phone/02.png' width='24%'/>
- <img src='craft/screenshots/android/phone/03.png' width='24%'/>
- <img src='craft/screenshots/android/phone/04.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-01.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-02.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-03.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-04.png' width='24%'/>
 </p>
 <p align='left'>
- <img src='craft/screenshots/android/phone/05.png' width='24%'/>
- <img src='craft/screenshots/android/phone/06.png' width='24%'/>
- <img src='craft/screenshots/android/phone/07.png' width='24%'/>
- <img src='craft/screenshots/android/phone/08.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-05.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-06.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-07.png' width='24%'/>
+ <img src='craft/screenshots/android/phone/phone-08.png' width='24%'/>
 </p>
 
 ## Was die App kann
