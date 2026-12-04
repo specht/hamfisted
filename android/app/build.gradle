@@ -35,6 +35,12 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
+    // Lint beim Release-Build aus: Lint aus AGP 9.3 braucht Java 21
+    // (List.removeLast) und stürzt unter Java 17 ab, mit dem Codemagic baut.
+    lint {
+        checkReleaseBuilds false
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "org.nhcham.hamfisted"
